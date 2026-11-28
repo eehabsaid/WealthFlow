@@ -41,14 +41,16 @@ These rules apply to every session of the Hermes agent in this repo. `coding_age
 1. `.\venv\Scripts\python.exe manage.py check`
 2. `.\venv\Scripts\python.exe manage.py test`
 3. `.\venv\Scripts\python.exe -m pyflakes .`
-4. ESLint
-5. HTML validation
-6. CSS validation
-7. i18n keys in all 4 languages
-8. Security untouched (auth/CSRF/sessions)
-9. Code quality
-10. `git diff` shows only intended files
-11. Final report: files changed, results, what was NOT run and why.
+4. npm run validate  
+5. npm run format
+6. ESLint
+7. HTML validation
+8. CSS validation
+9. i18n keys in all 4 languages
+10. Security untouched (auth/CSRF/sessions)
+11. Code quality
+12. `git diff` shows only intended files
+13. Final report: files changed, results, what was NOT run and why.
 - Also run the extra validators listed in .agents/AGENTS.md (black, isort, pyright, Prettier, HTMLHint, djLint, Stylelint, npm audit).
 - Max 3 failed fix attempts on the same error, then stop and report.
 - Revert incidental changes to ai_knowledge/ and db.sqlite3 caused by test runs.
