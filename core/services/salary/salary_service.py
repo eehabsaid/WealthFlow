@@ -34,6 +34,7 @@ class SalaryService:
                 year=current_year,
                 month=current_month,
                 expected=company.current_salary_amount,
+                gross=company.current_gross_amount,
                 paid=0,
                 bonus=0,
                 notes="",

@@ -1660,6 +1660,7 @@
   "email_template_password_reset_body": "Bonjour {{UserName}},\n\nUtilisez le lien ci-dessous pour reinitialiser votre mot de passe :\n{{PasswordResetLink}}\n\nCe lien expire dans 24 heures et ne peut etre utilise qu'une seule fois.",
   "payroll_configuration": "Configuration de la paie",
   "current_salary": "Salaire mensuel actuel",
+  "current_gross_salary": "Salaire mensuel brut actuel (facultatif)",
   "salary_currency": "Devise du salaire",
   "payment_day": "Jour de paiement (1-31)",
   "default_bank": "Banque par défaut",

@@ -1660,6 +1660,7 @@
   "email_template_password_reset_body": "مرحباً {{UserName}}،\n\nاستخدم الرابط التالي لإعادة تعيين كلمة المرور:\n{{PasswordResetLink}}\n\nتنتهي صلاحية هذا الرابط خلال 24 ساعة ويمكن استخدامه مرة واحدة فقط.",
   "payroll_configuration": "تكوين الرواتب",
   "current_salary": "الراتب الشهري الحالي",
+  "current_gross_salary": "الراتب الشهري الإجمالي الحالي (اختياري)",
   "salary_currency": "عملة الراتب",
   "payment_day": "يوم الدفع (1-31)",
   "default_bank": "البنك الافتراضي",

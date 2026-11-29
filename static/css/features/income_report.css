@@ -2,11 +2,21 @@
 .income-page {
   --inc-series-a: #5aa2ff;
   --inc-series-b: #ffb86b;
+
+  /* The app top bar (#topbar) is itself sticky at top:0 (z-index 50, ~61px), so the filter bar sticks just below it. */
+  --inc-sticky-top: 61px;
+}
+
+/* html already clips horizontal overflow, but body (overflow-x:hidden + overflow-y:auto !important in layout/shared.css) becomes
+   a scroll container that never scrolls, which silently disables position:sticky. On the income tab body stays visible so the
+   filter bar sticks to the viewport. */
+body:has(.income-page) {
+  overflow: visible !important;
 }
 
 .income-filters {
   position: sticky;
-  top: 0;
+  top: var(--inc-sticky-top);
   z-index: 20;
   background: var(--bg-secondary);
   backdrop-filter: blur(10px);

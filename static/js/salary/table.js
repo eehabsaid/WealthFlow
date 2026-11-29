@@ -9,11 +9,15 @@ function renderSalaryTable(allEntries, year, companyId) {
   let totExp = 0,
     totPaid = 0,
     totBonus = 0,
+    totGross = 0,
+    grossMissing = false,
     totRemaining = 0;
   entries.forEach((e) => {
     totExp += e.expected;
     totPaid += e.paid;
     totBonus += e.bonus;
+    totGross += e.gross || 0;
+    if (e.gross == null) grossMissing = true;
     totRemaining += e.remaining;
   });
 
@@ -31,6 +35,7 @@ function renderSalaryTable(allEntries, year, companyId) {
                 <input type="checkbox" class="form-check-input" ${isEntryPaid(e) ? 'checked="checked" style="background-color: var(--bs-primary) !important; border-color: var(--bs-primary) !important;"' : ""} onchange="toggleSalaryPaid(${e.id}, this.checked, ${companyId})">
             </td>
             <td>${e.month}</td>
+            <td class="text-end">${e.gross != null ? fmt(e.gross) : '<span class="amt-zero">—</span>'}</td>
             <td class="text-end">${fmt(e.expected)}</td>
             <td class="text-end amt-positive">${fmt(e.paid)}</td>
             <td class="text-end amt-positive">
@@ -49,7 +54,7 @@ function renderSalaryTable(allEntries, year, companyId) {
     )
     .join("");
 
-  const emptyRow = `<tr class="salary-empty-row"><td colspan="7" data-i18n="salary_no_entries">No entries for this year.</td></tr>`;
+  const emptyRow = `<tr class="salary-empty-row"><td colspan="8" data-i18n="salary_no_entries">No entries for this year.</td></tr>`;
 
   area.innerHTML = `
         <div class="salary-summary-grid">
@@ -64,6 +69,7 @@ function renderSalaryTable(allEntries, year, companyId) {
                 <thead><tr>
                     <th style="width: 40px;" data-i18n="mark_paid">✓</th>
                     <th data-i18n="salary_month">Month</th>
+                    <th class="text-end" data-i18n="salary_gross">Gross</th>
                     <th class="text-end" data-i18n="salary_expected">Expected</th>
                     <th class="text-end" data-i18n="salary_paid">Paid</th>
                     <th class="text-end" data-i18n="salary_bonus">Bonus</th>
@@ -73,6 +79,7 @@ function renderSalaryTable(allEntries, year, companyId) {
                 <tbody>${rows || emptyRow}</tbody>
                 <tfoot><tr class="total-row">
                     <td colspan="2" data-i18n="total">Total</td>
+                    <td class="text-end">${!grossMissing && totGross > 0 ? fmt(totGross) : '<span class="amt-zero">—</span>'}</td>
                     <td class="text-end">${fmt(totExp)}</td>
                     <td class="text-end">${fmt(totPaid)}</td>
                     <td class="text-end">${fmt(totBonus)}</td>
