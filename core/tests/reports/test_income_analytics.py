@@ -163,6 +163,22 @@ class IncomeAnalyticsServiceTests(TestCase):
         self.assertEqual(salary["amount_a"], 40000.0)  # 13000 + 12000 (net fallback) + 15000
         self.assertTrue(data["salary_gross_missing"])
 
+    def test_gross_note_only_when_selection_lacks_gross(self):
+        base = dict(mode="off", year="2025", basis="gross")
+        self.assertTrue(self.api(user=self.user, **base).json()["salary_gross_missing"])
+        # January 2025 has a gross amount: nothing is missing inside that selection.
+        self.assertFalse(self.api(user=self.user, months="1", **base).json()["salary_gross_missing"])
+        # February 2025 is paid without gross.
+        self.assertTrue(self.api(user=self.user, months="2", **base).json()["salary_gross_missing"])
+        self.assertFalse(self.api(user=self.user, sources="bonus", **base).json()["salary_gross_missing"])
+        net = self.api(user=self.user, mode="off", year="2025", basis="net").json()
+        self.assertFalse(net["salary_gross_missing"])
+
+    def test_gross_basis_does_not_change_bonus(self):
+        data = self.api(user=self.user, mode="off", year="2025", basis="gross").json()
+        bonus = next(g for g in data["groups"] if g["source"] == "bonus")
+        self.assertEqual(bonus["amount_a"], 7000.0)
+
     def test_cert_counts_real_postings_only(self):
         r = self.api(user=self.user, mode="off", year="2025")
         cert = next(g for g in r.json()["groups"] if g["source"] == "cert")

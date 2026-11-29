@@ -96,7 +96,7 @@ async function _incomeFetch() {
 }
 
 async function renderIncomeReport() {
-  const mc = document.getElementById("main-content");
+  const mc = document.getElementById("reportContent");
   mc.innerHTML =
     '<div style="display:flex;justify-content:center;padding:60px"><div class="spinner-border" style="color:var(--accent-primary)"></div></div>';
   let first;

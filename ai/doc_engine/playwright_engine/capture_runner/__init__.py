@@ -13,6 +13,7 @@ Siblings:
 - table_edits.py: TableEditsMixin - per-row table Edit-modal capture.
 - dynamic_routes.py: DynamicRoutesMixin - runtime-discovered route injection.
 - ai_sections.py: AiSectionsMixin - one screenshot per Settings > AI Advisor section.
+- income_modes.py: IncomeModesMixin - one screenshot per Advanced Reports > Income compare mode.
 - page_processing.py: PageProcessingMixin - per-page capture orchestration.
 - run.py: RunMixin - top-level browser lifecycle and run orchestration.
 
@@ -34,6 +35,7 @@ from ai.doc_engine.playwright_engine.capture_runner.discovery import DiscoveryMi
 from ai.doc_engine.playwright_engine.capture_runner.table_edits import TableEditsMixin
 from ai.doc_engine.playwright_engine.capture_runner.dynamic_routes import DynamicRoutesMixin
 from ai.doc_engine.playwright_engine.capture_runner.ai_sections import AiSectionsMixin
+from ai.doc_engine.playwright_engine.capture_runner.income_modes import IncomeModesMixin
 from ai.doc_engine.playwright_engine.capture_runner.page_processing import PageProcessingMixin
 from ai.doc_engine.playwright_engine.capture_runner.run import RunMixin
 
@@ -48,6 +50,7 @@ class PythonPlaywrightCaptureEngine(
     TableEditsMixin,
     DynamicRoutesMixin,
     AiSectionsMixin,
+    IncomeModesMixin,
     PageProcessingMixin,
     RunMixin,
 ):

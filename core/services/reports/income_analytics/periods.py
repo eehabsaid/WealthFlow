@@ -150,15 +150,3 @@ def period_stats(rows):
         "best_month_total": round(best[1], 2) if best else None,
         "by_month": {str(m): round(v, 2) for m, v in sorted(by_month.items())},
     }
-
-
-def source_totals(rows, source_ids):
-    out = []
-    for s in source_ids:
-        amt = [r for r in rows if r["source"] == s]
-        out.append({
-            "id": s,
-            "total": round(sum(r["amount"] for r in amt), 2),
-            "records": len(amt),
-        })
-    return out

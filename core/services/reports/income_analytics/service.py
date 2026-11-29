@@ -1,5 +1,4 @@
 """Income Analytics service: one read-only build() for the API and both exports."""
-from core.models import SalaryEntry
 from core.services.reports.income_analytics import periods
 from core.services.reports.income_analytics.sources import SOURCES, SOURCE_IDS, extract_all
 
@@ -52,15 +51,14 @@ def build_income_analytics(owner, query):
         {"year": y, "month": m} for y, m in month_pairs[:2]
     ]
 
-    salary_gross_missing = basis == "gross" and SalaryEntry.objects.filter(
-        company__owner=owner, gross__isnull=True
-    ).exists()
-    gross_used = basis == "gross"
+    # Yellow note: gross basis, and a salary month in the selection has a paid amount but no gross.
+    salary_gross_missing = basis == "gross" and any(
+        r.get("gross_missing") for r in rows_a + rows_b if r["source"] == "salary"
+    )
 
     return {
         "mode": mode,
         "basis": basis,
-        "gross_used": gross_used,
         "salary_gross_missing": salary_gross_missing,
         "years_available": years_available,
         "latest_two_months": latest_two_months,
@@ -94,5 +92,4 @@ def build_income_analytics(owner, query):
         },
         "prev_period_total": prev_total,
         "records": records,
-        "source_ids": SOURCE_IDS,
     }

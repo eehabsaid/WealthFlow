@@ -1,193 +1,151 @@
-"""Income Analytics Excel export (openpyxl)."""
-import datetime
+"""Income Analytics Excel export (openpyxl): Summary, Breakdown and Records sheets; RTL sheets for Arabic."""
 from io import BytesIO
 
+from django.http import HttpResponse
 from openpyxl import Workbook
 from openpyxl.styles import Alignment
 
-from core.reports.excel_formatting_helpers import _f, _fill, auto_adjust_columns, fmt_base
+from core.reports.excel_formatting_helpers import _f, _fill
 from core.reports.income_export.context import (
     SOURCE_COLORS,
+    income_export_context,
     income_filename,
     income_item_label,
-    income_period_label,
     income_source_label,
+)
+from core.reports.income_export.excel_style import (
+    SUB_BG,
+    argb,
+    delta_color,
+    finish,
+    header_row,
+    put,
+    style_row,
+    text_on,
+    title_band,
 )
 
 
-def _hex(color):
-    return "FF" + str(color).lstrip("#").upper()
+def _ratio(part, whole):
+    return part / whole if whole else 0
 
 
-def _money(ws, row, col, value):
-    c = ws.cell(row=row, column=col, value=round(float(value), 2))
-    c.number_format = fmt_base()
-    return c
+def _change(a, b):
+    return (b - a) / abs(a) if a else None
 
 
-def _header_cell(ws, row, col, text, fill=None):
-    c = ws.cell(row=row, column=col, value=text)
-    c.font = _f(bold=True, color="FFFFFFFF")
-    c.fill = _fill(fill or "FF203864")
-    c.alignment = Alignment(horizontal="center", vertical="center")
-    return c
+def _head(t, ctx, first, comparing):
+    if comparing:
+        return [first, ctx["labels"][0], ctx["labels"][1], t.get("income_change", "Change"), "%"]
+    return [first, t.get("income_count", "Records"), t.get("income_amount", "Amount"), t.get("income_share", "of total")]
 
 
-def _title_block(ws, ctx):
-    t = ctx["t"]
-    ws.cell(row=1, column=1, value=t.get("income_title", "Income Analytics")).font = _f(bold=True, size=14)
-    ws.cell(row=2, column=1, value=t.get("income_period", "Period") + ": " + income_period_label(ctx["data"])).font = _f(size=11)
-    ws.cell(row=3, column=1, value=t.get("income_generated", "Generated") + ": " + datetime.date.today().strftime("%Y-%m-%d")).font = _f(size=10, color="FF7F7F7F")
+def _values(ws, r, comparing, total, a, b, ca, bold=False):
+    if comparing:
+        col = delta_color(a, b)
+        put(ws, r, 2, a, "money", bold)
+        put(ws, r, 3, b, "money", bold)
+        put(ws, r, 4, b - a, "money", bold, col)
+        put(ws, r, 5, _change(a, b), "pct", bold, col)
+    else:
+        put(ws, r, 2, ca, "count", bold)
+        put(ws, r, 3, a, "money", bold)
+        put(ws, r, 4, _ratio(a, total), "pct", bold)
 
 
-def _summary_sheet(wb, ctx):
-    t = ctx["t"]
-    d = ctx["data"]
-    ws = wb.active
-    ws.title = "Summary"
-    _title_block(ws, ctx)
+def _summary(ws, ctx):
+    t, d = ctx["t"], ctx["data"]
+    comparing = d["grand"]["total_b"] is not None
+    title_band(ws, ctx, 5)
     sa = d["stats_a"]
+    total_lbl = t.get("income_total", "Total income")
+    kpis = [(f"{total_lbl} · {ctx['labels'][0]}", sa["total"], "money")]
+    if comparing:
+        tb = d["grand"]["total_b"]
+        kpis += [(f"{total_lbl} · {ctx['labels'][1]}", tb, "money"),
+                 (t.get("income_change", "Change"), tb - sa["total"], "money"), ("%", _change(sa["total"], tb), "pct")]
+    else:
+        kpis += [(t.get("income_avg", "Average per month"), _ratio(sa["total"], sa["active_months"]), "money"),
+                 (t.get("income_best", "Best month"), sa["best_month_total"] or 0, "money"),
+                 (t.get("income_count", "Records"), sa["records"], "count")]
     row = 5
-    for label, value in (
-        (t.get("income_total", "Total income"), sa["total"]),
-        (t.get("income_avg", "Average per month"), round(sa["total"] / sa["active_months"], 2) if sa["active_months"] else 0),
-        (t.get("income_best", "Best month"), sa["best_month_total"] or 0),
-        (t.get("income_records", "Records"), sa["records"]),
-    ):
-        ws.cell(row=row, column=1, value=label).font = _f(bold=True)
-        c = ws.cell(row=row, column=2, value=value)
-        if isinstance(value, float):
-            c.number_format = fmt_base()
+    for label, value, kind in kpis:
+        c = ws.cell(row=row, column=1, value=label)
+        c.font, c.fill = _f(bold=True, size=10), _fill(SUB_BG)
+        put(ws, row, 2, value, kind, bold=True).fill = _fill(SUB_BG)
         row += 1
     row += 1
     ws.cell(row=row, column=1, value=t.get("income_sources", "Income sources")).font = _f(bold=True, size=12)
     row += 1
-    _header_cell(ws, row, 1, t.get("income_source", "Source"))
-    _header_cell(ws, row, 2, t.get("income_amount", "Amount"))
-    _header_cell(ws, row, 3, t.get("income_share", "Share"))
-    total = sa["total"] or 1
+    header_row(ws, row, _head(t, ctx, t.get("income_source", "Source"), comparing))
+    groups = {g["source"]: g for g in d["groups"]}
     for s in d["sources"]:
         row += 1
-        ws.cell(row=row, column=1, value=income_source_label(t, s["id"])).fill = _fill(_hex(SOURCE_COLORS[s["id"]]))
-        _money(ws, row, 2, s["total"])
-        ws.cell(row=row, column=3, value=round(s["total"] / total * 100, 1)).number_format = "0.0"
-    ws.freeze_panes = "A6"
-    auto_adjust_columns(ws)
-    return ws
+        g = groups.get(s["id"], {"amount_a": 0, "amount_b": 0, "count_a": 0})
+        c = put(ws, row, 1, income_source_label(t, s["id"]))
+        c.fill = _fill(argb(SOURCE_COLORS[s["id"]]))
+        c.font = _f(bold=True, size=10, color=text_on(SOURCE_COLORS[s["id"]]))
+        _values(ws, row, comparing, sa["total"], g["amount_a"], g["amount_b"], g["count_a"])
+    finish(ws, [34, 20, 20, 18, 12], 5)
 
 
-def _breakdown_sheet(wb, ctx):
-    t = ctx["t"]
-    d = ctx["data"]
-    ws = wb.create_sheet("Breakdown")
-    _title_block(ws, ctx)
+def _breakdown(ws, ctx):
+    t, d = ctx["t"], ctx["data"]
     comparing = d["grand"]["total_b"] is not None
-    row = 5
-    if comparing:
-        pa, pb = d["periods"]
-        labels = [
-            t.get("income_item", "Item"),
-            str(pa["year"]) + (f"-{pa['month']:02d}" if pa["month"] else ""),
-            str(pb["year"]) + (f"-{pb['month']:02d}" if pb["month"] else ""),
-            t.get("income_change", "Change"),
-            "%",
-        ]
-    else:
-        labels = [
-            t.get("income_item", "Item"),
-            t.get("income_count", "Records"),
-            t.get("income_amount", "Amount"),
-            t.get("income_share", "Share"),
-        ]
-    for i, lab in enumerate(labels, start=1):
-        _header_cell(ws, row, i, lab)
-    total = d["stats_a"]["total"] or 1
+    head = _head(t, ctx, t.get("income_item", "Item"), comparing)
+    n, total, row = len(head), d["stats_a"]["total"], 5
+    title_band(ws, ctx, n)
+    header_row(ws, row, head)
     for g in d["groups"]:
+        label = income_source_label(t, g["source"])
         row += 1
-        c = ws.cell(row=row, column=1, value=income_source_label(t, g["source"]))
-        c.font = _f(bold=True)
-        c.fill = _fill(_hex(SOURCE_COLORS[g["source"]]))
-        for i in range(2, len(labels) + 1):
-            ws.cell(row=row, column=i).fill = _fill(_hex(SOURCE_COLORS[g["source"]]))
+        put(ws, row, 1, label)
+        style_row(ws, row, n, "group", SOURCE_COLORS[g["source"]])
         for it in g["items"]:
             row += 1
-            ws.cell(row=row, column=1, value="    " + income_item_label(t, g["source"], it["key"])).font = _f(color="FF404040")
-            if comparing:
-                _money(ws, row, 2, it["amount_a"])
-                _money(ws, row, 3, it["amount_b"])
-                _money(ws, row, 4, round(it["amount_b"] - it["amount_a"], 2))
-                ws.cell(row=row, column=5, value=round((it["amount_b"] - it["amount_a"]) / abs(it["amount_a"]) * 100, 1) if it["amount_a"] else None).number_format = "0.0"
-            else:
-                ws.cell(row=row, column=2, value=it["count_a"])
-                _money(ws, row, 3, it["amount_a"])
-                ws.cell(row=row, column=4, value=round(it["amount_a"] / total * 100, 1)).number_format = "0.0"
+            put(ws, row, 1, income_item_label(t, g["source"], it["key"])).alignment = Alignment(indent=2)
+            _values(ws, row, comparing, total, it["amount_a"], it["amount_b"], it["count_a"])
         row += 1
-        c = ws.cell(row=row, column=1, value=t.get("income_subtotal", "Subtotal") + " — " + income_source_label(t, g["source"]))
-        c.font = _f(bold=True)
-        if comparing:
-            _money(ws, row, 2, g["amount_a"])
-            _money(ws, row, 3, g["amount_b"])
-            _money(ws, row, 4, round(g["amount_b"] - g["amount_a"], 2))
-        else:
-            ws.cell(row=row, column=2, value=g["count_a"])
-            _money(ws, row, 3, g["amount_a"])
-            ws.cell(row=row, column=4, value=round(g["amount_a"] / total * 100, 1)).number_format = "0.0"
+        put(ws, row, 1, f"{t.get('income_subtotal', 'Subtotal')} — {label}", bold=True)
+        _values(ws, row, comparing, total, g["amount_a"], g["amount_b"], g["count_a"], bold=True)
+        style_row(ws, row, n, "sub")
     row += 1
-    ws.cell(row=row, column=1, value=t.get("income_grand", "Total income")).font = _f(bold=True, size=12)
-    if comparing:
-        _money(ws, row, 2, d["grand"]["total_a"])
-        _money(ws, row, 3, d["grand"]["total_b"])
-        _money(ws, row, 4, round(d["grand"]["total_b"] - d["grand"]["total_a"], 2))
-    else:
-        ws.cell(row=row, column=2, value=d["stats_a"]["records"])
-        _money(ws, row, 3, d["grand"]["total_a"])
-    ws.freeze_panes = "A6"
-    auto_adjust_columns(ws)
-    return ws
+    put(ws, row, 1, t.get("income_grand", "Total income"))
+    _values(ws, row, comparing, total, d["grand"]["total_a"], d["grand"]["total_b"] or 0, d["stats_a"]["records"], bold=True)
+    style_row(ws, row, n, "grand")
+    finish(ws, [38, 20, 20, 18, 12], 6)
 
 
-def _records_sheet(wb, ctx):
-    t = ctx["t"]
-    d = ctx["data"]
-    ws = wb.create_sheet("Records")
-    _title_block(ws, ctx)
-    row = 5
-    for i, lab in enumerate(
-        [t.get("income_source", "Source"), t.get("income_period", "Period"), t.get("income_date", "Date"), t.get("income_ref", "Reference"), t.get("income_amount", "Amount")],
-        start=1,
-    ):
-        _header_cell(ws, row, i, lab)
-    for r in d["records"]:
-        row += 1
-        ws.cell(row=row, column=1, value=income_source_label(t, r["source"]))
-        ws.cell(row=row, column=2, value=r["period"])
-        ws.cell(row=row, column=3, value=r["date"])
-        ws.cell(row=row, column=4, value=r["ref"])
-        _money(ws, row, 5, r["amount"])
-    ws.freeze_panes = "A6"
-    auto_adjust_columns(ws)
-    return ws
+def _records(ws, ctx):
+    t, d = ctx["t"], ctx["data"]
+    head = [t.get("income_source", "Source"), t.get("income_period", "Period"), t.get("income_date", "Date"),
+            t.get("income_ref", "Reference"), t.get("income_amount", "Amount")]
+    title_band(ws, ctx, len(head))
+    header_row(ws, 5, head)
+    for r, rec in enumerate(sorted(d["records"], key=lambda x: (x["period"], x["date"], x["source"])), start=6):
+        put(ws, r, 1, income_source_label(t, rec["source"])).font = _f(size=10, bold=True, color=argb(SOURCE_COLORS[rec["source"]]))
+        put(ws, r, 2, ctx["labels"][0 if rec["period"] == "A" else 1])
+        put(ws, r, 3, rec["date"])
+        put(ws, r, 4, rec["ref"])
+        put(ws, r, 5, rec["amount"], "money")
+    finish(ws, [26, 22, 14, 26, 20], 6)
 
 
 def income_excel_response(user, query):
-    from core.reports.income_export.context import income_export_context
-
-    class _Req:
-        def __init__(self, user, query):
-            self.user = user
-            self.GET = query
-
-    ctx = income_export_context(_Req(user, query))
+    ctx = income_export_context(user, query)
+    t = ctx["t"]
     wb = Workbook()
-    _summary_sheet(wb, ctx)
-    _breakdown_sheet(wb, ctx)
-    _records_sheet(wb, ctx)
-    for ws in wb.worksheets:
-        ws.sheet_view.rightToLeft = ctx["lang"] == "ar"
+    sheets = [
+        (wb.active, t.get("income_sheet_summary", "Summary"), _summary),
+        (wb.create_sheet(), t.get("income_sheet_breakdown", "Breakdown"), _breakdown),
+        (wb.create_sheet(), t.get("income_sheet_records", "Records"), _records),
+    ]
+    for ws, title, build in sheets:
+        ws.title = title[:31]
+        build(ws, ctx)
+        ws.sheet_view.rightToLeft = ctx["rtl"]
     buf = BytesIO()
     wb.save(buf)
-    from django.http import HttpResponse
-
     resp = HttpResponse(buf.getvalue(), content_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
     resp["Content-Disposition"] = 'attachment; filename="%s"' % income_filename(ctx["data"], ctx["lang"], "xlsx")
     return resp

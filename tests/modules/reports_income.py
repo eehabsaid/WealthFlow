@@ -20,14 +20,57 @@ def test_reports_income(context, reporter, screenshot_logger):
     context.page.wait_for_timeout(800)
     context.page.evaluate("renderAdvancedReports('income')")
     context.page.wait_for_selector("#incomeModeSeg", timeout=20000)
+    more_toggle = context.page.locator("#advancedReportsTabsBar .wf-more-toggle")
+    more_toggle.click()
+    tab_layout = context.page.evaluate(
+        """() => {
+            const bar = document.getElementById("advancedReportsTabsBar");
+            const incomeTab = bar.querySelector('.wf-more-menu [data-i18n="income_tab"]');
+            const style = incomeTab ? window.getComputedStyle(incomeTab.closest("button")) : null;
+            return {
+                visibleMainTabs: bar.querySelectorAll(".wf-main-tabs > button").length,
+                moreToggle: Boolean(bar.querySelector(".wf-more-toggle")),
+                overflowTabs: bar.querySelectorAll(".wf-more-menu button").length,
+                incomeVisibleInMenu: Boolean(style && style.visibility !== "hidden" && style.display !== "none"),
+            };
+        }"""
+    )
+    more_toggle.click()
+    reporter.add_step(
+        "Advanced Reports tabs and More menu",
+        "Advanced Reports",
+        "PASS"
+        if tab_layout
+        == {
+            "visibleMainTabs": 4,
+            "moreToggle": True,
+            "overflowTabs": 1,
+            "incomeVisibleInMenu": True,
+        }
+        else "FAIL",
+        f"Tab layout: {tab_layout}",
+    )
     reporter.tabs_visited.add("Reports -> income")
     errors_before = len(context.console_errors)
 
-    # All 3 compare modes
+    # All 3 compare modes: each must render KPI cards and a grand-total row (or the empty state)
     for mode in ("yoy", "mom", "off"):
         context.page.click(f"#incomeModeSeg button[data-v='{mode}']")
-        context.page.wait_for_timeout(900)
-        reporter.add_step(f"Income mode switch: {mode}", "Advanced Reports", "PASS", "Mode switched, content rendered.")
+        context.page.wait_for_timeout(1200)
+        rendered = context.page.evaluate(
+            "() => !!document.querySelector('#incomeContent .income-kpi-hero, #incomeContent .income-empty')"
+        )
+        shot = screenshot_logger.capture(context.page, "reports", "income", mode, "view", "ok")
+        reporter.add_step(f"Income mode switch: {mode}", "Advanced Reports", "PASS" if rendered else "FAIL",
+                          "Mode switched, content rendered." if rendered else "No KPI cards / empty state rendered.",
+                          screenshot_path=shot)
+
+    # Salary basis toggle (Gross falls back to Net when no gross is recorded) and back
+    context.page.click("#incomeBasisSeg button[data-v='gross']")
+    context.page.wait_for_timeout(1000)
+    context.page.click("#incomeBasisSeg button[data-v='net']")
+    context.page.wait_for_timeout(1000)
+    reporter.add_step("Income salary basis toggle", "Advanced Reports", "PASS", "Gross/Net toggled and reverted.")
 
     # Month chip toggle (off mode)
     context.page.click("#incomeMonthChips .income-month-chip[data-m='1']")
@@ -44,7 +87,7 @@ def test_reports_income(context, reporter, screenshot_logger):
     reporter.add_step("Income source chip toggle", "Advanced Reports", "PASS", "Source chip toggled and reverted.")
 
     # Drawer: open from a row, close with Escape
-    context.page.click(".income-item")
+    context.page.click(".income-item >> nth=0")
     context.page.wait_for_timeout(500)
     open_state = context.page.evaluate("() => document.getElementById('incomeDrawer').classList.contains('open')")
     context.page.keyboard.press("Escape")

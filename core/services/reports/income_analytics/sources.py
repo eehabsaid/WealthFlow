@@ -57,6 +57,7 @@ def _salary_rows(owner, basis):
         rows.append({
             "source": "salary", "year": e.year, "month": month, "ref": ref,
             "amount": float(salary_amt), "date": f"{e.year}-{month:02d}",
+            "gross_missing": e.gross is None and e.paid > 0,
         })
         if e.bonus and float(e.bonus) > 0:
             rows.append({
