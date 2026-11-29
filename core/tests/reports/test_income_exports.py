@@ -1,4 +1,6 @@
 """Income Analytics exports: valid xlsx/pdf in all 4 languages (test DB)."""
+import datetime
+import re
 from decimal import Decimal
 
 from django.contrib.auth.models import User
@@ -52,6 +54,22 @@ class IncomeExportTests(TestCase):
             self.assertTrue(r.content.startswith(b"%PDF"))
             self.assertIn(f"income_2025_{lang}.pdf".encode(), r["Content-Disposition"].encode())
             self.assertGreater(len(r.content), 2000)
+
+    def test_arabic_pdf_footer_is_reshaped_rtl(self):
+        import json
+        from pathlib import Path
+
+        from core.reports.income_export.pdf import income_footer_text
+
+        ar = json.loads((Path(__file__).resolve().parents[3] / "static" / "i18n" / "ar.json").read_text(encoding="utf-8"))
+        text = income_footer_text({"income_generated": ar["income_generated"]}, 2, today=datetime.date(2026, 11, 29))
+        # Reshaped: contains Arabic presentation forms, not raw logical letters
+        self.assertRegex(text, r"[\uFB50-\uFDFF\uFE70-\uFEFF]")
+        self.assertNotIn(ar["income_generated"], text)
+        # The generated date is alongside the word (bidi may reorder the digit groups in an RTL line)
+        self.assertTrue({"2026", "11", "29"} <= set(re.findall(r"\d+", text)))
+        # Visual order for an RTL line: the page number is leftmost
+        self.assertTrue(text.startswith("2 - "))
 
     def test_xlsx_compare_mode_change_columns(self):
         r = self.client.get(

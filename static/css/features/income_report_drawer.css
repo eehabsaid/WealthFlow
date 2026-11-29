@@ -1,0 +1,117 @@
+/* Income Analytics — detail drawer and responsive rules. */
+.income-drawer-bg {
+  position: fixed;
+  inset: 0;
+  background: rgb(0 0 0 / 50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.2s;
+  z-index: 40;
+}
+
+.income-drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  inset-inline-end: 0;
+  width: min(440px, 100%);
+  background: var(--bg-secondary);
+  border-inline-start: 1px solid var(--border-color);
+  transform: translateX(100%);
+  transition: 0.25s;
+  z-index: 41;
+  display: flex;
+  flex-direction: column;
+}
+
+[dir="rtl"] .income-drawer {
+  transform: translateX(-100%);
+}
+
+.income-drawer.open {
+  transform: none;
+}
+
+.income-drawer-bg.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.income-drawer header {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-family-display, inherit);
+  font-weight: 700;
+}
+
+.income-drawer-body {
+  overflow: auto;
+  flex: 1;
+}
+
+.income-drawer-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.income-drawer-body th {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  text-align: start;
+  padding: 10px 18px;
+  background: var(--bg-tertiary);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.income-drawer-body td {
+  padding: 10px 18px;
+  border-top: 1px solid var(--border-color);
+  white-space: nowrap;
+}
+
+.income-drawer-body .num {
+  text-align: end;
+}
+
+@media (width <= 980px) {
+  .income-src-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .income-kpis {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .income-kpi-hero {
+    grid-column: 1 / -1;
+  }
+
+  .income-charts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (width <= 560px) {
+  .income-kpis {
+    grid-template-columns: 1fr;
+  }
+
+  .income-kv {
+    font-size: 24px;
+  }
+
+  .income-kpi-hero .income-kv {
+    font-size: 30px;
+  }
+
+  .income-filters {
+    position: static;
+  }
+}

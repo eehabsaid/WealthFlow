@@ -14,6 +14,10 @@ from tests.core.download_verifier import verify_downloaded_file
 
 def test_reports_income(context, reporter, screenshot_logger):
     context.page.wait_for_selector("#main-content", timeout=20000)
+    # Navigate the router to Advanced Reports (like the sidebar) so a later
+    # language switch re-renders this route, then open the Income sub-tab.
+    context.page.evaluate("navigate('advanced-reports')")
+    context.page.wait_for_timeout(800)
     context.page.evaluate("renderAdvancedReports('income')")
     context.page.wait_for_selector("#incomeModeSeg", timeout=20000)
     reporter.tabs_visited.add("Reports -> income")

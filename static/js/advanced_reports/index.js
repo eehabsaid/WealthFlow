@@ -2,8 +2,18 @@
 
 // advanced_reports.js — Advanced Reports & Analytics (Feature 4)
 
+// Last active sub-tab, so a re-render (e.g. after a language switch) stays on
+// the tab the user was on instead of resetting to the first one.
+let _advancedReportsTab = localStorage.getItem("advanced_reports_tab") || "salary";
+
 async function renderAdvancedReports(tab) {
-  tab = tab || "salary";
+  tab = tab || _advancedReportsTab;
+  _advancedReportsTab = tab;
+  if (["salary", "company", "balance", "certificates", "income"].indexOf(tab) !== -1) {
+    try {
+      localStorage.setItem("advanced_reports_tab", tab);
+    } catch (e) {}
+  }
   const mc = document.getElementById("main-content");
   mc.innerHTML = `<div style="display:flex;justify-content:center;padding:60px">
         <div class="spinner-border" style="color:var(--accent-primary)"></div></div>`;

@@ -1,4 +1,5 @@
 """Income Analytics PDF export (reportlab, A4, RTL-aware for Arabic)."""
+import datetime
 from io import BytesIO
 
 from reportlab.lib import colors
@@ -7,6 +8,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import cm
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
+from ai.services.exports.pdf_rtl import visual
 from core.reports.pdf_font_utils import get_arabic_pdf_font, process_pdf_text
 from core.reports.income_export.context import (
     SOURCE_COLORS,
@@ -121,6 +123,12 @@ def _breakdown(story, ctx, st, bold_font):
     story.append(table)
 
 
+def income_footer_text(t, page, today=None):
+    """Footer line in visual order (Arabic reshaped + RTL) for canvas drawing."""
+    date = (today or datetime.date.today()).strftime("%Y-%m-%d")
+    return visual(f"{t.get('income_generated', 'Generated')} {date} - {page}")
+
+
 def income_pdf_response(user, query):
     from django.http import HttpResponse
 
@@ -142,7 +150,7 @@ def income_pdf_response(user, query):
         canvas.saveState()
         canvas.setFont(font, 8)
         canvas.setFillColor(colors.HexColor("#4a6399"))
-        canvas.drawRightString(1.6 * cm, 0.9 * cm, f"{t.get('income_generated', 'Generated')} - {doc_.page}")
+        canvas.drawRightString(A4[0] - 1.6 * cm, 0.9 * cm, income_footer_text(t, doc_.page))
         canvas.restoreState()
 
     story = []

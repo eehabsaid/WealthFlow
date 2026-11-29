@@ -4,7 +4,7 @@
 
 function _incomeDeltaBadge(a, b, labelKey) {
   if (b === null || b === undefined) return "";
-  const p = b ? (a - b) / Math.abs(b) * 100 : null;
+  const p = b ? ((a - b) / Math.abs(b)) * 100 : null;
   if (p === null) return "";
   const cls = p > 0.05 ? "up" : p < -0.05 ? "down" : "flat";
   const arrow = p > 0.05 ? "▲" : p < -0.05 ? "▼" : "■";
@@ -29,8 +29,14 @@ function _incomeRenderKpis(D) {
     `<div class="income-card income-kpi-hero">` +
     `<div class="income-kl">${t("income_total", "Total income")} · <span class="${B ? "income-pa" : ""}">${wfEsc(_incomePeriodLabel(A))}</span></div>` +
     `<div class="income-kv">${_incomeFmt(sa.total)}<small>${wfEsc(window.baseCurrencyCode ? baseCurrencyCode() : "")}</small></div>` +
-    (B ? `<div class="income-ks"><span class="income-pb">${wfEsc(_incomePeriodLabel(P[1]))}</span>: ${_incomeFmt(D.grand.total_b)}</div>` : "") +
-    (ref !== null && ref !== undefined ? (B ? _incomeDeltaBadge(D.grand.total_b, sa.total, "income_vs_b") : _incomeDeltaBadge(sa.total, ref, "income_vs_prev")) : "") +
+    (B
+      ? `<div class="income-ks"><span class="income-pb">${wfEsc(_incomePeriodLabel(P[1]))}</span>: ${_incomeFmt(D.grand.total_b)}</div>`
+      : "") +
+    (ref !== null && ref !== undefined
+      ? B
+        ? _incomeDeltaBadge(D.grand.total_b, sa.total, "income_vs_b")
+        : _incomeDeltaBadge(sa.total, ref, "income_vs_prev")
+      : "") +
     "</div>";
   const avg = sa.active_months ? sa.total / sa.active_months : 0;
   const k2 =
@@ -41,7 +47,8 @@ function _incomeRenderKpis(D) {
     `<div class="income-card"><div class="income-kl" data-i18n="income_best">Best month</div>` +
     `<div class="income-kv income-kv-sm">${sa.best_month ? _incomeFmt(sa.best_month_total) : "—"}</div>` +
     `<div class="income-ks">${sa.best_month ? _incomeMonthName(sa.best_month) + " " + A.year : ""}</div></div>`;
-  const srcCount = new Set((D.records || []).filter((r) => r.period === "A").map((r) => r.source)).size;
+  const srcCount = new Set((D.records || []).filter((r) => r.period === "A").map((r) => r.source))
+    .size;
   const k4 =
     `<div class="income-card"><div class="income-kl" data-i18n="income_count">Records</div>` +
     `<div class="income-kv income-kv-sm">${sa.records}</div>` +
@@ -104,14 +111,17 @@ function _incomeRenderTable(D) {
       `<span class="income-dot" style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${s ? s.color : ""};margin-inline-end:8px"></span>` +
       `${_incomeSourceLabel(g.source)}<span class="income-badge">${g.count_a + g.count_b} ${t("income_records", "records")}</span></td></tr>`;
     g.items.forEach((it) => {
-      const cnt = g.source === "cert" || g.source === "bank" ? `<span class="income-badge">${it.count_a} ${t("income_postings", "postings")}</span>` : "";
+      const cnt =
+        g.source === "cert" || g.source === "bank"
+          ? `<span class="income-badge">${it.count_a} ${t("income_postings", "postings")}</span>`
+          : "";
       body += cmp
         ? `<tr class="income-item" data-g="${g.source}" data-k="${wfEsc(it.key)}"><td>${wfEsc(_incomeItemLabel(g.source, it.key))}</td><td class="num">${_incomeFmt(it.amount_a)}</td><td class="num">${_incomeFmt(it.amount_b)}</td>${_incomeDCells(it.amount_a, it.amount_b)}</tr>`
-        : `<tr class="income-item" data-g="${g.source}" data-k="${wfEsc(it.key)}"><td>${wfEsc(_incomeItemLabel(g.source, it.key))}${cnt}</td><td class="num">${it.count_a}</td><td class="num">${_incomeFmt(it.amount_a)}</td><td class="num"><span class="income-pct">${sa.total ? (it.amount_a / sa.total * 100).toFixed(1) : "0.0"}%</span></td></tr>`;
+        : `<tr class="income-item" data-g="${g.source}" data-k="${wfEsc(it.key)}"><td>${wfEsc(_incomeItemLabel(g.source, it.key))}${cnt}</td><td class="num">${it.count_a}</td><td class="num">${_incomeFmt(it.amount_a)}</td><td class="num"><span class="income-pct">${sa.total ? ((it.amount_a / sa.total) * 100).toFixed(1) : "0.0"}%</span></td></tr>`;
     });
     body += cmp
       ? `<tr class="income-sub" data-g="${g.source}"><td>${t("income_subtotal", "Subtotal")} — ${_incomeSourceLabel(g.source)}</td><td class="num">${_incomeFmt(g.amount_a)}</td><td class="num">${_incomeFmt(g.amount_b)}</td>${_incomeDCells(g.amount_a, g.amount_b)}</tr>`
-      : `<tr class="income-sub" data-g="${g.source}"><td>${t("income_subtotal", "Subtotal")} — ${_incomeSourceLabel(g.source)}</td><td class="num">${g.count_a}</td><td class="num">${_incomeFmt(g.amount_a)}</td><td class="num"><span class="income-pct">${sa.total ? (g.amount_a / sa.total * 100).toFixed(1) : "0.0"}%</span></td></tr>`;
+      : `<tr class="income-sub" data-g="${g.source}"><td>${t("income_subtotal", "Subtotal")} — ${_incomeSourceLabel(g.source)}</td><td class="num">${g.count_a}</td><td class="num">${_incomeFmt(g.amount_a)}</td><td class="num"><span class="income-pct">${sa.total ? ((g.amount_a / sa.total) * 100).toFixed(1) : "0.0"}%</span></td></tr>`;
   });
   body += cmp
     ? `<tr class="income-grand"><td>${t("income_grand", "Total income")}</td><td class="num">${_incomeFmt(D.grand.total_a)}</td><td class="num">${_incomeFmt(D.grand.total_b)}</td>${_incomeDCells(D.grand.total_a, D.grand.total_b)}</tr>`
@@ -129,7 +139,9 @@ function _incomeBindTable() {
     g.onclick = () => {
       g.classList.toggle("collapsed");
       const hide = g.classList.contains("collapsed");
-      document.querySelectorAll(`.income-item[data-g="${g.dataset.g}"]`).forEach((r) => (r.style.display = hide ? "none" : ""));
+      document
+        .querySelectorAll(`.income-item[data-g="${g.dataset.g}"]`)
+        .forEach((r) => (r.style.display = hide ? "none" : ""));
     };
   });
   document.querySelectorAll(".income-item").forEach((r) => {
@@ -157,24 +169,11 @@ function _incomeRenderContent() {
       `<div style="margin-top:4px" data-i18n="income_no_data_hint">Try another year, more months or more sources.</div></div>`;
     return;
   }
-  el.innerHTML = _incomeRenderKpis(D) + _incomeRenderSourceCards(D) + _incomeChartsShell() + _incomeRenderTable(D);
+  el.innerHTML =
+    _incomeRenderKpis(D) +
+    _incomeRenderSourceCards(D) +
+    _incomeChartsShell() +
+    _incomeRenderTable(D);
   _incomeBindTable();
   _incomeDrawCharts(D);
-}
-
-function _incomeChartsShell() {
-  const S = window._incomeState;
-  const titles =
-    S.mode === "off"
-      ? [t("income_monthly", "Monthly income by source"), t("income_mix", "Income mix")]
-      : S.mode === "yoy"
-        ? [t("income_trend", "Month-by-month trend"), t("income_cmp_src", "Period A vs Period B by source")]
-        : [t("income_cmp_src", "Period A vs Period B by source"), t("income_delta_src", "Change by source")];
-  const cur = wfEsc(window.baseCurrencyCode ? baseCurrencyCode() : "");
-  return (
-    `<div class="income-charts">` +
-    `<div class="income-card"><div class="income-ch-title">${titles[0]}<span>${cur}</span></div><div class="income-ch"><canvas id="incomeC1"></canvas></div></div>` +
-    `<div class="income-card"><div class="income-ch-title">${titles[1]}<span>${cur}</span></div><div class="income-ch"><canvas id="incomeC2"></canvas></div></div>` +
-    "</div>"
-  );
 }

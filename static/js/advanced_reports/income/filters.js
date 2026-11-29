@@ -115,10 +115,11 @@ function _incomeBindFilters() {
   });
   const bind = (id, fn) => {
     const el = document.getElementById(id);
-    if (el) el.onchange = () => {
-      fn(el);
-      _incomeRefresh();
-    };
+    if (el)
+      el.onchange = () => {
+        fn(el);
+        _incomeRefresh();
+      };
   };
   bind("incomeFYear", (el) => (S.year = parseInt(el.value, 10)));
   bind("incomeFYa", (el) => (S.ya = parseInt(el.value, 10)));

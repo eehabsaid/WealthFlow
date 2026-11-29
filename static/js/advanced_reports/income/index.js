@@ -33,16 +33,6 @@ function _incomeMonthName(m, style) {
   );
 }
 
-function _incomeSourceColor(id) {
-  const el = document.querySelector(".income-page");
-  if (el) {
-    const v = getComputedStyle(el).getPropertyValue("--inc-" + id).trim();
-    if (v) return v;
-  }
-  const s = (window._incomeData && window._incomeData.sources || []).find((x) => x.id === id);
-  return (s && s.color) || "#1a6ef5";
-}
-
 function _incomeT(key) {
   return t(key, key);
 }
@@ -121,6 +111,7 @@ async function renderIncomeReport() {
   }
   window._incomeData = first;
   window._incomeState = _incomeDefaults(first);
+  window._incomeCharts = [];
   mc.innerHTML =
     '<div class="income-page">' +
     '<div class="income-filters" id="incomeFilters"></div>' +
@@ -128,7 +119,7 @@ async function renderIncomeReport() {
     "</div>" +
     '<div class="income-drawer-bg" id="incomeDrawerBg"></div>' +
     '<aside class="income-drawer" id="incomeDrawer" aria-hidden="true">' +
-    "<header><span id=\"incomeDrawerTitle\"></span><button class=\"income-btn\" id=\"incomeDrawerClose\" data-i18n=\"income_close\">Close</button></header>" +
+    '<header><span id="incomeDrawerTitle"></span><button class="income-btn" id="incomeDrawerClose" data-i18n="income_close">Close</button></header>' +
     '<div class="income-drawer-body" id="incomeDrawerBody"></div>' +
     "</aside>";
   _incomeBindShell();
@@ -151,3 +142,11 @@ async function _incomeRefresh() {
   applyTranslations();
   if (content) content.style.opacity = "1";
 }
+
+// Re-render income charts with the new theme's colors when the theme is switched while on the income tab.
+window.addEventListener("themeChanged", () => {
+  if (window._incomeData && document.querySelector(".income-page")) {
+    _incomeRenderContent();
+    if (typeof applyTranslations === "function") applyTranslations();
+  }
+});

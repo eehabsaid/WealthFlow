@@ -14,9 +14,7 @@ function _incomeOpenDrawer(src, key) {
         D.periods.length > 1
           ? `<span class="${r.period === "A" ? "income-pa" : "income-pb"}">●</span> `
           : "";
-      return (
-        `<tr><td>${dot}${wfEsc(r.date)}</td><td>${wfEsc(r.ref)}</td><td class="num">${_incomeFmt(r.amount)}</td></tr>`
-      );
+      return `<tr><td>${dot}${wfEsc(r.date)}</td><td>${wfEsc(r.ref)}</td><td class="num">${_incomeFmt(r.amount)}</td></tr>`;
     })
     .join("");
   const total = list.reduce((a, r) => a + r.amount, 0);
