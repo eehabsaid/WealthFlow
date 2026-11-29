@@ -138,3 +138,44 @@ tr.income-grand td {
   font-size: 40px;
   margin-bottom: 8px;
 }
+
+/* Phones: compact cells so the breakdown fits the card instead of hiding the Amount / % columns behind a sideways scroll. */
+@media (width <= 560px) {
+  .income-tbl-head {
+    padding: 12px 14px;
+  }
+
+  .income-tbl-wrap th,
+  .income-tbl-wrap td {
+    padding: 8px 4px;
+    font-size: 11px;
+  }
+
+  .income-tbl-wrap th {
+    font-size: 10px;
+    letter-spacing: 0;
+    white-space: normal;
+  }
+
+  .income-tbl-wrap td:first-child {
+    white-space: normal;
+    min-width: 64px;
+  }
+
+  tr.income-item td:first-child,
+  tr.income-sub td:first-child {
+    padding-inline-start: 18px;
+  }
+
+  tr.income-sub td {
+    font-size: 11px;
+  }
+
+  tr.income-grand td {
+    font-size: 13px;
+  }
+
+  .income-pct {
+    margin-inline-start: 0;
+  }
+}

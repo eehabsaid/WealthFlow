@@ -23,6 +23,9 @@ async function saveCompany(companyId) {
     order: parseInt(document.getElementById("cOrder").value) || 0,
     is_active: document.getElementById("cActive").value === "true",
     current_salary_amount: parseFloat(document.getElementById("cSalaryAmount").value) || 0,
+    current_gross_amount: document.getElementById("cGrossAmount").value
+      ? parseFloat(document.getElementById("cGrossAmount").value)
+      : null,
     current_salary_currency_id: document.getElementById("cSalaryCurrency").value
       ? parseInt(document.getElementById("cSalaryCurrency").value)
       : null,

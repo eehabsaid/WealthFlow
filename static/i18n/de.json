@@ -1660,6 +1660,7 @@
   "email_template_password_reset_body": "Hallo {{UserName}},\n\nverwenden Sie den folgenden Link, um Ihr Passwort zurueckzusetzen:\n{{PasswordResetLink}}\n\nDieser Link laeuft in 24 Stunden ab und kann nur einmal verwendet werden.",
   "payroll_configuration": "Gehaltskonfiguration",
   "current_salary": "Aktuelles Monatsgehalt",
+  "current_gross_salary": "Aktuelles Monatsbrutto (optional)",
   "salary_currency": "Gehaltswährung",
   "payment_day": "Zahlungstag (1-31)",
   "default_bank": "Standardbank",

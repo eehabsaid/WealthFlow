@@ -17,6 +17,10 @@ class Company(models.Model):
 
     # NEW PAYROLL FIELDS
     current_salary_amount = models.DecimalField(max_digits=12, decimal_places=2, default=0)
+    # Optional gross counterpart of current_salary_amount (net). Null = not set; used to prefill SalaryEntry.gross.
+    current_gross_amount = models.DecimalField(
+        max_digits=14, decimal_places=2, null=True, blank=True
+    )
     current_salary_currency = models.ForeignKey(
         "Currency",
         on_delete=models.PROTECT,
@@ -66,6 +70,11 @@ class Company(models.Model):
             "order": self.order,
             # NEW PAYROLL FIELDS
             "current_salary_amount": float(self.current_salary_amount),
+            "current_gross_amount": (
+                float(self.current_gross_amount)
+                if self.current_gross_amount is not None
+                else None
+            ),
             "current_salary_currency_id": self.current_salary_currency_id,
             "current_salary_currency": (
                 self.current_salary_currency.code

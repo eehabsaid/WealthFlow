@@ -81,6 +81,10 @@ async function showCompanyModal(companyId) {
                     <input type="number" step="0.01" class="form-control" id="cSalaryAmount" value="${c ? c.current_salary_amount || 0 : 0}">
                 </div>
                 <div class="col-6">
+                    <label data-i18n="current_gross_salary">Current Monthly Gross (optional)</label>
+                    <input type="number" step="0.01" class="form-control" id="cGrossAmount" value="${c && c.current_gross_amount != null ? c.current_gross_amount : ""}">
+                </div>
+                <div class="col-6">
                     <label data-i18n="salary_currency">Salary Currency</label>
                     <select class="form-select" id="cSalaryCurrency">
                         <option value="">${selectCurText}</option>

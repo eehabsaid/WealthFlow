@@ -6,6 +6,8 @@ settings/ai/ or settings/gold/ for the pattern: an empty __init__.py plus
 one file per concern), then update core/views/settings/__init__.py."""
 
 
+from decimal import Decimal, InvalidOperation
+
 from django.contrib.auth import get_user_model
 from django.http import JsonResponse
 from django.views import View
@@ -17,6 +19,17 @@ from core.models import (
 from core.validators import _api_auth_required, _owned_queryset, _owned_object_or_404
 
 User = get_user_model()
+
+
+def _optional_amount(value):
+    """Optional money field: None/blank/invalid -> None, otherwise Decimal."""
+    if value in (None, ""):
+        return None
+    try:
+        return Decimal(str(value))
+    except InvalidOperation:
+        return None
+
 
 class CompanyListView(View):
     def get(self, request):
@@ -44,6 +57,7 @@ class CompanyListView(View):
             is_active=data.get("is_active", True),
             order=data.get("order", 0),
             current_salary_amount=data.get("current_salary_amount", 0),
+            current_gross_amount=_optional_amount(data.get("current_gross_amount")),
             current_salary_currency_id=data.get("current_salary_currency_id"),
             payment_day=data.get("payment_day", 25),
             default_bank_id=data.get("default_bank_id"),
@@ -92,6 +106,8 @@ class CompanyDetailView(View):
         ]:
             if field in data:
                 setattr(c, field, data[field])
+        if "current_gross_amount" in data:
+            c.current_gross_amount = _optional_amount(data["current_gross_amount"])
         c.save()
         return JsonResponse(c.to_dict())
 
