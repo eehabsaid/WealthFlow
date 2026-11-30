@@ -60,7 +60,7 @@ async function renderDashboard() {
                         <th data-i18n="company">Company</th>
                         <th>Years</th>
                         <th data-i18n="work_months">Months</th>
-                        <th class="text-end" data-i18n="salary_expected">Expected</th>
+                        <th class="text-end" data-i18n="salary_expected">Net</th>
                         <th class="text-end" data-i18n="salary_paid">Paid</th>
                         <th class="text-end" data-i18n="salary_remaining">Remaining</th>
                     </tr></thead>

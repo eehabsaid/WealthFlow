@@ -70,7 +70,7 @@ function renderSalaryTable(allEntries, year, companyId) {
                     <th style="width: 40px;" data-i18n="mark_paid">✓</th>
                     <th data-i18n="salary_month">Month</th>
                     <th class="text-end" data-i18n="salary_gross">Gross</th>
-                    <th class="text-end" data-i18n="salary_expected">Expected</th>
+                    <th class="text-end" data-i18n="salary_expected">Net</th>
                     <th class="text-end" data-i18n="salary_paid">Paid</th>
                     <th class="text-end" data-i18n="salary_bonus">Bonus</th>
                     <th class="text-end" data-i18n="salary_remaining">Remaining</th>

@@ -10,7 +10,7 @@ from openpyxl.styles import Font, Border, Side
 from core.reports.excel_formatting_helpers import _thin, _fill, _align
 from .constants import SALARY_COL_WIDTHS, SALARY_FREEZE
 
-DEFAULT_WIDTHS = {"A": 13.7, "B": 16.1, "C": 16.0, "D": 19.3, "E": 15.6, "F": 14.3}
+DEFAULT_WIDTHS = {"A": 13.7, "B": 16.1, "C": 16.0, "D": 16.0, "E": 19.3, "F": 15.6, "G": 14.3}
 GREY = "FF7F7F7F"
 RED_TTL = "FFFF0000"
 
@@ -36,7 +36,8 @@ def build_header_row(ws, has_bonus):
     hdrs = [
         "Year",
         "Month",
-        "Expected",
+        "Net",
+        "Gross",
         "Paid (Salary + Bonus)" if has_bonus else "Paid",
         "Remaining",
     ]

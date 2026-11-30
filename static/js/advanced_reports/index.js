@@ -125,7 +125,7 @@ async function _renderCompanyReport() {
                     <th class="text-end" data-i18n="total_paid">Paid</th>
                     <th class="text-end" data-i18n="total_bonus">Bonus</th>
                     <th class="text-end" data-i18n="total_paid_incl_bonus">Total</th>
-                    <th class="text-end" data-i18n="total_expected">Expected</th>
+                    <th class="text-end" data-i18n="total_expected">Net</th>
                     <th data-i18n="share">Share</th>
                 </tr></thead>
                 <tbody>${rows || _noData(7)}</tbody>

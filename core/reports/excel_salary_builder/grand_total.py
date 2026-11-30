@@ -38,17 +38,20 @@ def build_grand_total(ws, row, total_rows, name, cols, has_bonus):
     ws.cell(row=sr, column=2).number_format = "0" if name != "NTG" else "General"
     c_ref = "+".join(f"C{r}" for r in total_rows)
     d_ref = "+".join(f"D{r}" for r in total_rows)
+    e_ref = "+".join(f"E{r}" for r in total_rows)
     ws.cell(row=sr, column=3, value=f"={c_ref}")
     ws.cell(row=sr, column=3).number_format = fmt_base()
     ws.cell(row=sr, column=4, value=f"={d_ref}")
     ws.cell(row=sr, column=4).number_format = fmt_base()
-    ws.cell(row=sr, column=5, value=f"=D{sr}-C{sr}")
+    ws.cell(row=sr, column=5, value=f"={e_ref}")
     ws.cell(row=sr, column=5).number_format = fmt_base()
+    ws.cell(row=sr, column=6, value=f"=E{sr}-C{sr}")
+    ws.cell(row=sr, column=6).number_format = fmt_base()
 
     if has_bonus:
-        f_ref = "+".join(f"F{r}" for r in total_rows)
-        ws.cell(row=sr, column=6, value=f"={f_ref}")
-        ws.cell(row=sr, column=6).number_format = fmt_base()
+        g_ref = "+".join(f"G{r}" for r in total_rows)
+        ws.cell(row=sr, column=7, value=f"={g_ref}")
+        ws.cell(row=sr, column=7).number_format = fmt_base()
 
     ws.row_dimensions[sr].height = 21.0 if name == "NTG" else None
 

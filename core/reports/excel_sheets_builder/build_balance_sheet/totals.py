@@ -10,6 +10,7 @@ from openpyxl.styles import Alignment, Border, Side
 
 from core.reports.excel_formatting_helpers import fmt_base_red, _f, _thin
 from core.reports.report_context import get_report_base_code
+from core.reports.excel_salary_builder.constants import PAID_COL, BONUS_COL
 
 
 def apply_totals(ctx):
@@ -112,9 +113,9 @@ def apply_totals(ctx):
     for cname, (sname, srow) in ctx.company_sheet_rows.items():
         ref = f"'{sname}'!{{c}}{srow}" if " " in sname else f"{sname}!{{c}}{srow}"
         if cname in BONUS_COMPANIES:
-            pay_parts.append(f"({ref.format(c='D')}+{ref.format(c='F')})")
+            pay_parts.append(f"({ref.format(c=PAID_COL)}+{ref.format(c=BONUS_COL)})")
         else:
-            pay_parts.append(ref.format(c="D"))
+            pay_parts.append(ref.format(c=PAID_COL))
         month_parts.append(ref.format(c="B"))
 
     label_tp = ws.cell(row=tpr, column=1, value="Total Pays")

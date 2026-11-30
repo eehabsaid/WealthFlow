@@ -10,7 +10,7 @@ Split into a package (was a single >200-line module) per the project's
 200-line-per-file convention, mirroring the sibling `excel_sheets_builder/`
 package's one-file-per-concern layout.
 
-- constants.py          SALARY_COL_WIDTHS, YEAR_ROW_HT, SALARY_FREEZE
+- constants.py          SALARY_COL_WIDTHS, YEAR_ROW_HT, SALARY_FREEZE, PAID_COL, BONUS_COL
 - row_styles.py          _apply_data_row, _apply_total_row (generic cell styling
                          helpers used by callers outside this module)
 - frame_and_header.py   sheet frame (row heights/col widths/freeze panes),
@@ -47,8 +47,8 @@ def build_salary_sheet(ws, company, entries):
     """Exact replica of original salary sheet styling using theme RGB values."""
     name = company.name
     has_bonus = True
-    cols = 6
-    last_col = "F"
+    cols = 7
+    last_col = "G"
 
     setup_sheet_frame(ws, name)
     build_header_row(ws, has_bonus)

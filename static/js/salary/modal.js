@@ -29,7 +29,7 @@ async function showSalaryModal(entryId, companyId) {
                     <select class="form-select" id="mMonth">${opts}</select>
                 </div>
                 <div class="col-6">
-                    <label data-i18n="salary_expected">Expected</label>
+                    <label data-i18n="salary_expected">Net</label>
                     <input type="number" step="0.01" class="form-control" id="mExpected"
                         value="${entry ? entry.expected : ""}">
                 </div>

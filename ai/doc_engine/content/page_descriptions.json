@@ -458,7 +458,7 @@
     "purpose": "Record or correct the salary of one month for the selected company.",
     "steps": [
       "On the Employment page open the company's tab and click Add (or Edit on a month).",
-      "Enter the Year and Month, the Expected amount, the Paid amount, any Bonus and Notes.",
+      "Enter the Year and Month, the Net amount, the optional Gross amount, the Paid amount, any Bonus and Notes.",
       "Click Save. Use Mark Paid on a month to record that the salary was received; the bank balance is updated, and reversing the payment adjusts it back."
     ]
   },

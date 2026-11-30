@@ -114,7 +114,7 @@ async function _renderSalaryReport(selectedYear = "", selectedCompany = "") {
                     <th class="text-end" data-i18n="total_paid">Paid</th>
                     <th class="text-end" data-i18n="total_bonus">Bonus</th>
                     <th class="text-end" data-i18n="total_paid_incl_bonus">Total incl. Bonus</th>
-                    <th class="text-end" data-i18n="total_expected">Expected</th>
+                    <th class="text-end" data-i18n="total_expected">Net</th>
                     <th class="text-end" data-i18n="remaining">Remaining</th>
                     <th class="text-end" data-i18n="paid_months">Paid Months</th>
                 </tr></thead>
@@ -138,7 +138,7 @@ async function _renderSalaryReport(selectedYear = "", selectedCompany = "") {
   _drawBarChart("salaryTrendChart", years, [
     { label: t("paid", "Paid"), data: paid, color: "#1a6ef5" },
     { label: t("bonus", "Bonus"), data: bonus, color: "#10b981" },
-    { label: t("expected", "Expected"), data: exp, color: "#f59e0b" },
+    { label: t("expected", "Net"), data: exp, color: "#f59e0b" },
   ]);
   applyTranslations();
 }
