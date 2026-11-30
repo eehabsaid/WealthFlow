@@ -145,6 +145,7 @@ async function renderBudgets() {
         <h5 data-i18n="nav_budgets">Budgets</h5>
       </div>
       ${budgets.length ? budgets.map(_budgetRowHtml).join("") : `<p class="text-secondary" data-i18n="no_budgets_yet">No budgets yet.</p>`}
+      <div id="budgetHistory"></div>
 
       <div class="d-flex justify-content-between align-items-center mt-4 mb-2">
         <h5 data-i18n="nav_recurring_transactions">Recurring Transactions</h5>
@@ -161,4 +162,5 @@ async function renderBudgets() {
       ${recurring.length ? recurring.map(_recurringRowHtml).join("") : `<p class="text-secondary" data-i18n="no_recurring_yet">No recurring transactions yet.</p>`}
     </div>`;
   applyTranslations();
+  loadBudgetHistory();
 }

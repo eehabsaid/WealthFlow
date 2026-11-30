@@ -31,6 +31,7 @@ def get_model_export_order():
         AuthAuditLog,
         AuthToken,
         Budget,
+        BudgetPeriodSnapshot,
         RecurringTransaction,
         MonthlyIncomeAdjustment,
         Bank,
@@ -170,6 +171,7 @@ def get_model_export_order():
         ("67", RolePermission,                None),
         ("68", UserRole,                      None),
         ("69", Budget,                        None),
+        ("69b", BudgetPeriodSnapshot,         None),
         ("70", RecurringTransaction,          None),
         # login-attempt / lockout records (django-axes) and the admin change history are app data too.
         ("71", AccessAttempt,                 None),

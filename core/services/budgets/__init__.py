@@ -9,10 +9,12 @@ Sibling files:
 - alert_service.py: AlertService.get_alerts(), a live (non-persisted)
   read combining budget-threshold and recurring-due-date alerts.
 - kpi_service.py: BudgetKpiService.get_kpis(), the Budgets page KPI counts.
+- history_service.py: BudgetHistoryService, per-period limit and spent snapshots.
 """
 from .budget_service import BudgetService
 from .recurring_service import RecurringService
 from .alert_service import AlertService
 from .kpi_service import BudgetKpiService
+from .history_service import BudgetHistoryService
 
-__all__ = ["BudgetService", "RecurringService", "AlertService", "BudgetKpiService"]
+__all__ = ["BudgetService", "RecurringService", "AlertService", "BudgetKpiService", "BudgetHistoryService"]

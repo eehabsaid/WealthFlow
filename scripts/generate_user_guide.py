@@ -299,17 +299,21 @@ SECTIONS = [
     _sec(
         "15", "Budgets", 1,
         "Set monthly or yearly spending limits per category. Budgets show a progress bar (spent vs limit), "
-        "an alert threshold, and support recurring transactions with auto-posting and due-date alerts.",
+        "an alert threshold, budget history for past months, and support recurring transactions with auto-posting and due-date alerts.",
         steps=[
             "Click Budgets in the sidebar.",
             "Click Add Budget: choose a category, period (monthly / yearly), amount, and alert threshold (%).",
             "The progress bar turns green → yellow (at threshold) → red (exceeded).",
+            "In Budget History, pick a month from the Month selector to see each budget's limit, amount spent, percentage used and whether it was within or over its limit that month.",
             "In the Recurring section, add recurring transactions (e.g. monthly rent) with a frequency and next-run date.",
             "Pause or resume a recurring transaction with the toggle button.",
             "Enable auto-posting on login (Settings → Budgets) to automatically record due recurring transactions.",
         ],
         notes=[
             "Budget alerts appear in the dashboard banner and the Budgets page alert list.",
+            "Budget History is saved automatically each time the Budgets page opens. A past period is frozen when it ends, so later edits do not change it.",
+            "A period first saved after it ended is marked Estimated: its limit may differ from the one in force at the time.",
+            "Deleting a budget keeps its history rows in Budget History.",
             "Alert types: budget_exceeded, budget_threshold, recurring_due_soon, recurring_overdue.",
             "Recurring auto-posting is off by default; enable it in your per-user settings.",
         ],

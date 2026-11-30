@@ -11,6 +11,7 @@ from .budget_views import (
     RecurringTransactionProcessDueView,
     RecurringTransactionDuePreviewView,
     BudgetAlertsView,
+    BudgetHistoryView,
 )
 
 __all__ = [
@@ -21,4 +22,5 @@ __all__ = [
     "RecurringTransactionProcessDueView",
     "RecurringTransactionDuePreviewView",
     "BudgetAlertsView",
+    "BudgetHistoryView",
 ]

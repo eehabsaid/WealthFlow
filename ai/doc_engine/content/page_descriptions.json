@@ -222,7 +222,7 @@
     ]
   },
   "settings::settings-backuprestore": {
-    "purpose": "Create, download, upload and restore portable backups (.wfbackup). A backup contains every table of application data: financial records, budgets and recurring transactions, settings, users, roles, permissions and group links, login-attempt records, the admin change history and AI data. Only temporary login sessions are left out.",
+    "purpose": "Create, download, upload and restore portable backups (.wfbackup). A backup contains every table of application data: financial records, budgets, budget history and recurring transactions, settings, users, roles, permissions and group links, login-attempt records, the admin change history and AI data. Only temporary login sessions are left out.",
     "steps": [
       "Create & Download Backup to save a portable .wfbackup file.",
       "Create Server Backup to keep a copy on the server and see it in the Server Backups list.",
@@ -1045,14 +1045,16 @@
     ]
   },
   "budgets": {
-    "purpose": "Set spending limits per category and period, automate repeating income and expenses, and see alerts when a budget is close to or over its limit.",
+    "purpose": "Set spending limits per category and period, automate repeating income and expenses, see alerts when a budget is close to or over its limit, and review the limit and spending of past months in Budget History.",
     "steps": [
       "Open Budgets from the Expenses Reports group in the sidebar.",
       "Use Add Budget to set an amount, period, category and alert threshold in your base currency.",
       "Use Add Recurring to schedule a repeating transaction; pause or resume it at any time. Past start dates are not back-filled unless you choose to.",
       "Review the alerts shown when spending reaches the alert threshold or exceeds the budget.",
+      "Open Budget History below the budgets list and pick a month from the Month selector to see each budget's limit, amount spent, percentage used and whether it was within or over its limit for that period.",
       "Turn on Post due recurring transactions automatically when I sign in (off by default) to have due items posted at sign-in; Post Due Now still previews and asks first.",
-      "The four cards at the top (Active Budgets, Over Budget, Due Soon in the next 7 days, Overdue) are counted by the server; each recurring transaction also shows its Due soon, Overdue or Inactive status."
+      "The four cards at the top (Active Budgets, Over Budget, Due Soon in the next 7 days, Overdue) are counted by the server; each recurring transaction also shows its Due soon, Overdue or Inactive status.",
+      "Budget History is saved automatically: each time you open the Budgets page, the current period is updated and every past period is kept. A past period is frozen when it ends, so editing a budget later does not change its history."
     ]
   },
   "budgets::add_budget": {

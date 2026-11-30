@@ -27,9 +27,11 @@ from .billing import Plan, PlanPrice, Subscription, Invoice, UpgradeRequest
 from .legal import LegalVersion
 from .income_adjustment import MonthlyIncomeAdjustment
 from .budget import Budget, RecurringTransaction, BUDGET_PERIOD_CHOICES, RECURRING_FREQUENCY_CHOICES
+from .budget_snapshot import BudgetPeriodSnapshot
 
 __all__ = [
     "Company",
+    "BudgetPeriodSnapshot",
     "SalaryEntry",
     "PerDiem",
     "Bank",

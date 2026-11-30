@@ -8,11 +8,13 @@ Tests:
     - pause/resume (toggleRecurringActive) flips is_active
     - GET /api/recurring-transactions/due-preview/ is read-only
  4. Alerts endpoint responds and a tiny budget over its limit raises an alert.
+ 5. Budget history section: month selector and per-period table render; changing the month reloads them.
 
 Split into one file per phase (200-line rule):
   - budget_crud.py    — Phase 2
   - recurring_crud.py — Phase 3
   - alerts.py         — Phase 4
+  - budget_history.py — Phase 5
 
 NOTE: tests/core/test_context.py registers ONE global dialog handler that
 accepts every confirm(); do not add another page.on("dialog") here.
@@ -21,6 +23,7 @@ accepts every confirm(); do not add another page.on("dialog") here.
 from tests.modules.budgets.budget_crud import test_budget_crud
 from tests.modules.budgets.recurring_crud import test_recurring_crud
 from tests.modules.budgets.alerts import test_alerts
+from tests.modules.budgets.budget_history import test_budget_history
 
 
 def test_budgets_module(context, reporter, screenshot_logger):
@@ -39,3 +42,4 @@ def test_budgets_module(context, reporter, screenshot_logger):
     test_budget_crud(context, reporter, screenshot_logger)
     test_recurring_crud(context, reporter, screenshot_logger)
     test_alerts(context, reporter, screenshot_logger)
+    test_budget_history(context, reporter, screenshot_logger)
