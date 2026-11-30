@@ -25,8 +25,9 @@ class BudgetListView(View):
         auth_error = _api_auth_required(request)
         if auth_error:
             return auth_error
-        from core.services.budgets import BudgetService
+        from core.services.budgets import BudgetHistoryService, BudgetService
 
+        BudgetHistoryService.sync(request.user)
         return JsonResponse({
             "budgets": BudgetService.list_with_spend(request.user),
             "periods": [{"value": v, "label": l} for v, l in BUDGET_PERIOD_CHOICES],
@@ -161,3 +162,25 @@ class BudgetAlertsView(View):
                 "kpis": BudgetKpiService.get_kpis(request.user),
             }
         )
+
+
+class BudgetHistoryView(View):
+    """Per-month budget history: the saved limit and spent amount of every
+    budget for each period in the requested month (YYYY-MM, default current)."""
+
+    def get(self, request):
+        auth_error = _api_auth_required(request)
+        if auth_error:
+            return auth_error
+        from datetime import date
+
+        from core.services.budgets import BudgetHistoryService
+
+        raw = request.GET.get("month") or date.today().strftime("%Y-%m")
+        try:
+            year, month = (int(part) for part in raw.split("-", 1))
+            if not 1 <= month <= 12 or not 1900 <= year <= 2999:
+                raise ValueError(raw)
+        except ValueError:
+            return JsonResponse({"error": "Month must look like YYYY-MM"}, status=400)
+        return JsonResponse(BudgetHistoryService.history(request.user, year, month))

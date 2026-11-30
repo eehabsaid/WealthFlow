@@ -106,6 +106,7 @@ from .exports_settings import (
 from .exports_budgets import (
     BudgetListView, BudgetDetailView, RecurringTransactionListView, RecurringTransactionDetailView,
     RecurringTransactionProcessDueView, RecurringTransactionDuePreviewView, BudgetAlertsView,
+    BudgetHistoryView,
 )
 from .exports_import import ImportPreviewView, ImportConfirmView
 
@@ -151,7 +152,7 @@ __all__ = [
     "ValidateCaptureView", "ValidateGenerationView", "CaptureScreenshotsView", "GenerateDocumentsView", "CancelDocumentationView",
     "OpenFolderView",
     "BudgetListView", "BudgetDetailView", "RecurringTransactionListView", "RecurringTransactionDetailView",
-    "RecurringTransactionProcessDueView", "RecurringTransactionDuePreviewView", "BudgetAlertsView", "ImportPreviewView", "ImportConfirmView",
+    "RecurringTransactionProcessDueView", "RecurringTransactionDuePreviewView", "BudgetAlertsView", "BudgetHistoryView", "ImportPreviewView", "ImportConfirmView",
     "manifest_view", "service_worker_view", "offline_view",
     "SpeechCapabilitiesView", "SpeechTranscribeView", "SpeechSynthesizeView", "SpeechSettingsTestView",
 ]
