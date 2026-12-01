@@ -46,14 +46,22 @@ def test_dashboard_module(context, reporter, screenshot_logger):
     # WF_BASE.pivot_currency keeps its login-time value. Simulate the stale value
     # and re-render: the page must take the live pivot from /api/rates/.
     try:
-        context.page.wait_for_selector("#main-content table tbody tr", timeout=15000)
+        # The rates table sits behind the "Details" toggle (cards are the default view).
+        def open_rates_details():
+            context.page.wait_for_selector("#main-content .info-toggle[aria-controls='ratesDetails']", timeout=15000)
+            if context.page.get_attribute("#main-content .info-toggle[aria-controls='ratesDetails']", "aria-expanded") != "true":
+                context.page.click("#main-content .info-toggle[aria-controls='ratesDetails']")
+            context.page.wait_for_selector("#main-content #ratesDetails table tbody tr", state="visible", timeout=15000)
+
+        open_rates_details()
         context.page.evaluate("window.WF_BASE.pivot_currency = 'ZZZ'")
         context.page.evaluate("renderExchangeRates()")
         context.page.wait_for_function(
-            "() => document.querySelectorAll('#main-content table tbody tr').length > 0"
+            "() => !!document.querySelector('#main-content .info-toggle[aria-controls=ratesDetails]')"
             " && !document.querySelector('#main-content .spinner-overlay')",
             timeout=15000,
         )
+        open_rates_details()
         cells = context.page.eval_on_selector_all(
             "#main-content table tbody tr td.num-col", "els => els.map(e => e.textContent.trim())"
         )
