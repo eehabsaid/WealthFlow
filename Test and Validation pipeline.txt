@@ -7,7 +7,7 @@ python manage.py check
 python -m pyflakes core tests scripts wealthflow ai coding_agent manage.py
 
 
-python manage.py test --parallel 24
+python manage.py test --parallel auto
 
 python scripts/run_full_e2e.py --headless
 

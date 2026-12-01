@@ -47,7 +47,7 @@ These rules apply to every session of the Hermes agent in this repo. `coding_age
 7. Security untouched (auth/CSRF/sessions)
 8. Code quality
 9. `.\venv\Scripts\python.exe manage.py check`
-10. `.\venv\Scripts\python.exe manage.py test --parallel 24`
+10. `.\venv\Scripts\python.exe manage.py test --parallel auto`
 11. `.\venv\Scripts\python.exe -m pyflakes .`
 12. `.\venv\Scripts\python.exe scripts/run_full_e2e.py --headless`
 13. `git diff` shows only intended files
