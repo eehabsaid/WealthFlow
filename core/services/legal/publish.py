@@ -43,9 +43,12 @@ def _normalise(content) -> dict:
             if len(title) > MAX_TITLE:
                 raise LegalPublishError("too_long")
             default = default_document(lang, doc)
-            same = sections == [
-                {"title": s["title"].strip(), "body": s["body"].strip()} for s in default["sections"]
+            default_sections = [
+                {"title": s["title"].strip(), "body": s["body"].strip()}
+                for s in default["sections"]
+                if s["title"].strip() or s["body"].strip()
             ]
+            same = sections == default_sections
             if not sections or (same and title in ("", default["title"])):
                 continue
             clean.setdefault(lang, {})[doc] = {"title": title, "sections": sections}
