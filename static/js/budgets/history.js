@@ -4,9 +4,14 @@ function _budgetHistoryRowHtml(s) {
   const percent = Math.max(Number(s.percent_used) || 0, 0);
   const progress = Math.min(percent, 100);
   const over = percent >= 100;
-  const statusHtml = over
-    ? `<span class="bud-pill bud-pill--over"><i class="bi bi-x-octagon"></i><span data-i18n="budget_history_status_over">Over limit</span></span>`
-    : `<span class="bud-pill bud-pill--ok"><i class="bi bi-check-circle"></i><span data-i18n="budget_history_status_within">Within limit</span></span>`;
+  const threshold = Number(s.alert_threshold_percent) || 80;
+  const near = !over && percent >= threshold;
+  let statusHtml = `<span class="bud-pill bud-pill--ok"><i class="bi bi-check-circle"></i><span data-i18n="budget_history_status_within">Within limit</span></span>`;
+  if (over) {
+    statusHtml = `<span class="bud-pill bud-pill--over"><i class="bi bi-x-octagon"></i><span data-i18n="budget_history_status_over">Over limit</span></span>`;
+  } else if (near) {
+    statusHtml = `<span class="bud-pill bud-pill--warn"><i class="bi bi-exclamation-triangle"></i><span data-i18n="budget_history_status_near">Near limit</span></span>`;
+  }
   const estimatedHtml = s.is_estimated
     ? ` <span class="bud-pill bud-pill--muted" title="${wfEsc(t("budget_history_estimated_note", "Saved after the period ended, so this limit may differ from the one in force at the time."))}" data-i18n="budget_history_estimated">Estimated</span>`
     : "";
@@ -18,7 +23,7 @@ function _budgetHistoryRowHtml(s) {
       </td>
       <td class="num">${Number(s.limit_base).toFixed(2)} ${wfEsc(s.currency_code)}</td>
       <td class="num">${Number(s.spent_base).toFixed(2)}</td>
-      <td><span class="mini-bar"><span class="${over ? "over" : ""}" data-progress-pct="${progress}"></span></span>${wfEsc(s.percent_used)}%</td>
+      <td><span class="mini-bar"><span class="${over ? "over" : near ? "warn" : ""}" data-progress-pct="${progress}"></span></span>${wfEsc(s.percent_used)}%</td>
       <td>${statusHtml}${estimatedHtml}</td>
     </tr>`;
 }

@@ -21,7 +21,8 @@
   box-shadow: var(--shadow-card);
 }
 
-.bud-card--over {
+.bud-card--over,
+.bud-card--over:hover {
   border-color: var(--negative);
   box-shadow: 0 0 0 3px var(--negative-soft);
 }

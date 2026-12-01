@@ -98,6 +98,18 @@ class BudgetHistoryServiceTest(TestCase):
         self.assertEqual(data["snapshots"][0]["percent_used"], 30.0)
         self.assertEqual(data["available_months"], ["2026-11", "2026-10", "2026-09"])
 
+    def test_history_rows_carry_the_alert_threshold(self):
+        self.budget.alert_threshold_percent = 70
+        self.budget.save()
+        data = BudgetHistoryService.history(self.user, 2026, 10, today=date(2026, 11, 30))
+        self.assertEqual(data["snapshots"][0]["alert_threshold_percent"], 70)
+
+    def test_threshold_defaults_to_80_after_budget_deletion(self):
+        BudgetHistoryService.sync(self.user, today=date(2026, 11, 30))
+        self.budget.delete()
+        row = BudgetPeriodSnapshot.objects.filter(owner=self.user, budget__isnull=True).first()
+        self.assertEqual(row.to_dict()["alert_threshold_percent"], 80)
+
     def test_history_is_scoped_to_owner(self):
         other = User.objects.create_user(username="history_other", password="pass12345")
         BudgetHistoryService.sync(self.user, today=date(2026, 11, 30))

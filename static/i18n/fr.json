@@ -3092,5 +3092,6 @@
   "ai_file_max_rows_help": "100-200000 lignes.",
   "ai_grp_domains_desc": "Types de questions acceptées par l'espace de travail IA.",
   "ai_grp_speech_desc": "Services vocaux facultatifs, configurés indépendamment de l’IA textuelle.",
-  "ai_grp_image_desc": "Création et modification d'images facultatives par l'agent IA via un fournisseur configurable."
+  "ai_grp_image_desc": "Création et modification d'images facultatives par l'agent IA via un fournisseur configurable.",
+  "budget_history_status_near": "Proche de la limite"
 }

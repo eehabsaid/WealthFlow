@@ -116,3 +116,11 @@
 .bud-alert i {
   color: var(--accent-primary);
 }
+
+.bud-alert i.tone-negative {
+  color: var(--negative);
+}
+
+.bud-alert i.tone-warning {
+  color: var(--warning);
+}

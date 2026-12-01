@@ -52,6 +52,7 @@ class BudgetPeriodSnapshot(models.Model):
             "spent_base": spent,
             "remaining_base": limit - spent,
             "percent_used": round((spent / limit) * 100, 1) if limit > 0 else 0.0,
+            "alert_threshold_percent": self.budget.alert_threshold_percent if self.budget_id else 80,
             "is_final": self.is_final,
             "is_estimated": self.is_estimated,
         }

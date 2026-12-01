@@ -55,6 +55,10 @@
   background: var(--positive);
 }
 
+.mini-bar > span.warn {
+  background: var(--warning);
+}
+
 .mini-bar > span.over {
   background: var(--negative);
 }

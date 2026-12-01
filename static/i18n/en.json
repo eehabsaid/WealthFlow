@@ -3092,5 +3092,6 @@
   "ai_file_max_rows_help": "100-200000 rows.",
   "ai_grp_domains_desc": "Which kinds of questions the AI workspace accepts.",
   "ai_grp_speech_desc": "Optional speech services, configured independently from text AI.",
-  "ai_grp_image_desc": "Optional image creation and editing by the AI agent through a configurable provider."
+  "ai_grp_image_desc": "Optional image creation and editing by the AI agent through a configurable provider.",
+  "budget_history_status_near": "Near limit"
 }
