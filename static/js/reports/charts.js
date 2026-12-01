@@ -56,16 +56,29 @@ function drawCategoryChart(byCat) {
   if (!canvas) return;
   const existing = Chart.getChart(canvas);
   if (existing) existing.destroy();
+  const legend = document.getElementById("chartCategoriesLegend");
+  if (legend) legend.innerHTML = "";
   if (!byCat.length) return;
+  const colors = byCat.map((c) => readableChartColor(c.color));
+  const sum = byCat.reduce((a, c) => a + c.total, 0) || 1;
+  if (legend) {
+    legend.innerHTML = byCat
+      .map(
+        (c, i) =>
+          `<li><span class="entity-dot" data-color="${wfEsc(colors[i])}"></span>${wfEsc(c.name)}<b>${((c.total / sum) * 100).toFixed(1)}%</b></li>`
+      )
+      .join("");
+    if (typeof wfApplyDataColors === "function") wfApplyDataColors(legend);
+  }
   new Chart(canvas, {
     type: "doughnut",
     data: {
-      labels: byCat.map((c) => c.icon + " " + c.name),
+      labels: byCat.map((c) => c.name),
       datasets: [
         {
           data: byCat.map((c) => c.total),
-          backgroundColor: byCat.map((c) => c.color + "cc"),
-          borderColor: byCat.map((c) => c.color),
+          backgroundColor: colors,
+          borderColor: colors,
           borderWidth: 1,
         },
       ],
@@ -73,10 +86,7 @@ function drawCategoryChart(byCat) {
     options: {
       responsive: true,
       plugins: {
-        legend: {
-          position: "bottom",
-          labels: { color: "#7b97cc", font: { size: 11 } },
-        },
+        legend: { display: false },
         tooltip: {
           callbacks: { label: (ctx) => " " + fmt(ctx.parsed) + " " + baseCurrencyCode() },
         },

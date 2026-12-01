@@ -1,0 +1,56 @@
+/* Financial Advisor > Overview polish: flat token-based illustration, health card rhythm */
+
+.overview-health-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-5);
+}
+
+svg.overview-ai-graphic {
+  inline-size: 120px;
+  block-size: 120px;
+  border: 0;
+  box-shadow: none;
+  background: none;
+}
+
+.ai-art-bg {
+  fill: var(--bg-tertiary);
+  stroke: var(--border-color);
+  stroke-width: 1;
+}
+
+.ai-art-grid {
+  stroke: var(--border-color);
+  stroke-width: 1;
+  fill: none;
+}
+
+.ai-art-bar--1 {
+  fill: var(--accent-primary);
+  opacity: 0.55;
+}
+
+.ai-art-bar--2 {
+  fill: var(--accent-primary);
+  opacity: 0.8;
+}
+
+.ai-art-bar--3 {
+  fill: var(--accent-emerald);
+}
+
+.ai-art-line {
+  stroke: var(--accent-amber);
+  stroke-width: 2.5;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.overview-ai-updated {
+  color: var(--text-primary);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}

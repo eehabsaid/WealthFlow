@@ -98,7 +98,7 @@ async function renderGoldPrice() {
   mc.innerHTML = `
         <div class="page-header">
             <div>
-                <div class="page-title" data-i18n="gold_prices">🥇 Gold Prices</div>
+                <div class="page-title"><i class="bi bi-gem"></i><span data-i18n="gold_prices">Gold Prices</span></div>
                 <div class="page-subtitle">
                     <span data-i18n="source">${sourceText}</span>: ${sourceLabel}
                     ${hasData ? `· <strong>${formatDate(gd.fetched_at)}</strong>` : ""}

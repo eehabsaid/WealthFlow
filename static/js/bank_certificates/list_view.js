@@ -40,27 +40,27 @@ async function renderBankCertificates() {
           .trim()
           .toLowerCase() === "closed";
 
-      // Apply the background tint, explicit red text color, and semi-bold font to every cell if closed
-      const tdStyle = isClosed
-        ? 'style="background-color: rgba(255, 77, 109, 0.05) !important; color: var(--accent-red) !important; font-weight: 700 !important;"'
-        : "";
+      const rowCls = isClosed ? ' class="row-closed"' : "";
+      const statusHtml = isClosed
+        ? `<span class="status-badge status-badge--closed" data-i18n="status_closed">${t("status_closed", "Closed")}</span>`
+        : wfEsc(c.status || "—");
 
       return `
-                <tr>
-                    <td ${tdStyle}>${wfEsc(c.bank_name || "—")}</td>
-                    <td ${tdStyle}><span style="background:rgba(26,110,245,.15);color:var(--accent-primary);padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700">${c.currency_flag} ${c.currency_code || "—"}</span></td>
-                    <td ${tdStyle}>${formatDate(c.issue_date) || "—"}</td>
-                    <td ${tdStyle}>${formatDate(c.expiry_date) || "—"}</td>
-                    <td ${tdStyle} class="text-end">${fmt(c.amount)}</td>
-                    <td ${tdStyle}>${c.interest_rate ? c.interest_rate : "—"}</td>
-                    <td ${tdStyle}>${c.interest_value ? fmt(c.interest_value) : "—"}</td>
-                    <td ${tdStyle} class="local-freq-field" data-freq="${c.frequency || ""}">
+                <tr${rowCls}>
+                    <td>${wfEsc(c.bank_name || "—")}</td>
+                    <td><span class="type-badge">${c.currency_flag} ${c.currency_code || "—"}</span></td>
+                    <td>${formatDate(c.issue_date) || "—"}</td>
+                    <td>${formatDate(c.expiry_date) || "—"}</td>
+                    <td class="text-end">${fmt(c.amount)}</td>
+                    <td>${c.interest_rate ? `${c.interest_rate}%` : "—"}</td>
+                    <td>${c.interest_value ? fmt(c.interest_value) : "—"}</td>
+                    <td class="local-freq-field" data-freq="${c.frequency || ""}">
                     ${c.frequency ? c.frequency.replace(/_/g, " ").replace(/\b\w/g, (ch) => ch.toUpperCase()) : "—"}
                     </td>
-                    <td ${tdStyle}>
-                        ${c.status || "—"}
+                    <td>
+                        ${statusHtml}
                     </td>
-                    <td ${tdStyle}>
+                    <td>
                         <button class="btn-icon" onclick="showBankCertificateModal(${c.id})" title="${editTitle}"><i class="bi bi-pencil"></i></button>
                         <button class="btn-icon" onclick="showBankCertificateInterestHistory(${c.id})" title="${historyTitle}"><i class="bi bi-clock-history"></i></button>
                         <button class="btn-icon del" onclick="deleteBankCertificate(${c.id})" title="${deleteTitle}"><i class="bi bi-trash"></i></button>
@@ -83,7 +83,7 @@ async function renderBankCertificates() {
 
   mc.innerHTML = `
         <div class="page-header">
-            <div><div class="page-title" data-i18n="bank_certificates">${bankCertificatesTitle}</div></div>
+            <div><div class="page-title"><i class="bi bi-file-earmark-text"></i><span data-i18n="bank_certificates">${bankCertificatesTitle}</span></div></div>
         </div>
         <div style="background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:12px;overflow:visible">
             <div class="table-container">

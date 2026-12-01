@@ -14,7 +14,7 @@ from ai.services.exports.cells import typed_table
 from ai.services.exports.document import ExportDocument, plain
 from ai.services.exports.registry import ExportFormat, register
 
-_HEADER_FILL = PatternFill("solid", fgColor="1F4E78")
+_HEADER_FILL = PatternFill("solid", fgColor="0D1530")
 _MAX_SHEET_TITLE = 31       # Excel's own limit
 _BAD_SHEET_CHARS = re.compile(r"[\[\]:*?/\\]")
 _MAX_WIDTH = 60

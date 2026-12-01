@@ -1,0 +1,29 @@
+/* Mobile polish (<= 767px): tables scroll inside their own container, cards go 2 per row. */
+
+@media (width <= 767.98px) {
+  .table-container {
+    overflow-x: auto;
+    max-inline-size: 100%;
+  }
+
+  .table-container > .data-table {
+    min-inline-size: 640px;
+  }
+
+  .asset-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-box {
+    block-size: 220px;
+  }
+
+  .chart-legend {
+    grid-template-columns: 1fr;
+  }
+
+  .page-header {
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+}

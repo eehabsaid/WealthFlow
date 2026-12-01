@@ -19,11 +19,11 @@ async function renderAdvancedReports(tab) {
         <div class="spinner-border" style="color:var(--accent-primary)"></div></div>`;
 
   const tabs = [
-    { id: "salary", key: "report_salary", icon: "💰" },
-    { id: "company", key: "report_company", icon: "🏢" },
-    { id: "balance", key: "report_balance", icon: "🏛️" },
-    { id: "certificates", key: "report_certificates", icon: "🏦" },
-    { id: "income", key: "income_tab", icon: "📈" },
+    { id: "salary", key: "report_salary", icon: "bi-cash-stack" },
+    { id: "company", key: "report_company", icon: "bi-building" },
+    { id: "balance", key: "report_balance", icon: "bi-bank" },
+    { id: "certificates", key: "report_certificates", icon: "bi-patch-check" },
+    { id: "income", key: "income_tab", icon: "bi-graph-up-arrow" },
   ];
 
   const tabBar = tabs
@@ -31,7 +31,7 @@ async function renderAdvancedReports(tab) {
       (tb) => `
             <button class="wf-tab ${tab === tb.id ? "active" : ""}"
                 onclick="renderAdvancedReports('${tb.id}');closeMobileSidebar && closeMobileSidebar()">
-                ${wfEsc(tb.icon)} <span data-i18n="${tb.key}"></span>
+                <i class="bi ${wfEsc(tb.icon)}"></i> <span data-i18n="${tb.key}"></span>
             </button>
         `
     )
@@ -42,7 +42,7 @@ async function renderAdvancedReports(tab) {
   mc.innerHTML = `
         <div class="page-header">
             <div>
-                <div class="page-title">${wfEsc(activeTabObj.icon)} <span data-i18n="${activeTabObj.key}"></span></div>
+                <div class="page-title"><i class="bi ${wfEsc(activeTabObj.icon)}"></i> <span data-i18n="${activeTabObj.key}"></span></div>
         
                 <div style="color:var(--text-muted);font-size:13px" data-i18n="advanced_reports_subtitle"></div>
             </div>

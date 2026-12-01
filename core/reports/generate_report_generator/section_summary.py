@@ -1,57 +1,48 @@
 """
 section_summary.py
-===================
-NOTE: Part of the generate_report_generator package split (see package
-__init__.py docstring). Appends the cover title block and the KPI summary
-table (total income, total expenses, net savings, savings rate) to
-ctx.story.
+==================
+KPI card row (Income, Expenses, Net savings, Savings rate). The title/period live in the page header band.
 """
-from core.reports.pdf_font_utils import process_pdf_text
+from core.reports.report_context import get_report_base_code
 
 
 def append_cover_and_summary(ctx, pdf_t):
     from reportlab.lib.units import cm
-    from reportlab.lib import colors
-    from reportlab.platypus import Paragraph, Spacer, Table, TableStyle, HRFlowable
+    from reportlab.platypus import Paragraph, Spacer, Table, TableStyle
     from reportlab.lib.styles import ParagraphStyle
 
-    palette = ctx.colors
-    s = ctx.styles
-    cell = s["cell10"]
+    pal, s = ctx.colors, ctx.styles
+    ctx.story.append(Spacer(1, 1.7 * cm))
 
-    ctx.story.append(Spacer(1, 1 * cm))
-    report_text = pdf_t("financial_report", "Financial Report")
-    ctx.story.append(Paragraph(process_pdf_text(report_text), s["H1"]))
-    ctx.story.append(Paragraph(process_pdf_text(ctx.title_str), s["H11"]))
-    ctx.story.append(HRFlowable(width="100%", thickness=1, color=palette["blue"]))
-    ctx.story.append(Spacer(1, 0.5 * cm))
-    ctx.story.append(Paragraph(pdf_t("summary", "Summary"), s["table_title"]))
-
-    net_sav_style = ParagraphStyle(
-        "NetSavR", parent=cell["R"], textColor=palette["green"] if ctx.net_sav >= 0 else palette["red"]
-    )
-
-    kpi_data = [
-        [Paragraph(pdf_t("metric", "Metric"), cell["HL"]), Paragraph(pdf_t("amount", "Amount"), cell["HR"])],
-        [Paragraph(pdf_t("total_income", "Total Income"), cell["L"]), Paragraph(f"{ctx.total_inc:,.2f}", cell["R"])],
-        [Paragraph(pdf_t("total_expenses", "Total Expenses"), cell["L"]), Paragraph(f"{ctx.total_exp:,.2f}", cell["R"])],
-        [Paragraph(pdf_t("net_savings", "Net Savings"), cell["L"]), Paragraph(f"{ctx.net_sav:,.2f}", net_sav_style)],
-        [Paragraph(pdf_t("savings_rate", "Savings Rate"), cell["L"]), Paragraph(f"{ctx.sav_rate:.1f}%", cell["R"])],
+    net_color = pal["green"] if ctx.net_sav >= 0 else pal["red"]
+    value = s["kpi_value"]
+    net_style = ParagraphStyle("KpiNet", parent=value, textColor=net_color)
+    base = get_report_base_code()
+    cards = [
+        (pdf_t("total_income", "Total Income"), f"{ctx.total_inc:,.2f}", value, base),
+        (pdf_t("total_expenses", "Total Expenses"), f"{ctx.total_exp:,.2f}", value, base),
+        (pdf_t("net_savings", "Net Savings"), f"{ctx.net_sav:,.2f}", net_style, base),
+        (pdf_t("savings_rate", "Savings Rate"), f"{ctx.sav_rate:.1f}%", net_style, ""),
     ]
-
-    kpi_table = Table(kpi_data, colWidths=[9 * cm, 7 * cm])
-    kpi_table.setStyle(
-        TableStyle(
-            [
-                ("BACKGROUND", (0, 0), (-1, 0), palette["blue"]),
-                ("TEXTCOLOR", (0, 0), (-1, 0), palette["white"]),
-                ("FONTNAME", (0, 0), (-1, -1), ctx.pdf_font),
-                ("FONTSIZE", (0, 0), (-1, -1), 10),
-                ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.HexColor("#f0f4ff"), palette["white"]]),
-                ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#1e3a6e")),
-                ("PADDING", (0, 0), (-1, -1), 7),
-            ]
-        )
-    )
-    ctx.story.append(kpi_table)
-    ctx.story.append(Spacer(1, 0.5 * cm))
+    if ctx.lang == "ar":
+        cards = cards[::-1]
+    inner = [("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0), ("TOPPADDING", (0, 0), (-1, -1), 1), ("BOTTOMPADDING", (0, 0), (-1, -1), 1)]
+    cells = [
+        Table([[Paragraph(l, s["kpi_label"])], [Paragraph(v, st)], [Paragraph(u, s["kpi_label"])]], colWidths=[3.8 * cm], style=inner)
+        for l, v, st, u in cards
+    ]
+    kpi = Table([cells], colWidths=[4.25 * cm] * 4)
+    style = [
+        ("BOX", (0, 0), (-1, -1), 0.5, pal["border"]),
+        ("INNERGRID", (0, 0), (-1, -1), 0.5, pal["border"]),
+        ("BACKGROUND", (0, 0), (-1, -1), pal["zebra"]),
+        ("VALIGN", (0, 0), (-1, -1), "TOP"),
+        ("LEFTPADDING", (0, 0), (-1, -1), 9),
+        ("TOPPADDING", (0, 0), (-1, -1), 9),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 9),
+    ]
+    for c in range(4):
+        style.append(("LINEABOVE", (c, 0), (c, 0), 2.5, pal["blue"]))
+    kpi.setStyle(TableStyle(style))
+    ctx.story.append(kpi)
+    ctx.story.append(Spacer(1, 0.3 * cm))

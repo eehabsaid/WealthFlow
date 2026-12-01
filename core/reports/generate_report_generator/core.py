@@ -19,7 +19,8 @@ from core.reports.generate_report_generator import styles as styles_mod
 from core.reports.generate_report_generator.section_summary import append_cover_and_summary
 from core.reports.generate_report_generator.section_categories import append_category_section
 from core.reports.generate_report_generator.section_expenses import append_expense_section
-from core.reports.generate_report_generator.section_footer import append_footer_section
+from core.reports.generate_report_generator.page_decor import make_canvas_class, TOP_MARGIN_CM
+from core.reports.generate_report_generator.period_text import period_text
 
 
 class GenerateReportGenerator(object):
@@ -65,7 +66,7 @@ class GenerateReportGenerator(object):
 
         palette = styles_mod.build_colors()
         ctx.colors = palette
-        ctx.styles = styles_mod.build_styles(pdf_font, lang, palette)
+        ctx.styles = styles_mod.build_styles(pdf_font, lang, palette, pdf_font_bold)
 
         buffer = io.BytesIO()
         doc = SimpleDocTemplate(
@@ -73,8 +74,8 @@ class GenerateReportGenerator(object):
             pagesize=A4,
             rightMargin=2 * cm,
             leftMargin=2 * cm,
-            topMargin=2 * cm,
-            bottomMargin=2 * cm,
+            topMargin=TOP_MARGIN_CM * cm,
+            bottomMargin=2.2 * cm,
         )
         getSampleStyleSheet()
 
@@ -84,9 +85,8 @@ class GenerateReportGenerator(object):
         append_cover_and_summary(ctx, pdf_t)
         append_category_section(ctx, pdf_t)
         append_expense_section(ctx, pdf_t)
-        append_footer_section(ctx)
 
-        doc.build(ctx.story)
+        doc.build(ctx.story, canvasmaker=make_canvas_class(ctx, period_text(ctx)))
         pdf_bytes = buffer.getvalue()
         buffer.close()
 

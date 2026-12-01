@@ -27,11 +27,15 @@ function buildOverviewRow1Html(ctx) {
     kpis && kpis.net_worth_growth_yoy != null && nwTrendIsUp !== null
       ? `${nwTrendIsUp ? "↑" : "↓"} ${fmt(Math.abs(kpis.net_worth_growth_yoy))}%`
       : "";
+  const asOf = (payload && payload.as_of) || {};
+  const asOfText = asOf.day
+    ? `${asOf.day} ${t(asOf.month_key, asOf.month_key)} ${asOf.year || ""} &bull; ${asOf.time || ""}`
+    : "";
   return `    <!-- ROW 1: Financial Health, AI Executive Summary, Alerts (Bottom Margin mb-4 for Spacing Rhythm) -->
     <div class="row g-3 mb-4">
       <!-- Financial Health Card -->
       <div class="col-12 col-lg-3">
-        <div class="overview-card d-flex flex-column justify-content-between h-100">
+        <div class="overview-card overview-health-card h-100">
           <div>
             <div class="overview-card-title mb-2">
               <span data-i18n="overview_kpi_portfolio_health">Portfolio Health</span>
@@ -134,12 +138,23 @@ function buildOverviewRow1Html(ctx) {
                 ${recParagraphsHtml}
               </div>
             </div>
-            <img class="overview-ai-graphic d-none d-xl-block animate__animated animate__fadeIn" src="/static/images/financial_advisor_overview_hero.svg" alt="AI illustration" style="align-self: flex-start; margin-top: 6px; width: 120px; height: 120px; flex-shrink:0;">
+            <svg class="overview-ai-graphic d-none d-xl-block" viewBox="0 0 120 120" role="img" aria-label="${t("overview_executive_summary_title", "AI Executive Summary")}">
+              <rect class="ai-art-bg" x="0" y="0" width="120" height="120" rx="14"/>
+              <path class="ai-art-grid" d="M16 40H104M16 64H104M16 88H104"/>
+              <rect class="ai-art-bar ai-art-bar--1" x="24" y="64" width="18" height="24" rx="3"/>
+              <rect class="ai-art-bar ai-art-bar--2" x="51" y="46" width="18" height="42" rx="3"/>
+              <rect class="ai-art-bar ai-art-bar--3" x="78" y="28" width="18" height="60" rx="3"/>
+              <path class="ai-art-line" d="M20 80L48 58L72 66L100 32"/>
+            </svg>
           </div>
           <div class="overview-ai-footer">
             <span>
-              <i class="bi bi-calendar3 me-1"></i>
-              <span data-i18n="overview_last_updated">Last Updated</span>
+${
+  asOfText
+    ? `<i class="bi bi-calendar3 me-1"></i>
+              <span data-i18n="overview_last_updated">Last Updated</span>: <span class="overview-ai-updated">${asOfText}</span>`
+    : ""
+}
             </span>
             <button onclick="switchFinancialAdvisorTab('portfolio-optimizer')">
               <span data-i18n="overview_view_details">View Details</span>

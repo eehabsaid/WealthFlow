@@ -129,6 +129,9 @@ async function renderBudgets() {
   window._expBanks = ((await bankRes.json()).banks || []).filter((b) => b.is_active !== false);
 
   mc.innerHTML = `
+    <div class="page-header">
+      <div><div class="page-title"><i class="bi bi-piggy-bank"></i><span data-i18n="nav_budgets">${t("nav_budgets", "Budgets")}</span></div></div>
+    </div>
     <div class="container-fluid p-3">
       ${_budgetKpiCardsHtml(kpis)}
       ${

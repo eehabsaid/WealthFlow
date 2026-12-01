@@ -17,7 +17,7 @@ async function renderEmploymentPage(companyId = null) {
   if (companies.length === 0) {
     mc.innerHTML = `
             <div class="page-header">
-                <div><div class="page-title" data-i18n="nav_employment">Employment</div></div>
+                <div><div class="page-title"><i class="bi bi-briefcase"></i><span data-i18n="nav_employment">Employment</span></div></div>
             </div>
             <div class="alert alert-info mt-3" style="border: 1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary);">
                 <i class="bi bi-info-circle me-2"></i><span data-i18n="no_employers_found">No employers found. Please configure companies in Settings.</span>

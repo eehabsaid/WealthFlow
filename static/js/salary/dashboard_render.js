@@ -1,24 +1,35 @@
 "use strict";
 
-async function renderDashboard() {
-  const mc = document.getElementById("main-content");
-  mc.innerHTML =
-    '<div class="spinner-overlay"><div class="spinner-border text-primary"></div></div>';
+// Dashboard (employment / salary summary). Chart code lives in dashboard_chart.js.
 
-  const res = await fetch("/api/salary/summary/");
-  const data = await res.json();
-  const g = data.grand_total;
+function wfApplyDataColors(root) {
+  (root || document).querySelectorAll("[data-color]").forEach((el) => {
+    const c = readableChartColor(el.getAttribute("data-color"));
+    el.style.backgroundColor = c;
+  });
+}
 
-  // Sum remaining manually to ensure footer matches company rows
-  const sumRemaining = data.companies.reduce((sum, c) => sum + c.total_remaining, 0);
+function kpiCard(label, value, icon, tone, cols) {
+  const titleText = typeof t === "function" ? t(label, label) : label;
+  return `
+        <div class="${cols || "col-6 col-lg-3"}">
+            <div class="kpi-card">
+                <div class="kpi-head">
+                    <i class="bi ${icon} tone-${tone}"></i>
+                    <div class="kpi-label" data-i18n="${label}">${titleText}</div>
+                </div>
+                <div class="kpi-value tone-${tone}">${value}</div>
+            </div>
+        </div>`;
+}
 
-  const companyRows = data.companies
+function _dashboardRows(companies) {
+  return companies
     .map(
       (c) => `
         <tr>
             <td>
-                <span style="background:${readableChartColor(c.color_hex)};display:inline-block;
-                             width:8px;height:8px;border-radius:50%;margin-right:6px"></span>
+                <span class="entity-dot" data-color="${wfEsc(c.color_hex)}"></span>
                 ${wfEsc(c.display_name)}
                 ${c.group_name ? `<span class="group-badge">${wfEsc(c.group_name)}</span>` : ""}
             </td>
@@ -30,41 +41,22 @@ async function renderDashboard() {
         </tr>`
     )
     .join("");
+}
 
-  try {
-    mc.innerHTML = `
-            <div class="page-header">
-                <div><div class="page-title" data-i18n="dashboard">Dashboard</div></div>
-            </div>
-
-            <button class="btn-primary-custom" onclick="window.location.href='/api/export/excel/'">
-                <i class="bi bi-file-earmark-excel"></i>
-                <span data-i18n="download_excel"></span>
-            </button>
-
-            <div class="row g-3 mb-4">
-                ${kpiCard("kpi_total_earned", fmt(g.total_expected), "bi-cash-stack", "var(--accent-primary)")}
-                ${kpiCard("kpi_total_paid", fmt(g.total_paid), "bi-check-circle", "var(--accent-green)")}
-                ${kpiCard("kpi_total_remaining", fmt(sumRemaining), "bi-hourglass-split", sumRemaining > 0 ? "var(--accent-red)" : "var(--text-muted)")}
-                ${kpiCard("kpi_work_months", fmtInt(g.total_months), "bi-calendar3", "var(--accent-yellow)")}
-            </div>
-
-            <div class="surface-panel">
-                <canvas id="salaryChart" height="80"></canvas>
-            </div>
-
+function _dashboardTable(data, g, sumRemaining) {
+  return `
             <div class="surface-panel surface-panel--flush">
                 <div class="table-container">
                 <table class="data-table">
                     <thead><tr>
                         <th data-i18n="company">Company</th>
-                        <th>Years</th>
+                        <th data-i18n="years">Years</th>
                         <th data-i18n="work_months">Months</th>
                         <th class="text-end" data-i18n="salary_expected">Net</th>
                         <th class="text-end" data-i18n="salary_paid">Paid</th>
                         <th class="text-end" data-i18n="salary_remaining">Remaining</th>
                     </tr></thead>
-                    <tbody>${companyRows}</tbody>
+                    <tbody>${_dashboardRows(data.companies)}</tbody>
                     <tfoot><tr class="total-row">
                         <td colspan="2" data-i18n="grand_total">Grand Total</td>
                         <td>${g.total_months}</td>
@@ -75,80 +67,64 @@ async function renderDashboard() {
                 </table>
                 </div>
             </div>`;
+}
+
+async function renderDashboard() {
+  const mc = document.getElementById("main-content");
+  mc.innerHTML =
+    '<div class="spinner-overlay"><div class="spinner-border text-primary"></div></div>';
+
+  const res = await fetch("/api/salary/summary/");
+  const data = await res.json();
+  const g = data.grand_total;
+  const sumRemaining = data.companies.reduce((sum, c) => sum + c.total_remaining, 0);
+  const avgPerMonth = g.total_months > 0 ? g.total_paid / g.total_months : 0;
+
+  try {
+    mc.innerHTML = `
+            <div class="page-header">
+                <div><div class="page-title"><i class="bi bi-speedometer2"></i><span data-i18n="dashboard">Dashboard</span></div></div>
+                <div class="page-actions">
+                    <button class="btn-primary-custom" onclick="window.location.href='/api/export/excel/'">
+                        <i class="bi bi-file-earmark-excel"></i>
+                        <span data-i18n="download_excel"></span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4 kpi-row-5">
+                ${kpiCard("kpi_total_earned", fmt(g.total_expected), "bi-cash-stack", "primary", "col-6 col-xl")}
+                ${kpiCard("kpi_total_paid", fmt(g.total_paid), "bi-check-circle", "positive", "col-6 col-xl")}
+                ${kpiCard("kpi_total_remaining", fmt(sumRemaining), "bi-hourglass-split", sumRemaining > 0 ? "negative" : "muted", "col-6 col-xl")}
+                ${kpiCard("kpi_work_months", fmtInt(g.total_months), "bi-calendar3", "warning", "col-6 col-xl")}
+                ${kpiCard("kpi_avg_per_month", fmt(Math.round(avgPerMonth * 100) / 100), "bi-graph-up-arrow", "primary", "col-12 col-xl")}
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-12 col-lg-6">
+                    <div class="surface-panel chart-panel">
+                        <div class="chart-panel__title" data-i18n="dash_share_title">Share of total paid</div>
+                        <div class="chart-box"><canvas id="salaryChart"></canvas></div>
+                        <ul class="chart-legend" id="salaryLegend"></ul>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <div class="surface-panel chart-panel">
+                        <div class="chart-panel__title" data-i18n="dash_paid_per_year">Paid per year</div>
+                        <div class="chart-box"><canvas id="salaryYearChart"></canvas></div>
+                    </div>
+                </div>
+            </div>
+            ${_dashboardTable(data, g, sumRemaining)}`;
 
     applyTranslations();
-    drawDashboardChart(data.companies);
+    wfApplyDataColors(mc);
+    drawDashboardChart(data.companies, g.total_paid);
+    drawPaidPerYearChart(data.paid_by_year || []);
     _renderDashboardEnhancements();
   } catch (err) {
     mc.innerHTML = '<div class="alert alert-danger">Error loading dashboard. Check console.</div>';
   }
-}
-
-// ── KPI card helper ───────────────────────────────────────────────────────
-
-function kpiCard(label, value, icon, color) {
-  // Run the key through your global translation helper function t() so it drops the actual text inside the div
-  const titleText = typeof t === "function" ? t(label, label) : label;
-  return `
-        <div class="col-6 col-lg-3">
-            <div class="kpi-card">
-                <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
-                    <i class="bi ${icon}" style="font-size:20px;color:${color}"></i>
-                    <div class="kpi-label" data-i18n="${label}">${titleText}</div>
-                </div>
-                <div class="kpi-value" style="color:${color}">${value}</div>
-            </div>
-        </div>`;
-}
-
-// ── Dashboard chart ───────────────────────────────────────────────────────
-
-function drawDashboardChart(companies) {
-  const ctx = document.getElementById("salaryChart");
-  if (!ctx) return;
-
-  // Aggregate by group_name, falling back to display_name
-  const groupMap = {};
-  companies.forEach((c) => {
-    const key = c.group_name || c.display_name;
-    if (!groupMap[key]) {
-      groupMap[key] = { name: key, total_paid: 0, color: c.color_hex };
-    }
-    groupMap[key].total_paid += c.total_paid;
-  });
-
-  const groups = Object.values(groupMap);
-  const isMobile = window.innerWidth < 768;
-  const theme = chartTheme();
-
-  new Chart(ctx, {
-    type: "bar",
-    data: {
-      labels: groups.map((g) => g.name),
-      datasets: [
-        {
-          label: t("salary_paid", "Total Paid"),
-          data: groups.map((g) => g.total_paid),
-          backgroundColor: groups.map((g) => readableChartColor(g.color) + "bb"),
-          borderColor: groups.map((g) => readableChartColor(g.color)),
-          borderWidth: 1,
-          borderRadius: 6,
-        },
-      ],
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: !isMobile,
-      indexAxis: isMobile ? "y" : "x",
-      plugins: {
-        legend: { labels: { color: theme.text } },
-      },
-      scales: {
-        x: { ticks: { color: theme.text }, grid: { color: theme.grid } },
-        y: { ticks: { color: theme.text }, grid: { color: theme.grid } },
-      },
-    },
-  });
 }
 
 // ════════════════════════════════════════════════════════════════════════════

@@ -51,6 +51,7 @@ class SalarySummaryView(View):
             return auth_error
         companies = Company.objects.filter(owner=request.user).order_by("order")
         result = []
+        paid_by_year = {}
         grand = {
             "total_months": 0,
             "total_expected": 0.0,
@@ -66,6 +67,8 @@ class SalarySummaryView(View):
                 paid=Sum("paid"),
                 bonus=Sum("bonus"),
             )
+            for row in entries.values("year").annotate(p=Sum("paid"), b=Sum("bonus")):
+                paid_by_year[row["year"]] = paid_by_year.get(row["year"], 0.0) + float(row["p"] or 0) + float(row["b"] or 0)
             exp = float(agg["exp"] or 0)
             paid = float(agg["paid"] or 0)
             bonus = float(agg["bonus"] or 0)
@@ -96,4 +99,8 @@ class SalarySummaryView(View):
             grand["total_paid"] += company_total_paid
             grand["total_remaining"] += company_remaining
             grand["total_bonus"] += bonus
-        return JsonResponse({"companies": result, "grand_total": grand})
+        return JsonResponse({
+            "companies": result,
+            "grand_total": grand,
+            "paid_by_year": [{"year": y, "paid": round(v, 2)} for y, v in sorted(paid_by_year.items())],
+        })

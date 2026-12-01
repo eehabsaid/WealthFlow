@@ -117,7 +117,7 @@ async function renderExchangeRates() {
   mc.innerHTML = `
         <div class="page-header">
             <div>
-                <div class="page-title" data-i18n="exchange_rates">${t("exchange_rates", "Exchange Rates")}</div>
+                <div class="page-title"><i class="bi bi-currency-exchange"></i><span data-i18n="exchange_rates">${t("exchange_rates", "Exchange Rates")}</span></div>
                 <div class="page-subtitle">
                     <span data-i18n="source">${sourceText}</span>: open.er-api.com &amp; CBE
                     ${fetchedAt ? `· <span data-i18n="last_updated">${lastUpdatedText}</span>: <strong>${formatDate(fetchedAt)}</strong>` : ""}
@@ -135,7 +135,7 @@ async function renderExchangeRates() {
           !hasData
             ? `
                 <div class="empty-state">
-                    <div class="empty-icon">📊</div>
+                    <div class="empty-icon"><i class="bi bi-bar-chart"></i></div>
                     <div class="empty-title" data-i18n="no_rates_data">${noRatesText}</div>
                     <div class="empty-sub" style="margin-top:14px">
                         <button class="btn-primary-custom" onclick="refreshExchangeRates()">
@@ -152,7 +152,10 @@ async function renderExchangeRates() {
                     <span data-i18n="rate_disclaimer">${disclaimerText}</span>
                 </div>
 
-                <div class="table-container">
+                <button type="button" class="info-toggle mb-3" aria-expanded="false" aria-controls="ratesDetails" onclick="toggleRatesDetails(this)">
+                    <i class="bi bi-table"></i><span data-i18n="rates_details">${t("rates_details", "Details")}</span>
+                </button>
+                <div class="table-container is-collapsed" id="ratesDetails">
                     <table class="data-table">
                         <thead>
                             <tr>
@@ -174,4 +177,11 @@ async function renderExchangeRates() {
             <a href="https://www.cbe.org.eg/en/economic-research/statistics/cbe-exchange-rates" target="_blank" style="color:var(--accent-primary)">cbe.org.eg</a>
         </div>`;
   applyTranslations();
+}
+
+function toggleRatesDetails(btn) {
+  const box = document.getElementById("ratesDetails");
+  if (!box) return;
+  const open = box.classList.toggle("is-collapsed") === false;
+  btn.setAttribute("aria-expanded", open ? "true" : "false");
 }

@@ -50,7 +50,7 @@ async function renderReports() {
   mc.innerHTML = `
     <div class="page-header">
       <div>
-        <div class="page-title reports-page-title" data-i18n="tab_monthly">${monthlyText}</div>
+        <div class="page-title reports-page-title"><i class="bi bi-graph-up"></i><span data-i18n="tab_monthly">${monthlyText}</span></div>
         <div class="page-subtitle" data-i18n="reports_income_expenses_analysis">${reportsDesc}</div>
       </div>
     </div>
@@ -109,6 +109,7 @@ async function renderReports() {
         <div class="chart-container h-100">
           <div class="chart-title" data-i18n="expense_categories">Expense Categories</div>
           <canvas id="chartCategories" height="220"></canvas>
+          <ul class="chart-legend" id="chartCategoriesLegend"></ul>
         </div>
       </div>
     </div>

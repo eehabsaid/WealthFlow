@@ -23,7 +23,9 @@ from ai.services.exports.builders.docx_toc import (
 )
 from ai.services.exports.builders.guide_html import is_guide
 
-_HEADER_SHADE = "D9E2F3"
+from docx.shared import RGBColor
+
+_HEADER_SHADE = "0D1530"
 _TABLE_STYLE = "Table Grid"
 _MAX_HEADING_LEVEL = 4
 
@@ -33,10 +35,12 @@ def _rtl_paragraph(paragraph) -> None:
     paragraph._p.get_or_add_pPr().append(OxmlElement("w:bidi"))
 
 
-def _add_runs(paragraph, text: str, rtl: bool, force_bold: bool = False) -> None:
+def _add_runs(paragraph, text: str, rtl: bool, force_bold: bool = False, color=None) -> None:
     for chunk, bold in runs(text) or [(plain(text), False)]:
         run = paragraph.add_run(chunk)
         run.bold = bold or force_bold or None
+        if color:
+            run.font.color.rgb = color
         if rtl:
             run._r.get_or_add_rPr().append(OxmlElement("w:rtl"))
 
@@ -59,7 +63,7 @@ def _add_table(document, block, rtl: bool) -> None:
     if block.header:
         cells = table.add_row().cells
         for cell, text in zip(cells, block.header):
-            _add_runs(cell.paragraphs[0], text, rtl, force_bold=True)
+            _add_runs(cell.paragraphs[0], text, rtl, force_bold=True, color=RGBColor(0xFF, 0xFF, 0xFF))
             _shade(cell, _HEADER_SHADE)
     for row in block.rows:
         bold = any(is_bold_cell(c) for c in row)

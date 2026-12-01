@@ -12,11 +12,11 @@ LABELS = {
 
 CSS = """
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#f8f9fa;--card:#fff;--text:#212529;--muted:#6c757d;--accent:#0d6efd;--accent-light:#cfe2ff;--border:#dee2e6;--side:290px;--r:8px}
-@media(prefers-color-scheme:dark){:root{--bg:#121212;--card:#1e1e1e;--text:#e0e0e0;--muted:#9e9e9e;--accent:#4dabf7;--accent-light:#1a3a5c;--border:#333}}
+:root{--bg:#f8fafc;--card:#fff;--text:#0f172a;--muted:#64748b;--accent:#4f46e5;--accent-light:rgb(79 70 229 / 10%);--border:#e2e8f0;--on-accent:#fff;--side:290px;--r:8px;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0a0f1e;--card:#0d1530;--text:#e8f0fe;--muted:#7b93c9;--accent:#1a6ef5;--accent-light:rgb(26 110 245 / 16%);--border:#1e3a6e;color-scheme:dark}}
 html{scroll-behavior:smooth;scroll-padding-top:1rem}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;font-size:15px}
-.skip-link{position:absolute;top:-100%;inset-inline-start:0;background:var(--accent);color:#fff;padding:.5rem 1rem;z-index:9999;text-decoration:none;font-weight:600}
+.skip-link{position:absolute;top:-100%;inset-inline-start:0;background:var(--accent);color:var(--on-accent);padding:.5rem 1rem;z-index:9999;text-decoration:none;font-weight:600}
 .skip-link:focus{top:0}
 .layout{display:flex;min-height:100vh}
 .toc-rail{position:sticky;top:0;width:var(--side);height:100vh;overflow-y:auto;background:var(--card);border-inline-end:1px solid var(--border);padding:1rem .75rem;flex-shrink:0}
@@ -24,7 +24,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Tahoma,sans-serif;bac
 .toc-rail ul{list-style:none}
 .toc-rail a{display:block;padding:.3rem .5rem;border-radius:var(--r);color:var(--text);text-decoration:none;font-size:.85rem}
 .toc-rail a:hover,.toc-rail a:focus{background:var(--accent-light);color:var(--accent);outline:none}
-.toc-rail a.active{background:var(--accent);color:#fff;font-weight:600}
+.toc-rail a.active{background:var(--accent);color:var(--on-accent);font-weight:600}
 .toc-sub{display:none;padding-inline-start:.9rem}
 .toc-l1.current>.toc-sub{display:block}
 .toc-sub a{font-size:.8rem;color:var(--muted)}
@@ -45,8 +45,9 @@ main>header h1{font-size:2rem;line-height:1.25;margin-bottom:.4rem}
 .table-wrap{overflow-x:auto;margin:.75rem 0}
 table{border-collapse:collapse;width:100%;font-size:.9rem}
 th,td{border:1px solid var(--border);padding:.4rem .6rem;text-align:start}
-th{background:var(--accent-light)}
-.toc-toggle{display:none;position:fixed;top:.75rem;inset-inline-start:.75rem;z-index:1000;background:var(--accent);color:#fff;border:none;border-radius:var(--r);padding:.5rem .75rem;font-size:1rem;cursor:pointer}
+th{background:var(--accent-light);font-variant-numeric:tabular-nums}
+td{font-variant-numeric:tabular-nums}
+.toc-toggle{display:none;position:fixed;top:.75rem;inset-inline-start:.75rem;z-index:1000;background:var(--accent);color:var(--on-accent);border:none;border-radius:var(--r);padding:.5rem .75rem;font-size:1rem;cursor:pointer}
 @media(max-width:768px){.toc-toggle{display:block}
 .toc-rail{position:fixed;inset-inline-start:0;top:0;transform:translateX(-100%);transition:transform .25s ease;z-index:999;width:270px}
 [dir=rtl] .toc-rail{transform:translateX(100%)}

@@ -88,7 +88,7 @@ async function renderExpenses() {
   mc.innerHTML = `
     <div class="page-header">
       <div>
-        <div class="page-title">💸 <span data-i18n="expenses">Expenses</span></div>
+        <div class="page-title"><i class="bi bi-receipt"></i> <span data-i18n="expenses">Expenses</span></div>
         <div class="page-subtitle" data-i18n="expenses_subtitle">Track your daily spending</div>
       </div>
       <button class="btn-primary-custom" onclick="showExpenseModal(null)">

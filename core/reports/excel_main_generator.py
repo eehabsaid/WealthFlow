@@ -7,6 +7,7 @@ from core.reports.report_context import set_report_base_code
 from core.services.shared.base_currency import get_user_base_code
 from core.services.shared.latest_rates import latest_exchange_rates
 from core.reports.excel_salary_builder import build_salary_sheet
+from core.reports.excel_brand import apply_brand, build_summary_sheet
 from core.reports.excel_sheets_builder import (
     build_exchange_rates_sheet,
     build_gold_price_sheet,
@@ -68,6 +69,10 @@ def generate_excel(owner, output_path=None, lang="ar"):
 
     ws_exp = wb.create_sheet("Expenses")
     build_expenses_sheet(ws_exp, Expense.objects.filter(owner=owner))
+
+    names = {c.name for c in companies}
+    apply_brand(wb, names)
+    build_summary_sheet(wb, [c.name for c in companies], get_user_base_code(owner))
 
     if output_path:
         wb.save(output_path)

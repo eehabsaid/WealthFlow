@@ -1,136 +1,145 @@
 "use strict";
-// Fixed assets list rendering (gold grouping + non-gold rows).
-// Part of the fixed_assets module (split from the former monolithic list.js,
-// 200-line rule). Do not edit directly.
+// Fixed assets list: shared model + Cards/Table switch. Table and card markup live in
+// render_table.js / render_cards.js (all script-global). Asset saves are unchanged
+// (they go through _sync_asset_renovations / _sync_asset_acquisition_costs / _sync_asset_furniture).
+
+const FIXED_ASSETS_VIEW_KEY = "fixedAssetsView";
+
+function _fixedAssetsView() {
+  try {
+    const saved = localStorage.getItem(FIXED_ASSETS_VIEW_KEY);
+    if (saved) return saved === "cards" ? "cards" : "table";
+    return window.innerWidth < 768 ? "cards" : "table";
+  } catch (e) {
+    return "table";
+  }
+}
+
+function setFixedAssetsView(view) {
+  try {
+    localStorage.setItem(FIXED_ASSETS_VIEW_KEY, view);
+  } catch (e) {
+    /* storage unavailable: view stays for this render only */
+  }
+  renderFixedAssetsList(fixedAssetsState.assets);
+}
+
+// Value change vs cost, e.g. -7.5% / = at cost / +551%
+function assetChangeBadge(purchase, current) {
+  const cost = Number(purchase) || 0;
+  const now = Number(current) || 0;
+  if (cost <= 0) return "";
+  const pct = ((now - cost) / cost) * 100;
+  if (Math.abs(pct) < 0.05) {
+    return `<span class="pct-badge pct-badge--flat" data-i18n="asset_at_cost">${t("asset_at_cost", "= at cost")}</span>`;
+  }
+  const digits = Math.abs(pct) >= 100 ? 0 : 1;
+  const sign = pct > 0 ? "+" : "−";
+  const cls = pct > 0 ? "up" : "down";
+  const icon = pct > 0 ? "bi-arrow-up-right" : "bi-arrow-down-right";
+  return `<span class="pct-badge pct-badge--${cls}"><i class="bi ${icon}"></i>${sign}${Math.abs(pct).toFixed(digits)}%</span>`;
+}
+
+function _fixedAssetRows(assets) {
+  const all = normalizeFixedAssetsData(assets);
+  const gold = all.filter((a) => isGoldAssetType(a.asset_type || a.type));
+  const other = all.filter((a) => !isGoldAssetType(a.asset_type || a.type));
+
+  const groups = {};
+  gold.forEach((asset) => {
+    const key = normalizeGoldPurity(asset?.gold_details?.purity || asset?.purity || "24k");
+    const weight =
+      (parseFloat(asset?.gold_details?.weight) || 0) *
+      getGoldUnitFactor(asset?.gold_details?.unit || "gram");
+    const g = (groups[key] = groups[key] || {
+      purity_key: key,
+      weight: 0,
+      purchase: 0,
+      current: 0,
+      count: 0,
+    });
+    g.weight += weight;
+    g.purchase += parseFloat(asset.purchase_price) || 0;
+    g.current += parseFloat(asset.current_market_value) || 0;
+    g.count += 1;
+  });
+  const rank = { "24k": 1, "22k": 2, "21k": 3, "18k": 4 };
+  const rows = Object.values(groups)
+    .sort((a, b) => (rank[a.purity_key] || 99) - (rank[b.purity_key] || 99))
+    .map((g) => ({
+      kind: "gold",
+      purityKey: g.purity_key,
+      name: t("type_gold", "Gold"),
+      typeKey: "type_gold",
+      typeLabel: t("type_gold", "Gold"),
+      purity: g.purity_key.toUpperCase(),
+      weight: g.weight,
+      purchase: g.purchase,
+      current: g.current,
+      count: g.count,
+    }));
+  other.forEach((asset) => {
+    const type = asset.asset_type || asset.type || FIXED_ASSET_TYPES.OTHER;
+    rows.push({
+      kind: "asset",
+      id: asset.id,
+      name: asset.name || "—",
+      typeKey: fixedAssetTypeToI18nKey(type),
+      typeLabel: type,
+      purity: null,
+      weight: null,
+      purchase: parseFloat(asset.purchase_price) || 0,
+      current: parseFloat(asset.current_market_value) || 0,
+      count: 1,
+    });
+  });
+  return rows;
+}
+
+function _assetActions(row) {
+  const view =
+    row.kind === "gold"
+      ? `showGoldPurityGroupDetails('${row.purityKey}')`
+      : `showFixedAssetDetails(${row.id})`;
+  let html = `<button class="btn-icon" title="${t("view", "View")}" onclick="${view}"><i class="bi bi-eye"></i></button>`;
+  if (row.kind === "asset") {
+    html += `<button class="btn-icon" title="${t("edit", "Edit")}" onclick="showFixedAssetModal(${row.id})"><i class="bi bi-pencil"></i></button>`;
+    html += `<button class="btn-icon del" title="${t("delete", "Delete")}" onclick="deleteFixedAsset(${row.id})"><i class="bi bi-trash"></i></button>`;
+  }
+  return `<div class="row-actions">${html}</div>`;
+}
+
+function _assetViewSwitch(view) {
+  return `
+    <div class="assets-toolbar">
+      <div class="view-switch" role="group" aria-label="${t("view", "View")}">
+        <button type="button" class="${view === "cards" ? "active" : ""}" onclick="setFixedAssetsView('cards')"><i class="bi bi-grid"></i> <span data-i18n="assets_view_cards">Cards</span></button>
+        <button type="button" class="${view === "table" ? "active" : ""}" onclick="setFixedAssetsView('table')"><i class="bi bi-table"></i> <span data-i18n="assets_view_table">Table</span></button>
+      </div>
+    </div>`;
+}
 
 function renderFixedAssetsList(assets) {
   const container = document.getElementById("fixedAssetsContainer");
   if (!container) return;
+  const rows = _fixedAssetRows(assets);
 
-  const assetsArray = normalizeFixedAssetsData(assets);
-  const goldAssets = assetsArray.filter((asset) => isGoldAssetType(asset.asset_type || asset.type));
-  const nonGoldAssets = assetsArray.filter(
-    (asset) => !isGoldAssetType(asset.asset_type || asset.type)
-  );
-
-  if (!assetsArray || assetsArray.length === 0) {
+  if (rows.length === 0) {
     container.innerHTML = `
-            <div class="text-center p-5 rounded-3" style="background: var(--bg-secondary); border: 1px dashed var(--border-color); margin-top: 2rem;">
-                <div class="display-5 mb-3">🏢</div>
+            <div class="text-center p-5 rounded-3 assets-empty">
+                <div class="display-5 mb-3"><i class="bi bi-buildings"></i></div>
                 <h4 class="mt-2 fixed-assets-empty-title" data-i18n="no_fixed_assets">No Fixed Assets Registered</h4>
                 <p class="small mb-4 fixed-assets-muted" data-i18n="no_fixed_assets_desc">You haven't added any fixed assets or properties to your tracker portfolio yet.</p>
                 <button class="btn btn-sm btn-primary-custom" onclick="showFixedAssetModal()">
                     <i class="bi bi-plus-lg"></i> <span data-i18n="add_first_asset">Register Your First Asset</span>
                 </button>
-            </div>
-        `;
+            </div>`;
     if (typeof applyTranslations === "function") applyTranslations();
     return;
   }
 
-  const groupedGoldMap = {};
-  goldAssets.forEach((asset) => {
-    const purityKey = normalizeGoldPurity(asset?.gold_details?.purity || asset?.purity || "24k");
-    const weight = parseFloat(asset?.gold_details?.weight) || 0;
-    const unit = asset?.gold_details?.unit || "gram";
-    const weightInGrams = weight * getGoldUnitFactor(unit);
-
-    if (!groupedGoldMap[purityKey]) {
-      groupedGoldMap[purityKey] = {
-        purity_key: purityKey,
-        purity_label: purityKey.toUpperCase(),
-        total_weight_grams: 0,
-        total_purchase_value: 0,
-        total_current_market_value: 0,
-        purchases_count: 0,
-      };
-    }
-
-    groupedGoldMap[purityKey].total_weight_grams += weightInGrams;
-    groupedGoldMap[purityKey].total_purchase_value += parseFloat(asset.purchase_price) || 0;
-    groupedGoldMap[purityKey].total_current_market_value +=
-      parseFloat(asset.current_market_value) || 0;
-    groupedGoldMap[purityKey].purchases_count += 1;
-  });
-
-  const groupedGoldRows = Object.values(groupedGoldMap).sort((a, b) => {
-    const rank = { "24k": 1, "22k": 2, "21k": 3, "18k": 4 };
-    return (rank[a.purity_key] || 99) - (rank[b.purity_key] || 99);
-  });
-
-  let html = `
-    <div style="background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:12px;overflow:hidden;">
-      <div class="table-container">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th data-i18n="asset_name">Asset Name</th>
-              <th data-i18n="asset_type">Asset Type</th>
-              <th data-i18n="purity">Purity</th>
-              <th class="text-end" data-i18n="total_weight">Total Weight</th>
-              <th class="text-end" data-i18n="total_purchase_value">Total Purchase Value</th>
-              <th class="text-end" data-i18n="current_market_value">Current Market Value</th>
-              <th class="text-end" data-i18n="number_of_purchases">Number of Purchases</th>
-              <th data-i18n="actions">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-  `;
-
-  groupedGoldRows.forEach((grouped) => {
-    html += `
-            <tr>
-              <td class="fixed-assets-card-title">${t("type_gold", "Gold")}</td>
-              <td>
-                <span style="background:rgba(26,110,245,.15);color:var(--accent-primary);padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;" data-i18n="type_gold">${t("type_gold", "Gold")}</span>
-              </td>
-              <td>${grouped.purity_label}</td>
-              <td class="text-end">${fmt(grouped.total_weight_grams)}</td>
-              <td class="text-end">${fmt(grouped.total_purchase_value)}</td>
-              <td class="text-end">
-                <span style="color:#17a34a;font-weight:700">${fmt(grouped.total_current_market_value)}</span>
-              </td>
-              <td class="text-end">${fmtInt(grouped.purchases_count)}</td>
-              <td class="d-flex gap-2">
-                <button class="btn-icon" title="${t("view", "View")}" onclick="showGoldPurityGroupDetails('${grouped.purity_key}')"><i class="bi bi-eye"></i></button>
-              </td>
-            </tr>
-    `;
-  });
-
-  nonGoldAssets.forEach((asset) => {
-    const assetType = asset.asset_type || asset.type || FIXED_ASSET_TYPES.OTHER;
-    const typeKey = fixedAssetTypeToI18nKey(assetType);
-
-    html += `
-            <tr>
-              <td class="fixed-assets-card-title">${wfEsc(asset.name || "—")}</td>
-              <td>
-                <span style="background:rgba(26,110,245,.15);color:var(--accent-primary);padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;" data-i18n="${typeKey}">${assetType}</span>
-              </td>
-              <td>—</td>
-              <td class="text-end">—</td>
-              <td class="text-end">${fmt(asset.purchase_price)}</td>
-              <td class="text-end">
-                <span style="color:#17a34a;font-weight:700">${fmt(asset.current_market_value)}</span>
-              </td>
-              <td class="text-end">1</td>
-              <td class="d-flex gap-2">
-                <button class="btn-icon" title="View" onclick="showFixedAssetDetails(${asset.id})"><i class="bi bi-eye"></i></button>
-                <button class="btn-icon" title="Edit" onclick="showFixedAssetModal(${asset.id})"><i class="bi bi-pencil"></i></button>
-                <button class="btn-icon del" title="Delete" onclick="deleteFixedAsset(${asset.id})"><i class="bi bi-trash"></i></button>
-              </td>
-            </tr>
-    `;
-  });
-
-  html += `
-          </tbody>
-        </table>
-      </div>
-    </div>
-  `;
-
-  container.innerHTML = html;
+  const view = _fixedAssetsView();
+  container.innerHTML =
+    _assetViewSwitch(view) + (view === "cards" ? renderAssetCards(rows) : renderAssetTable(rows));
   applyTranslations();
 }

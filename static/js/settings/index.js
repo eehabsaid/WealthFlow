@@ -7,7 +7,7 @@ async function renderSettings(route) {
 
   const TAB_MAP = SETTINGS_TAB_MAP;
 
-  let activeTab = "languages";
+  let activeTab = "companies";
   for (const [key, val] of Object.entries(TAB_MAP)) {
     if (route.includes(key)) {
       activeTab = val;
@@ -43,7 +43,7 @@ async function renderSettings(route) {
 
   mc.innerHTML = `
         <div class="page-header">
-            <div><div class="page-title" data-i18n="${activeTabObj.i18n}">${activeTabLabel}</div></div>
+            <div><div class="page-title"><i class="bi bi-gear"></i><span data-i18n="${activeTabObj.i18n}">${activeTabLabel}</span></div></div>
         </div>
         <div class="wf-tabs-shell">
           <div class="wf-tabs-row" id="settingsTabsBar" role="tablist">

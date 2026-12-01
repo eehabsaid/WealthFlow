@@ -87,7 +87,7 @@ class DesignScriptTests(SimpleTestCase):
             self.assertNotIn("fmtpresent", js, rel)
 
     def test_dashboard_chart_uses_theme_and_readable_colors(self):
-        js = _read(STATIC / "js/salary/dashboard_render.js")
+        js = _read(STATIC / "js/salary/dashboard_render.js") + _read(STATIC / "js/salary/dashboard_chart.js")
         self.assertIn("readableChartColor(", js)
         self.assertIn("chartTheme()", js)
         self.assertNotIn("#7b93c9", js)

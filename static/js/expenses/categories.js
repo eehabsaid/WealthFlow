@@ -70,7 +70,7 @@ async function renderExpenseCategories() {
   window._expCategories = data.categories || [];
   mc.innerHTML = `
     <div class="page-header">
-      <div><div class="page-title">📂 <span data-i18n="expense_categories">Expense Categories</span></div></div>
+      <div><div class="page-title"><i class="bi bi-tags"></i> <span data-i18n="expense_categories">Expense Categories</span></div></div>
       <button class="btn-primary-custom" onclick="showCategoryModal(null)">
         <i class="bi bi-plus-lg"></i> <span data-i18n="add_category">Add Category</span>
       </button>

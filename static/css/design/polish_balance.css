@@ -1,0 +1,45 @@
+/* Balance > Overview polish */
+
+.currency-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-3);
+}
+
+.currency-card .cur-flag {
+  font-size: 26px;
+  line-height: 1;
+  color: var(--accent-primary);
+}
+
+.bal-empty-desc {
+  margin-block-start: var(--space-2);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.balance-total-value {
+  color: var(--positive);
+  font-size: 32px;
+}
+
+.balance-formula-box {
+  margin-block-start: var(--space-3);
+  padding-block-start: var(--space-3);
+  border-block-start: 1px dashed var(--border-color);
+}
+
+.fi-metric-icon > i {
+  font-size: 18px;
+  color: var(--accent-primary);
+}
+
+@media (width <= 575.98px) {
+  .currency-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .balance-total-value {
+    font-size: 24px;
+  }
+}

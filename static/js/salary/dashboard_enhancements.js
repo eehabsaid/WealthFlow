@@ -52,7 +52,7 @@ async function _renderDashboardEnhancements() {
                     <div style="padding:14px 20px;display:flex;justify-content:space-between;
                                 align-items:center;border-bottom:1px solid var(--border-color)">
                         <div style="font-weight:700;color:var(--text-primary)">
-                            ⚠️ <span data-i18n="expiring_certs_title">Certificates Expiring Soon</span>
+                            <i class="bi bi-exclamation-triangle tone-warning"></i> <span data-i18n="expiring_certs_title">Certificates Expiring Soon</span>
                             <span style="background:var(--accent-danger);color:#fff;border-radius:10px;
                                          padding:1px 7px;font-size:11px;margin-left:6px">
                                 ${d.expiring_soon.length}
@@ -83,7 +83,7 @@ async function _renderDashboardEnhancements() {
         .map(
           (r) => `
                 <div style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border-color)">
-                    <span style="font-size:16px">🔔</span>
+                    <i class="bi bi-bell tone-warning"></i>
                     <div>
                         <div style="font-size:12px;font-weight:700;color:var(--text-primary)">${r.rule}</div>
                         <div style="font-size:12px;color:var(--text-secondary)">${r.message}</div>
@@ -96,7 +96,7 @@ async function _renderDashboardEnhancements() {
                 <div style="background:var(--bg-secondary);border:1px solid var(--border-color);
                             border-radius:12px;margin-top:16px;padding:16px 20px">
                     <div style="font-weight:700;color:var(--text-primary);margin-bottom:10px">
-                        🔔 <span data-i18n="active_reminders">Active Reminders Today</span>
+                        <i class="bi bi-bell tone-warning"></i> <span data-i18n="active_reminders">Active Reminders Today</span>
                     </div>
                     ${rems}
                 </div>`;

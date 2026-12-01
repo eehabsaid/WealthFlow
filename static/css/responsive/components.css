@@ -79,7 +79,10 @@
 }
 
 @media (width <= 540px) {
-  .fi-metric-card-grid,
+  .fi-metric-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .fi-amount-grid-3,
   .fi-amount-grid-4 {
     grid-template-columns: 1fr;
@@ -87,21 +90,32 @@
 }
 
 @media (width <= 991.98px) {
+  /* One horizontally scrollable row; "More" stays outside the scroller so its menu is not clipped */
   .wf-tabs-row {
-    flex-direction: column;
-    align-items: stretch;
+    flex-direction: row;
+    align-items: flex-end;
     gap: 6px;
   }
 
   .wf-main-tabs {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    overflow-x: auto;
     gap: 2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .wf-main-tabs::-webkit-scrollbar {
+    display: none;
   }
 
   .wf-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
     text-align: center;
-    padding: 10px 12px;
+    padding: 10px 14px;
   }
 
   .wf-more-wrap {
