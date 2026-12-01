@@ -1,0 +1,147 @@
+.bud-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: var(--space-4);
+}
+
+.bud-card {
+  min-inline-size: 0;
+  padding: var(--space-4);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.bud-card:hover {
+  border-color: var(--accent-primary);
+  box-shadow: var(--shadow-card);
+}
+
+.bud-card--over {
+  border-color: var(--negative);
+  box-shadow: 0 0 0 3px var(--negative-soft);
+}
+
+.bud-card__head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.bud-chip {
+  display: grid;
+  flex: none;
+  inline-size: 40px;
+  block-size: 40px;
+  place-items: center;
+  color: var(--accent-primary);
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xl);
+}
+
+.bud-card__body {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.bud-card__name {
+  margin-block: 0;
+  margin-inline: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.bud-meta {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.bud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.bud-pill--ok {
+  color: var(--positive);
+  background: var(--positive-soft);
+}
+
+.bud-pill--warn {
+  color: var(--warning);
+  background: var(--warning-soft);
+}
+
+.bud-pill--over {
+  color: var(--negative);
+  background: var(--negative-soft);
+}
+
+.bud-pill--muted {
+  color: var(--text-secondary);
+  background: var(--bg-tertiary);
+}
+
+.bud-progress {
+  position: relative;
+  block-size: 10px;
+  margin-block: var(--space-4) var(--space-2);
+  overflow: hidden;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-full);
+}
+
+.bud-progress__bar {
+  inline-size: calc(var(--pct) * 1%);
+  block-size: 100%;
+  background: var(--positive);
+  border-radius: var(--radius-full);
+}
+
+.bud-progress__bar--warn {
+  background: var(--warning);
+}
+
+.bud-progress__bar--over {
+  background: var(--negative);
+}
+
+.bud-amounts {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.bud-amounts strong {
+  font-size: var(--text-lg);
+}
+
+.bud-amounts .remain {
+  color: var(--text-secondary);
+}
+
+.bud-card__actions {
+  display: flex;
+  flex: none;
+  gap: 2px;
+  margin-inline-start: auto;
+}
+
+.bud-empty,
+.bud-history-empty {
+  color: var(--text-secondary);
+}

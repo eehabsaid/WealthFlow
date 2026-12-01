@@ -61,7 +61,7 @@ def test_alerts(context, reporter, screenshot_logger):
 
         kpis = payload.get("kpis") or {}
         cards = page.evaluate(
-            "() => Array.from(document.querySelectorAll('.budgets-kpi .kpi-value')).map(e => e.textContent.trim())"
+            "() => Array.from(document.querySelectorAll('.bud-kpi__value')).map(e => e.textContent.trim())"
         )
         kpi_ok = (
             all(isinstance(kpis.get(k), int) for k in ("active", "over", "due_soon", "overdue"))
