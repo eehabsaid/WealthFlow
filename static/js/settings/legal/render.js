@@ -12,9 +12,10 @@ async function renderLegalSettings() {
     return;
   }
   const payload = await res.json();
+  const appLang = currentLang();
   _legalState = {
     payload,
-    lang: "en",
+    lang: _LEGAL_LANGS.includes(appLang) ? appLang : "en",
     doc: "terms",
     edits: _legalClone(payload.current),
   };
@@ -28,11 +29,11 @@ async function renderLegalSettings() {
       <div class="legal-edit-row">
         <select id="legalLangSelect" class="form-select" onchange="legalSelect('lang', this.value)"
                 data-i18n-title="legal_editor_language" title="Language">
-          ${_LEGAL_LANGS.map((l) => `<option value="${l}">${_LEGAL_LANG_NAMES[l]}</option>`).join("")}
+          ${_LEGAL_LANGS.map((l) => `<option value="${l}"${l === _legalState.lang ? " selected" : ""}>${_LEGAL_LANG_NAMES[l]}</option>`).join("")}
         </select>
         <select id="legalDocSelect" class="form-select" onchange="legalSelect('doc', this.value)">
-          <option value="terms" data-i18n="legal_terms_title">Terms of Service</option>
-          <option value="privacy" data-i18n="legal_privacy_title">Privacy Policy</option>
+          <option value="terms" data-i18n="legal_terms_title"${_legalState.doc === "terms" ? " selected" : ""}>Terms of Service</option>
+          <option value="privacy" data-i18n="legal_privacy_title"${_legalState.doc === "privacy" ? " selected" : ""}>Privacy Policy</option>
         </select>
         <span class="legal-current-badge">
           <span data-i18n="legal_editor_current_version">Current version</span>:
