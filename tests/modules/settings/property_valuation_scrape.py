@@ -41,6 +41,17 @@ def test_property_valuation_scrape(context, reporter, screenshot_logger):
         shot = screenshot_logger.capture(page, "settings", "property_valuation_scrape", "scrapePropertyRates", "click", "ok")
         live_shown = "Aqarmap live" in badge and "2 districts" in badge
         reporter.add_step("Scrape button shows live rates", "Settings", "PASS" if (opened and live_shown) else "FAIL", f"badge={badge!r}", screenshot_path=shot)
+
+        # 3. Every scrape method refused: the warning toast says so and the baseline badge is shown.
+        blocked = {"ok": True, "source": "baseline_only", "districts": 28, "governorates": 1, "reason": "blocked", "rate_map_json": json.dumps(_FAKE_MAP, indent=2)}
+        page.unroute(f"**{SCRAPE_URL}")
+        page.route(f"**{SCRAPE_URL}", lambda route: route.fulfill(status=200, content_type="application/json", body=json.dumps(blocked)))
+        page.click("#btnScrapeAqarmap", timeout=15000)
+        page.wait_for_function("[...document.querySelectorAll('#toast-container .toast-body')].some(e => e.textContent.includes('real browser'))", timeout=15000)
+        badge = page.inner_text("#scrapeStatusBadge")
+        shot = screenshot_logger.capture(page, "settings", "property_valuation_scrape", "scrapePropertyRates", "click", "blocked")
+        blocked_shown = "baseline used" in badge and "28 districts" in badge
+        reporter.add_step("Blocked scrape explains why", "Settings", "PASS" if blocked_shown else "FAIL", f"badge={badge!r}", screenshot_path=shot)
     except Exception as ex:
         reporter.add_step("Property valuation scrape test", "Settings", "FAIL", f"Exception: {ex}")
     finally:

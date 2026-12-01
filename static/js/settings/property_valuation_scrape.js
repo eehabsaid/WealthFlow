@@ -26,15 +26,23 @@ async function scrapePropertyRates(baselineOnly = false) {
       const liveSuccess = data.source === "aqarmap_live+baseline";
       if (badge) {
         if (liveSuccess) {
-          badge.innerHTML = `<span style="color:var(--accent-green)"><i class="bi bi-check-circle-fill"></i> Aqarmap live &mdash; ${data.districts} districts</span>`;
+          badge.innerHTML = `<span style="color:var(--accent-green)"><i class="bi bi-check-circle-fill"></i> ${scrapeCountText("scrape_badge_live", "Aqarmap live — {n} districts", data.districts)}</span>`;
         } else {
-          badge.innerHTML = `<span style="color:var(--accent-yellow,#f5a623)"><i class="bi bi-exclamation-triangle-fill"></i> Scrape failed &mdash; baseline used (${data.districts} districts)</span>`;
+          badge.innerHTML = `<span style="color:var(--accent-yellow,#f5a623)"><i class="bi bi-exclamation-triangle-fill"></i> ${scrapeCountText("scrape_badge_baseline", "Scrape failed — baseline used ({n} districts)", data.districts)}</span>`;
         }
       }
       showToast(
         liveSuccess
-          ? `Rates fetched from Aqarmap - ${data.districts} districts`
-          : `Aqarmap unreachable - loaded ${data.districts} baseline districts${scrapeReasonText(data.reason)}`,
+          ? scrapeCountText(
+              "scrape_toast_live",
+              "Rates fetched from Aqarmap - {n} districts",
+              data.districts
+            )
+          : scrapeCountText(
+              "scrape_toast_baseline",
+              "Aqarmap unreachable - loaded {n} baseline districts",
+              data.districts
+            ) + scrapeReasonText(data.reason),
         liveSuccess ? "success" : "warning"
       );
     } else {
@@ -56,14 +64,22 @@ async function scrapePropertyRates(baselineOnly = false) {
   }
 }
 
+// A translated text with {n} replaced by the district count.
+function scrapeCountText(key, fallback, count) {
+  return t(key, fallback).replace("{n}", count);
+}
+
 // " (why)" for the toast when the live scrape returned nothing; "" when the reason is unknown.
 function scrapeReasonText(reason) {
   const texts = {
     not_installed: t(
       "scrape_reason_not_installed",
-      "the cloudscraper package is not installed on the server"
+      "no scraping tool is installed on the server (curl_cffi, cloudscraper or Playwright Chromium)"
     ),
-    blocked: t("scrape_reason_blocked", "Aqarmap refused the request (anti-bot protection)"),
+    blocked: t(
+      "scrape_reason_blocked",
+      "Aqarmap refused every method, including a real browser (anti-bot protection) - try again later"
+    ),
     network: t("scrape_reason_network", "the server could not connect to Aqarmap"),
     no_data: t(
       "scrape_reason_no_data",

@@ -1,7 +1,6 @@
 """The scraped rate map reaches every stored copy; renamed Aqarmap slugs fall back to their alternatives (no network)."""
 
 import json
-import sys
 import types
 from io import StringIO
 from unittest import mock
@@ -12,6 +11,7 @@ from django.test import SimpleTestCase, TestCase
 
 from core.models import AppSettings
 from core.services.fixed_assets.aqarmap_scraper import rate_map_is_current, save_rate_map
+from core.services.fixed_assets.aqarmap_scraper import fetchers
 from core.services.fixed_assets.aqarmap_scraper.constants import DISTRICT_PATHS
 from core.services.fixed_assets.aqarmap_scraper.district_scraper import _scrape_districts
 
@@ -27,17 +27,17 @@ def _page(slug, price):
 
 
 def _site(pages):
-    """A fake cloudscraper whose district pages are {slug: (returned_slug, price)}; any other slug redirects to Cairo."""
-    def get(url, **kwargs):
+    """A fake backend whose district pages are {slug: (returned_slug, price)}; any other slug redirects to Cairo."""
+    def get(url, timeout):
         slug = url.split("/property-type/cairo/")[1].strip("/")
         returned, price = pages.get(slug, ("cairo", 29300))
         return types.SimpleNamespace(status_code=200, text=_page(returned, price))
-    return types.SimpleNamespace(create_scraper=lambda **k: types.SimpleNamespace(get=get))
+    return (("fake", lambda: types.SimpleNamespace(get=get, close=lambda: None)),)
 
 
 class RenamedSlugTest(SimpleTestCase):
     def _scrape(self, pages):
-        with mock.patch.dict(sys.modules, {"cloudscraper": _site(pages)}), mock.patch("time.sleep"):
+        with mock.patch.object(fetchers, "BACKENDS", _site(pages)), mock.patch("time.sleep"):
             return _scrape_districts(timeout=1, diag={})
 
     def test_maadi_uses_its_new_slug(self):

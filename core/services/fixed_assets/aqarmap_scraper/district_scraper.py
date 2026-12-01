@@ -6,7 +6,8 @@ import logging
 import random
 import time
 
-from .constants import DISTRICT_PATHS, DISTRICT_ALT_PATHS, BASE_URL, _HEADERS
+from .constants import DISTRICT_PATHS, DISTRICT_ALT_PATHS, BASE_URL
+from .fetchers import FetcherChain, NoBackendLeft
 from .rsc_parsing import _decode_rsc, _extract_avg_price_data, _latest_apartment_price, _slug_matches
 
 logger = logging.getLogger(__name__)
@@ -25,10 +26,29 @@ def _failure_reason(diag: dict) -> str:
     return "network"
 
 
-def _fetch_price(scraper, path: str, timeout: int, diag: dict) -> float | None:
+def _get_page(chain: FetcherChain, url: str, timeout: int, diag: dict):
+    """The page from the current backend; a refused or failed request moves on to the next backend and retries."""
+    while True:
+        try:
+            r = chain.get(url, timeout)
+        except NoBackendLeft:
+            raise
+        except Exception as exc:
+            logger.warning("%s via %s error: %s", url, chain.name, exc)
+            r = None
+        if r is not None:
+            diag["statuses"][r.status_code] = diag["statuses"].get(r.status_code, 0) + 1
+            if r.status_code not in BLOCK_CODES:
+                diag["backend"] = chain.name
+                return r
+            logger.info("Aqarmap refused %s (HTTP %d) — trying the next backend", chain.name, r.status_code)
+        if not chain.switch():
+            raise NoBackendLeft()
+
+
+def _fetch_price(chain: FetcherChain, path: str, timeout: int, diag: dict) -> float | None:
     """Fetch one district slug; the price, or None when the page is missing, redirected or has no price."""
-    r = scraper.get(BASE_URL.format(path=path), headers=_HEADERS, timeout=timeout)
-    diag["statuses"][r.status_code] = diag["statuses"].get(r.status_code, 0) + 1
+    r = _get_page(chain, BASE_URL.format(path=path), timeout, diag)
     if r.status_code != 200:
         logger.debug("%-25s HTTP %d — using baseline", path, r.status_code)
         return None
@@ -53,37 +73,29 @@ def _scrape_districts(timeout: int = 20, diag: dict | None = None) -> dict[str, 
     """
     Fetch each district page, validate slug, return {name: price_per_sqm}.
     A district whose slug redirects to the city page is retried with its alternative slugs
-    (DISTRICT_ALT_PATHS); if none works, baseline is used.
+    (DISTRICT_ALT_PATHS); if none works, baseline is used. Requests go through FetcherChain
+    (curl_cffi → cloudscraper → real Chromium); a refused backend is replaced by the next one.
     `diag`, when given, is filled with `statuses` ({http code: count}) and, if nothing live came back, `reason`.
     """
     diag = diag if diag is not None else {}
     diag["statuses"] = {}
-    try:
-        import cloudscraper
-    except ImportError:
-        logger.warning("cloudscraper not installed — scraping skipped")
-        diag["reason"] = "not_installed"
-        return {}
-
-    scraper = cloudscraper.create_scraper(
-        browser={"browser": "chrome", "platform": "windows", "mobile": False}
-    )
-
+    chain = FetcherChain()
     results: dict[str, float] = {}
-
-    for path, name in DISTRICT_PATHS.items():
-        for candidate in (path, *DISTRICT_ALT_PATHS.get(name, ())):
-            try:
-                price = _fetch_price(scraper, candidate, timeout, diag)
-            except Exception as exc:
-                logger.warning("%-25s error: %s — using baseline", candidate, exc)
-                price = None
-            time.sleep(random.uniform(0.5, 1.2))
-            if price:
-                results[name] = price
-                logger.info("%-30s %10s EGP/sqm  [live]", name, f"{price:,.0f}")
-                break
+    try:
+        for path, name in DISTRICT_PATHS.items():
+            for candidate in (path, *DISTRICT_ALT_PATHS.get(name, ())):
+                price = _fetch_price(chain, candidate, timeout, diag)
+                time.sleep(random.uniform(0.5, 1.2))
+                if price:
+                    results[name] = price
+                    logger.info("%-30s %10s EGP/sqm  [live]", name, f"{price:,.0f}")
+                    break
+    except NoBackendLeft:
+        logger.warning("Aqarmap: every backend was missing or refused (tried: %s)", ", ".join(chain.tried) or "none")
+    finally:
+        chain.close()
+        diag["backends_tried"] = chain.tried
 
     if not results:
-        diag["reason"] = _failure_reason(diag)
+        diag["reason"] = "not_installed" if not chain.tried else _failure_reason(diag)
     return results
