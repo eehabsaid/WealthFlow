@@ -71,6 +71,9 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "wealthflow.wsgi.application"
 
+# Share the parent PID with spawned `--parallel` test workers; unused at runtime.
+_TEST_DB_PID = os.environ.setdefault("WEALTHFLOW_TEST_DB_PID", str(os.getpid()))
+
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
@@ -85,9 +88,15 @@ DATABASES = {
         # connection collide ("InterfaceError: bad parameter or other API misuse" -> random 500s and
         # dropped sessions). With a file each server thread gets its own connection. The name is per
         # process so parallel runs never clash; Django deletes the file when the run ends.
-        "TEST": {"NAME": os.path.join(tempfile.gettempdir(), f"wealthflow_test_{os.getpid()}.sqlite3")},
+        "TEST": {
+            "NAME": os.path.join(
+                tempfile.gettempdir(), f"wealthflow_test_{_TEST_DB_PID}.sqlite3"
+            )
+        },
     }
 }
+
+TEST_RUNNER = "wealthflow.test_runner.WealthFlowTestRunner"
 
 # FIX 2: Add this to remove the W042 warnings
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"

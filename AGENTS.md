@@ -38,19 +38,20 @@ These rules apply to every session of the Hermes agent in this repo. `coding_age
 3. Update Settings > Documentation (screenshots and generated docs).
 
 ## Validation (run once at the end, report each result)
-1. `.\venv\Scripts\python.exe manage.py check`
-2. `.\venv\Scripts\python.exe manage.py test`
-3. `.\venv\Scripts\python.exe -m pyflakes .`
-4. npm run validate  
-5. npm run format
-6. ESLint
-7. HTML validation
-8. CSS validation
-9. i18n keys in all 4 languages
-10. Security untouched (auth/CSRF/sessions)
-11. Code quality
-12. `git diff` shows only intended files
-13. Final report: files changed, results, what was NOT run and why.
+1. npm run validate  
+2. npm run format
+3. ESLint
+4. HTML validation
+5. CSS validation
+6. i18n keys in all 4 languages
+7. Security untouched (auth/CSRF/sessions)
+8. Code quality
+9. `.\venv\Scripts\python.exe manage.py check`
+10. `.\venv\Scripts\python.exe manage.py test --parallel 24`
+11. `.\venv\Scripts\python.exe -m pyflakes .`
+12. `.\venv\Scripts\python.exe scripts/run_full_e2e.py --headless`
+13. `git diff` shows only intended files
+14. Final report: files changed, results, what was NOT run and why.
 - Also run the extra validators listed in .agents/AGENTS.md (black, isort, pyright, Prettier, HTMLHint, djLint, Stylelint, npm audit).
 - Max 3 failed fix attempts on the same error, then stop and report.
 - Revert incidental changes to ai_knowledge/ and db.sqlite3 caused by test runs.
