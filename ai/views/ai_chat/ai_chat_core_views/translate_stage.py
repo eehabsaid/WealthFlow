@@ -23,6 +23,7 @@ from ai.services.protocol import log_reply, parse_yes_no
 from ai.services.query_engine import route as route_question
 from ai.services.query_engine.labels import t as label
 from ai.services.query_engine.lexicon import language as language_of
+from ai.utils.temperature_policy import temperature_for
 
 from ai.views.ai_chat.ai_chat_core_views.response_finalizer import finalize_success
 
@@ -68,10 +69,10 @@ def translate_followup_response(*, provider: Any, cache_mgr: Any, progress_key: 
 
     deadline, out = time.monotonic() + document_budget_s(), SimpleNamespace(llm_calls=0, cut_off=False, cancelled=False, cancel_check=None)
 
-    def ask(system: str, content: str, temperature: float = 0.2) -> str:
+    def ask(system: str, content: str, temperature: float = temperature_for("analysis")) -> str:
         return _ask(provider, out, system, content, deadline, temperature, reasoning="off")
 
-    raw = ask(_IS_TRANSLATION, user_text, 0)
+    raw = ask(_IS_TRANSLATION, user_text, temperature_for("extraction"))
     asked = parse_yes_no(raw)
     log_reply("translate_followup", raw, asked)
     language = language_name(ask, user_text) if asked else ""

@@ -18,6 +18,7 @@ from ai.services.investigation.compose_figures import invented_amounts
 from ai.services.investigation.compose_polish import numbered_steps, tidy_translation
 from ai.services.investigation.compose_translate_lines import translate_lines
 from ai.services.investigation.refusal import is_refusal
+from ai.utils.temperature_policy import temperature_for, temperature_ladder
 
 logger = logging.getLogger(__name__)
 
@@ -138,7 +139,7 @@ def restore_levels(source: str, text: str) -> str:
     return re.sub(r"(?m)^(\s*)#+(\s)", lambda m: f"{m.group(1)}{'#' * next(it)}{m.group(2)}", text)
 
 
-def _try(ask, cut, system: str, chunk: str, non_latin: bool, deadline: float, temperatures=(0.1, 0.3)) -> str:
+def _try(ask, cut, system: str, chunk: str, non_latin: bool, deadline: float, temperatures=temperature_ladder("translate")) -> str:
     for temperature in temperatures:
         if time.monotonic() > deadline - 20:
             logger.warning("[AI-TRANSLATE] no time left for: %.60s", chunk.strip().replace("\n", " "))
@@ -161,7 +162,7 @@ def translate_markdown(ask, cut, markdown: str, language: str, deadline: float, 
     for n, chunk in enumerate(chunks, 1):
         if progress:
             progress(n, len(chunks), language, started)
-        done = _try(ask, cut, system, chunk, non_latin, deadline, temperatures=(0.1,))
+        done = _try(ask, cut, system, chunk, non_latin, deadline, temperatures=(temperature_for("translate"),))
         if not done:
             pieces, translated = split_chunks(chunk, PIECE_CHARS) if len(chunk) > PIECE_CHARS else [chunk], []
             for piece in pieces:

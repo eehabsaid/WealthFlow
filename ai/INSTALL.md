@@ -30,5 +30,8 @@ tools, actions, training families, URLs and extension hooks (`ai/packs/__init__.
 No host models, templates, static files or settings are required. `AISetting` stores the AI settings in `ai_aisetting`.
 Optional libraries (openpyxl, reportlab, python-docx, pypdf, Pillow, playwright) enable exports/browser tools; missing ones are reported by `ai_setup`.
 
+## Temperature policy
+Nothing to configure. Every model call asks `ai/utils/temperature_policy.py` for its temperature by purpose; edit the table there to change values.
+
 ## Checks
 `python manage.py test ai` (the host-neutral tests) and `ai/tests/test_independence.py` (fails on any `ai -> host` import).

@@ -10,6 +10,7 @@ from datetime import date
 from typing import Any
 
 from ai.services.memory.store import BODY_MAX, apply_edits, list_notes
+from ai.utils.temperature_policy import temperature_for
 
 logger = logging.getLogger(__name__)
 
@@ -79,7 +80,7 @@ def update_memory(user: Any, conversation: Any, provider: Any) -> list:
         return []
     # No small max_tokens here: with Settings > Reasoning = on the model thinks first, and a 500-token cap was spent entirely on the
     # thinking, leaving an empty answer. The UI-set max tokens apply instead; this runs in the background, so length costs the user nothing.
-    res = provider.generate(messages, tools=None, temperature=0)
+    res = provider.generate(messages, tools=None, temperature=temperature_for("memory"))
     if not isinstance(res, dict) or res.get("error"):
         logger.warning("memory writer: model call failed (%s), nothing stored", (res or {}).get("error") if isinstance(res, dict) else "no answer")
         return []

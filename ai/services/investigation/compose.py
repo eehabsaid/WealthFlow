@@ -31,13 +31,14 @@ from ai.services.investigation.compose_language import target_language, uses_lat
 from ai.services.investigation.compose_translate import translate_markdown
 from ai.services.investigation.doc_path import choose_path, is_standalone_html_code, log_path
 from ai.services.investigation.refusal import is_refusal
+from ai.utils.temperature_policy import temperature_for
 from .compose_helpers import _qa, _without_partial_tab, MIN_DOC_CHARS, generated_file, needs_document, logger, drop_model_drafts
 
 
 MIN_ACCEPT_CHARS, MIN_SECTION_CHARS, TIMEOUT_S = 400, 120, 240
 
 
-def _ask(provider, out, system: str, user_content: str, deadline: float, temperature: float = 0.2, reasoning: str = "on") -> str:
+def _ask(provider, out, system: str, user_content: str, deadline: float, temperature: float = temperature_for("analysis"), reasoning: str = "on") -> str:
     """One model call. reasoning "on" (a report from data) / "off" (one-word questions, guide sections, translation): Settings > AI Advisor > Reasoning."""
     from ai.services.agent.settings import document_max_tokens
 
@@ -62,7 +63,7 @@ def _ask(provider, out, system: str, user_content: str, deadline: float, tempera
 def _about_the_app(provider, user_text: str, out, deadline: float) -> bool:
     """The one-word question; an answer that is neither YES nor NO (empty) is asked once more with reasoning on."""
     for reasoning in ("off", "on"):
-        raw = _ask(provider, out, ABOUT_APP_PROMPT, user_text, deadline, temperature=0, reasoning=reasoning)
+        raw = _ask(provider, out, ABOUT_APP_PROMPT, user_text, deadline, temperature=temperature_for("extraction"), reasoning=reasoning)
         answer = parse_yes_no(raw)
         log_reply("about_app", raw, answer)
         if answer is not None:
@@ -155,7 +156,7 @@ def compose_document(provider, user_text: str, out, ctx_chars: int = 24000, user
 
         clock = {"deadline": deadline}   # the translation gets its own minimum time even when the English guide used its whole share
 
-        def ask(system: str, content: str, temperature: float = 0.2) -> str:
+        def ask(system: str, content: str, temperature: float = temperature_for("analysis")) -> str:
             return _ask(provider, out, system, content, clock["deadline"], temperature, reasoning="off")   # language questions and translation: no reasoning
 
         language = target_language(ask, user_text)

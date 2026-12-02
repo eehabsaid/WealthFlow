@@ -30,7 +30,7 @@ def validate_ai_settings_post_data(data):
         )
 
     try:
-        temperature = float(data.get("ai_temperature", 0.7))
+        temperature = float(data.get("ai_temperature", 0.2))
         if not (0.0 <= temperature <= 2.0):
             raise ValueError()
     except (ValueError, TypeError):

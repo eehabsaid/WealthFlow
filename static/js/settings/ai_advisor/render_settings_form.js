@@ -55,7 +55,7 @@ window.AIA.buildProviderHtml = function (ctx) {
         "Temperature",
         "0.05",
         "0.0",
-        s.ai_temperature ?? 0.7,
+        s.ai_temperature ?? 0.2,
         "Lower is more predictable."
       ) +
         field(

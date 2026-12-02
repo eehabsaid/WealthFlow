@@ -8,6 +8,7 @@ from typing import Any
 def build_options(kwargs: dict[str, Any], user_options: dict[str, Any]) -> dict[str, Any]:
     """Merge call kwargs > per-user options > AISetting into Ollama's options dict."""
     from ai.models import AISetting
+    from ai.utils.temperature_policy import temperature_for
 
     options: dict[str, Any] = {}
     try:
@@ -20,7 +21,9 @@ def build_options(kwargs: dict[str, Any], user_options: dict[str, Any]) -> dict[
         pass
     try:
         asked = kwargs.get("temperature")   # 0 is a real value (deterministic YES/NO and one-word answers), not "unset"
-        options["temperature"] = float(asked if asked is not None else (user_options.get("temperature") or AISetting.get("ai_temperature", "0.7")))
+        if asked is None:   # no purpose given: the "default" purpose follows the saved setting (blank -> the policy fallback)
+            asked = temperature_for(None, user_options.get("temperature") or AISetting.get("ai_temperature", None))
+        options["temperature"] = float(asked)
     except (ValueError, TypeError):
         pass
     try:

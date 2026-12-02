@@ -6,6 +6,7 @@ from __future__ import annotations
 from ai.dev_agent.providers.base import MalformedOutput, NoToolSupport, Provider, ProviderError, Reply
 from ai.dev_agent.providers.http import post_json
 from ai.dev_agent.providers.toolmsg import decode_args, new_id, to_text
+from ai.utils.temperature_policy import temperature_for
 from .adapters_messages import _anthropic_all, _gemini_all, _gemini_schema, _ollama_all, _openai_all, _anthropic, _ollama, _openai, _gemini
 
 
@@ -24,12 +25,12 @@ class Ollama(_Base):
     native_tools = True
 
     def request_meta(self) -> dict:
-        return {**super().request_meta(), "api": "/api/chat", "stream": False, "tools": "native", "options": {"num_ctx": self.context_window, "num_predict": self.max_output}}
+        return {**super().request_meta(), "api": "/api/chat", "stream": False, "tools": "native", "options": {"num_ctx": self.context_window, "num_predict": self.max_output, "temperature": temperature_for("code")}}
 
     def complete(self, system, messages, cancel=None, tools=None):
         self.cancel = cancel
         body = {"model": self.model, "stream": False, "messages": [{"role": "system", "content": system}, *_ollama_all(self._messages(messages, tools))],
-                "options": {"num_ctx": self.context_window, "num_predict": self.max_output}}
+                "options": {"num_ctx": self.context_window, "num_predict": self.max_output, "temperature": temperature_for("code")}}
         if tools:
             body["tools"] = [{"type": "function", "function": {"name": t["name"], "description": t["description"], "parameters": t["parameters"]}} for t in tools]
         else:

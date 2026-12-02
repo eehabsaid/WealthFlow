@@ -12,6 +12,7 @@ from datetime import date
 from typing import Any
 
 from ai.services.query_engine.registry import catalogue_for_prompt, get_capability
+from ai.utils.temperature_policy import temperature_for
 from ai.services.query_engine.slots import KARATS, Routing
 from ai.services.query_engine.spec import QueryRequest
 
@@ -97,7 +98,7 @@ def fill_with_llm(provider: Any, text: str, routing: Routing, info: dict[str, An
         return None
     system = _SYSTEM.format(catalogue=catalogue_for_prompt(), today=date.today().isoformat())
     res = provider.generate([{"role": "system", "content": system}, {"role": "user", "content": text[:400]}],
-                            tools=None, max_tokens=90, temperature=0.01, timeout=int(budget))
+                            tools=None, max_tokens=90, temperature=temperature_for("extraction"), timeout=int(budget))
     info["llm_calls"] = 1
     content = str((res or {}).get("content") or "") if isinstance(res, dict) else ""
     m = re.search(r"\{.*\}", content, re.S)

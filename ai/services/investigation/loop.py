@@ -21,6 +21,7 @@ from ai.services.domain_scope import is_out_of_scope
 from ai.services.investigation.defs import investigation_tool_schemas
 from ai.services.investigation.nudges import investigate_nudge
 from ai.services.investigation.refusal import is_announcement, is_refusal
+from ai.utils.temperature_policy import temperature_for
 
 logger = logging.getLogger("ai.pipeline")
 NUDGES, CALL_TIMEOUT_S = 2, 240
@@ -68,7 +69,7 @@ def investigate(provider, user, user_text: str, *, history=None, max_steps: int 
         nonlocal reasoning
         out.llm_calls += 1
         extra = {"max_tokens": write_tokens} if write_tokens else {}   # a document request: the document output limit, not the chat answer limit
-        res = provider.generate(messages, tools=tools, temperature=0.1, timeout=int(max(20, min(CALL_TIMEOUT_S, remaining()))),
+        res = provider.generate(messages, tools=tools, temperature=temperature_for("tool_call"), timeout=int(max(20, min(CALL_TIMEOUT_S, remaining()))),
                                 reasoning=reasoning, **extra)
         reasoning = "on"
         return res if isinstance(res, dict) else {}

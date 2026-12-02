@@ -11,7 +11,7 @@ from ai.services.usage import limit_status, uses_general_settings
 USER_PROVIDERS = ("ollama", "openai", "claude", "gemini")  # azure/base URLs stay sysadmin-managed
 SECRET_KEYS = ("ai_openai_api_key", "ai_claude_api_key", "ai_gemini_api_key")
 _DEFAULTS = {
-    "ai_enabled": "false", "ai_provider": "ollama", "ai_model": DEFAULT_OLLAMA_MODEL, "ai_temperature": "0.7",
+    "ai_enabled": "false", "ai_provider": "ollama", "ai_model": DEFAULT_OLLAMA_MODEL, "ai_temperature": "0.2",
     "ai_context_size": "4096", "ai_timeout": "60", "ai_system_prompt": "You are a helpful financial advisor assistant.",
     "ai_max_tokens": "2048", "ai_top_p": "0.9", "ai_top_k": "40", "ai_repeat_penalty": "1.1", "ai_seed": "",
     "ai_keep_alive": "5m", "ai_history_window": "10", "ai_context_token_budget": "2048",

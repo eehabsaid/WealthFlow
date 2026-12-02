@@ -14,6 +14,7 @@ from typing import Any
 
 from ai.services.exports.intent import clear_resolved, detect, has_file_word, might_want_file, set_resolved
 from ai.services.exports.registry import all_formats
+from ai.utils.temperature_policy import temperature_for
 
 logger = logging.getLogger("ai.pipeline")
 NONE_TOKEN, SAME_TOKEN, HISTORY_MESSAGES, HISTORY_CHARS, TIMEOUT_S, MAX_WORDS, MAX_REQUEST_CHARS = "NONE", "SAME", 4, 600, 30, 12, 700
@@ -58,7 +59,7 @@ def _ask(provider: Any, messages: list, max_tokens: int) -> str:
     from ai.services.investigation.actions import strip_think
 
     try:
-        res = provider.generate(messages, tools=None, temperature=0, max_tokens=max_tokens, reasoning="off", timeout=TIMEOUT_S)
+        res = provider.generate(messages, tools=None, temperature=temperature_for("extraction"), max_tokens=max_tokens, reasoning="off", timeout=TIMEOUT_S)
         return strip_think(res.get("content")).strip() if isinstance(res, dict) and not res.get("error") else ""
     except Exception:  # noqa: BLE001 - provider down: the word patterns decide
         return ""

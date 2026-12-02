@@ -29,9 +29,9 @@ def build_ai_settings_get_payload(user=None):
     model = get("ai_model", DEFAULT_OLLAMA_MODEL).strip()
 
     try:
-        temperature = float(get("ai_temperature", "0.7"))
+        temperature = float(get("ai_temperature", "0.2"))
     except (ValueError, TypeError):
-        temperature = 0.7
+        temperature = 0.2
 
     try:
         context_size = int(get("ai_context_size", "4096"))

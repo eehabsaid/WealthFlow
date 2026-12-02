@@ -10,7 +10,7 @@ window.AIA.saveAISettingsFromGui = async function () {
   const multiAgentEnabled = document.getElementById("aiMultiAgentToggle")?.checked || false;
   const provider = document.getElementById("aiProviderSelect")?.value || "ollama";
   const model = (document.getElementById("aiModelInput")?.value || "").trim();
-  const temperature = parseFloat(document.getElementById("aiTemperatureInput")?.value || "0.7");
+  const temperature = parseFloat(document.getElementById("aiTemperatureInput")?.value || "0.2");
   const contextSize = parseInt(document.getElementById("aiContextSizeInput")?.value || "4096", 10);
   const timeout = parseInt(document.getElementById("aiTimeoutInput")?.value || "60", 10);
 

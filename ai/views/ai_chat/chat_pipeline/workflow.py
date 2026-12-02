@@ -17,6 +17,7 @@ from typing import Any, Callable
 from ai.models import AISetting
 from ai.services import app_knowledge as ak
 from ai.services.app_knowledge import budget as bud
+from ai.utils.temperature_policy import temperature_for
 from ai.views.ai_chat.ai_chat_helpers import _aiT_fallback_no_answer
 
 from ai.views.ai_chat.chat_pipeline.trace import PipelineTrace, TracedProvider
@@ -68,7 +69,7 @@ def run_workflow_pipeline(*, trace: PipelineTrace, provider, request, conversati
         messages = ak.build_messages(user_text, chunks, examples, data_slice, history)
 
         with trace.stage("reason") as rec:
-            res = provider.generate(messages, tools=None, max_tokens=budget.max_tokens, temperature=0.2, timeout=budget.timeout_s)
+            res = provider.generate(messages, tools=None, max_tokens=budget.max_tokens, temperature=temperature_for("analysis"), timeout=budget.timeout_s)
             res = res if isinstance(res, dict) else {}
             error, content = res.get("error"), str(res.get("content") or "").strip()
             rec.detail.update({"mode": "workflow", "budget": budget.name, "prompt_chars": sum(len(m["content"]) for m in messages),
