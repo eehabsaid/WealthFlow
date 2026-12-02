@@ -29,6 +29,7 @@ function _incomeRenderKpis(D) {
     `<div class="income-card income-kpi-hero">` +
     `<div class="income-kl">${t("income_total", "Total income")} · <span class="${B ? "income-pa" : ""}">${wfEsc(_incomePeriodLabel(A))}</span></div>` +
     `<div class="income-kv">${_incomeFmt(sa.total)}<small>${wfEsc(window.baseCurrencyCode ? baseCurrencyCode() : "")}</small></div>` +
+    _incomeHeroExtra(D) +
     (B
       ? `<div class="income-ks"><span class="income-pb">${wfEsc(_incomePeriodLabel(P[1]))}</span>: ${_incomeFmt(D.grand.total_b)}</div>`
       : "") +
@@ -64,7 +65,7 @@ function _incomeRenderSourceCards(D) {
     .map((s) => {
       const g = (D.groups || []).find((x) => x.source === s.id);
       const a = g ? g.amount_a : 0;
-      const b = g ? g.amount_b : null;
+      const b = g && D.periods.length > 1 ? g.amount_b : null;
       const share = sa.total ? (a / sa.total) * 100 : 0;
       let meta;
       if (b !== null && g) {
@@ -98,6 +99,7 @@ function _incomeDCells(a, b) {
 
 function _incomeRenderTable(D) {
   const P = D.periods;
+  if (D.mode === "multi") return _incomeRenderTableMulti(D);
   const cmp = !!P[1];
   const sa = D.stats_a;
   const head = cmp
@@ -161,7 +163,8 @@ function _incomeRenderContent() {
   if (!el) return;
   window._incomeCharts.forEach((c) => c.destroy());
   window._incomeCharts = [];
-  const empty = !D.stats_a.records && !(D.stats_b && D.stats_b.records);
+  const has = (s) => !!s && (s.records > 0 || s.expense > 0);
+  const empty = D.series ? !D.series.some(has) : !has(D.stats_a) && !has(D.stats_b);
   if (empty) {
     el.innerHTML =
       `<div class="income-card income-empty"><div class="income-empty-ic">🗂️</div>` +

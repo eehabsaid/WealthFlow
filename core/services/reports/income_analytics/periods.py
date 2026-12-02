@@ -1,6 +1,8 @@
 """Period resolution and aggregation for Income Analytics (off / yoy / mom)."""
 from datetime import date
 
+from core.services.reports.income_analytics.sources import SOURCE_IDS
+
 
 def parse_int(value, default=None):
     try:
@@ -20,7 +22,13 @@ def parse_months(raw):
 
 def parse_sources(raw):
     raw = [s.strip() for s in str(raw or "").split(",") if s.strip()]
-    return [s for s in raw if s in ("salary", "bonus", "perdiem", "cert", "bank", "rent", "manual", "sale")]
+    return [s for s in raw if s in SOURCE_IDS]
+
+
+def parse_years(raw, available):
+    """years=2023,2025 -> those years; missing / 'all' -> every available year (newest first)."""
+    picked = sorted({int(p) for p in str(raw or "").split(",") if p.strip().isdigit()}, reverse=True)
+    return picked or sorted(available, reverse=True) or [date.today().year]
 
 
 def _years_with_data(rows):
@@ -53,8 +61,12 @@ def default_mom(rows):
     return a, b
 
 
-def resolve_periods(rows, query):
-    mode = query.get("mode") if query.get("mode") in ("off", "yoy", "mom") else "off"
+def resolve_periods(rows, query, all_years=None):
+    mode = query.get("mode") if query.get("mode") in ("off", "yoy", "mom", "multi") else "off"
+    if mode == "multi":
+        years = parse_years(query.get("years") if query.get("years") != "all" else "", all_years or [])
+        return mode, [{"key": "A" if i == 0 else "B" if i == 1 else f"Y{y}", "year": y, "month": None}
+                      for i, y in enumerate(years)]
     if mode == "yoy":
         ya, yb = default_yoy(rows)
         ya = parse_int(query.get("ya"), ya)
@@ -85,6 +97,8 @@ def in_period(row, period, months):
 
 
 def item_key(row, mode):
+    if row["source"] == "expense":
+        return row["item"]
     if row["source"] in ("salary", "bonus"):
         if mode == "mom":
             return row["ref"]  # by company
@@ -100,7 +114,7 @@ def _item_sort(key):
 
 def group_rows(rows_a, rows_b, mode):
     """groups[]: source -> items -> amounts/counts -> subtotal, plus the grand total."""
-    sources = [s for s in ("salary", "bonus", "perdiem", "cert", "bank", "rent", "manual", "sale")]
+    sources = list(SOURCE_IDS)
     groups = []
     for src in sources:
         a = [r for r in rows_a if r["source"] == src]
@@ -131,13 +145,19 @@ def group_rows(rows_a, rows_b, mode):
 
 
 def period_stats(rows):
+    """Income stats; expense rows (source 'expense') never count as income, they feed expense / net."""
+    spent = round(sum(r["amount"] for r in rows if r["source"] == "expense"), 2)
+    rows = [r for r in rows if r["source"] != "expense"]
     by_month = {}
     for r in rows:
         by_month[r["month"]] = by_month.get(r["month"], 0) + r["amount"]
     active = len(by_month)
     best = max(by_month.items(), key=lambda kv: kv[1]) if by_month else None
+    total = round(sum(r["amount"] for r in rows), 2)
     return {
-        "total": round(sum(r["amount"] for r in rows), 2),
+        "total": total,
+        "expense": spent,
+        "net": round(total - spent, 2),
         "records": len(rows),
         "active_months": active,
         "best_month": best[0] if best else None,

@@ -13,6 +13,7 @@ from core.reports.income_export.context import (
     income_item_label,
     income_source_label,
 )
+from core.reports.income_export.excel_years import years_sheet
 from core.reports.income_export.excel_style import (
     SUB_BG,
     argb,
@@ -68,6 +69,11 @@ def _summary(ws, ctx):
         kpis += [(t.get("income_avg", "Average per month"), _ratio(sa["total"], sa["active_months"]), "money"),
                  (t.get("income_best", "Best month"), sa["best_month_total"] or 0, "money"),
                  (t.get("income_count", "Records"), sa["records"], "count")]
+    sb = d["stats_b"] if comparing else None
+    for lbl, key in ((t.get("income_src_expense", "Expenses"), "expense"), (t.get("income_net_result", "Net result"), "net")):
+        kpis.append((f"{lbl} · {ctx['labels'][0]}", sa[key], "money"))
+        if sb:
+            kpis.append((f"{lbl} · {ctx['labels'][1]}", sb[key], "money"))
     row = 5
     for label, value, kind in kpis:
         c = ws.cell(row=row, column=1, value=label)
@@ -120,11 +126,12 @@ def _records(ws, ctx):
     t, d = ctx["t"], ctx["data"]
     head = [t.get("income_source", "Source"), t.get("income_period", "Period"), t.get("income_date", "Date"),
             t.get("income_ref", "Reference"), t.get("income_amount", "Amount")]
+    keys = {p["key"]: i for i, p in enumerate(d["periods"])}
     title_band(ws, ctx, len(head))
     header_row(ws, 5, head)
     for r, rec in enumerate(sorted(d["records"], key=lambda x: (x["period"], x["date"], x["source"])), start=6):
         put(ws, r, 1, income_source_label(t, rec["source"])).font = _f(size=10, bold=True, color=argb(SOURCE_COLORS[rec["source"]]))
-        put(ws, r, 2, ctx["labels"][0 if rec["period"] == "A" else 1])
+        put(ws, r, 2, ctx["labels"][keys.get(rec["period"], 0)])
         put(ws, r, 3, rec["date"])
         put(ws, r, 4, rec["ref"])
         put(ws, r, 5, rec["amount"], "money")
@@ -135,8 +142,10 @@ def income_excel_response(user, query):
     ctx = income_export_context(user, query)
     t = ctx["t"]
     wb = Workbook()
-    sheets = [
-        (wb.active, t.get("income_sheet_summary", "Summary"), _summary),
+    sheets = [(wb.active, t.get("income_sheet_summary", "Summary"), _summary)]
+    if ctx["data"]["mode"] == "multi":
+        sheets.append((wb.create_sheet(), t.get("income_sheet_years", "Years"), years_sheet))
+    sheets += [
         (wb.create_sheet(), t.get("income_sheet_breakdown", "Breakdown"), _breakdown),
         (wb.create_sheet(), t.get("income_sheet_records", "Records"), _records),
     ]

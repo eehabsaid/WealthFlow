@@ -62,7 +62,7 @@ function _incomeActiveSources(D) {
   return (D.sources || []).filter((s) => {
     if (!S.sources.includes(s.id)) return false;
     const g = (D.groups || []).find((x) => x.source === s.id);
-    return !!g && (g.count_a > 0 || g.count_b > 0);
+    return !!g && (g.counts ? g.counts.some((c) => c > 0) : g.count_a > 0 || g.count_b > 0);
   });
 }
 
@@ -81,12 +81,14 @@ function _incomeDrawCharts(D) {
   const c1 = document.getElementById("incomeC1");
   const c2 = document.getElementById("incomeC2");
   if (!c1 || !c2 || typeof Chart === "undefined") return;
-  if (window._incomeState.mode === "off") _incomeDrawOff(D, c1, c2);
+  if (window._incomeState.mode === "multi") _incomeDrawMulti(D, c1, c2);
+  else if (window._incomeState.mode === "off") _incomeDrawOff(D, c1, c2);
   else _incomeDrawCompare(D, c1, c2);
 }
 
 function _incomeChartsShell() {
   const S = window._incomeState;
+  if (S.mode === "multi") return _incomeChartsShellMulti();
   const titles =
     S.mode === "off"
       ? [t("income_monthly", "Monthly income by source"), t("income_mix", "Income mix")]
@@ -110,7 +112,7 @@ function _incomeChartsShell() {
 
 function _incomeDrawOff(D, c1, c2) {
   const S = window._incomeState;
-  const active = _incomeActiveSources(D);
+  const active = _incomeActiveSources(D).filter((s) => s.id !== "expense"); // outflow: never in income stacks / mix
   const months = S.months.length ? S.months : Array.from({ length: 12 }, (_, i) => i + 1);
   const byMonth = (src, m) => {
     const recs = (D.records || []).filter((r) => r.period === "A" && r.source === src);
@@ -123,13 +125,15 @@ function _incomeDrawOff(D, c1, c2) {
       type: "bar",
       data: {
         labels: months.map((m) => _incomeMonthName(m, "short")),
-        datasets: active.map((s) => ({
-          label: _incomeSourceLabel(s.id),
-          data: months.map((m) => byMonth(s.id, m)),
-          backgroundColor: s.color,
-          borderRadius: 4,
-          maxBarThickness: 38,
-        })),
+        datasets: active
+          .map((s) => ({
+            label: _incomeSourceLabel(s.id),
+            data: months.map((m) => byMonth(s.id, m)),
+            backgroundColor: s.color,
+            borderRadius: 4,
+            maxBarThickness: 38,
+          }))
+          .concat(_incomeExpenseSets(D, months, [["A", "", "#ef4444"]])),
       },
       options: _incomeChartBaseOpts(true, false),
     })
@@ -173,7 +177,7 @@ function _incomeDrawOff(D, c1, c2) {
 }
 
 function byMonthSrc(D, period, m) {
-  const recs = (D.records || []).filter((r) => r.period === period);
+  const recs = (D.records || []).filter((r) => r.period === period && r.source !== "expense");
   return recs
     .filter((r) => parseInt(r.date.slice(5, 7), 10) === m)
     .reduce((a, r) => a + r.amount, 0);

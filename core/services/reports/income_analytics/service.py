@@ -1,8 +1,13 @@
 """Income Analytics service: one read-only build() for the API and both exports."""
 from datetime import date
 
-from core.services.reports.income_analytics import periods
+from core.services.reports.income_analytics import periods, series
 from core.services.reports.income_analytics.sources import SOURCES, SOURCE_IDS, extract_all
+
+
+def _period_numbers(i, multi, stats_a, stats_b):
+    st = multi[i] if multi else (stats_a if i == 0 else stats_b)
+    return {"total": st["total"], "records": st["records"], "by_month": st["by_month"]}
 
 
 def build_income_analytics(owner, query):
@@ -14,7 +19,8 @@ def build_income_analytics(owner, query):
     src_filter = set(sources_param) if sources_param else set(SOURCE_IDS)
     rows = [r for r in all_rows if r["source"] in src_filter]
 
-    mode, periods_list = periods.resolve_periods(rows, query)
+    all_years = sorted({r["year"] for r in all_rows}, reverse=True)
+    mode, periods_list = periods.resolve_periods(rows, query, all_years)
     months = periods.parse_months(query.get("months")) if mode != "mom" else []
 
     in_a = [r for r in all_rows if periods.in_period(r, periods_list[0], months)]
@@ -30,13 +36,21 @@ def build_income_analytics(owner, query):
     if mode == "off":
         prev_year = periods_list[0]["year"] - 1
         prev_rows = [r for r in rows if r["year"] == prev_year and (not months or r["month"] in months)]
-        prev_total = round(sum(r["amount"] for r in prev_rows), 2)
+        prev_total = round(sum(r["amount"] for r in prev_rows if r["source"] != "expense"), 2)
 
     groups = periods.group_rows(rows_a, rows_b, mode)
+    multi = None
+    per_rows = []
+    if mode == "multi":
+        per_rows = series.period_rows(all_rows, src_filter, periods_list, months)
+        groups = periods.group_rows([r for rs in per_rows for r in rs], [], mode)
+        series.attach_series(groups, per_rows, mode)
+        multi = series.build_series(per_rows, periods_list)
     comparing = len(periods_list) > 1
 
     records = []
-    for pk, p_rows in (("A", rows_a), ("B", rows_b)):
+    rec_sets = [(p["key"], rs) for p, rs in zip(periods_list, per_rows)] if multi else (("A", rows_a), ("B", rows_b))
+    for pk, p_rows in rec_sets:
         for r in p_rows:
             records.append({
                 "source": r["source"],
@@ -79,11 +93,9 @@ def build_income_analytics(owner, query):
                 "key": p["key"],
                 "year": p["year"],
                 "month": p["month"],
-                "total": stats_a["total"] if p["key"] == "A" else stats_b["total"],
-                "records": stats_a["records"] if p["key"] == "A" else stats_b["records"],
-                "by_month": stats_a["by_month"] if p["key"] == "A" else stats_b["by_month"],
+                **_period_numbers(i, multi, stats_a, stats_b),
             }
-            for p in periods_list
+            for i, p in enumerate(periods_list)
         ],
         "stats_a": stats_a,
         "stats_b": stats_b,
@@ -91,7 +103,12 @@ def build_income_analytics(owner, query):
         "grand": {
             "total_a": stats_a["total"],
             "total_b": stats_b["total"] if comparing else None,
+            "expense_a": stats_a["expense"],
+            "expense_b": stats_b["expense"] if comparing else None,
+            "net_a": stats_a["net"],
+            "net_b": stats_b["net"] if comparing else None,
         },
+        "series": multi,
         "prev_period_total": prev_total,
         "records": records,
     }

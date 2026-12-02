@@ -1,7 +1,8 @@
 """Income record extraction for Income Analytics (read-only).
 
 One normalized row per source record, every amount in the owner's base currency.
-Sources: salary, bonus, perdiem, cert (real interest postings only), bank, rent, manual, sale.
+Sources: salary, bonus, perdiem, cert (real interest postings only), bank, rent, manual, sale,
+plus "expense" (outflow: shown like a source but never counted in income totals).
 """
 from decimal import Decimal
 
@@ -9,6 +10,7 @@ from core.models import (
     AssetSale,
     BankCertificateInterestHistory,
     BankInterest,
+    Expense,
     MonthlyIncomeAdjustment,
     PerDiem,
     RentReceipt,
@@ -27,6 +29,7 @@ SOURCES = [
     {"id": "rent", "color": "#ff8fab"},
     {"id": "manual", "color": "#94a3b8"},
     {"id": "sale", "color": "#f97316"},
+    {"id": "expense", "color": "#ef4444"},
 ]
 SOURCE_IDS = [s["id"] for s in SOURCES]
 
@@ -146,8 +149,21 @@ def _sale_rows(owner, base_code, rates):
     return rows
 
 
+def _expense_rows(owner):
+    """Outflows: one row per Expense, grouped by category (item), in the base currency."""
+    rows = []
+    for e in Expense.objects.filter(owner=owner).select_related("category"):
+        cat = e.category.name if e.category else "Uncategorized"
+        rows.append({
+            "source": "expense", "year": e.date.year, "month": e.date.month,
+            "item": cat, "ref": e.description or cat,
+            "amount": float(e.amount_base), "date": e.date.isoformat(),
+        })
+    return rows
+
+
 def extract_all(owner, basis="net"):
-    """Every income record of the owner, normalized, in the base currency."""
+    """Every income record (and expense) of the owner, normalized, in the base currency."""
     base_code = get_user_base_code(owner)
     rates = CurrencyConversionService.get_rates_to_base(base_code)
     rows = []
@@ -158,4 +174,5 @@ def extract_all(owner, basis="net"):
     rows += _rent_rows(owner, base_code, rates)
     rows += _manual_rows(owner)
     rows += _sale_rows(owner, base_code, rates)
+    rows += _expense_rows(owner)
     return rows

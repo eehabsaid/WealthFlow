@@ -26,7 +26,12 @@ function _incomeDrawCompare(D, c1, c2) {
         type: "line",
         data: {
           labels: months.map((m) => _incomeMonthName(m, "short")),
-          datasets: [line(tc.seriesA, labA, "A"), line(tc.seriesB, labB, "B")],
+          datasets: [line(tc.seriesA, labA, "A"), line(tc.seriesB, labB, "B")].concat(
+            _incomeExpenseSets(D, months, [
+              ["A", labA, tc.seriesA],
+              ["B", labB, tc.seriesB],
+            ])
+          ),
         },
         options: _incomeChartBaseOpts(false, false),
       })

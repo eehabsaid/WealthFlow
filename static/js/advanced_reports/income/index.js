@@ -2,7 +2,17 @@
 
 // ── Income Analytics tab (Advanced Reports) — entry, state, shared helpers ──
 
-const INCOME_SOURCE_IDS = ["salary", "bonus", "perdiem", "cert", "bank", "rent", "manual", "sale"];
+const INCOME_SOURCE_IDS = [
+  "salary",
+  "bonus",
+  "perdiem",
+  "cert",
+  "bank",
+  "rent",
+  "manual",
+  "sale",
+  "expense",
+];
 
 function _incomeLocale() {
   const lang = localStorage.getItem("lang") || "en";
@@ -64,6 +74,7 @@ function _incomeDefaults(d) {
     mya: p[0] ? p[0].year : new Date().getFullYear(),
     mb: p[1] && p[1].month ? p[1].month : new Date().getMonth() + 1,
     myb: p[1] ? p[1].year : new Date().getFullYear(),
+    years: [], // Multi-Year: [] = every available year
   };
   return s;
 }
@@ -78,6 +89,7 @@ function _incomeParams() {
     p.set("ya", S.ya);
     p.set("yb", S.yb);
   }
+  if (S.mode === "multi") p.set("years", S.years.length ? S.years.join(",") : "all");
   if (S.mode === "mom") {
     p.set("ma", S.ma);
     p.set("mya", S.mya);

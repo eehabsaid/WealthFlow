@@ -10,6 +10,7 @@ from reportlab.lib.units import cm
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 from core.reports.income_export.context import income_export_context, income_filename
+from core.reports.income_export.pdf_result import result_table
 from core.reports.income_export.pdf_layout import ACCENT, MUTED, NAVY, WIDTH, Layout, txt
 from core.reports.pdf_font_utils import get_arabic_pdf_font
 
@@ -83,6 +84,7 @@ def income_pdf_response(user, query):
         story += [_gross_note(lay, ctx), Spacer(1, 0.35 * cm)]
     story += [lay.kpis(d, ctx["labels"]), Spacer(1, 0.2 * cm)]
     story += [Paragraph(txt(t.get("income_sources", "Income sources")), lay.st_h), lay.sources(d, ctx["labels"])]
+    story += [Paragraph(txt(t.get("income_result_title", "Income, expenses and net result")), lay.st_h), result_table(lay, d, ctx["labels"])]
     if d["groups"]:
         story += [Paragraph(txt(t.get("income_breakdown", "Detailed breakdown")), lay.st_h), lay.breakdown(d, ctx["labels"])]
     else:

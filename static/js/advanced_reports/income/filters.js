@@ -29,6 +29,8 @@ function _incomeRenderPeriodBox() {
       `<div class="income-fgroup"><span class="income-flabel income-pa" data-i18n="income_period_a">Period A</span>${_incomeYearSelect("incomeFYa", S.ya, years)}</div>` +
       '<span class="income-vs">VS</span>' +
       `<div class="income-fgroup"><span class="income-flabel income-pb" data-i18n="income_period_b">Period B</span>${_incomeYearSelect("incomeFYb", S.yb, years)}</div>`;
+  } else if (S.mode === "multi") {
+    h = _incomeYearChips(D);
   } else {
     h =
       `<div class="income-fgroup"><span class="income-flabel income-pa" data-i18n="income_period_a">Period A</span>` +
@@ -72,6 +74,7 @@ function _incomeRenderFilters() {
     `<button data-v="off" class="${S.mode === "off" ? "on" : ""}" data-i18n="income_off">Off</button>` +
     `<button data-v="yoy" class="${S.mode === "yoy" ? "on" : ""}" data-i18n="income_yoy">Year vs Year</button>` +
     `<button data-v="mom" class="${S.mode === "mom" ? "on" : ""}" data-i18n="income_mom">Month vs Month</button>` +
+    `<button data-v="multi" class="${S.mode === "multi" ? "on" : ""}" data-i18n="income_multi">Multi-Year</button>` +
     "</div></div>" +
     `<div class="income-frow" id="incomePeriodBox" style="gap:10px">${_incomeRenderPeriodBox()}</div>` +
     '<div class="income-spacer"></div>' +
@@ -146,6 +149,7 @@ function _incomeBindFilters() {
       _incomeRefresh();
     };
   });
+  _incomeBindYears();
   document.getElementById("incomeBtnReset").onclick = () => {
     window._incomeState = _incomeDefaults(window._incomeData);
     _incomeRefresh();
