@@ -33,13 +33,7 @@ def _months_with_data(rows):
 
 
 def default_year(rows):
-    years = _years_with_data(rows)
-    if not years:
-        return date.today().year - 1
-    for y in years:
-        if y < date.today().year:
-            return y
-    return years[0]
+    return date.today().year
 
 
 def default_yoy(rows):
