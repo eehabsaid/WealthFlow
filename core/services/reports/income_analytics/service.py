@@ -1,4 +1,6 @@
 """Income Analytics service: one read-only build() for the API and both exports."""
+from datetime import date
+
 from core.services.reports.income_analytics import periods
 from core.services.reports.income_analytics.sources import SOURCES, SOURCE_IDS, extract_all
 
@@ -45,7 +47,7 @@ def build_income_analytics(owner, query):
                 "amount": r["amount"],
             })
 
-    years_available = sorted({r["year"] for r in all_rows}, reverse=True)
+    years_available = sorted({r["year"] for r in all_rows} | {date.today().year}, reverse=True)
     month_pairs = sorted({(r["year"], r["month"]) for r in all_rows}, reverse=True)
     latest_two_months = [
         {"year": y, "month": m} for y, m in month_pairs[:2]
