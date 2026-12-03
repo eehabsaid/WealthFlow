@@ -121,6 +121,10 @@
   font-variant-numeric: tabular-nums;
 }
 
+.income-kv small {
+  margin-inline-start: 6px;
+}
+
 .income-kpi-hero .income-neg {
   color: #ffd0d6;
 }
