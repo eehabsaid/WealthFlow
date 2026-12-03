@@ -16,25 +16,7 @@ from core.utils import (
     _normalize_gold_purity,
 )
 
-if not __name__.endswith('.auth_views') and not __name__ == 'core.views.auth_views':
-    try:
-        pass
-    except (ImportError, ValueError):
-        pass
-
 class BalanceListView(View):
-    def _normalize_purity_key(self, purity_value):
-        text = str(purity_value or "").strip().lower()
-        if "24" in text or "999" in text:
-            return "24k"
-        if "22" in text or "916" in text:
-            return "22k"
-        if "21" in text or "875" in text:
-            return "21k"
-        if "18" in text or "750" in text:
-            return "18k"
-        return "24k"
-
     def get(self, request):
         auth_error = _api_auth_required(request)
         if auth_error:
