@@ -16,6 +16,13 @@ DEFAULTS = {
         "anthropic": {"base_url": "https://api.anthropic.com"},
         "openai": {"base_url": "https://api.openai.com/v1"},
         "gemini": {"base_url": "https://generativelanguage.googleapis.com"},
+        "bedrock": {
+            "base_url": "",
+            "region": "",
+            "inference_config": "",
+            "additional_model_request_fields": "",
+            "supports_tools": False,
+        },
     },
     "context_window": 150000,
     "reserve_tokens": 28000,
@@ -75,6 +82,22 @@ def validate(data: dict) -> None:
         raise SettingsError("reserve_tokens must be smaller than context_window")
     if data["provider"] not in data["providers"]:
         raise SettingsError(f"unknown provider '{data['provider']}'")
+    bedrock = data["providers"].get("bedrock", {})
+    from ai.integrations.bedrock_provider.validation import json_object, validate_bedrock_endpoint
+    try:
+        json_object(bedrock.get("inference_config", ""), "Inference configuration")
+        json_object(bedrock.get("additional_model_request_fields", ""), "Additional model request fields")
+        if bedrock.get("region") or bedrock.get("base_url"):
+            validate_bedrock_endpoint(bedrock.get("region", ""), bedrock.get("base_url", ""))
+        if data["provider"] == "bedrock":
+            if not bedrock.get("region"):
+                raise ValueError("providers.bedrock.region is required when Bedrock is selected.")
+            if not data.get("model"):
+                raise ValueError("Enter a Bedrock model ID before selecting the provider.")
+    except ValueError as exc:
+        raise SettingsError(str(exc)) from exc
+    if not isinstance(bedrock.get("supports_tools"), bool):
+        raise SettingsError("providers.bedrock.supports_tools must be true or false")
 
 
 class Settings:
@@ -112,7 +135,17 @@ class Settings:
                 raise SettingsError(f"unknown setting '{dotted}'")
             old = node[keys[-1]]
             try:
-                node[keys[-1]] = (str(raw).strip().lower() in ("1", "true", "yes", "on")) if isinstance(old, bool) else int(raw) if isinstance(old, int) else str(raw)
+                if isinstance(old, bool):
+                    lowered = str(raw).strip().lower()
+                    if lowered not in ("1", "true", "yes", "on", "0", "false", "no", "off"):
+                        raise ValueError()
+                    node[keys[-1]] = lowered in ("1", "true", "yes", "on")
+                elif isinstance(old, int):
+                    node[keys[-1]] = int(raw)
+                elif isinstance(old, float):
+                    node[keys[-1]] = float(raw)
+                else:
+                    node[keys[-1]] = str(raw)
             except (TypeError, ValueError) as exc:
                 raise SettingsError(f"'{dotted}' must be a number") from exc
         self.save(data)

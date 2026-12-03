@@ -93,9 +93,10 @@
     ]
   },
   "settings::settings-aiadvisor": {
-    "purpose": "Configure the AI provider and model, what the AI may do, how it answers, its limits, documents, files, speech and image generation. The page is a tab bar of sections; each section is documented below.",
+    "purpose": "Configure the AI provider and model, including Amazon Bedrock, what the AI may do, how it answers, its limits, documents, files, speech and image generation. Bedrock uses a user-entered model ID, encrypted Bearer API key, AWS region, optional HTTPS endpoint and model-specific JSON parameters.",
     "steps": [
       "Pick a section from the tab bar under the title (tabs that do not fit the screen move into its More menu): Provider and model, Permissions and safety, Chat domains, Answers and routing, Agent limits, Documents, File generation, Speech (STT / TTS), Image generation, Diagnostics and, for the system administrator, Usage limits. Only the chosen section is shown, so the page stays short; every section keeps its settings.",
+      "In Provider and model, select Bedrock and enter the model ID, API key and AWS region. The endpoint and model-specific inference/request fields are optional; native tools are enabled only when the chosen model supports them.",
       "Press Save Settings in the bar at the bottom: one button saves the settings of all sections whichever section is open (the Usage limits section has its own Save buttons).",
       "The page follows the app theme and language, including right-to-left languages."
     ]
@@ -111,10 +112,10 @@
     ]
   },
   "settings::settings-myai": {
-    "purpose": "Choose whether your AI Advisor uses the general app settings or your own provider, model, API key and generation options.",
+    "purpose": "Choose whether your AI Advisor uses the general app settings or your own provider, model, API key and generation options, including Amazon Bedrock.",
     "steps": [
       "Leave 'Use general app settings' on to use the shared configuration; your monthly token usage and limit are shown at the top.",
-      "Turn it off to enter your own provider, model, API key and options; your own settings have no monthly token limit.",
+      "Turn it off to enter your own provider, model, API key and options; for Bedrock, enter its model ID and AWS region, then optionally set an HTTPS endpoint and model-specific JSON parameters. Your own settings have no monthly token limit.",
       "Save. Switching back to the general settings keeps your own values for later but ignores them."
     ]
   },
@@ -1210,7 +1211,7 @@
     ]
   },
   "dev-agent": {
-    "purpose": "The standalone coding agent: a local AI model that reads this project, proposes a plan, waits for your approval, edits the files, runs the checks and reports. It runs from the command line, the web workspace or the VS Code extension, never changes a file before you approve the plan, and refuses protected files (money, salary, billing, sign-in code) unless you allow them. It is separate from the WealthFlow screens and uses no cloud service.",
+    "purpose": "The standalone coding agent reads this project, proposes a plan, waits for your approval, edits the files, runs the checks and reports. It runs from the command line, the web workspace or the VS Code extension, and can use local or configured cloud providers independently from WealthFlow AI. It refuses protected files (money, salary, billing, sign-in code) unless you allow them.",
     "steps": [
       "Open a terminal in the project folder and activate the virtual environment.",
       "Ask a question or give a task: python -m ai.dev_agent run \"your task\" (a question is answered directly; a task that changes files produces a plan).",
@@ -1220,9 +1221,11 @@
     ]
   },
   "dev-agent::settings": {
-    "purpose": "How much text the model can hold per task. The context window is the model's total memory; the reserve is kept free for its answer, so the usable room is the window minus the reserve.",
+    "purpose": "Configure the Coding Agent provider, model, credentials and model-specific request options independently from WealthFlow AI, as well as how much text the model can hold per task.",
     "steps": [
-      "Run python -m ai.dev_agent settings to see the window, the reserve and the usable tokens per task.",
+      "In the Coding Agent Web UI, open Settings and choose Bedrock; in the VS Code extension, open Settings > Provider & model. Enter the model ID and AWS region, then save the API key separately with Set API key or python -m ai.dev_agent set-key bedrock.",
+      "Optionally provide an HTTPS runtime endpoint, Converse inferenceConfig JSON and model-specific request-fields JSON. Native tool use stays off unless enabled for a compatible model.",
+      "Run python -m ai.dev_agent settings to see the context window, reserve and usable tokens per task.",
       "If it prints a WARNING, run the one-line fix it shows, for example python -m ai.dev_agent settings set reserve_tokens 90000.",
       "Only the reserve changes; the model and all other settings stay as they were."
     ]
@@ -1246,9 +1249,10 @@
     ]
   },
   "settings::settings-aiadvisor::ai_grp_provider": {
-    "purpose": "Choose which AI runs the advisor and how it is called.",
+    "purpose": "Choose which AI runs the advisor and how it is called, including a configurable Amazon Bedrock Converse provider.",
     "steps": [
       "Turn the AI Advisor on or off, pick the provider and model, and set the temperature, context size and timeout; the Advanced Parameters section holds the system prompt and sampling values.",
+      "For Bedrock, enter the model ID, Bearer API key and AWS region. An HTTPS runtime endpoint is optional; inferenceConfig and model-specific request fields accept JSON objects. Enable native tools only when the selected model supports them.",
       "Press Detect capabilities to read what the chosen model supports, and Test Connection to check the provider answers.",
       "If a yellow warning says stored API keys are protected with the default server key, ask the person who runs the server to set a private encryption key; the warning disappears once a private key is active."
     ]

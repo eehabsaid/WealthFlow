@@ -39,3 +39,45 @@ test("chat UI in Chromium under the webview CSP: attach, plan, approve, diff, no
     await env.close();
   }
 });
+
+test("VS Code Provider & model settings save Bedrock options without exposing API keys", { skip: !canRunBrowser }, async () => {
+  const env = await Env.create([PLAN()]);
+  const requestedKeys: string[] = [];
+  const chat = await openChat(env, { setApiKey: async (provider) => void requestedKeys.push(provider) });
+  const { page, posted, problems, toPage } = chat;
+  try {
+    await toPage({ type: "command", name: "providerSettings" });
+    await page.waitForSelector("#s-provider");
+    assert.equal(await page.locator("#s-key").count(), 0, "the webview must not display an API-key field");
+
+    await page.selectOption("#s-provider", "bedrock");
+    await page.fill("#s-model", "amazon.nova-pro-v1:0");
+    await page.fill("#s-region", "us-east-1");
+    await page.fill("#s-endpoint", "https://bedrock-runtime.us-east-1.amazonaws.com");
+    await page.fill("#s-inference", '{"temperature":0.2}');
+    await page.fill("#s-extra-fields", '{"top_k":20}');
+    await page.check("#s-tools");
+    await page.click("button:has-text('Save')");
+    await until(async () => (await page.locator('[role="status"]').textContent()) === "Saved.", 5000, "settings saved");
+
+    const saved = JSON.parse(fs.readFileSync(path.join(env.project, "coding_agent", "agent_settings.json"), "utf8"));
+    assert.equal(saved.provider, "bedrock");
+    assert.equal(saved.model, "amazon.nova-pro-v1:0");
+    assert.deepEqual(saved.providers.bedrock, {
+      base_url: "https://bedrock-runtime.us-east-1.amazonaws.com",
+      region: "us-east-1",
+      inference_config: '{"temperature":0.2}',
+      additional_model_request_fields: '{"top_k":20}',
+      supports_tools: true,
+    });
+    assert.ok(!JSON.stringify(posted).includes("/api/keys"), "the webview must not read or write credentials");
+
+    await page.click("#s-set-key");
+    await until(() => requestedKeys.length === 1, 5000, "secure API-key prompt");
+    assert.deepEqual(requestedKeys, ["bedrock"]);
+    assert.deepEqual(problems, []);
+  } finally {
+    await chat.close();
+    await env.close();
+  }
+});

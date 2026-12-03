@@ -144,4 +144,4 @@ class AIMultiProviderSettingsApiTests(TestCase):
         data = resp.json()
         self.assertIn("providers", data)
         provider_keys = [p["key"] for p in data["providers"]]
-        self.assertCountEqual(provider_keys, ["ollama", "openai", "claude", "gemini", "azure"])
+        self.assertCountEqual(provider_keys, ["ollama", "openai", "claude", "gemini", "azure", "bedrock"])

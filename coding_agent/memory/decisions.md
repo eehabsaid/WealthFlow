@@ -1,1 +1,3 @@
 - 2026-11-21: owner rejected the plan for: i have changed the ai_settings page to be tabbed page, but when i run documentation > Screenshot Capture, it captured the page like the attached !!!!! please pu
+- 2026-12-03: Integrate Bedrock through Converse with Bearer API keys in both independent settings domains; keep model ID, region/endpoint, inference JSON, and native-tools capability user-selected, with tools opt-in.
+- 2026-12-03: In the VS Code extension, reuse the shared provider/model settings UI but keep API-key entry exclusively in the host's secure command; the webview must not fetch or render secrets.

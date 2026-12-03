@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { test } from "node:test";
-import { calls } from "./vscodeMock"; // installs the fake `vscode` before the extension is loaded
+import { answers, calls } from "./vscodeMock"; // installs the fake `vscode` before the extension is loaded
 import { boot } from "./boot";
 import { Env, DONE, PLAN, WRITE, alive, spawned, until } from "./env";
 
@@ -46,6 +46,23 @@ test("Stop from the command palette reaches the engine; deactivate kills the hid
     await until(() => before.every((pid) => !alive(pid)), 10000, "server to be gone");
   } finally {
     await ext.deactivate();      // also when an assertion above failed: a server left running would keep the test runner from ever exiting
+    await env.close();
+  }
+});
+
+test("Provider & model is available from the VS Code settings menu and command palette", async () => {
+  const env = await Env.create([PLAN()], false);
+  const { ext, out, call, send } = await boot(env);
+  try {
+    send({ type: "ready" });
+    answers.pick.push("Provider & model…");
+    assert.equal((await call("menu")).ok, true);
+    assert.deepEqual(calls.executed.at(-1), ["devAgent.providerSettings"]);
+
+    await calls.commands.get("devAgent.providerSettings")?.();
+    assert.deepEqual(out.at(-1), { type: "command", name: "providerSettings" });
+  } finally {
+    await ext.deactivate();
     await env.close();
   }
 });

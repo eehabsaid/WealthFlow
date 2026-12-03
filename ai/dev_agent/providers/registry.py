@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 from ai.dev_agent.providers.adapters import Anthropic, Gemini, Ollama, OpenAI
+from ai.dev_agent.providers.bedrock import Bedrock
 from ai.dev_agent.providers.base import Provider, ProviderError
 
-PROVIDERS = {"ollama": Ollama, "anthropic": Anthropic, "openai": OpenAI, "gemini": Gemini}
+PROVIDERS = {"ollama": Ollama, "anthropic": Anthropic, "openai": OpenAI, "gemini": Gemini, "bedrock": Bedrock}
 KEY_OPTIONAL = {"ollama"}
 
 
@@ -18,5 +19,24 @@ def build_provider(settings: dict, secrets) -> Provider:
     key = secrets.get(name) or ""
     if not key and name not in KEY_OPTIONAL:
         raise ProviderError(f"no API key stored for {name}: run `python -m ai.dev_agent set-key {name}`")
-    return PROVIDERS[name](settings["model"], settings["providers"][name]["base_url"], key, settings["timeout_s"],
+    config = settings["providers"][name]
+    if name == "bedrock":
+        from ai.integrations.bedrock_provider.validation import json_object
+
+        return Bedrock(
+            settings["model"],
+            config["base_url"],
+            key,
+            settings["timeout_s"],
+            settings["max_output_tokens"],
+            settings["context_window"],
+            region=config.get("region", ""),
+            inference_config=json_object(config.get("inference_config", ""), "Inference configuration"),
+            additional_model_request_fields=json_object(
+                config.get("additional_model_request_fields", ""),
+                "Additional model request fields",
+            ),
+            supports_tools=config.get("supports_tools", False),
+        )
+    return PROVIDERS[name](settings["model"], config["base_url"], key, settings["timeout_s"],
                            settings["max_output_tokens"], settings["context_window"])

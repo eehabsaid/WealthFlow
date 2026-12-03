@@ -39,5 +39,6 @@ export function registerCommands(d: Deps): void {
   add("showLog", () => log.show());
   add("contextSettings", () => d.chat.command("contextSettings"));
   add("behaviorSettings", () => d.chat.command("behaviorSettings"));
+  add("providerSettings", () => d.chat.command("providerSettings"));
   registerSettingsCommands(add, client);
 }

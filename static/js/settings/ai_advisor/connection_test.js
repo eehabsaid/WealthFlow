@@ -23,7 +23,7 @@ window.AIA.testAIConnectionFromGui = async function () {
   if (schema && Array.isArray(schema.fields)) {
     schema.fields.forEach((f) => {
       const el = document.getElementById(f.name);
-      if (el) payload[f.name] = el.value.trim();
+      if (el) payload[f.name] = f.type === "checkbox" ? el.checked : el.value.trim();
     });
   }
 

@@ -24,6 +24,7 @@ from ai.views.settings.ai_settings_save_helpers import (
     persist_ai_settings,
     run_ai_settings_connection_test,
 )
+from ai.views.settings.bedrock_settings import validate_bedrock_settings
 
 # ══════════════════════════════════════════════════════════════
 # AI ADVISOR SETTINGS VIEW — single app-wide configuration
@@ -44,6 +45,11 @@ class AISettingsView(AdminRequiredMixin, View):
         validated, error_response = validate_ai_settings_post_data(data)
         if error_response:
             return error_response
+        bedrock_error = validate_bedrock_settings(
+            data, provider=validated["provider"], enabled=validated["enabled"]
+        )
+        if bedrock_error:
+            return JsonResponse({"error": bedrock_error}, status=400)
 
         speech_error = validate_speech_settings_data(data)
         if speech_error:

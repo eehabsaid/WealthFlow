@@ -68,3 +68,32 @@ def test_settings_dialog_saves_key_without_ever_showing_it(page, repo):
         assert api.json("GET", "/api/settings")[1]["model"] == "gpt-test"
     finally:
         api.close()
+
+
+def test_settings_dialog_saves_bedrock_endpoint_parameters_and_secure_key(page, repo):
+    secret = "bedrock-SECRETSECRET1234"
+    api = Api(repo, Scripted([plan()]))
+    try:
+        open_ui(page, api)
+        page.click("#settings-btn")
+        page.select_option("#s-provider", "bedrock")
+        expect(page.locator("#s-bedrock-fields")).to_be_visible()
+        page.fill("#s-model", "vendor.model-v1")
+        page.fill("#s-region", "us-east-1")
+        page.fill("#s-endpoint", "https://bedrock-runtime.us-east-1.amazonaws.com")
+        page.fill("#s-inference", '{"temperature": 0.25}')
+        page.fill("#s-extra-fields", '{"top_k": 24}')
+        page.check("#s-tools")
+        page.fill("#s-key", secret)
+        page.click("text=Save")
+        page.wait_for_selector("text=Saved.")
+
+        saved = api.json("GET", "/api/settings")[1]
+        assert saved["provider"] == "bedrock" and saved["model"] == "vendor.model-v1"
+        assert saved["providers"]["bedrock"]["region"] == "us-east-1"
+        assert saved["providers"]["bedrock"]["supports_tools"] is True
+        assert api.store.data["bedrock"] == secret
+        assert secret not in page.content() and secret not in api.call("GET", "/api/settings")[1].decode()
+        assert page.input_value("#s-key") == ""
+    finally:
+        api.close()

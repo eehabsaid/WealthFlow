@@ -4,9 +4,10 @@ Python 3.12+. No Django. Project-specific rules live in `coding_agent/config.jso
 
 ## Setup (once)
     pip install -r ai/dev_agent/requirements.txt        # keyring only; cryptography is already in WealthFlow's requirements
-    python -m ai.dev_agent settings set provider ollama        # ollama | anthropic | openai | gemini
-    python -m ai.dev_agent settings set model qwen3.8:27b-wealthflow
-    python -m ai.dev_agent set-key anthropic                   # cloud providers only; hidden prompt; Ollama needs no key
+    python -m ai.dev_agent settings set provider <provider>
+    python -m ai.dev_agent settings set model <model-id>
+    python -m ai.dev_agent settings set providers.bedrock.region <aws-region>
+    python -m ai.dev_agent set-key <provider>                   # hidden prompt; stored in the OS keyring when available
 Credentials: OS keyring first (Windows Credential Manager). If no usable keyring, an encrypted file at `%APPDATA%\dev_agent\secrets.enc`
 (never inside the repo). Its key comes from a passphrase (scrypt, 12+ characters, fresh salt per save) and is never stored. Set
 `DEV_AGENT_PASSPHRASE` for unattended runs.
@@ -26,7 +27,7 @@ The CLI, the Web UI and the VS Code extension all drive the same `Agent`; each w
 - **VS Code extension** (`ai/dev_agent/vscode_extension`): a chat sidebar (webview) with the same UI as the Web UI: plan Approve/Reject, live steps, approvals,
   changed files (native diff editor), final report, model picker, file/image attachments (images only for vision models), Stop. It starts and stops the
   Python server itself. Install: `cd ai/dev_agent/vscode_extension && npm install && npm run package`, then VS Code > Extensions > ... > Install from VSIX.
-  Settings: `devAgent.pythonPath` / `projectRoot` / `agentPath` (all optional).
+  Settings: choose **Provider & model…** from the chat Settings menu or run **dev_agent: Provider & model** to configure the provider, model, and Bedrock options. Use **Set API key** separately; keys stay in the extension's secure credential flow. `devAgent.pythonPath` / `projectRoot` / `agentPath` are optional.
 - Server security: binds 127.0.0.1 only (exclusive port on Windows); bearer token on every /api call (extension: random per session via environment, never argv/logs);
   exact Host check (DNS rebinding), cross-site Origin refused, no CORS, JSON-only bodies, 1 MB limit, task ids validated, file/diff only for files recorded in the task,
   API keys never returned, strict CSP, the server exits if the editor that started it disappears.
@@ -36,7 +37,7 @@ The CLI, the Web UI and the VS Code extension all drive the same `Agent`; each w
 
 ## The agent core: a plain tool-calling loop (Hermes-style)
 The model calls a tool, sees the result, and repeats until it answers without a tool call. Everything else is a guard around that loop.
-- **Native tool calling**: Ollama (`/api/chat` `tools`), Anthropic, OpenAI and Gemini use their own tools API (`providers/adapters.py`, one internal message format in `providers/toolmsg.py`).
+- **Native tool calling**: Ollama (`/api/chat` `tools`), Anthropic, OpenAI, Gemini and Amazon Bedrock Converse use their provider APIs (`providers/`, one internal message format in `providers/toolmsg.py`). Bedrock model IDs are user-entered; its region, optional HTTPS endpoint, inference JSON and model-specific request fields live under `providers.bedrock`. Native Bedrock tools are opt-in per model; rejected tool requests fall back to the existing text protocol.
   A model that writes its call as JSON text still works; a server that rejects `tools` ("does not support tools") is switched to the plain-text JSON protocol automatically.
 - **Malformed output never ends the run**: a call the server could not parse, broken JSON, markup instead of a call, a reply cut at the output limit, wrong argument types, an unknown tool or a missing argument go back to
   the model as a message so it fixes it (up to 5 replies in a row with the native API, 3 in text mode, then the run stops and names the reason). Plain prose from a native model is its answer.

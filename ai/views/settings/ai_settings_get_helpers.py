@@ -15,6 +15,7 @@ from ai.integrations.ai_provider import AVAILABLE_AI_PROVIDERS
 from ai.views.settings.ai_pipeline_settings import get_pipeline_settings
 from ai.views.settings.ai_image_settings_helpers import build_image_settings_payload
 from ai.views.settings.ai_speech_settings_helpers import build_speech_settings_payload
+from ai.views.settings.bedrock_settings import build_bedrock_settings_payload
 
 
 def build_ai_settings_get_payload(user=None):
@@ -139,6 +140,7 @@ def build_ai_settings_get_payload(user=None):
         "ai_azure_deployment": get("ai_azure_deployment", "").strip(),
         "ai_azure_api_version": get("ai_azure_api_version", "2024-06-01").strip(),
         "providers_schema": providers_schema,
+        **build_bedrock_settings_payload(user=user),
         **get_pipeline_settings(user=user),
         **build_speech_settings_payload(),
         **build_image_settings_payload(),

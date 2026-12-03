@@ -83,6 +83,7 @@ window.AIA.saveAISettingsFromGui = async function () {
   if (provider === "claude") payload.ai_claude_model = model;
   if (provider === "gemini") payload.ai_gemini_model = model;
   if (provider === "azure") payload.ai_azure_deployment = model;
+  if (provider === "bedrock") payload.ai_bedrock_model = model;
 
   // Collect all provider specific inputs
   window.AIA.state.currentProviderSchemas.forEach((schema) => {
@@ -90,7 +91,7 @@ window.AIA.saveAISettingsFromGui = async function () {
       schema.fields.forEach((f) => {
         const el = document.getElementById(f.name);
         if (el) {
-          payload[f.name] = el.value.trim();
+          payload[f.name] = f.type === "checkbox" ? el.checked : el.value.trim();
         }
       });
     }

@@ -16,6 +16,7 @@ from ai.services.ai_defaults import DEFAULT_OLLAMA_MODEL
 from ai.services.credential_encryption import encrypt_credential, is_masked
 from ai.services.tools.permissions import resolve_tier_and_read_only_from_post
 from ai.integrations.ai_provider import AVAILABLE_AI_PROVIDERS, get_active_ai_provider
+from ai.views.settings.bedrock_settings import persist_bedrock_settings
 
 
 def validate_ai_settings_post_data(data):
@@ -152,7 +153,7 @@ def persist_ai_settings(data, validated, user=None):
     AISetting.set("ai_history_window", str(validated["history_window"]), user=user)
     AISetting.set("ai_context_token_budget", str(validated["context_token_budget"]), user=user)
 
-    # Save provider specific non-secret fields
+    # Save provider specific non-secret fields.
     if "ai_openai_model" in data:
         AISetting.set("ai_openai_model", str(data["ai_openai_model"] or "").strip(), user=user)
     if "ai_openai_base_url" in data:
@@ -168,8 +169,7 @@ def persist_ai_settings(data, validated, user=None):
     if "ai_azure_api_version" in data:
         AISetting.set("ai_azure_api_version", str(data["ai_azure_api_version"] or "").strip(), user=user)
 
-    # Save secret fields securely with Fernet encryption
-    # CRITICAL: If user submits a masked string (starts with '••••'), DO NOT re-encrypt or overwrite!
+    # Save secrets with Fernet encryption; masked submissions preserve ciphertext.
     secret_keys = ("ai_openai_api_key", "ai_claude_api_key", "ai_gemini_api_key", "ai_azure_api_key")
     for sk in secret_keys:
         if sk in data:
@@ -182,6 +182,7 @@ def persist_ai_settings(data, validated, user=None):
             else:
                 enc_val = encrypt_credential(val)
                 AISetting.set(sk, enc_val, user=user)
+    persist_bedrock_settings(data, user=user)
 
 
 def run_ai_settings_connection_test(enabled, model, user=None):

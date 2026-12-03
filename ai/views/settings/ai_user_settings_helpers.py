@@ -7,9 +7,10 @@ from ai.models import AISetting
 from ai.services.ai_defaults import DEFAULT_OLLAMA_MODEL
 from ai.services.credential_encryption import decrypt_credential, encrypt_credential, is_masked, mask_credential
 from ai.services.usage import limit_status, uses_general_settings
+from ai.views.settings.bedrock_settings import build_bedrock_settings_payload, persist_bedrock_settings
 
-USER_PROVIDERS = ("ollama", "openai", "claude", "gemini")  # azure/base URLs stay sysadmin-managed
-SECRET_KEYS = ("ai_openai_api_key", "ai_claude_api_key", "ai_gemini_api_key")
+USER_PROVIDERS = ("ollama", "openai", "claude", "gemini", "bedrock")  # Azure stays sysadmin-managed
+SECRET_KEYS = ("ai_openai_api_key", "ai_claude_api_key", "ai_gemini_api_key", "ai_bedrock_api_key")
 _DEFAULTS = {
     "ai_enabled": "false", "ai_provider": "ollama", "ai_model": DEFAULT_OLLAMA_MODEL, "ai_temperature": "0.2",
     "ai_context_size": "4096", "ai_timeout": "60", "ai_system_prompt": "You are a helpful financial advisor assistant.",
@@ -31,6 +32,7 @@ def build_payload(user):
     for key in SECRET_KEYS:  # only the user's OWN key is ever shown (masked); the shared sysadmin key never is
         fields[key] = mask_credential(decrypt_credential(_own_row(user, key)))
     schemas = [c.get_config_schema() for k, c in AVAILABLE_AI_PROVIDERS.items() if k in USER_PROVIDERS]
+    fields.update(build_bedrock_settings_payload(user=user, own_secret_only=True))
     return {
         "use_general": uses_general_settings(user),
         "usage": limit_status(user),
@@ -56,13 +58,15 @@ def persist_user_ai_settings(user, data, validated):
         "ai_keep_alive": validated["keep_alive"], "ai_history_window": str(validated["history_window"]),
         "ai_context_token_budget": str(validated["context_token_budget"]),
     }
-    for key in ("ai_openai_model", "ai_claude_model", "ai_gemini_model"):
+    for key in ("ai_openai_model", "ai_claude_model", "ai_gemini_model", "ai_bedrock_model"):
         if key in data:
             values[key] = str(data[key] or "").strip()
     for key, val in values.items():
         assert key in AI_USER_SETTING_KEYS
         AISetting.set(key, val, user=user)
     for key in SECRET_KEYS:
+        if key == "ai_bedrock_api_key":
+            continue
         if key not in data:
             continue
         raw = str(data[key] or "").strip()
@@ -70,6 +74,7 @@ def persist_user_ai_settings(user, data, validated):
             AISetting.set(key, "", user=user)
         elif not is_masked(raw):
             AISetting.set(key, encrypt_credential(raw), user=user)
+    persist_bedrock_settings(data, user=user)
 
 
 def set_use_general(user, use_general):

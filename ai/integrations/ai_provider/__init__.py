@@ -7,6 +7,7 @@ Supports pluggable AI providers behind BaseAIProvider interface:
 - ClaudeProvider (Anthropic Messages API)
 - GeminiProvider (Google Generative AI REST API)
 - AzureOpenAIProvider (Azure OpenAI Deployment API)
+- BedrockProvider (Amazon Bedrock Converse API)
 
 Standard urllib.request is used for all outbound calls — zero external dependencies.
 
@@ -25,6 +26,7 @@ from ai.integrations.ai_provider.factory import (
     get_ai_provider,
     get_active_ai_provider,
     AzureOpenAIProvider,
+    BedrockProvider,
     ClaudeProvider,
     GeminiProvider,
     OpenAIProvider,
@@ -37,6 +39,7 @@ __all__ = [
     "get_ai_provider",
     "get_active_ai_provider",
     "AzureOpenAIProvider",
+    "BedrockProvider",
     "ClaudeProvider",
     "GeminiProvider",
     "OpenAIProvider",
