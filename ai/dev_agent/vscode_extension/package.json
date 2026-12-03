@@ -83,12 +83,6 @@
         "icon": "$(shield)"
       },
       {
-        "command": "devAgent.providerSettings",
-        "title": "Provider & model",
-        "category": "dev_agent",
-        "icon": "$(settings-gear)"
-      },
-      {
         "command": "devAgent.setApiKey",
         "title": "Set API key",
         "category": "dev_agent"

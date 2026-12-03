@@ -16,7 +16,6 @@ from ai.services.ai_defaults import DEFAULT_OLLAMA_MODEL
 from ai.services.credential_encryption import encrypt_credential, is_masked
 from ai.services.tools.permissions import resolve_tier_and_read_only_from_post
 from ai.integrations.ai_provider import AVAILABLE_AI_PROVIDERS, get_active_ai_provider
-from ai.views.settings.bedrock_settings import persist_bedrock_settings
 
 
 def validate_ai_settings_post_data(data):
@@ -182,7 +181,6 @@ def persist_ai_settings(data, validated, user=None):
             else:
                 enc_val = encrypt_credential(val)
                 AISetting.set(sk, enc_val, user=user)
-    persist_bedrock_settings(data, user=user)
 
 
 def run_ai_settings_connection_test(enabled, model, user=None):

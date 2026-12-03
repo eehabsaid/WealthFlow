@@ -1,19 +1,12 @@
 import { ApiError, type AgentClient, type Subscription } from "./client";
 import { readAttachment, type Chip, type Item, type Kind } from "./attach";
 
-export const PROVIDERS = ["ollama", "anthropic", "openai", "gemini", "bedrock"];
+export const PROVIDERS = ["ollama", "anthropic", "openai", "gemini"];
 // The context values the "Context & limits" page may write (coding_agent/agent_settings.json); the server validates and clamps them again.
 export const CONTEXT_KEYS = ["context_window", "reserve_tokens", "max_output_tokens", "max_tool_result_chars", "max_steps_per_package", "max_fix_rounds", "timeout_s", "command_timeout_s"];
 
 // The on/off switches the "Behavior" page may write (settings/behavior.py); the server validates them again.
 export const BEHAVIOR_KEYS = ["require_plan_approval", "ask_outside_plan", "ask_other_commands", "ask_protected_files", "deep_search", "quick_mode", "light_verification"];
-export const BEDROCK_SETTING_KEYS = [
-  "providers.bedrock.region",
-  "providers.bedrock.base_url",
-  "providers.bedrock.inference_config",
-  "providers.bedrock.additional_model_request_fields",
-  "providers.bedrock.supports_tools",
-];
 
 // What the bridge needs from VS Code itself (dialogs, editors). Kept as an interface so the bridge is tested in plain Node.
 export interface Host {
@@ -60,8 +53,7 @@ function allowed(method: unknown, path: unknown, body: unknown): boolean {
     if (!values || typeof values !== "object") return false;
     if (path === "/api/settings/behavior") return Object.keys(values).length > 0 && Object.entries(values).every(([k, v]) => BEHAVIOR_KEYS.includes(k) && typeof v === "boolean");
     if (path === "/api/settings/context") return Object.keys(values).length > 0 && Object.entries(values).every(([k, v]) => CONTEXT_KEYS.includes(k) && typeof v === "number" && Number.isFinite(v));
-    return Object.keys(values).every((k) => k === "provider" || k === "model" || BEDROCK_SETTING_KEYS.includes(k))
-      && Object.entries(values).every(([k, v]) => k === "providers.bedrock.supports_tools" ? typeof v === "boolean" : typeof v === "string");
+    return Object.keys(values).every((k) => k === "provider" || k === "model") && Object.values(values).every((v) => typeof v === "string");
   }
   return true;
 }

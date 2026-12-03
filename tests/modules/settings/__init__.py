@@ -35,7 +35,6 @@ from tests.modules.settings.backup_and_docs import test_backup_and_docs
 from tests.modules.settings.ai_instant_answers import test_ai_instant_answers
 from tests.modules.settings.ai_investigator import test_ai_investigator
 from tests.modules.settings.ai_user_settings import test_ai_user_settings
-from tests.modules.settings.ai_bedrock import test_ai_bedrock_settings
 from tests.modules.settings.legal_text import test_legal_text
 from tests.modules.settings.property_valuation_scrape import test_property_valuation_scrape
 
@@ -65,6 +64,5 @@ def test_settings_module(context, reporter, screenshot_logger):
     test_ai_instant_answers(context, reporter, screenshot_logger)
     test_ai_investigator(context, reporter, screenshot_logger)
     test_ai_user_settings(context, reporter, screenshot_logger)
-    test_ai_bedrock_settings(context, reporter, screenshot_logger)
     test_legal_text(context, reporter, screenshot_logger)
     test_property_valuation_scrape(context, reporter, screenshot_logger)

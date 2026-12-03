@@ -30,19 +30,6 @@ const MYAI_PROVIDER_FIELDS = {
     ["ai_gemini_model", "myai_model", "Model"],
     ["ai_gemini_api_key", "myai_api_key", "API key"],
   ],
-  bedrock: [
-    ["ai_bedrock_model", "ai_bedrock_model", "Model ID"],
-    ["ai_bedrock_api_key", "ai_bedrock_api_key", "Bedrock API key"],
-    ["ai_bedrock_region", "ai_bedrock_region", "AWS region"],
-    ["ai_bedrock_endpoint", "ai_bedrock_endpoint", "Runtime endpoint"],
-    ["ai_bedrock_inference_config", "ai_bedrock_inference_config", "Inference configuration JSON"],
-    [
-      "ai_bedrock_additional_model_request_fields",
-      "ai_bedrock_additional_model_request_fields",
-      "Model-specific fields JSON",
-    ],
-    ["ai_bedrock_supports_tools", "ai_bedrock_supports_tools", "Model supports tool use"],
-  ],
 };
 
 function myAIUsageHtml(u) {
@@ -59,14 +46,6 @@ function myAIUsageHtml(u) {
 function myAIFieldHtml(id, label, i18n, value, type, step) {
   const attrs = type === "number" ? `step="${step}"` : "";
   const val = String(value ?? "").replace(/"/g, "&quot;");
-  if (type === "checkbox") {
-    return `<div class="col-md-4"><label class="form-check-label" for="${id}" data-i18n="${i18n}">${t(i18n, label)}</label>
-      <input class="form-check-input myai-input" id="${id}" type="checkbox" ${value === true || String(value).toLowerCase() === "true" ? "checked" : ""}></div>`;
-  }
-  if (type === "textarea") {
-    return `<div class="col-md-6"><label class="form-label small" for="${id}" data-i18n="${i18n}">${t(i18n, label)}</label>
-      <textarea class="form-control form-control-sm myai-input" id="${id}" rows="3">${escapeHtml(value || "")}</textarea></div>`;
-  }
   return `<div class="col-md-4"><label class="form-label small" for="${id}" data-i18n="${i18n}">${t(i18n, label)}</label>
     <input class="form-control form-control-sm myai-input" id="${id}" type="${type}" ${attrs} value="${val}"></div>`;
 }
@@ -75,16 +54,9 @@ function myAIProviderBlocks(fields) {
   return Object.entries(MYAI_PROVIDER_FIELDS)
     .map(([prov, list]) => {
       const inner = list
-        .map(([k, i18n, label]) => {
-          const type = k.endsWith("api_key")
-            ? "password"
-            : k.endsWith("inference_config") || k.endsWith("request_fields")
-              ? "textarea"
-              : k.endsWith("supports_tools")
-                ? "checkbox"
-                : "text";
-          return myAIFieldHtml(k, label, i18n, fields[k], type);
-        })
+        .map(([k, i18n, label]) =>
+          myAIFieldHtml(k, label, i18n, fields[k], k.endsWith("api_key") ? "password" : "text")
+        )
         .join("");
       return `<div class="row g-2 myai-provider" data-provider="${prov}">${inner}</div>`;
     })
@@ -150,7 +122,7 @@ window.saveMyAISettings = async function () {
     document
       .querySelectorAll("#myAIOwn input.myai-input, #myAIOwn textarea, #myAIOwn select")
       .forEach((el) => {
-        payload[el.id] = el.type === "checkbox" ? el.checked : el.value;
+        payload[el.id] = el.value;
       });
     payload.ai_enabled = document.getElementById("ai_enabled").checked;
   }

@@ -92,9 +92,6 @@ export function init(transport, root) {
   const picker = createPicker(store, transport, report, keys);
   const openContext = guard(() => openContextSettings(dialog, transport, report));
   const openBehavior = guard(() => openBehaviorSettings(dialog, transport, report));
-  const openProviderSettings = guard(() =>
-    openSettings(dialog, transport, report, undefined, false)
-  );
   const composer = createComposer(store, transport, picker, report, openContext, openBehavior);
 
   function toggleHistory(show = drawer.hidden) {
@@ -176,11 +173,7 @@ export function init(transport, root) {
   }
 
   if (transport.onCommand)
-    transport.onCommand((name) => {
-      if (name === "providerSettings") openProviderSettings();
-      else if (name === "contextSettings") openContext();
-      else if (name === "behaviorSettings") openBehavior();
-    });
+    transport.onCommand((name) => (name === "contextSettings" && openContext()) || (name === "behaviorSettings" && openBehavior()));
   root.append(head, composer.meter, banner, main, composer.root, drawer, dialog);
   store.on(schedule);
   store.start();

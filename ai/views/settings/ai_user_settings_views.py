@@ -10,7 +10,6 @@ from ai.views.settings.ai_settings_save_helpers import run_ai_settings_connectio
 from ai.views.settings.ai_user_settings_helpers import (
     USER_PROVIDERS, build_payload, persist_user_ai_settings, set_use_general,
 )
-from ai.views.settings.bedrock_settings import validate_bedrock_settings
 
 
 class AIUserSettingsView(View):
@@ -40,11 +39,6 @@ class AIUserSettingsView(View):
         validated, error_response = validate_ai_settings_post_data(checked)
         if error_response:
             return error_response
-        bedrock_error = validate_bedrock_settings(
-            data, user=request.user, provider=validated["provider"], enabled=validated["enabled"]
-        )
-        if bedrock_error:
-            return JsonResponse({"error": bedrock_error}, status=400)
 
         persist_user_ai_settings(request.user, data, validated)
         set_use_general(request.user, False)

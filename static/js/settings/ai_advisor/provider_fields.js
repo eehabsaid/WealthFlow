@@ -10,7 +10,6 @@ window.AIA.getProviderModelValue = function (providerKey) {
   if (providerKey === "claude") return window.AIA.state.currentAISettings.ai_claude_model || "";
   if (providerKey === "gemini") return window.AIA.state.currentAISettings.ai_gemini_model || "";
   if (providerKey === "azure") return window.AIA.state.currentAISettings.ai_azure_deployment || "";
-  if (providerKey === "bedrock") return window.AIA.state.currentAISettings.ai_bedrock_model || "";
   return window.AIA.state.currentAISettings.ai_model || "";
 };
 
@@ -40,8 +39,7 @@ window.AIA.renderProviderFields = function (providerKey) {
         f.name === "ai_openai_model" ||
         f.name === "ai_claude_model" ||
         f.name === "ai_gemini_model" ||
-        f.name === "ai_azure_deployment" ||
-        f.name === "ai_bedrock_model"
+        f.name === "ai_azure_deployment"
       ) {
         return ""; // Model is rendered in main top control
       }
@@ -51,16 +49,11 @@ window.AIA.renderProviderFields = function (providerKey) {
       const label = t(f.label_key || f.name, f.name);
       const inputType = f.type || "text";
       const placeholder = f.placeholder ? `placeholder="${escapeHtml(f.placeholder)}"` : "";
-      const checked = val === true || String(val).toLowerCase() === "true";
-      const control =
-        inputType === "textarea"
-          ? `<textarea id="${f.name}" class="form-control">${escapeHtml(val)}</textarea>`
-          : `<input id="${f.name}" type="${inputType}" class="form-control" ${inputType === "checkbox" ? (checked ? "checked" : "") : `value="${escapeHtml(val)}" ${placeholder}`}>`;
 
       return `
             <div class="col-md-6">
                 <label class="form-label fw-semibold" data-i18n="${f.label_key || f.name}">${label}</label>
-                ${control}
+                <input id="${f.name}" type="${inputType}" class="form-control" value="${escapeHtml(val)}" ${placeholder}>
             </div>`;
     })
     .join("");

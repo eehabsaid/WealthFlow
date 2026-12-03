@@ -20,7 +20,6 @@ from ai.integrations.ai_provider import (
     OllamaProvider,
     OpenAIProvider,
 )
-from ai.views.settings.bedrock_settings import build_bedrock_provider
 
 
 class AIConnectionTestView(AdminRequiredMixin, View):
@@ -78,21 +77,6 @@ class AIConnectionTestView(AdminRequiredMixin, View):
             api_version = str(data.get("api_version") or data.get("ai_azure_api_version") or AISetting.get("ai_azure_api_version", "2024-06-01")).strip()
             provider_inst = AzureOpenAIProvider(api_key=key_val, endpoint=endpoint, deployment=deployment, api_version=api_version, timeout=timeout)
             model = deployment
-        elif provider_key == "bedrock":
-            try:
-                provider_inst = build_bedrock_provider(data)
-            except ValueError as exc:
-                return JsonResponse({
-                    "ok": False,
-                    "message_key": "ai_connection_failed",
-                    "reachable": False,
-                    "version": None,
-                    "error": str(exc),
-                    "response_time_ms": 0,
-                    "models": [],
-                    "model_available": False,
-                }, status=400)
-            model = provider_inst.model
         else:
             provider_inst = cls.from_settings()
             model = str(data.get("model") or "").strip()

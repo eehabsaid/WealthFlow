@@ -5,7 +5,6 @@ from __future__ import annotations
 from typing import Any, Optional, Type
 
 from ai.integrations.azure_openai_provider import AzureOpenAIProvider
-from ai.integrations.bedrock_provider.provider import BedrockProvider
 from ai.integrations.claude_provider import ClaudeProvider
 from ai.integrations.gemini_provider import GeminiProvider
 from ai.integrations.openai_provider import OpenAIProvider
@@ -19,7 +18,6 @@ AVAILABLE_AI_PROVIDERS: dict[str, Type[BaseAIProvider]] = {
     "claude": ClaudeProvider,
     "gemini": GeminiProvider,
     "azure": AzureOpenAIProvider,
-    "bedrock": BedrockProvider,
 }
 
 

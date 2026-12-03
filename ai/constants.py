@@ -33,12 +33,5 @@ AI_USER_SETTING_KEYS = frozenset(
         "ai_claude_api_key",
         "ai_gemini_model",
         "ai_gemini_api_key",
-        "ai_bedrock_model",
-        "ai_bedrock_api_key",
-        "ai_bedrock_region",
-        "ai_bedrock_endpoint",
-        "ai_bedrock_inference_config",
-        "ai_bedrock_additional_model_request_fields",
-        "ai_bedrock_supports_tools",
     }
 )
