@@ -10,11 +10,12 @@ Regression tests for the four What-if follow-up fixes:
 from __future__ import annotations
 from ai.models import AISetting
 
+import datetime
 from decimal import Decimal
 
 from django.test import TestCase
 
-from core.models import Goal, SalaryEntry
+from core.models import Expense, Goal, SalaryEntry
 from ai.services.tools import validate_and_execute_tool
 from core.tests.ai_pack.investigation.support import make_user, seed_tenant
 
@@ -28,6 +29,11 @@ class WhatIfRegressionTest(TestCase):
         AISetting.set("ai_read_only", "false")
         self.user = make_user("whatif_reg")
         tenant = seed_tenant(self.user, "RG", expenses=3)
+        # The forecast averages the last 90 days of expenses, so the fixture must stay recent whatever today is.
+        today = datetime.date.today()
+        for i, exp in enumerate(Expense.objects.filter(owner=self.user).order_by("id")):
+            day = today - datetime.timedelta(days=1 + i)
+            Expense.objects.filter(pk=exp.pk).update(date=day, year=day.year, month=day.month)
         self.currency = tenant["currency"]
         self.company = tenant["company"]
         self.company.current_salary_currency = self.currency
