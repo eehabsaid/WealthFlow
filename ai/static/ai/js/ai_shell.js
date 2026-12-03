@@ -40,7 +40,7 @@ async function renderAI() {
         <!-- Left Panel -->
         <div class="ai-ws-left">
           <div class="ai-ws-left-actions">
-            <button class="ai-ws-new-chat-btn" onclick="_startNewAIChatConversation()">
+            <button class="ai-ws-new-chat-btn" onclick="_startNewAIChatConversation()" data-i18n-title="ai_chat_new_chat_btn" title="New Chat">
               <i class="bi bi-plus-lg"></i>
               <span data-i18n="ai_chat_new_chat_btn">New Chat</span>
             </button>

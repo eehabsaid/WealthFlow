@@ -186,3 +186,8 @@ tr.row-closed td {
 tr.row-closed td .type-badge {
   opacity: 0.7;
 }
+
+/* Carat colours are bright gold on dark surfaces; on the light theme they are darkened to stay readable. */
+[data-theme="light"] .carat-ink {
+  color: color-mix(in srgb, var(--carat) 45%, black) !important;
+}

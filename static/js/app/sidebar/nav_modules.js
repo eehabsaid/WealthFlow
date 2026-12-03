@@ -15,7 +15,7 @@ function buildSidebarModulesNavHtml(
             ${
               !showWelcomeOnly && canBalance
                 ? `
-            <button class="nav-item" onclick="navigate('balance')">
+            <button class="nav-item" data-route="balance" onclick="navigate('balance')">
                 <i class="bi bi-wallet2"></i>
                 <span data-i18n="nav_balance">Balance</span>
             </button>`
@@ -24,7 +24,7 @@ function buildSidebarModulesNavHtml(
             ${
               !showWelcomeOnly && canBankCertificates
                 ? `
-            <button class="nav-item" onclick="navigate('bank-certificates')">
+            <button class="nav-item" data-route="bank-certificates" onclick="navigate('bank-certificates')">
                 <i class="bi bi-file-earmark-text"></i>
                 <span data-i18n="nav_bank_certificates">Bank Certificates</span>
             </button>`
@@ -33,7 +33,7 @@ function buildSidebarModulesNavHtml(
             ${
               !showWelcomeOnly && canFixedAssets
                 ? `
-            <button class="nav-item" onclick="navigate('fixed-assets')">
+            <button class="nav-item" data-route="fixed-assets" onclick="navigate('fixed-assets')">
                 <i class="bi bi-house-door"></i>
                 <span data-i18n="nav_fixed_assets">Fixed Assets</span>
             </button>`
@@ -42,7 +42,7 @@ function buildSidebarModulesNavHtml(
             ${
               !showWelcomeOnly && canExchangeRates
                 ? `
-            <button class="nav-item" onclick="navigate('exchange-rates')">
+            <button class="nav-item" data-route="exchange-rates" onclick="navigate('exchange-rates')">
                 <i class="bi bi-currency-exchange"></i>
                 <span data-i18n="nav_exchange_rates">Exchange Rates</span>
             </button>`
@@ -51,7 +51,7 @@ function buildSidebarModulesNavHtml(
             ${
               !showWelcomeOnly && canGoldPrice
                 ? `
-            <button class="nav-item" onclick="navigate('gold-price')">
+            <button class="nav-item" data-route="gold-price" onclick="navigate('gold-price')">
                 <i class="bi bi-brilliance"></i>
                 <span data-i18n="nav_gold_price">Gold Price</span>
             </button>`

@@ -84,7 +84,7 @@ async function showBankCertificateModal(certificateId) {
                     </select>
                 </div>
                 <div class="col-6"><label data-i18n="notes">${notesLabel}</label>
-                <textarea class="form-control" id="bcNotes" rows="2">${certificate ? certificate.notes : ""}</textarea></div>
+                <textarea class="form-control" id="bcNotes" rows="2">${wfEsc(certificate ? certificate.notes : "")}</textarea></div>
             </div>
             <div class="mt-3" id="certificateDocumentManagerContainer"></div>
         </div>

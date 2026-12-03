@@ -51,7 +51,7 @@ async function showSalaryModal(entryId, companyId) {
                 <div class="col-12">
                     <label data-i18n="notes">Notes</label>
                     <input type="text" class="form-control" id="mNotes"
-                        value="${entry ? entry.notes : ""}">
+                        value="${wfEsc(entry ? entry.notes : "")}">
                 </div>
             </div>
         </div>

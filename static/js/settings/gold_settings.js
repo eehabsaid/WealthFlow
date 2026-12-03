@@ -113,7 +113,7 @@ async function showGoldTypeModal(itemId) {
         </div>
         <div class="modal-body">
             <div class="row g-3">
-                <div class="col-7"><label data-i18n="gold_type">${t("gold_type", "Gold Type")}</label><input type="text" class="form-control" id="gstName" value="${item?.name || ""}"></div>
+                <div class="col-7"><label data-i18n="gold_type">${t("gold_type", "Gold Type")}</label><input type="text" class="form-control" id="gstName" value="${wfEsc(item?.name || "")}"></div>
                 <div class="col-3"><label data-i18n="order">${t("order", "Order")}</label><input type="number" class="form-control" id="gstOrder" value="${item?.order ?? 0}"></div>
                 <div class="col-2"><label data-i18n="active">${t("active", "Active")}</label><select class="form-select" id="gstActive"><option value="true" ${item == null || item.is_active ? "selected" : ""}>${t("yes", "Yes")}</option><option value="false" ${item && !item.is_active ? "selected" : ""}>${t("no", "No")}</option></select></div>
             </div>

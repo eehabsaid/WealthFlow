@@ -37,7 +37,7 @@ async function showEmailTemplateModal(templateId, previewOnly = false) {
             </div>
             <div class="mb-3">
                 <label data-i18n="email_template_body">${t("email_template_body", "Email Body")}</label>
-                <textarea id="emailTemplateBody" class="form-control" rows="10" ${previewOnly ? "disabled" : ""}>${item.body || ""}</textarea>
+                <textarea id="emailTemplateBody" class="form-control" rows="10" ${previewOnly ? "disabled" : ""}>${wfEsc(item.body || "")}</textarea>
             </div>
             <div style="margin-bottom:8px;color:var(--text-secondary);font-weight:600;" data-i18n="email_template_preview">${t("email_template_preview", "Preview")}</div>
             <div id="emailTemplatePreview" style="white-space:pre-wrap;background:var(--bg-tertiary);border:1px solid var(--border-color);border-radius:10px;padding:12px;line-height:1.7;">${renderPreview(item.body || "")}</div>

@@ -102,7 +102,7 @@ function addValuationRow(data = {}, expand = false) {
         </div>
         <div class="field span-4">
           <label class="form-label small" data-i18n="notes">Notes</label>
-          <textarea class="form-control valuation-notes" rows="2">${notesVal}</textarea>
+          <textarea class="form-control valuation-notes" rows="2">${wfEsc(notesVal)}</textarea>
         </div>
       </div>
     </div>

@@ -85,7 +85,7 @@ async function showPerDiemFormModal(perDiemId, companyId, year) {
                         
                         <div class="col-12">
                             <label class="form-label" data-i18n="notes">Notes</label>
-                            <textarea class="form-control" id="pdNotes" rows="2">${pd ? pd.notes : ""}</textarea>
+                            <textarea class="form-control" id="pdNotes" rows="2">${wfEsc(pd ? pd.notes : "")}</textarea>
                         </div>
                     </div>
                 </form>

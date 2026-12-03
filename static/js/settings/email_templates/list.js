@@ -47,11 +47,11 @@ async function renderEmailTemplateSettings() {
             <div class="row g-3">
                 <div class="col-md-6">
                     <label style="display:block;margin-bottom:8px;color:var(--text-secondary);font-weight:600;" data-i18n="smtp_sender_email">${t("smtp_sender_email", "Sender Email")}</label>
-                    <input id="smtpSenderEmail" class="form-control" type="email" value="${s.sender_email || ""}" placeholder="noreply@example.com">
+                    <input id="smtpSenderEmail" class="form-control" type="email" value="${wfEsc(s.sender_email || "")}" placeholder="noreply@example.com">
                 </div>
                 <div class="col-md-6">
                     <label style="display:block;margin-bottom:8px;color:var(--text-secondary);font-weight:600;" data-i18n="smtp_admin_email">${t("smtp_admin_email", "Administrator Notification Email")}</label>
-                    <input id="smtpAdminEmail" class="form-control" type="email" value="${s.administrator_notification_email || ""}" placeholder="admin@example.com">
+                    <input id="smtpAdminEmail" class="form-control" type="email" value="${wfEsc(s.administrator_notification_email || "")}" placeholder="admin@example.com">
                 </div>
                 <div class="col-md-4">
                     <label style="display:block;margin-bottom:8px;color:var(--text-secondary);font-weight:600;" data-i18n="smtp_host">${t("smtp_host", "SMTP Host")}</label>
@@ -77,7 +77,7 @@ async function renderEmailTemplateSettings() {
                 </div>
                 <div class="col-md-6">
                     <label style="display:block;margin-bottom:8px;color:var(--text-secondary);font-weight:600;" data-i18n="smtp_username">${t("smtp_username", "SMTP Username")}</label>
-                    <input id="smtpUsername" class="form-control" type="text" value="${s.smtp_username || ""}" placeholder="username or API key id">
+                    <input id="smtpUsername" class="form-control" type="text" value="${wfEsc(s.smtp_username || "")}" placeholder="username or API key id">
                 </div>
                 <div class="col-md-6">
                     <label style="display:block;margin-bottom:8px;color:var(--text-secondary);font-weight:600;" data-i18n="smtp_password">${t("smtp_password", "SMTP Password")}</label>
@@ -85,7 +85,7 @@ async function renderEmailTemplateSettings() {
                 </div>
                 <div class="col-md-6">
                     <label style="display:block;margin-bottom:8px;color:var(--text-secondary);font-weight:600;" data-i18n="smtp_test_recipient">${t("smtp_test_recipient", "SMTP Test Recipient")}</label>
-                    <input id="smtpTestRecipient" class="form-control" type="email" value="${s.administrator_notification_email || s.sender_email || ""}" placeholder="recipient@example.com">
+                    <input id="smtpTestRecipient" class="form-control" type="email" value="${wfEsc(s.administrator_notification_email || s.sender_email || "")}" placeholder="recipient@example.com">
                 </div>
             </div>
             <div style="margin-top:10px;font-size:12px;color:var(--text-muted);" data-i18n="smtp_tls_ssl_hint">${t("smtp_tls_ssl_hint", "Use either TLS or SSL based on your provider. For most providers, TLS=true and SSL=false with port 587.")}</div>

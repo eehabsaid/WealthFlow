@@ -61,10 +61,10 @@ async function renderPropertyValuationSettings() {
             <input id="propertyValuationExternalUrl" class="form-control" type="text" value="${externalUrl}" placeholder="https://api.example.com/valuation?city={city}&area={area_m2}">
 
             <label style="display:block;margin-top:12px;margin-bottom:8px;color:var(--text-secondary);font-weight:600;" data-i18n="property_valuation_external_headers">${t("property_valuation_external_headers", "External Headers (JSON)")}</label>
-            <textarea id="propertyValuationExternalHeaders" class="form-control" rows="4" spellcheck="false" placeholder='{"Authorization":"Bearer token"}'>${externalHeaders}</textarea>
+            <textarea id="propertyValuationExternalHeaders" class="form-control" rows="4" spellcheck="false" placeholder='{"Authorization":"Bearer token"}'>${wfEsc(externalHeaders)}</textarea>
 
             <label style="display:block;margin-bottom:8px;color:var(--text-secondary);font-weight:600;" data-i18n="property_valuation_rate_map">${t("property_valuation_rate_map", "Property Valuation Rate Map")}</label>
-            <textarea id="propertyValuationRateMap" class="form-control" rows="8" spellcheck="false" placeholder='{"by_city":{"Cairo":42000},"by_governorate":{"Giza":35000},"default":30000}'>${currentRateMap}</textarea>
+            <textarea id="propertyValuationRateMap" class="form-control" rows="8" spellcheck="false" placeholder='{"by_city":{"Cairo":42000},"by_governorate":{"Giza":35000},"default":30000}'>${wfEsc(currentRateMap)}</textarea>
             ${mapTilesSettingsHtml(settingsData?.settings)}
         </div>
     `;

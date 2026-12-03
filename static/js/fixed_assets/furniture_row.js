@@ -37,7 +37,7 @@ function addFurnitureRow(data = {}, expand = false) {
       <div class="field-grid">
         <div class="field">
           <label class="form-label small" data-i18n="asset_name">Item Name</label>
-          <input type="text" class="form-control furniture-name" value="${nameVal}">
+          <input type="text" class="form-control furniture-name" value="${wfEsc(nameVal)}">
         </div>
         <div class="field">
           <label class="form-label small" data-i18n="category">Category</label>

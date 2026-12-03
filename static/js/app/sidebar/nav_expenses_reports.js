@@ -32,7 +32,7 @@ function buildSidebarExpensesReportsNavHtml(
                 ${
                   canExpenses
                     ? `
-                <button class="nav-item" onclick="navigate('expenses')">
+                <button class="nav-item" data-route="expenses" onclick="navigate('expenses')">
                     <i class="bi bi-receipt"></i>
                     <span data-i18n="nav_expenses">Expenses</span>
                 </button>`
@@ -41,7 +41,7 @@ function buildSidebarExpensesReportsNavHtml(
                 ${
                   canExpenseCategories
                     ? `
-                <button class="nav-item" onclick="navigate('expense-categories')">
+                <button class="nav-item" data-route="expense-categories" onclick="navigate('expense-categories')">
                     <i class="bi bi-tag"></i>
                     <span data-i18n="nav_expense_categories">Categories</span>
                 </button>`
@@ -50,7 +50,7 @@ function buildSidebarExpensesReportsNavHtml(
                 ${
                   canBudgets
                     ? `
-                <button class="nav-item" onclick="navigate('budgets')">
+                <button class="nav-item" data-route="budgets" onclick="navigate('budgets')">
                     <i class="bi bi-piggy-bank"></i>
                     <span data-i18n="nav_budgets">Budgets</span>
                 </button>`
@@ -59,7 +59,7 @@ function buildSidebarExpensesReportsNavHtml(
                 ${
                   canImportData
                     ? `
-                <button class="nav-item" onclick="navigate('import-data')">
+                <button class="nav-item" data-route="import-data" onclick="navigate('import-data')">
                     <i class="bi bi-upload"></i>
                     <span data-i18n="nav_import_data">Import Data</span>
                 </button>`
@@ -68,7 +68,7 @@ function buildSidebarExpensesReportsNavHtml(
                 ${
                   canReports
                     ? `
-                <button class="nav-item" onclick="navigate('reports')">
+                <button class="nav-item" data-route="reports" onclick="navigate('reports')">
                     <i class="bi bi-graph-up"></i>
                     <span data-i18n="nav_expenses_report">Expenses Report</span>
                 </button>`
@@ -77,7 +77,7 @@ function buildSidebarExpensesReportsNavHtml(
                 ${
                   canAdvancedReports
                     ? `
-                <button class="nav-item" onclick="navigate('advanced-reports')">
+                <button class="nav-item" data-route="advanced-reports" onclick="navigate('advanced-reports')">
                     <i class="bi bi-bar-chart-line"></i>
                     <span data-i18n="nav_advanced_reports">Advanced Reports</span>
                 </button>`

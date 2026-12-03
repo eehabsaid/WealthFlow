@@ -35,7 +35,7 @@ from tests.core.screenshot_logger import ScreenshotLogger
 def main():
     parser = argparse.ArgumentParser(description="WealthFlow Human QA End-to-End Regression Suite")
     parser.add_argument("--mode", default="full", choices=["full", "smoke", "module", "page", "crud", "lang", "theme", "device"])
-    parser.add_argument("--module", default="all", choices=["all", "auth", "dashboard", "ai", "balance", "salary", "expenses", "budgets", "import_data", "certificates", "fixed_assets", "reports", "reminders", "financial_advisor", "settings", "translations", "billing", "pwa", "gulf_market", "gold_feed", "legal", "account_deletion", "recurring_auto_post", "owner_setup", "design_system", "commitments_calendar"])
+    parser.add_argument("--module", default="all", choices=["all", "auth", "dashboard", "ai", "balance", "salary", "expenses", "budgets", "import_data", "certificates", "fixed_assets", "reports", "reminders", "financial_advisor", "settings", "translations", "billing", "pwa", "gulf_market", "gold_feed", "legal", "account_deletion", "recurring_auto_post", "owner_setup", "design_system", "commitments_calendar", "human"])
     parser.add_argument("--page", default=None)
     parser.add_argument("--lang", default="en", choices=["en", "ar", "fr", "de"])
     parser.add_argument("--theme", default="dark", choices=["dark", "light"])
@@ -70,7 +70,8 @@ def main():
     screenshot_logger = ScreenshotLogger(output_dir="test_reports/screenshots", mode=args.screenshots)
 
     aborted_for_timeout = False
-    max_duration_seconds = 20 * 60 if args.mode == "full" else 8 * 60
+    # The human journey walks every page in every language, theme and screen size by hand.
+    max_duration_seconds = 90 * 60 if args.module == "human" else (60 if args.mode == "full" else 8) * 60
 
     try:
         with sync_playwright() as p:
@@ -95,7 +96,7 @@ def main():
                 modules_to_run = [
                     "auth", "dashboard", "ai", "balance", "salary", "certificates",
                     "fixed_assets", "expenses", "budgets", "import_data", "reports", "reminders",
-                    "financial_advisor", "settings", "translations", "billing", "pwa", "gulf_market", "gold_feed", "legal", "account_deletion", "recurring_auto_post", "owner_setup", "design_system", "commitments_calendar"
+                    "financial_advisor", "settings", "translations", "billing", "pwa", "gulf_market", "gold_feed", "legal", "account_deletion", "recurring_auto_post", "owner_setup", "design_system", "commitments_calendar", "human"
                 ]
 
             # Suite-level watchdog: a hard wall-clock ceiling on the whole run.
@@ -157,9 +158,8 @@ def main():
     if reporter.failed_count == 0:
         print("\nSUCCESS: 100% CLEAN PASS! The regression test suite completed successfully with ZERO errors!")
         return True
-    else:
-        print(f"\nCOMPLETED WITH NOTICES: Execution completed with {reporter.failed_count} non-fatal validation notices.")
-        return True
+    print(f"\nFAILED: {reporter.failed_count} step(s) failed. See the report above.")
+    return False
 
 if __name__ == "__main__":
     success = main()

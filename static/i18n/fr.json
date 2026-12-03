@@ -3110,5 +3110,6 @@
   "ai_grp_domains_desc": "Types de questions acceptées par l'espace de travail IA.",
   "ai_grp_speech_desc": "Services vocaux facultatifs, configurés indépendamment de l’IA textuelle.",
   "ai_grp_image_desc": "Création et modification d'images facultatives par l'agent IA via un fournisseur configurable.",
-  "budget_history_status_near": "Proche de la limite"
+  "budget_history_status_near": "Proche de la limite",
+  "btn_disable": "Désactiver"
 }

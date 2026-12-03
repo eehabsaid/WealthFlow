@@ -68,7 +68,7 @@ async function showBankModal(bankId) {
             <div class="row g-3">
                 <div class="col-12">
                     <label data-i18n="bank_name">Bank Name</label>
-                    <input class="form-control" id="bnName" value="${b?.name || ""}">
+                    <input class="form-control" id="bnName" value="${wfEsc(b?.name || "")}">
                 </div>
                 <div class="col-6">
                     <label data-i18n="account_number">Account Number</label>
@@ -88,7 +88,7 @@ async function showBankModal(bankId) {
                 </div>
                 <div class="col-4">
                     <label data-i18n="customer_name">Customer Name</label>
-                    <input class="form-control" id="bnCustName" value="${b?.customer_name || ""}">
+                    <input class="form-control" id="bnCustName" value="${wfEsc(b?.customer_name || "")}">
                 </div>
             </div>
             <div class="mt-3" id="bankDocumentManagerContainer"></div>

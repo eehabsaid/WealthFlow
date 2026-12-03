@@ -115,7 +115,7 @@ function addAcquisitionRow(data = {}, expand = false) {
         </div>
         <div class="field span-2">
           <label class="form-label small" data-i18n="description">Description</label>
-          <input type="text" class="form-control acquisition-description" data-i18n-placeholder="description" placeholder="Description" value="${descVal}">
+          <input type="text" class="form-control acquisition-description" data-i18n-placeholder="description" placeholder="Description" value="${wfEsc(descVal)}">
         </div>
         <div class="field">
           <label class="form-label small" data-i18n="amount">Amount</label>

@@ -22,7 +22,7 @@ function buildSidebarPrimaryNavHtml(
             ${
               !showWelcomeOnly && canDashboard
                 ? `
-            <button class="nav-item" onclick="navigate('dashboard')">
+            <button class="nav-item" data-route="dashboard" onclick="navigate('dashboard')">
                 <i class="bi bi-speedometer2"></i>
                 <span data-i18n="nav_dashboard">Dashboard</span>
             </button>`
@@ -42,7 +42,7 @@ function buildSidebarPrimaryNavHtml(
             ${
               !showWelcomeOnly && canFinancialAdvisor
                 ? `
-            <button class="nav-item" onclick="navigate('financial-advisor')">
+            <button class="nav-item" data-route="financial-advisor" onclick="navigate('financial-advisor')">
                 <i class="bi bi-graph-up-arrow"></i>
                 <span data-i18n="nav_financial_advisor">Financial Advisor</span>
             </button>`

@@ -44,7 +44,7 @@ async function showBudgetModal(budget) {
     <div class="modal-body">
       <div class="mb-3">
         <label class="form-label" data-i18n="budget_name">Name</label>
-        <input type="text" class="form-control" id="bName" value="${budget ? budget.name : ""}">
+        <input type="text" class="form-control" id="bName" value="${wfEsc(budget ? budget.name : "")}">
       </div>
       <div class="mb-3">
         <label class="form-label" data-i18n="budget_category">Category</label>
@@ -104,7 +104,7 @@ async function showRecurringModal(rec) {
     <div class="modal-body">
       <div class="mb-3">
         <label class="form-label" data-i18n="recurring_name">Name</label>
-        <input type="text" class="form-control" id="rName" value="${rec ? rec.name : ""}">
+        <input type="text" class="form-control" id="rName" value="${wfEsc(rec ? rec.name : "")}">
       </div>
       <div class="mb-3">
         <label class="form-label" data-i18n="budget_category">Category</label>
@@ -163,7 +163,7 @@ async function showRecurringModal(rec) {
       </div>
       <div class="mb-3">
         <label class="form-label" data-i18n="notes">Notes</label>
-        <input type="text" class="form-control" id="rNotes" value="${rec ? rec.notes : ""}">
+        <input type="text" class="form-control" id="rNotes" value="${wfEsc(rec ? rec.notes : "")}">
       </div>
       <div class="form-check mb-2">
         <input class="form-check-input" type="checkbox" id="rActive" ${!rec || rec.is_active ? "checked" : ""}>

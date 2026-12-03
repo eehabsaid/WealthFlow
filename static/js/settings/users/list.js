@@ -158,11 +158,11 @@ async function showUserModal(userId) {
             <div class="row g-3">
                 <div class="col-12">
                     <label data-i18n="user_username">Username</label>
-                    <input class="form-control" id="uName" value="${u?.username || ""}" ${u ? "disabled" : ""}>
+                    <input class="form-control" id="uName" value="${wfEsc(u?.username || "")}" ${u ? "disabled" : ""}>
                 </div>
                 <div class="col-12">
                     <label data-i18n="user_email">Email</label>
-                    <input class="form-control" id="uEmail" value="${u?.email || ""}">
+                    <input class="form-control" id="uEmail" value="${wfEsc(u?.email || "")}">
                 </div>
                 <div class="col-12">
                     <label data-i18n="user_password">Password</label>

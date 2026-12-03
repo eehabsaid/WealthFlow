@@ -29,7 +29,7 @@ async function showGoldPurityModal(itemId) {
         <div class="modal-body">
             <div class="row g-3">
                 <div class="col-3"><label data-i18n="gold_purity_key">${t("gold_purity_key", "Purity Key")}</label><input type="text" class="form-control" id="gspKey" value="${item?.key || ""}" placeholder="24k"></div>
-                <div class="col-3"><label data-i18n="gold_purity_label">${t("gold_purity_label", "Purity Label")}</label><input type="text" class="form-control" id="gspLabel" value="${item?.label || ""}" placeholder="24K"></div>
+                <div class="col-3"><label data-i18n="gold_purity_label">${t("gold_purity_label", "Purity Label")}</label><input type="text" class="form-control" id="gspLabel" value="${wfEsc(item?.label || "")}" placeholder="24K"></div>
                 <div class="col-3"><label data-i18n="cashback_per_gram">${t("cashback_per_gram", "Cashback per Gram")}</label><input type="number" step="0.0001" class="form-control" id="gspCashback" value="${item?.cashback_per_gram ?? 0}"></div>
                 <div class="col-2"><label data-i18n="order">${t("order", "Order")}</label><input type="number" class="form-control" id="gspOrder" value="${item?.order ?? 0}"></div>
                 <div class="col-1"><label data-i18n="active">${t("active", "Active")}</label><select class="form-select" id="gspActive"><option value="true" ${item == null || item.is_active ? "selected" : ""}>${t("yes", "Yes")}</option><option value="false" ${item && !item.is_active ? "selected" : ""}>${t("no", "No")}</option></select></div>

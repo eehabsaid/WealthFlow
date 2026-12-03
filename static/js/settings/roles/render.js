@@ -95,11 +95,11 @@ async function showRoleModal(roleId) {
             <div class="row g-3">
                 <div class="col-12">
                     <label data-i18n="role_name">Name</label>
-                    <input class="form-control" id="roleName" value="${role?.name || ""}">
+                    <input class="form-control" id="roleName" value="${wfEsc(role?.name || "")}">
                 </div>
                 <div class="col-12">
                     <label data-i18n="role_description">Description</label>
-                    <input class="form-control" id="roleDescription" value="${role?.description || ""}">
+                    <input class="form-control" id="roleDescription" value="${wfEsc(role?.description || "")}">
                 </div>
                 <div class="col-12">
                     ${_roleKeyCheckboxes(role?.keys)}

@@ -8,7 +8,7 @@ function buildSidebarSettingsNavHtml(showWelcomeOnly, canSettings) {
             ${
               !showWelcomeOnly && canSettings
                 ? `
-            <button class="nav-item" onclick="navigate('settings-languages')">
+            <button class="nav-item" data-route="settings-languages" onclick="navigate('settings-languages')">
                 <i class="bi bi-gear"></i>
                 <span data-i18n="nav_settings">Settings</span>
             </button>`

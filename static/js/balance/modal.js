@@ -76,13 +76,13 @@ async function showBalanceModal(entryId) {
         </div>
         <div class="modal-body">
             <div class="row g-3">
-                <div class="col-12"><label data-i18n="balance_title">${balanceTitleLabel}</label><input type="text" class="form-control" id="bTitle" value="${entry ? entry.title : ""}"></div>
+                <div class="col-12"><label data-i18n="balance_title">${balanceTitleLabel}</label><input type="text" class="form-control" id="bTitle" value="${wfEsc(entry ? entry.title : "")}"></div>
                 <div class="col-12"><label data-i18n="balance_type">${balanceTypeLabel}</label><select class="form-select" id="bbalance_type"><option value="" data-i18n="select_type">${selectTypeText}</option>${typeOpts}</select></div>
                 <div class="col-6"><label data-i18n="balance_bank">${balanceBankLabel}</label><select class="form-select" id="bBank"><option value="" data-i18n="none_option">${noneOptionText}</option>${bankOpts}</select></div>
                 <div class="col-3"><label data-i18n="balance_currency">${balanceCurrencyLabel}</label><select class="form-select" id="bCurrency">${curOpts}</select></div>
                 <div class="col-3"><label data-i18n="balance_amount">${balanceAmountLabel}</label><input type="number" step="0.01" class="form-control" id="bAmount" value="${entry ? entry.amount : ""}"></div>
                 <div class="col-4" id="bPurityWrap"><label data-i18n="purity">${purityLabel}</label><select class="form-select" id="bPurity"><option value="">--</option>${purityOpts}</select></div>
-                <div class="col-12"><label data-i18n="notes">${notesLabel}</label><input type="text" class="form-control" id="bNotes" value="${entry ? entry.notes : ""}"></div>
+                <div class="col-12"><label data-i18n="notes">${notesLabel}</label><input type="text" class="form-control" id="bNotes" value="${wfEsc(entry ? entry.notes : "")}"></div>
             </div>
         </div>
         <div class="modal-footer">

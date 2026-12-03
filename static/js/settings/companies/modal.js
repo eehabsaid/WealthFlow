@@ -45,15 +45,15 @@ async function showCompanyModal(companyId) {
             <div class="row g-3">
                 <div class="col-6">
                     <label data-i18n="company_name">Name</label>
-                    <input class="form-control" id="cName" value="${c?.name || ""}">
+                    <input class="form-control" id="cName" value="${wfEsc(c?.name || "")}">
                 </div>
                 <div class="col-6">
                     <label data-i18n="company_display_name">Display Name</label>
-                    <input class="form-control" id="cDisplay" value="${c?.display_name || ""}">
+                    <input class="form-control" id="cDisplay" value="${wfEsc(c?.display_name || "")}">
                 </div>
                 <div class="col-6">
                     <label data-i18n="group_name">Group Name</label>
-                    <input class="form-control" id="cGroup" value="${c?.group_name || ""}">
+                    <input class="form-control" id="cGroup" value="${wfEsc(c?.group_name || "")}">
                 </div>
                 <div class="col-3">
                     <label data-i18n="color">Color</label>
@@ -125,7 +125,7 @@ async function showCompanyModal(companyId) {
 
                 <div class="col-12">
                     <label data-i18n="payroll_notes">Payroll Notes</label>
-                    <textarea class="form-control" id="cPayrollNotes" rows="2">${c ? c.payroll_notes || "" : ""}</textarea>
+                    <textarea class="form-control" id="cPayrollNotes" rows="2">${wfEsc(c ? c.payroll_notes || "" : "")}</textarea>
                 </div>
 
                 <div class="col-12 mt-3">

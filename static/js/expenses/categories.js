@@ -136,7 +136,7 @@ async function showCategoryModal(catId) {
     <div class="modal-body"><div class="row g-3">
       <div class="col-sm-8">
         <label class="form-label"><span data-i18n="category_name">Category Name</span> *</label>
-        <input type="text" class="form-control" id="catName" value="${c ? c.name : ""}" placeholder="e.g. Food" data-i18n-placeholder="category_name_placeholder">
+        <input type="text" class="form-control" id="catName" value="${wfEsc(c ? c.name : "")}" placeholder="e.g. Food" data-i18n-placeholder="category_name_placeholder">
       </div>
       <div class="col-sm-2">
         <label class="form-label" data-i18n="icon">Icon</label>

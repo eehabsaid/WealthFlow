@@ -56,7 +56,7 @@ function showProfileModal() {
                 <div class="col-12">
                     <label class="form-label">${t("profile_full_name", "Full Name")}</label>
                     <input type="text" class="form-control" id="profileFullName"
-                           value="${name}" placeholder="${t("profile_full_name_placeholder", "e.g. Ehab Mohamed")}">
+                           value="${wfEsc(name)}" placeholder="${t("profile_full_name_placeholder", "e.g. Ehab Mohamed")}">
                 </div>
                 <div class="col-12">
                     <label class="form-label">${t("profile_username", "Username")}</label>

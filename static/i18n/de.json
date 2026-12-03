@@ -3110,5 +3110,6 @@
   "ai_grp_domains_desc": "Welche Fragen der KI-Arbeitsbereich annimmt.",
   "ai_grp_speech_desc": "Optionale Sprachdienste, unabhängig von der Text-KI konfiguriert.",
   "ai_grp_image_desc": "Optionales Erstellen und Bearbeiten von Bildern durch den KI-Agenten über einen konfigurierbaren Anbieter.",
-  "budget_history_status_near": "Nahe am Limit"
+  "budget_history_status_near": "Nahe am Limit",
+  "btn_disable": "Deaktivieren"
 }

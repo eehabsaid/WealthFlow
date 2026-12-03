@@ -69,7 +69,7 @@ async function showExpenseModal(expId) {
       <div class="col-12">
         <label class="form-label" data-i18n="description">Description</label>
         <input type="text" class="form-control" id="eDesc"
-               value="${exp ? exp.description : ""}" placeholder="What was this expense?" data-i18n-placeholder="expense_description_placeholder">
+               value="${wfEsc(exp ? exp.description : "")}" placeholder="What was this expense?" data-i18n-placeholder="expense_description_placeholder">
       </div>
       <div class="col-sm-6">
         <label class="form-label" data-i18n="payment_method">Payment Method</label>
@@ -88,7 +88,7 @@ async function showExpenseModal(expId) {
       </div>
       <div class="col-12">
         <label class="form-label" data-i18n="notes">Notes</label>
-        <textarea class="form-control" id="eNotes" rows="2">${exp ? exp.notes : ""}</textarea>
+        <textarea class="form-control" id="eNotes" rows="2">${wfEsc(exp ? exp.notes : "")}</textarea>
       </div>
     </div></div>
     <div class="modal-footer">

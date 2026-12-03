@@ -61,6 +61,8 @@ function route() {
     const routeKey = el.dataset.route;
     const isActive =
       routeKey === hash ||
+      (hash.startsWith("settings") && routeKey === "settings-languages") ||
+      (hash === "wealthflow-ai" && routeKey === "ai") ||
       ((hash.startsWith("employment") || hash.startsWith("salary")) && routeKey === "employment");
     el.classList.toggle("active", isActive);
   });

@@ -112,7 +112,7 @@ async function showCurrencyModal(currencyId) {
                 </div>
                 <div class="col-12">
                     <label data-i18n="currency_name">Name</label>
-                    <input class="form-control" id="curName" value="${c?.name || ""}" placeholder="US Dollar">
+                    <input class="form-control" id="curName" value="${wfEsc(c?.name || "")}" placeholder="US Dollar">
                 </div>
                 <div class="col-4">
                     <label data-i18n="currency_order">Order</label>
