@@ -76,7 +76,7 @@ function _incomeRenderFilters() {
     `<button data-v="mom" class="${S.mode === "mom" ? "on" : ""}" data-i18n="income_mom">Month vs Month</button>` +
     `<button data-v="multi" class="${S.mode === "multi" ? "on" : ""}" data-i18n="income_multi">Multi-Year</button>` +
     "</div></div>" +
-    `<div class="income-frow" id="incomePeriodBox" style="gap:10px">${_incomeRenderPeriodBox()}</div>` +
+    `<div class="income-frow${S.mode === "multi" ? " income-pbox-multi" : ""}" id="incomePeriodBox" style="gap:10px">${_incomeRenderPeriodBox()}</div>` +
     '<div class="income-spacer"></div>' +
     '<div class="income-fgroup"><span class="income-flabel" data-i18n="income_basis">Salary basis</span>' +
     '<div class="income-seg" id="incomeBasisSeg">' +

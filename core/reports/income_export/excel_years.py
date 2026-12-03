@@ -18,7 +18,8 @@ def years_sheet(ws, ctx):
         c.font = _f(bold=True, size=10, color=text_on(SOURCE_COLORS[g["source"]]))
         for i, v in enumerate(g["amounts"], start=2):
             put(ws, row, i, v, "money")
-    for label, key in ((t.get("income_grand", "Total income"), "total"), (t.get("income_net_result", "Net result"), "net")):
+    for label, key in ((t.get("income_grand", "Total income"), "total"), (t.get("income_net_result", "Net result"), "net"),
+                       (t.get("income_total_saving", "Total saving"), "saving")):
         row += 1
         put(ws, row, 1, label, bold=True)
         for i, c in enumerate(cols, start=2):

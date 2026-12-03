@@ -29,15 +29,17 @@ function _incomeRenderKpis(D) {
     `<div class="income-card income-kpi-hero">` +
     `<div class="income-kl">${t("income_total", "Total income")} · <span class="${B ? "income-pa" : ""}">${wfEsc(_incomePeriodLabel(A))}</span></div>` +
     `<div class="income-kv">${_incomeFmt(sa.total)}<small>${wfEsc(window.baseCurrencyCode ? baseCurrencyCode() : "")}</small></div>` +
-    _incomeHeroExtra(D) +
     (B
       ? `<div class="income-ks"><span class="income-pb">${wfEsc(_incomePeriodLabel(P[1]))}</span>: ${_incomeFmt(D.grand.total_b)}</div>`
       : "") +
     (ref !== null && ref !== undefined
       ? B
-        ? _incomeDeltaBadge(D.grand.total_b, sa.total, "income_vs_b")
+        ? D.mode === "multi"
+          ? _incomeDeltaBadge(sa.total, D.grand.total_b, "income_vs_prev")
+          : _incomeDeltaBadge(D.grand.total_b, sa.total, "income_vs_b")
         : _incomeDeltaBadge(sa.total, ref, "income_vs_prev")
       : "") +
+    _incomeHeroStats(D) +
     "</div>";
   const avg = sa.active_months ? sa.total / sa.active_months : 0;
   const k2 =
@@ -128,6 +130,7 @@ function _incomeRenderTable(D) {
   body += cmp
     ? `<tr class="income-grand"><td>${t("income_grand", "Total income")}</td><td class="num">${_incomeFmt(D.grand.total_a)}</td><td class="num">${_incomeFmt(D.grand.total_b)}</td>${_incomeDCells(D.grand.total_a, D.grand.total_b)}</tr>`
     : `<tr class="income-grand"><td>${t("income_grand", "Total income")}</td><td class="num">${sa.records}</td><td class="num">${_incomeFmt(D.grand.total_a)}</td><td class="num">100%</td></tr>`;
+  body += _incomeResultRows(D, cmp);
   return (
     `<div class="income-card income-tbl-card"><div class="income-tbl-head">` +
     `<div class="income-ch-title" style="margin:0">${t("income_breakdown", "Detailed breakdown")}</div>` +

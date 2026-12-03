@@ -9,7 +9,14 @@ def period_rows(all_rows, src_filter, periods_list, months):
     ]
 
 
-def build_series(per_rows, periods_list):
+def saving_through(rows, year, month=12):
+    """Total saving: every income minus every expense, cumulative from the first record to the end of year/month."""
+    cutoff = (year, month)
+    return round(sum(-r["amount"] if r["source"] == "expense" else r["amount"]
+                     for r in rows if (r["year"], r["month"]) <= cutoff), 2)
+
+
+def build_series(per_rows, periods_list, saving_rows):
     out = []
     for p, rows in zip(periods_list, per_rows):
         st = periods.period_stats(rows)
@@ -23,6 +30,7 @@ def build_series(per_rows, periods_list):
                 spent[str(r["month"])] = spent.get(str(r["month"]), 0) + r["amount"]
         out.append({
             "year": p["year"], "total": st["total"], "expense": st["expense"], "net": st["net"],
+            "saving": saving_through(saving_rows, p["year"]),
             "records": st["records"], "active_months": st["active_months"], "by_month": st["by_month"],
             "expense_by_month": {m: round(v, 2) for m, v in sorted(spent.items(), key=lambda kv: int(kv[0]))},
             "sources": {k: {"amount": round(v["amount"], 2), "count": v["count"]} for k, v in srcs.items()},

@@ -70,7 +70,8 @@ def _summary(ws, ctx):
                  (t.get("income_best", "Best month"), sa["best_month_total"] or 0, "money"),
                  (t.get("income_count", "Records"), sa["records"], "count")]
     sb = d["stats_b"] if comparing else None
-    for lbl, key in ((t.get("income_src_expense", "Expenses"), "expense"), (t.get("income_net_result", "Net result"), "net")):
+    for lbl, key in ((t.get("income_src_expense", "Expenses"), "expense"), (t.get("income_net_result", "Net result"), "net"),
+                     (t.get("income_total_saving", "Total saving"), "saving")):
         kpis.append((f"{lbl} · {ctx['labels'][0]}", sa[key], "money"))
         if sb:
             kpis.append((f"{lbl} · {ctx['labels'][1]}", sb[key], "money"))

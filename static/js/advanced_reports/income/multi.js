@@ -2,21 +2,11 @@
 
 // ── Income Analytics — Multi-Year mode + expense helpers (year chips, hero lines, table, charts) ──
 
-const INCOME_YEAR_COLORS = [
-  "#5aa2ff",
-  "#ffb86b",
-  "#34d399",
-  "#c084fc",
-  "#f472b6",
-  "#22d3ee",
-  "#fbbf24",
-  "#a3e635",
-  "#fb7185",
-  "#94a3b8",
-];
-
+// One distinct colour per selected year: the first two match Period A / B, the rest spread around the colour wheel.
 function _incomeYearColor(i) {
-  return INCOME_YEAR_COLORS[i % INCOME_YEAR_COLORS.length];
+  if (i === 0) return "#5aa2ff";
+  if (i === 1) return "#ffb86b";
+  return `hsl(${Math.round((i * 137.5 + 40) % 360)} 68% 58%)`;
 }
 
 function _incomeYearChips(D) {
@@ -32,11 +22,12 @@ function _incomeYearChips(D) {
     })
     .join("");
   return (
-    `<div class="income-fgroup"><span class="income-flabel" data-i18n="income_years">Years</span>` +
-    `<div class="income-chips" id="incomeYearChips">${chips}</div></div>` +
-    `<div class="income-fgroup"><span class="income-flabel">&nbsp;</span><div class="income-btnrow">` +
-    `<button class="income-btn" id="incomeYAll" data-i18n="income_all_years">All years</button>` +
-    `<button class="income-btn" id="incomeYLast3" data-i18n="income_last3">Last 3</button></div></div>`
+    `<div class="income-fgroup income-years-group"><div class="income-years-head">` +
+    `<span class="income-flabel"><span data-i18n="income_years">Years</span> · ${order.length}</span>` +
+    `<span class="income-years-actions">` +
+    `<button class="income-btn income-btn-sm" id="incomeYAll" data-i18n="income_all_years">All years</button>` +
+    `<button class="income-btn income-btn-sm" id="incomeYLast3" data-i18n="income_last3">Last 3</button></span></div>` +
+    `<div class="income-chips income-year-chips" id="incomeYearChips">${chips}</div></div>`
   );
 }
 
@@ -66,19 +57,40 @@ function _incomeBindYears() {
     };
 }
 
-// Expenses + net under the hero total (A, B and — in Multi-Year — every other selected year).
-function _incomeHeroExtra(D) {
-  const x = (s) =>
-    `${t("income_expenses_kpi", "Expenses")} ${_incomeFmt(s.expense)} · ` +
-    `${t("income_net_result", "Net result")} ${_incomeFmt(s.net)}`;
+// Expenses, net result and total saving under the hero total (period A, plus period B when comparing).
+function _incomeHeroStats(D) {
   const P = D.periods;
-  let h = `<div class="income-ks">${x(D.stats_a)}</div>`;
-  if (P[1])
-    h += `<div class="income-ks"><span class="income-pb">${wfEsc(_incomePeriodLabel(P[1]))}</span>: ${x(D.stats_b)}</div>`;
-  (D.series || []).slice(2).forEach((s, i) => {
-    h += `<div class="income-ks"><span style="color:${_incomeYearColor(i + 2)}">${s.year}</span>: ${_incomeFmt(s.total)} · ${x(s)}</div>`;
-  });
-  return h;
+  const cell = (label, key, hint) => {
+    const a = D.stats_a[key];
+    const b = P[1]
+      ? `<small>${wfEsc(_incomePeriodLabel(P[1]))}: ${_incomeFmt(D.stats_b[key])}</small>`
+      : "";
+    return (
+      `<div class="income-hero-stat"${hint ? ` title="${wfEsc(hint)}"` : ""}><span>${label}</span>` +
+      `<b class="${a < 0 ? "income-neg" : ""}">${_incomeFmt(a)}</b>${b}</div>`
+    );
+  };
+  return (
+    `<div class="income-hero-stats">${cell(t("income_expenses_kpi", "Expenses"), "expense")}` +
+    `${cell(t("income_net_result", "Net result"), "net")}` +
+    `${cell(t("income_total_saving", "Total saving"), "saving", t("income_total_saving_hint", ""))}</div>`
+  );
+}
+
+// Net result + total saving rows under "Total income" in the Off / Year vs Year / Month vs Month table.
+function _incomeResultRows(D, cmp) {
+  const row = (label, key, hint) => {
+    const a = D.stats_a[key];
+    const cls = (v) => (v < 0 ? " income-neg" : "");
+    const cells = cmp
+      ? `<td class="num${cls(a)}">${_incomeFmt(a)}</td><td class="num${cls(D.stats_b[key])}">${_incomeFmt(D.stats_b[key])}</td>${_incomeDCells(a, D.stats_b[key])}`
+      : `<td class="num"></td><td class="num${cls(a)}">${_incomeFmt(a)}</td><td class="num"></td>`;
+    return `<tr class="income-grand income-result"><td title="${wfEsc(hint || "")}">${label}</td>${cells}</tr>`;
+  };
+  return (
+    row(t("income_net_result", "Net result"), "net") +
+    row(t("income_total_saving", "Total saving"), "saving", t("income_total_saving_hint", ""))
+  );
 }
 
 // Dashed expense lines (one per period) for the monthly charts; [] when expenses are filtered out.

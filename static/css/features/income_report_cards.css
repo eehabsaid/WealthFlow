@@ -2,6 +2,7 @@
 .income-kpis {
   display: grid;
   grid-template-columns: 2fr repeat(3, 1fr);
+  align-items: start;
   gap: 14px;
   margin-bottom: 14px;
 }
@@ -14,7 +15,12 @@
 }
 
 .income-kpi-hero {
-  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--bg-secondary) 78%);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent-primary) 82%, #0b1437) 0%,
+    color-mix(in srgb, var(--accent-primary) 38%, #0b1437) 100%
+  );
+  border-color: transparent;
   position: relative;
   overflow: hidden;
 }
@@ -33,11 +39,8 @@
   width: 220px;
   height: 220px;
   border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--accent-primary) 45%, transparent),
-    transparent 70%
-  );
+  background: radial-gradient(circle, rgb(255 255 255 / 14%), transparent 70%);
+  pointer-events: none;
 }
 
 .income-kl {

@@ -7,7 +7,7 @@ from core.services.reports.income_analytics.sources import SOURCES, SOURCE_IDS, 
 
 def _period_numbers(i, multi, stats_a, stats_b):
     st = multi[i] if multi else (stats_a if i == 0 else stats_b)
-    return {"total": st["total"], "records": st["records"], "by_month": st["by_month"]}
+    return {"total": st["total"], "records": st["records"], "by_month": st["by_month"], "saving": st["saving"]}
 
 
 def build_income_analytics(owner, query):
@@ -30,6 +30,10 @@ def build_income_analytics(owner, query):
 
     stats_a = periods.period_stats(rows_a)
     stats_b = periods.period_stats(rows_b) if rows_b is not None else None
+    # Total saving always uses every source and month on the net (paid) basis, whatever the filters.
+    sav_rows = all_rows if basis == "net" else extract_all(owner, "net")
+    for st, p in ((stats_a, periods_list[0]), (stats_b, periods_list[1] if len(periods_list) > 1 else None)):
+        st["saving"] = series.saving_through(sav_rows, p["year"], p["month"] or 12) if p else 0
 
     # off mode: previous period = the same months of the previous year
     prev_total = None
@@ -45,7 +49,7 @@ def build_income_analytics(owner, query):
         per_rows = series.period_rows(all_rows, src_filter, periods_list, months)
         groups = periods.group_rows([r for rs in per_rows for r in rs], [], mode)
         series.attach_series(groups, per_rows, mode)
-        multi = series.build_series(per_rows, periods_list)
+        multi = series.build_series(per_rows, periods_list, sav_rows)
     comparing = len(periods_list) > 1
 
     records = []
@@ -107,6 +111,8 @@ def build_income_analytics(owner, query):
             "expense_b": stats_b["expense"] if comparing else None,
             "net_a": stats_a["net"],
             "net_b": stats_b["net"] if comparing else None,
+            "saving_a": stats_a["saving"],
+            "saving_b": stats_b["saving"] if comparing else None,
         },
         "series": multi,
         "prev_period_total": prev_total,

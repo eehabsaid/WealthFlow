@@ -1,0 +1,172 @@
+/* Income Analytics — responsive layout, Multi-Year filters and table (pinned first column, compact numbers). */
+
+/* Filters: the mode switch scrolls instead of widening the page; Multi-Year years get a full-width wrapped row. */
+.income-seg {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.income-pbox-multi {
+  flex: 1 1 100%;
+  order: 5;
+}
+
+.income-years-group {
+  flex: 1 1 100%;
+}
+
+.income-years-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.income-years-actions {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.income-btn-sm {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.income-year-chips .income-chip {
+  padding: 4px 10px;
+  min-width: 62px;
+  justify-content: center;
+}
+
+/* Multi-Year table: compact numbers, first column pinned, the card scrolls sideways instead of the page. */
+.income-tbl-wrap {
+  max-width: 100%;
+}
+
+.income-tbl-multi {
+  width: max-content;
+  min-width: 100%;
+}
+
+.income-tbl-multi th,
+.income-tbl-multi td {
+  padding: 9px 12px;
+  font-size: 13px;
+}
+
+.income-tbl-multi th.num,
+.income-tbl-multi td.num {
+  min-width: 86px;
+}
+
+.income-tbl-multi th:first-child,
+.income-tbl-multi td:first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 2;
+  min-width: 190px;
+  background: var(--bg-secondary);
+  box-shadow: 1px 0 0 var(--border-color);
+}
+
+.income-tbl-multi tr.income-grp td:first-child,
+.income-tbl-multi tr.income-sub td:first-child {
+  background: var(--bg-tertiary);
+}
+
+.income-tbl-multi tr.income-grand td:not(:first-child) {
+  background: var(--accent-light);
+}
+
+.income-tbl-multi tr.income-grp td:first-child {
+  white-space: nowrap;
+}
+
+.income-tbl-multi tr.income-item td:first-child {
+  padding-inline-start: 30px;
+}
+
+.income-tbl-multi tr.income-grand td:first-child {
+  background: var(--bg-secondary);
+  border-top: 2px solid var(--accent-primary);
+}
+
+/* The filter bar only sticks when the screen is tall enough to leave room for the results. */
+@media (width < 1100px), (height < 860px) {
+  .income-filters {
+    position: static;
+  }
+}
+
+@media (width <= 980px) {
+  .income-charts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (width <= 700px) {
+  .income-kpis {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .income-kpis > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .income-kpi-hero .income-kv {
+    font-size: 30px;
+  }
+
+  .income-kv {
+    font-size: 22px;
+  }
+
+  .income-src-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .income-ch {
+    height: 260px;
+  }
+
+  .income-filters {
+    padding: 12px;
+  }
+
+  .income-frow {
+    gap: 10px;
+  }
+
+  .income-tbl-multi th:first-child,
+  .income-tbl-multi td:first-child {
+    min-width: 150px;
+    max-width: 170px;
+    white-space: normal;
+  }
+
+  .income-tbl-multi th,
+  .income-tbl-multi td {
+    padding: 8px 8px;
+    font-size: 12px;
+  }
+
+  .income-tbl-multi th.num,
+  .income-tbl-multi td.num {
+    min-width: 72px;
+  }
+}
+
+@media (width <= 420px) {
+  .income-src-cards {
+    gap: 8px;
+  }
+
+  .income-src-card {
+    padding: 11px;
+  }
+
+  .income-src-v {
+    font-size: 16px;
+  }
+}

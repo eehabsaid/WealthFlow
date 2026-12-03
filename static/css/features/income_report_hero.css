@@ -1,0 +1,184 @@
+/* Income Analytics — page containment and hero card: fixed brand-blue gradient + white text, readable in light and dark themes. */
+
+/* The page may never be wider than its container: every grid / flex child is allowed to shrink. */
+.income-page,
+#reportContent:has(.income-page),
+#main-content:has(.income-page),
+#page-wrapper:has(.income-page) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.income-filters,
+.income-frow,
+.income-fgroup,
+.income-card {
+  min-width: 0;
+}
+
+/* Hero: text colours are fixed (white on the brand blue) so contrast never depends on the theme. */
+.income-kpi-hero {
+  color: #fff;
+}
+
+.income-kpi-hero .income-kl {
+  opacity: 0.9;
+}
+
+.income-kpi-hero .income-ks,
+.income-kpi-hero .income-delta.flat {
+  color: rgb(255 255 255 / 88%);
+}
+
+.income-kpi-hero .income-pa {
+  color: #d6e6ff;
+}
+
+.income-kpi-hero .income-pb {
+  color: #ffd9a8;
+}
+
+.income-kpi-hero .income-delta {
+  background: rgb(255 255 255 / 16%);
+}
+
+.income-kpi-hero .income-delta.up {
+  color: #b7f7d4;
+}
+
+.income-kpi-hero .income-delta.down {
+  color: #ffd0d6;
+}
+
+.income-kpis {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.income-kpis > .income-kpi-hero {
+  grid-column: 1 / -1;
+}
+
+/* Wide screens: big value on one side, expenses / net result / total saving on the other. */
+@media (width >= 900px) {
+  .income-kpi-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    column-gap: 28px;
+    align-content: center;
+  }
+
+  .income-kpi-hero > *:not(.income-hero-stats) {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .income-kpi-hero > .income-hero-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    align-self: center;
+    margin-top: 0;
+    padding: 0 0 0 28px;
+    border-top: 0;
+    border-inline-start: 1px solid rgb(255 255 255 / 22%);
+  }
+}
+
+.income-hero-stats {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgb(255 255 255 / 22%);
+}
+
+.income-hero-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.income-hero-stat span {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgb(255 255 255 / 82%);
+}
+
+.income-hero-stat b {
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.income-hero-stat small {
+  font-size: 11px;
+  color: #ffd9a8;
+  font-variant-numeric: tabular-nums;
+}
+
+.income-kpi-hero .income-neg {
+  color: #ffd0d6;
+}
+
+.income-neg {
+  color: var(--accent-rose, #ff4d6d);
+}
+
+.income-ydot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-inline-end: 6px;
+}
+
+.income-charts-one {
+  grid-template-columns: 1fr;
+}
+
+.income-ch-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.income-src-cards {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+/* Phones: the filter controls stack into full-width, thumb-sized blocks instead of clipping. */
+@media (width <= 700px) {
+  .income-spacer {
+    display: none;
+  }
+
+  .income-frow > .income-fgroup:has(> .income-seg, > .income-btnrow) {
+    flex: 1 1 100%;
+  }
+
+  #incomeModeSeg,
+  #incomeBasisSeg {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: 100%;
+  }
+
+  .income-btnrow {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .income-btnrow .income-btn {
+    justify-content: center;
+  }
+
+  .income-fgroup > .income-flabel:empty,
+  .income-fgroup > .income-flabel:has(+ .income-btnrow) {
+    display: none;
+  }
+}

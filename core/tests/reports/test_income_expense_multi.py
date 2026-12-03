@@ -50,6 +50,11 @@ class IncomeExpenseMultiTests(TestCase):
     def test_yoy_compares_expenses(self):
         d = self.api(mode="yoy", ya="2025", yb="2024")
         self.assertEqual((d["grand"]["expense_a"], d["grand"]["expense_b"]), (300, 0))
+        self.assertEqual((d["grand"]["saving_a"], d["grand"]["saving_b"]), (5300, 2600))
+
+    def test_saving_ignores_filters(self):
+        d = self.api(mode="off", year="2025", sources="salary", months="1")
+        self.assertEqual(d["stats_a"]["saving"], 5300)
 
     def test_multi_all_years_by_default(self):
         d = self.api(mode="multi")
@@ -61,6 +66,8 @@ class IncomeExpenseMultiTests(TestCase):
         self.assertEqual([x["year"] for x in d["series"]], [2025, 2024, 2023])
         self.assertEqual((s[2025]["total"], s[2024]["total"], s[2023]["total"]), (3000, 2000, 1000))
         self.assertEqual((s[2025]["expense"], s[2025]["net"]), (300, 2700))
+        # Total saving = every income − every expense since the first record (2022: −400, then +1000, +2000, +2700)
+        self.assertEqual([s[y]["saving"] for y in (2023, 2024, 2025)], [600, 2600, 5300])
         sal = next(g for g in d["groups"] if g["source"] == "salary")
         self.assertEqual(sal["amounts"], [3000, 2000, 1000])
         self.assertEqual((sal["amount_a"], sal["amount_b"]), (3000, 2000))

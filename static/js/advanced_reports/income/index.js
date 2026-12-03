@@ -67,13 +67,13 @@ function _incomeDefaults(d) {
     basis: d.basis || "net",
     months: [],
     sources: INCOME_SOURCE_IDS.slice(),
-    year: p[0] ? p[0].year : new Date().getFullYear() - 1,
-    ya: p[0] ? p[0].year : new Date().getFullYear() - 1,
-    yb: p[1] ? p[1].year : new Date().getFullYear(),
+    year: p[0] ? p[0].year : new Date().getFullYear(),
+    ya: p[0] ? p[0].year : new Date().getFullYear(),
+    yb: p[1] ? p[1].year : (p[0] ? p[0].year : new Date().getFullYear()) - 1, // never compare a year with itself
     ma: p[0] && p[0].month ? p[0].month : new Date().getMonth() + 1,
     mya: p[0] ? p[0].year : new Date().getFullYear(),
     mb: p[1] && p[1].month ? p[1].month : new Date().getMonth() + 1,
-    myb: p[1] ? p[1].year : new Date().getFullYear(),
+    myb: p[1] ? p[1].year : (p[0] ? p[0].year : new Date().getFullYear()) - 1,
     years: [], // Multi-Year: [] = every available year
   };
   return s;
