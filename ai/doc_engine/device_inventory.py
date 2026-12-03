@@ -82,12 +82,3 @@ def validate_inventory():
             return False, f"Category '{cat_name}' must have exactly one default device. Found {default_count}."
             
     return True, ""
-
-def get_categories():
-    inventory = load_inventory()
-    categories = inventory.get("categories", {})
-    return categories
-
-def get_devices(category):
-    categories = get_categories()
-    return categories.get(category, [])

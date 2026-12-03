@@ -43,10 +43,6 @@ function _incomeMonthName(m, style) {
   );
 }
 
-function _incomeT(key) {
-  return t(key, key);
-}
-
 function _incomeSourceLabel(id) {
   return t("income_src_" + id, id);
 }

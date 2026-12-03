@@ -20,7 +20,6 @@ def _host_dirs():
 BASE_DIR, DOCS_DIR = _host_dirs()
 GENERATED_DIR = os.path.join(DOCS_DIR, "generated")
 SCREENSHOTS_DIR = os.path.join(DOCS_DIR, "screenshots")
-TEMPLATES_DIR = os.path.join(DOC_ENGINE_DIR, "templates")
 
 LATEST_SCREENSHOTS_DIR = os.path.join(SCREENSHOTS_DIR, "latest")
 RUNTIME_DIR = os.path.join(GENERATED_DIR, "runtime")
@@ -52,8 +51,3 @@ def _resolve_playwright_backend():
     return os.environ.get("PLAYWRIGHT_BACKEND", "python").lower()
 
 PLAYWRIGHT_BACKEND = _resolve_playwright_backend()
-
-
-
-
-

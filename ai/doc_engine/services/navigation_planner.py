@@ -1,6 +1,5 @@
 import re
-from typing import Dict, List, Any, Optional
-from dataclasses import dataclass, field
+from typing import Optional
 
 def sanitize_filename(name: str) -> str:
     """Converts string to lower_snake_case ASCII identifier."""
@@ -21,16 +20,6 @@ def safe_filename(name: str, fallback_id: Optional[str] = None) -> str:
     clean_id = fallback_id or 'tab'
     clean_id = re.sub(r'[-_]tab$', '', clean_id, flags=re.IGNORECASE)
     return sanitize_filename(clean_id)
-
-
-@dataclass
-class PageItem:
-    route: str
-    title: str
-    is_admin: bool = False
-    custom_prefix: Optional[str] = None
-    tabs: List[Dict[str, Any]] = field(default_factory=list)
-    nested_navigation: List[Dict[str, Any]] = field(default_factory=list)
 
 
 class NavigationPlanner:

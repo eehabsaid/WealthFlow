@@ -93,7 +93,3 @@ export function buildGroups(events, running) {
   }
   return groups;
 }
-
-export function attachmentEvent(events) {
-  return events.find((e) => e.type === "attachments");
-}

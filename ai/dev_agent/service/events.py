@@ -75,11 +75,6 @@ class EventLog:
                 self._cond.wait(timeout)
             return self._public[max(0, seq): max(0, seq) + 500]
 
-    def all_events(self) -> list[dict]:
-        """Everything, trace events included (training export, tests)."""
-        with self._cond:
-            return list(self._events)
-
     def last_seq(self) -> int:
         with self._cond:
             return len(self._public)

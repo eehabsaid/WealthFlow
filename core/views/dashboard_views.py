@@ -23,12 +23,6 @@ from core.services.balance.net_worth_service import NetWorthService
 
 User = get_user_model()
 
-if not __name__.endswith('.auth_views') and not __name__ == 'core.views.auth_views':
-    try:
-        pass
-    except (ImportError, ValueError):
-        pass
-
 def _parse_iso_date(value):
     if not value:
         return None
@@ -138,4 +132,3 @@ class DashboardSummaryView(View):
                 },
             }
         )
-

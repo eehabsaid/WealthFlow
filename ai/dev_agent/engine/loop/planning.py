@@ -60,16 +60,6 @@ class _PlanningMixin:
         ledger.set_status("awaiting_approval")
         return ledger
 
-    def run_if_auto(self, task_id: str) -> Ledger | None:
-        """After planning: when the owner switched the plan approval off, approve and execute at once (recorded in the ledger). None = nothing done."""
-        ledger = self._load(task_id)
-        if not self.auto_approve or ledger.data["status"] != "awaiting_approval" or not ledger.data["plan"]:
-            return None
-        ledger.record_approval("plan", "plan", True, "approved automatically: the plan approval is switched off in Settings > Behavior")
-        self.emit({"type": "phase", "phase": "plan approved automatically (Settings > Behavior)"})
-        self.approve(task_id)
-        return self.execute(task_id)
-
     def approve(self, task_id: str) -> Ledger:
         ledger = self._load(task_id)
         if ledger.data["status"] != "awaiting_approval" or not ledger.data["plan"]:

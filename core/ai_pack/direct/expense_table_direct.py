@@ -9,7 +9,6 @@ home-currency conversion as ExpensesDataProvider (amount_base). Part of direct_a
 from __future__ import annotations
 
 import re
-from typing import Any
 
 from core.ai_pack.direct.expense_direct import match_expense_intent
 from ai.services.period_parser import find_periods
@@ -40,15 +39,3 @@ def match_expense_table_intent(text: str) -> tuple[str, list[tuple[int, int]]] |
     if not periods or len(periods) > _MAX_MONTHS:
         return None
     return ("category" if _CATEGORY_RE.search(q) else "transactions"), periods
-
-
-def answer_expense_table(user: Any, mode: str, periods: list[tuple[int, int]]) -> str:
-    """Same text as before the engine migration: rendered by the shared expenses executor."""
-    from core.ai_pack.executors.expenses import run
-    from ai.services.query_engine.render import render
-    from ai.services.query_engine.spec import QueryRequest
-
-    if not periods:
-        return "No months were specified."
-    group = "category" if mode == "category" else ""
-    return render(run(user, QueryRequest("expenses", metric="list", group_by=group, periods=sorted(set(periods)))))
