@@ -2,6 +2,7 @@
 
 Run by scripts/run_full_e2e.py right after `migrate`, so the suite never depends on whatever
 state the developer's local db.sqlite3 happens to be in (and works when db.sqlite3 is untracked).
+It also provisions funded bank/cash entries for the financial CRUD checks in that disposable copy.
 
 Rules: never touches db.sqlite3 (refuses to run against it), never calls set_password on an existing user,
 only creates what is missing, and always resets the billing scenario state for `testuser`.
@@ -35,8 +36,9 @@ def _ensure_plans():
 
 
 def _ensure_user(username, password, *, admin):
-    from django.contrib.auth import get_user_model
     from axes.models import AccessAttempt
+    from django.contrib.auth import get_user_model
+
     from core.models import UserProfile
 
     User = get_user_model()
@@ -60,6 +62,7 @@ def _ensure_user(username, password, *, admin):
 
 def _reset_billing_tester(user):
     from django.utils import timezone
+
     from core.models import PagePermission, Subscription
     from core.services.billing.subscription_service import SubscriptionService
 
@@ -72,6 +75,7 @@ def _reset_billing_tester(user):
 
 def _reset_lapsed_user(user):
     from django.utils import timezone
+
     from core.models import PagePermission, Subscription
     from core.services.billing.subscription_service import SubscriptionService
 
@@ -89,6 +93,59 @@ def _reset_ai_choices():
     from ai.models import AISetting
 
     AISetting.objects.filter(key="ai_chat_mode").delete()
+
+
+def _ensure_financial_fixtures(user):
+    from core.models import BalanceEntry, Bank, Currency
+    from core.services.shared.base_currency import get_user_base_code
+    from tests.modules.financial_fixtures import (CASH_BALANCE_TITLE,
+                                                  DESTINATION_BALANCE_TITLE,
+                                                  DESTINATION_BANK_NAME,
+                                                  FIXTURE_BALANCE,
+                                                  SOURCE_BALANCE_TITLE,
+                                                  SOURCE_BANK_NAME)
+
+    currency_code = get_user_base_code(user)
+    currency = Currency.objects.filter(owner=user, code__iexact=currency_code).first()
+    if currency is None:
+        raise RuntimeError(f"E2E user has no owned {currency_code} currency.")
+
+    source, _ = Bank.objects.get_or_create(
+        owner=user, name=SOURCE_BANK_NAME, defaults={"order": -100}
+    )
+    destination, _ = Bank.objects.get_or_create(
+        owner=user, name=DESTINATION_BANK_NAME, defaults={"order": -99}
+    )
+    BalanceEntry.objects.update_or_create(
+        owner=user,
+        title=SOURCE_BALANCE_TITLE,
+        defaults={
+            "balance_type": BalanceEntry.BalanceType.BANK,
+            "bank": source,
+            "currency": currency,
+            "amount": FIXTURE_BALANCE,
+        },
+    )
+    BalanceEntry.objects.update_or_create(
+        owner=user,
+        title=DESTINATION_BALANCE_TITLE,
+        defaults={
+            "balance_type": BalanceEntry.BalanceType.BANK,
+            "bank": destination,
+            "currency": currency,
+            "amount": "0.00",
+        },
+    )
+    BalanceEntry.objects.update_or_create(
+        owner=user,
+        title=CASH_BALANCE_TITLE,
+        defaults={
+            "balance_type": BalanceEntry.BalanceType.CASH,
+            "bank": source,
+            "currency": currency,
+            "amount": FIXTURE_BALANCE,
+        },
+    )
 
 
 def _apply_db_argument(argv: list[str]) -> None:
@@ -115,7 +172,8 @@ def main() -> int:
         return 2
     _ensure_plans()
     _reset_ai_choices()
-    _ensure_user(*ADMIN, admin=True)
+    admin = _ensure_user(*ADMIN, admin=True)
+    _ensure_financial_fixtures(admin)
     _reset_billing_tester(_ensure_user(*TESTER, admin=False))
     _reset_lapsed_user(_ensure_user(*LAPSED, admin=False))
     for n in range(1, FILLER_USERS + 1):   # enough users for the token-limit table's Show all / Show less step (needs more than 5)

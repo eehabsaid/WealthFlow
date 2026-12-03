@@ -6,9 +6,11 @@ Tests:
  3. Immediate downstream verification to Cash Flow Forecast & Wealth Growth Forecast.
 """
 
-from tests.core.data_generator import get_unique_certificate_data
 from tests.core.assertions import verify_downstream_impact
 from tests.core.crud_verifier import CrudVerifier
+from tests.core.data_generator import get_unique_certificate_data
+from tests.modules.financial_fixtures import get_financial_fixture_ids
+
 
 def test_certificates_module(context, reporter, screenshot_logger):
 
@@ -22,14 +24,12 @@ def test_certificates_module(context, reporter, screenshot_logger):
         context.page.wait_for_timeout(500)
         reporter.tabs_visited.add(f"Certificates -> {t}")
 
-    # 1. Certificate CRUD — real, API-verified. Certificates now deduct
-    # principal from a matching cash balance on save/delete, so a small
-    # test amount is used (same lesson as Fixed Assets: large amounts can
-    # trigger a legitimate insufficient_balance rejection).
+    # 1. Certificate CRUD — real, API-verified against a funded matching cash balance.
     cert_data = get_unique_certificate_data()
     checker = CrudVerifier(context.page, api_list_url="/api/bank-certificates/", list_key="certificates")
     try:
         before_ids = checker.snapshot_ids()
+        fixture = get_financial_fixture_ids(context.page)
 
         context.page.evaluate("if (typeof showBankCertificateModal === 'function') showBankCertificateModal();")
         context.page.wait_for_timeout(600)
@@ -39,10 +39,8 @@ def test_certificates_module(context, reporter, screenshot_logger):
 
         test_amount = 50
         if context.page.query_selector("#bcAmount"):
-            if context.page.query_selector("#bcBank"):
-                context.page.select_option("#bcBank", index=1)
-            if context.page.query_selector("#bcCurrency"):
-                context.page.select_option("#bcCurrency", index=1)
+            context.page.select_option("#bcBank", str(fixture["sourceBankId"]))
+            context.page.select_option("#bcCurrency", str(fixture["currencyId"]))
             # Date fields use the app's custom picker, which hides the
             # native <input> — setting .value via JS is the documented
             # supported path for external code.
