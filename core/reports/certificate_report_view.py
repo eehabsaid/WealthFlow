@@ -3,6 +3,7 @@ from django.views import View
 from django.http import JsonResponse
 from django.db.models import Sum, Count
 from core.models import BankCertificate
+from core.services.certificate.period_interest import current_month_interest
 from core.validators import _api_auth_required
 from datetime import date, timedelta
 
@@ -75,7 +76,8 @@ class CertificateReportView(View):
             )
 
         total_interest = float(agg["total_interest"] or 0)
-        monthly_interest = (total_interest) if total_interest else 0.0
+        # Interest actually due THIS month (same rule as the Expenses Report / Balance card).
+        monthly_interest = float(current_month_interest(active_certs))
 
         return JsonResponse(
             {

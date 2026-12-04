@@ -13,7 +13,7 @@ from core.models import (
     SalaryEntry,
 )
 from core.services.balance.financial_sync_service import FinancialSyncService
-from core.services.certificate.certificate_interest_service import CertificateInterestService
+from core.services.certificate.period_interest import active_certificate_interest
 
 MONTH_NAMES = [
     "january", "february", "march", "april", "may", "june",
@@ -29,40 +29,6 @@ def _certificate_in_period(certificate, start_date, end_date):
     return True
 
 
-def _scheduled_due_dates(cert, interval, start_date, end_date):
-    """Interest due dates (issue date + k * interval months, k >= 1) inside the period.
-
-    The first interest is paid one full interval AFTER issue, so a certificate bought
-    this month contributes nothing until its first due date. The interest due on the
-    expiry date is included; nothing is due after it.
-    """
-    helper = CertificateInterestService()
-    limit = min(end_date, cert.expiry_date) if cert.expiry_date else end_date
-    dates, k = [], 1
-    while True:
-        due = helper._add_months(cert.issue_date, interval * k)
-        if due > limit:
-            return dates
-        if due >= start_date:
-            dates.append(due)
-        k += 1
-
-
-def _active_interest(cert, start_date, end_date):
-    interval = CertificateInterestService()._frequency_interval_months(cert.frequency)
-    if not interval or not cert.issue_date:
-        # No usable schedule (no frequency / no issue date): keep the legacy rule.
-        return float(cert.interest_value or 0)
-    amounts = {d: float(cert.interest_value or 0) for d in _scheduled_due_dates(cert, interval, start_date, end_date)}
-    # A real posting in the period wins over the scheduled figure for the same date and
-    # is recognized even when it was posted on an off-schedule date (never duplicated).
-    for row in BankCertificateInterestHistory.objects.filter(
-        certificate=cert, posting_date__range=(start_date, end_date)
-    ):
-        amounts[row.posting_date] = float(row.interest_amount or 0)
-    return sum(amounts.values())
-
-
 def _interest_for_period(owner, start_date, end_date):
     total = 0.0
     for cert in BankCertificate.objects.filter(owner=owner):
@@ -71,7 +37,7 @@ def _interest_for_period(owner, start_date, end_date):
         if str(cert.status or "").strip().lower() == "active":
             # Active certificates: interest is recognized in the month it is actually
             # due (issue date + N x frequency), not in the month the certificate is opened.
-            total += _active_interest(cert, start_date, end_date)
+            total += active_certificate_interest(cert, start_date, end_date)
         else:
             # A certificate that is no longer Active (Closed after maturity,
             # Inactive, ...) must not erase its historical income: recognize

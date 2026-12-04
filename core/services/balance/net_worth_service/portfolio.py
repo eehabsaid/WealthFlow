@@ -9,9 +9,12 @@ package.
 """
 from __future__ import annotations
 
+import calendar
+from datetime import date
 from typing import Dict
 
 from core.models import BalanceEntry
+from core.services.certificate.period_interest import active_certificate_interest
 
 from core.services.balance.net_worth_service.helpers import _normalize_gold_purity, _to_float
 
@@ -69,10 +72,15 @@ class NetWorthPortfolioMixin:
 
             cert_total_base = 0.0
             cert_interest_total_base = 0.0
+            # Certificate income of the CURRENT month: interest actually due this month
+            # (issue date + N x frequency), same rule as the Expenses Report income.
+            today = date.today()
+            month_start = today.replace(day=1)
+            month_end = today.replace(day=calendar.monthrange(today.year, today.month)[1])
             for cert in self._active_certificates():
                 code = str(getattr(cert.currency, "code", base) or base).upper()
                 cert_total_base += self._converted_base(_to_float(cert.amount), code, rates)
-                cert_interest_total_base += self._converted_base(_to_float(cert.interest_value), code, rates)
+                cert_interest_total_base += self._converted_base(active_certificate_interest(cert, month_start, month_end), code, rates)
 
             fixed_breakdown = self._fixed_assets_breakdown()
             fixed_total = fixed_breakdown["real_estate"] + fixed_breakdown["vehicles"] + fixed_breakdown["other_assets"]

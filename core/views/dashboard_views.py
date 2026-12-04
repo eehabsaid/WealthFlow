@@ -20,6 +20,7 @@ from core.models import (
 
 import datetime
 from core.services.balance.net_worth_service import NetWorthService
+from core.services.certificate.period_interest import current_month_interest
 
 User = get_user_model()
 
@@ -117,7 +118,7 @@ class DashboardSummaryView(View):
                 "certificates": {
                     "total_amount": float(cert_agg["total"] or 0),
                     "total_interest": float(cert_agg["total_interest"] or 0),
-                    "monthly_interest": float(cert_agg["total_interest"] or 0),
+                    "monthly_interest": float(current_month_interest(certs.filter(status__iexact="active"))),
                     "count": certs.count(),
                 },
                 "expiring_soon": expiring_soon,
