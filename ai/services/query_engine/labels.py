@@ -118,6 +118,7 @@ def t(lang: str, key: str, **kw) -> str:
 
 def month_label(lang: str, year: int, month: int, abbr: bool = False) -> str:
     if lang == "ar":
+        year = str(year).translate(str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩"))
         return f"{_AR_MONTHS[month - 1]} {year}"
     if lang in ("fr", "de"):
         mod = labels_fr if lang == "fr" else labels_de

@@ -37,7 +37,7 @@ function assetChangeBadge(purchase, current) {
   const sign = pct > 0 ? "+" : "−";
   const cls = pct > 0 ? "up" : "down";
   const icon = pct > 0 ? "bi-arrow-up-right" : "bi-arrow-down-right";
-  return `<span class="pct-badge pct-badge--${cls}"><i class="bi ${icon}"></i>${sign}${Math.abs(pct).toFixed(digits)}%</span>`;
+  return `<span class="pct-badge pct-badge--${cls}"><i class="bi ${icon}"></i>${sign}${fmtPct(Math.abs(pct), digits)}</span>`;
 }
 
 function _fixedAssetRows(assets) {

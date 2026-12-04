@@ -9,7 +9,7 @@ function _incomeDeltaBadge(a, b, labelKey) {
   const cls = p > 0.05 ? "up" : p < -0.05 ? "down" : "flat";
   const arrow = p > 0.05 ? "▲" : p < -0.05 ? "▼" : "■";
   return (
-    `<span class="income-delta ${cls}">${arrow} ${Math.abs(p).toFixed(1)}%</span> ` +
+    `<span class="income-delta ${cls}">${arrow} ${fmtPct(Math.abs(p), 1)}</span> ` +
     `<span class="income-ks" style="display:inline">${t(labelKey, "")}</span>`
   );
 }
@@ -72,7 +72,7 @@ function _incomeRenderSourceCards(D) {
       let meta;
       if (b !== null && g) {
         const p = a ? ((b - a) / Math.abs(a)) * 100 : null;
-        meta = p === null ? "" : (p >= 0 ? "▲ " : "▼ ") + Math.abs(p).toFixed(1) + "%";
+        meta = p === null ? "" : (p >= 0 ? "▲ " : "▼ ") + fmtPct(Math.abs(p), 1);
       } else {
         meta = (g ? g.count_a : 0) + " " + t("income_records", "records");
       }
@@ -81,7 +81,7 @@ function _incomeRenderSourceCards(D) {
         `<div class="income-src-top"><span class="income-dot" style="width:9px;height:9px;border-radius:50%;background:${s.color}"></span>${_incomeSourceLabel(s.id)}</div>` +
         `<div class="income-src-v">${_incomeFmt(a)}</div>` +
         `<div class="income-bar"><i style="width:${share.toFixed(1)}%;background:${s.color}"></i></div>` +
-        `<div class="income-src-meta"><span>${share.toFixed(1)}% ${t("income_share", "of total")}</span><span>${meta}</span></div>` +
+        `<div class="income-src-meta"><span>${fmtPct(share, 1)} ${t("income_share", "of total")}</span><span>${meta}</span></div>` +
         "</div>"
       );
     })
@@ -95,7 +95,7 @@ function _incomeDCells(a, b) {
   const c = d > 0 ? "income-d-up" : d < 0 ? "income-d-down" : "";
   return (
     `<td class="num ${c}">${d > 0 ? "+" : ""}${_incomeFmt(d)}</td>` +
-    `<td class="num ${c}">${p === null ? "—" : (p > 0 ? "+" : "") + p.toFixed(1) + "%"}</td>`
+    `<td class="num ${c}">${p === null ? "—" : (p > 0 ? "+" : "") + fmtPct(p, 1)}</td>`
   );
 }
 
@@ -121,15 +121,15 @@ function _incomeRenderTable(D) {
           : "";
       body += cmp
         ? `<tr class="income-item" data-g="${g.source}" data-k="${wfEsc(it.key)}"><td>${wfEsc(_incomeItemLabel(g.source, it.key))}</td><td class="num">${_incomeFmt(it.amount_a)}</td><td class="num">${_incomeFmt(it.amount_b)}</td>${_incomeDCells(it.amount_a, it.amount_b)}</tr>`
-        : `<tr class="income-item" data-g="${g.source}" data-k="${wfEsc(it.key)}"><td>${wfEsc(_incomeItemLabel(g.source, it.key))}${cnt}</td><td class="num">${it.count_a}</td><td class="num">${_incomeFmt(it.amount_a)}</td><td class="num"><span class="income-pct">${sa.total ? ((it.amount_a / sa.total) * 100).toFixed(1) : "0.0"}%</span></td></tr>`;
+        : `<tr class="income-item" data-g="${g.source}" data-k="${wfEsc(it.key)}"><td>${wfEsc(_incomeItemLabel(g.source, it.key))}${cnt}</td><td class="num">${it.count_a}</td><td class="num">${_incomeFmt(it.amount_a)}</td><td class="num"><span class="income-pct">${sa.total ? fmtPct((it.amount_a / sa.total) * 100, 1) : fmtPct(0, 1)}</span></td></tr>`;
     });
     body += cmp
       ? `<tr class="income-sub" data-g="${g.source}"><td>${t("income_subtotal", "Subtotal")} — ${_incomeSourceLabel(g.source)}</td><td class="num">${_incomeFmt(g.amount_a)}</td><td class="num">${_incomeFmt(g.amount_b)}</td>${_incomeDCells(g.amount_a, g.amount_b)}</tr>`
-      : `<tr class="income-sub" data-g="${g.source}"><td>${t("income_subtotal", "Subtotal")} — ${_incomeSourceLabel(g.source)}</td><td class="num">${g.count_a}</td><td class="num">${_incomeFmt(g.amount_a)}</td><td class="num"><span class="income-pct">${sa.total ? ((g.amount_a / sa.total) * 100).toFixed(1) : "0.0"}%</span></td></tr>`;
+      : `<tr class="income-sub" data-g="${g.source}"><td>${t("income_subtotal", "Subtotal")} — ${_incomeSourceLabel(g.source)}</td><td class="num">${g.count_a}</td><td class="num">${_incomeFmt(g.amount_a)}</td><td class="num"><span class="income-pct">${sa.total ? fmtPct((g.amount_a / sa.total) * 100, 1) : fmtPct(0, 1)}</span></td></tr>`;
   });
   body += cmp
     ? `<tr class="income-grand"><td>${t("income_grand", "Total income")}</td><td class="num">${_incomeFmt(D.grand.total_a)}</td><td class="num">${_incomeFmt(D.grand.total_b)}</td>${_incomeDCells(D.grand.total_a, D.grand.total_b)}</tr>`
-    : `<tr class="income-grand"><td>${t("income_grand", "Total income")}</td><td class="num">${sa.records}</td><td class="num">${_incomeFmt(D.grand.total_a)}</td><td class="num">100%</td></tr>`;
+    : `<tr class="income-grand"><td>${t("income_grand", "Total income")}</td><td class="num">${sa.records}</td><td class="num">${_incomeFmt(D.grand.total_a)}</td><td class="num">${localizeDigits("100")}${isArabicUI() ? "٪" : "%"}</td></tr>`;
   body += _incomeResultRows(D, cmp);
   return (
     `<div class="income-card income-tbl-card"><div class="income-tbl-head">` +

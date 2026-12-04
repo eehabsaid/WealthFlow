@@ -32,7 +32,10 @@ window.SP.money = function (value) {
   if (typeof fmtMoney === "function") {
     return fmtMoney(num);
   }
-  return num.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return num.toLocaleString(getNumberLocale(), {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
 };
 
 window.SP.attachThemeListener = function () {

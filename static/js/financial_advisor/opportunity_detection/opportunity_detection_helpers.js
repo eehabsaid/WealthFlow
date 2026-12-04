@@ -34,7 +34,10 @@ function _fmtMoneyValue(val) {
   if (typeof fmt === "function") {
     return fmt(num.toFixed(2));
   }
-  return num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return num.toLocaleString(getNumberLocale(), {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
 }
 
 function _fmtIntValue(val) {
@@ -42,13 +45,13 @@ function _fmtIntValue(val) {
   if (typeof fmt === "function") {
     return fmt(num);
   }
-  return num.toLocaleString("en-US");
+  return num.toLocaleString(getNumberLocale());
 }
 
 function _fmtTrendPct(val) {
   const num = Number(val || 0);
   const sign = num > 0 ? "+" : "";
-  return `${sign}${num.toFixed(2)}%`;
+  return `${sign}${fmtPct(num, 2)}`;
 }
 
 function _getOpportunityIconClass(key) {

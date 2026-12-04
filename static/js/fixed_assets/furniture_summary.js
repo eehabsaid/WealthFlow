@@ -35,7 +35,10 @@ function updateFurnitureSummary() {
   });
 
   const fmt = (n) =>
-    Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    Number(n || 0).toLocaleString(getNumberLocale(), {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
 
   if (summaryStrip) {
     summaryStrip.innerHTML = `

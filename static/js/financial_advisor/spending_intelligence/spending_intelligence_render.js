@@ -78,7 +78,7 @@ function _renderMonthlyTrendBars(payload, selectedCatId = "all") {
       const monthName =
         typeof t === "function"
           ? t(monthKey)
-          : new Date(m.year, m.month - 1).toLocaleString("en-US", { month: "short" });
+          : new Date(m.year, m.month - 1).toLocaleString(getNumberLocale(), { month: "short" });
 
       let diffHtml = "";
       if (idx > 0 && barsData.length >= 3) {

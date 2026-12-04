@@ -1,7 +1,7 @@
 "use strict";
 
 function renderAllocationBar(labelKey, value, total) {
-  const pct = total > 0 ? ((value / total) * 100).toFixed(1) : 0;
+  const pctNum = total > 0 ? (value / total) * 100 : 0;
 
   // Normalize key to lowercase for insensitive lookup
   const lookupKey = labelKey.toLowerCase();
@@ -21,10 +21,10 @@ function renderAllocationBar(labelKey, value, total) {
         <div style="margin-top:14px">
             <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:13px;">
                 <span data-i18n="${finalKey}">${translatedText}</span>
-                <span>${pct}%</span>
+                <span>${fmtPct(pctNum, 1)}</span>
             </div>
             <div style="height:12px;background:var(--bg-tertiary);border-radius:999px;overflow:hidden;">
-                <div style="width:${pct}%;height:100%;background:var(--accent-primary);"></div>
+                <div style="width:${pctNum.toFixed(1)}%;height:100%;background:var(--accent-primary);"></div>
             </div>
         </div>
     `;

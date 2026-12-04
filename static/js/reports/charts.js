@@ -65,7 +65,7 @@ function drawCategoryChart(byCat) {
     legend.innerHTML = byCat
       .map(
         (c, i) =>
-          `<li><span class="entity-dot" data-color="${wfEsc(colors[i])}"></span>${wfEsc(c.name)}<b>${((c.total / sum) * 100).toFixed(1)}%</b></li>`
+          `<li><span class="entity-dot" data-color="${wfEsc(colors[i])}"></span>${wfEsc(c.name)}<b>${fmtPct((c.total / sum) * 100, 1)}</b></li>`
       )
       .join("");
     if (typeof wfApplyDataColors === "function") wfApplyDataColors(legend);

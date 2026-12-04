@@ -14,7 +14,10 @@ function addFurnitureRow(data = {}, expand = false) {
   const bankIdVal = data.bank_id || "";
 
   const fmt = (n) =>
-    Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    Number(n || 0).toLocaleString(getNumberLocale(), {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
   const initialAmountPreview = amountBaseVal
     ? `${baseCurrencyCode()} ${fmt(parseFloat(amountBaseVal) || 0)}`
     : `${baseCurrencyCode()} 0.00`;
@@ -167,7 +170,10 @@ function updateFurnitureUSD(input) {
   // ------------------------------------
 
   const fmt = (n) =>
-    Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    Number(n || 0).toLocaleString(getNumberLocale(), {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
 
   // 1. Get live values
   const baseAmount = parseFloat(baseInput.value) || 0;

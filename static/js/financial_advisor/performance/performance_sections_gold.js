@@ -45,7 +45,7 @@ function buildGoldOverviewSection(ctx) {
                   <div class="small mb-2" style="color:var(--text-secondary);" data-i18n="performance_trend_7d">7-Day Trend</div>
                   <div class="d-flex align-items-center justify-content-between">
                     <span class="badge px-3 py-2 fs-6 fw-bold" style="background:${goldTrend7BadgeBg}; color:${goldTrend7BadgeColor};">
-                      <i class="bi ${goldTrend7Icon} me-1"></i>${goldTrend7 >= 0 ? "+" : ""}${goldTrend7.toFixed(2)}%
+                      <i class="bi ${goldTrend7Icon} me-1"></i>${goldTrend7 >= 0 ? "+" : ""}${fmtPct(goldTrend7, 2)}
                     </span>
                     <i class="bi bi-graph-up-arrow fs-3 opacity-50" style="color:${goldTrend7BadgeColor};"></i>
                   </div>
@@ -57,7 +57,7 @@ function buildGoldOverviewSection(ctx) {
                   <div class="small mb-2" style="color:var(--text-secondary);" data-i18n="performance_trend_30d">30-Day Trend</div>
                   <div class="d-flex align-items-center justify-content-between">
                     <span class="badge px-3 py-2 fs-6 fw-bold" style="background:${goldTrend30BadgeBg}; color:${goldTrend30BadgeColor};">
-                      <i class="bi ${goldTrend30Icon} me-1"></i>${goldTrend30 >= 0 ? "+" : ""}${goldTrend30.toFixed(2)}%
+                      <i class="bi ${goldTrend30Icon} me-1"></i>${goldTrend30 >= 0 ? "+" : ""}${fmtPct(goldTrend30, 2)}
                     </span>
                     <i class="bi bi-graph-down-arrow fs-3 opacity-50" style="color:${goldTrend30BadgeColor};"></i>
                   </div>

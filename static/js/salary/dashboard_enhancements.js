@@ -30,7 +30,7 @@ async function _renderDashboardEnhancements() {
                     <td>${c["bank__name"] || "—"}</td>
                     <td style="white-space:nowrap">${c.expiry_date}</td>
                     <td class="text-end">
-                        ${(parseFloat(c.amount) || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                        ${(parseFloat(c.amount) || 0).toLocaleString(getNumberLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </td>
                     <td>
                         <span style="color:${c.days_left <= 7 ? "var(--accent-danger)" : c.days_left <= 30 ? "#f59e0b" : "var(--accent-green)"};font-weight:700">

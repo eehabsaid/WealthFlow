@@ -101,16 +101,16 @@ function renderFixedAssetsPortfolioCards(metrics, snapshot) {
       ${fixedValueCard}
       ${renderFixedAssetsKpi("bi bi-pie-chart", "net_worth_contribution", "...")}
       ${renderFixedAssetsKpi("bi bi-arrows-collapse", "liquid_vs_fixed_assets", "...")}
-      ${renderFixedAssetsKpi("bi bi-diagram-3", "diversification", `${fmtpresent(metrics.diversificationScore)}%`)}
+      ${renderFixedAssetsKpi("bi bi-diagram-3", "diversification", `${fmtpresent(metrics.diversificationScore)}${isArabicUI() ? "٪" : "%"}`)}
     `;
   }
 
-  const liquidVsFixedLabel = `${fmtpresent(snapshot.liquidAssetsRatio)}% / ${fmtpresent(snapshot.fixedAssetsRatio)}%`;
+  const liquidVsFixedLabel = `${fmtpresent(snapshot.liquidAssetsRatio)}${isArabicUI() ? "٪" : "%"} / ${fmtpresent(snapshot.fixedAssetsRatio)}${isArabicUI() ? "٪" : "%"}`;
 
   return `
     ${fixedValueCard}
-    ${renderFixedAssetsKpi("bi bi-pie-chart", "net_worth_contribution", `${fmtpresent(snapshot.netWorthContribution)}%`)}
+    ${renderFixedAssetsKpi("bi bi-pie-chart", "net_worth_contribution", `${fmtpresent(snapshot.netWorthContribution)}${isArabicUI() ? "٪" : "%"}`)}
     ${renderFixedAssetsKpi("bi bi-arrows-collapse", "liquid_vs_fixed_assets", liquidVsFixedLabel)}
-    ${renderFixedAssetsKpi("bi bi-diagram-3", "diversification", `${fmtpresent(metrics.diversificationScore)}%`)}
+    ${renderFixedAssetsKpi("bi bi-diagram-3", "diversification", `${fmtpresent(metrics.diversificationScore)}${isArabicUI() ? "٪" : "%"}`)}
   `;
 }

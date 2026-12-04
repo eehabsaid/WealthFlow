@@ -52,7 +52,7 @@ async function renderBankCertificates() {
                     <td>${formatDate(c.issue_date) || "—"}</td>
                     <td>${formatDate(c.expiry_date) || "—"}</td>
                     <td class="text-end">${fmt(c.amount)}</td>
-                    <td>${c.interest_rate ? `${c.interest_rate}%` : "—"}</td>
+                    <td>${c.interest_rate ? `${localizeDigits(c.interest_rate)}${isArabicUI() ? "٪" : "%"}` : "—"}</td>
                     <td>${c.interest_value ? fmt(c.interest_value) : "—"}</td>
                     <td class="local-freq-field" data-freq="${c.frequency || ""}">
                     ${c.frequency ? c.frequency.replace(/_/g, " ").replace(/\b\w/g, (ch) => ch.toUpperCase()) : "—"}

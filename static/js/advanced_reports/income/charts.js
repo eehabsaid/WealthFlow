@@ -167,7 +167,7 @@ function _incomeDrawOff(D, c1, c2) {
           tooltip: {
             callbacks: {
               label: (c) =>
-                `${c.label}: ${_incomeFmt(c.parsed)} (${sumT ? ((c.parsed / sumT) * 100).toFixed(1) : "0.0"}%)`,
+                `${c.label}: ${_incomeFmt(c.parsed)} (${sumT ? fmtPct((c.parsed / sumT) * 100, 1) : fmtPct(0, 1)})`,
             },
           },
         },

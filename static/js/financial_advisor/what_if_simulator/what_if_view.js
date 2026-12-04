@@ -8,15 +8,20 @@ function _renderWhatIfView(pane) {
 
   const curr = _whatIfData.current_values || {};
 
-  const salaryValStr = (curr.monthly_salary || 0).toLocaleString();
-  const expValStr = (curr.monthly_expenses || 0).toLocaleString();
-  const goldPctStr = Number(curr.gold_allocation_pct || 0).toFixed(1);
+  const salaryValStr = Number(curr.monthly_salary || 0).toLocaleString(getNumberLocale());
+  const expValStr = Number(curr.monthly_expenses || 0).toLocaleString(getNumberLocale());
+  const goldPctStr = fmtPct(Number(curr.gold_allocation_pct || 0), 1);
   const goldMaxSlider = Number(curr.gold_allocation_max_slider || 40);
 
+  const _pctSym = isArabicUI() ? "٪" : "%";
   const salaryPctFormatted =
-    _salaryChangePct >= 0 ? `+${_salaryChangePct}%` : `${_salaryChangePct}%`;
+    _salaryChangePct >= 0
+      ? `+${localizeDigits(_salaryChangePct)}${_pctSym}`
+      : `${localizeDigits(_salaryChangePct)}${_pctSym}`;
   const expPctFormatted =
-    _expensesChangePct >= 0 ? `+${_expensesChangePct}%` : `${_expensesChangePct}%`;
+    _expensesChangePct >= 0
+      ? `+${localizeDigits(_expensesChangePct)}${_pctSym}`
+      : `${localizeDigits(_expensesChangePct)}${_pctSym}`;
 
   pane.innerHTML = `
       <style>
@@ -73,9 +78,9 @@ function _renderWhatIfView(pane) {
                 </div>
                 <input type="range" class="form-range" id="whatif-salary-slider" min="-100" max="100" step="5" value="${_salaryChangePct}">
                 <div class="d-flex justify-content-between extra-small" style="color:var(--text-muted);">
-                  <span>-100% (Resign)</span>
+                  <span>${localizeDigits("-100")}${_pctSym} (Resign)</span>
                   <span>Current: ${salaryValStr} ${baseCurrencyCode()}/mo</span>
-                  <span>+100%</span>
+                  <span>+${localizeDigits("100")}${_pctSym}</span>
                 </div>
               </div>
 
@@ -87,9 +92,9 @@ function _renderWhatIfView(pane) {
                 </div>
                 <input type="range" class="form-range" id="whatif-expenses-slider" min="-50" max="100" step="5" value="${_expensesChangePct}">
                 <div class="d-flex justify-content-between extra-small" style="color:var(--text-muted);">
-                  <span>-50%</span>
+                  <span>${localizeDigits("-50")}${_pctSym}</span>
                   <span>Current: ${expValStr} ${baseCurrencyCode()}/mo</span>
-                  <span>+100%</span>
+                  <span>+${localizeDigits("100")}${_pctSym}</span>
                 </div>
               </div>
 
@@ -97,13 +102,13 @@ function _renderWhatIfView(pane) {
               <div class="mb-4 position-relative">
                 <div class="d-flex justify-content-between align-items-center mb-1">
                   <label class="form-label small fw-semibold m-0" style="color:var(--text-primary);" data-i18n="whatif_gold_label">Gold Allocation Target</label>
-                  <span id="whatif-gold-val-badge" class="badge bg-primary px-2 py-1">${Number(_goldTargetPct).toFixed(1)}%</span>
+                  <span id="whatif-gold-val-badge" class="badge bg-primary px-2 py-1">${fmtPct(_goldTargetPct, 1)}</span>
                 </div>
                 <input type="range" class="form-range" id="whatif-gold-slider" min="0" max="${goldMaxSlider}" step="0.5" value="${_goldTargetPct}">
                 <div class="d-flex justify-content-between extra-small" style="color:var(--text-muted);">
-                  <span>0%</span>
-                  <span>Current: ${goldPctStr}% of net worth</span>
-                  <span>${goldMaxSlider}%</span>
+                  <span>${localizeDigits("0")}${_pctSym}</span>
+                  <span>Current: ${goldPctStr} of net worth</span>
+                  <span>${localizeDigits(goldMaxSlider)}${_pctSym}</span>
                 </div>
               </div>
 

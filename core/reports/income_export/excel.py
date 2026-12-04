@@ -21,6 +21,7 @@ from core.reports.income_export.excel_style import (
     finish,
     header_row,
     put,
+    set_arabic,
     style_row,
     text_on,
     title_band,
@@ -152,8 +153,10 @@ def income_excel_response(user, query):
     ]
     for ws, title, build in sheets:
         ws.title = title[:31]
+        set_arabic(ctx["lang"] == "ar")
         build(ws, ctx)
         ws.sheet_view.rightToLeft = ctx["rtl"]
+    set_arabic(False)
     buf = BytesIO()
     wb.save(buf)
     resp = HttpResponse(buf.getvalue(), content_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")

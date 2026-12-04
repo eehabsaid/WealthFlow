@@ -8,8 +8,25 @@ async function showSalaryModal(entryId, companyId) {
     entry = data.entries.find((e) => e.id === entryId);
   }
 
+  // Display labels are translated via the existing month_* i18n keys; the option VALUE stays the
+  // English month name (that is what is stored in the DB and compared against entry.month).
+  const MONTH_I18N = {
+    January: "month_january",
+    February: "month_february",
+    March: "month_march",
+    April: "month_april",
+    May: "month_may",
+    June: "month_june",
+    July: "month_july",
+    August: "month_august",
+    September: "month_september",
+    October: "month_october",
+    November: "month_november",
+    December: "month_december",
+  };
   const opts = MONTHS.map(
-    (m) => `<option value="${m}" ${entry?.month === m ? "selected" : ""}>${m}</option>`
+    (m) =>
+      `<option value="${m}" ${entry?.month === m ? "selected" : ""}>${t(MONTH_I18N[m], m)}</option>`
   ).join("");
 
   showModal(`

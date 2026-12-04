@@ -121,8 +121,8 @@ async function renderGoldPrice() {
 
                 <div class="row g-3 mb-4">
                     <div class="col-md-4"><div class="kpi-card"><div class="kpi-label" data-i18n="gold_spot">${goldSpotText}</div><div class="kpi-value">$${fmt(gd.usd_per_oz)}</div></div></div>
-                    <div class="col-md-4"><div class="kpi-card"><div class="kpi-label" data-i18n="24k_per_gram">${caratPerGramText}</div><div class="kpi-value">$${Number(gd.usd_gram_24k).toFixed(4)}</div></div></div>
-                    <div class="col-md-4"><div class="kpi-card"><div class="kpi-label" ${isSpot ? spotAttrs("usd_currency_rate") : 'data-i18n="usd_egp_rate"'}>${usdEgpText}</div><div class="kpi-value">${Number(isSpot ? gd.usd_to_base : gd.usd_to_egp).toFixed(2)}</div></div></div>
+                    <div class="col-md-4"><div class="kpi-card"><div class="kpi-label" data-i18n="24k_per_gram">${caratPerGramText}</div><div class="kpi-value">$${fmtNum(gd.usd_gram_24k, 4)}</div></div></div>
+                    <div class="col-md-4"><div class="kpi-card"><div class="kpi-label" ${isSpot ? spotAttrs("usd_currency_rate") : 'data-i18n="usd_egp_rate"'}>${usdEgpText}</div><div class="kpi-value">${fmtNum(isSpot ? gd.usd_to_base : gd.usd_to_egp, 2)}</div></div></div>
                 </div>
 
                 <div class="table-container">

@@ -107,8 +107,11 @@ def format_date(value, lang: str = None) -> str:
         if dt is not None and 1 <= dt.month <= 12:
             month_key = f"month_short_{dt.month}"
             month_name = translations.get(month_key, dt.strftime("%b"))
-            day_str = f"{dt.day:02d}"
-            year_str = f"{dt.year}"
+            from core.utils.number_format import localize_digits
+
+            day_str = localize_digits(f"{dt.day:02d}", lang)
+            year_str = localize_digits(f"{dt.year}", lang)
+            time_part = localize_digits(time_part, lang) if time_part else ""
             return f"{day_str}-{month_name}-{year_str}{time_part}"
 
     except Exception:

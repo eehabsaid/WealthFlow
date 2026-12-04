@@ -113,9 +113,9 @@ function buildOverviewAllocationRowsHtml(portfolio) {
       const absVal = Math.abs(card.value || 0);
       const compactAmount =
         absVal >= 1000000
-          ? (card.value / 1000000).toFixed(2) + "M"
+          ? fmtNum(card.value / 1000000, 2) + "M"
           : absVal >= 1000
-            ? (card.value / 1000).toFixed(1) + "K"
+            ? fmtNum(card.value / 1000, 1) + "K"
             : fullAmount;
       return `
       <div class="d-flex align-items-center justify-content-between mb-1 pb-1 border-bottom" style="border-color:var(--border-color) !important; font-size:11px; line-height: 1.2; gap: 4px;">

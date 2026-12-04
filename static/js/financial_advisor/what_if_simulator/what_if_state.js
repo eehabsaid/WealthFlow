@@ -23,18 +23,21 @@ function _money(value) {
   if (typeof fmtMoney === "function") {
     return fmtMoney(num);
   }
-  return num.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return num.toLocaleString(getNumberLocale(), {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
 }
 
 function _fmtDelta(val, isPct = false, digits = 1) {
   if (val === null || val === undefined) return "-";
   const num = Number(val) || 0;
   const sign = num > 0 ? "+" : "";
-  if (isPct) return `${sign}${num.toFixed(digits)}%`;
+  if (isPct) return `${sign}${fmtPct(num, digits)}`;
   if (typeof fmtMoney === "function") {
     return `${sign}${fmtMoney(num)}`;
   }
-  return `${sign}${num.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  return `${sign}${num.toLocaleString(getNumberLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
 function _attachThemeListener() {

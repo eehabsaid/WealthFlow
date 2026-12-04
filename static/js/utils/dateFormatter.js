@@ -94,12 +94,14 @@ function formatDate(value) {
 
       const monthName =
         typeof t === "function"
-          ? t(monthKey, dt.toLocaleString("en-US", { month: "short" }))
+          ? t(monthKey, dt.toLocaleString(getNumberLocale(), { month: "short" }))
           : monthKey;
 
       const yearStr = String(dt.getFullYear());
 
-      return `${dayStr}-${monthName}-${yearStr}${timePart}`;
+      const out = `${dayStr}-${monthName}-${yearStr}${timePart}`;
+      // Localize the day/year/time digits to Arabic-Indic when the UI is Arabic (month name is already a word).
+      return typeof localizeDigits === "function" ? localizeDigits(out) : out;
     }
   } catch (e) {
     // Fallback safely to original string on any error

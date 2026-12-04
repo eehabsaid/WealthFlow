@@ -53,7 +53,7 @@ DocumentManager._fmtFileSize = function (size) {
     value /= 1024;
     idx += 1;
   }
-  return `${value.toFixed(value >= 100 ? 0 : 1)} ${units[idx]}`;
+  return `${fmtNum(value, value >= 100 ? 0 : 1)} ${units[idx]}`;
 };
 
 DocumentManager._fetchJson = async function (url, options) {

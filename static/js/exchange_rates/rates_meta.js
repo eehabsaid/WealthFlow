@@ -55,7 +55,7 @@ function fmtRate(n) {
   const num = Number(n);
   if (!num) return "—";
   const decimals = num > 10 ? 4 : 6;
-  return num.toLocaleString("en-US", {
+  return num.toLocaleString(getNumberLocale(), {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
   });

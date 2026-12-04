@@ -45,7 +45,7 @@ function buildSpendingCategoryDonutHtml(ctx) {
             <div class="cat-progress-bar" style="height:100%; width:0%; background:${barColor}; border-radius:3px; transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);" data-target-width="${cat.percentage}%"></div>
           </div>
           <div class="d-flex justify-content-between align-items-center">
-            <div style="font-size:14px; font-weight:800; color:var(--text-secondary); opacity:1;">${cat.percentage.toFixed(1)}% <span style="font-weight:600; font-size:13px; color:var(--text-secondary); opacity:0.9; margin-left:8px;">&bull; ${cat.count} <span data-i18n="spending_intelligence_tx"></span></span></div>
+            <div style="font-size:14px; font-weight:800; color:var(--text-secondary); opacity:1;">${fmtPct(cat.percentage, 1)} <span style="font-weight:600; font-size:13px; color:var(--text-secondary); opacity:0.9; margin-left:8px;">&bull; ${cat.count} <span data-i18n="spending_intelligence_tx"></span></span></div>
             <div style="font-size:13px; font-weight:500; color:var(--text-secondary); opacity:1;"><span data-i18n="spending_intelligence_avg_per_tx"></span>: ${fmt(Number(catAvg).toFixed(2))} ${baseCurrencyCode()}</div>
           </div>
         </div>

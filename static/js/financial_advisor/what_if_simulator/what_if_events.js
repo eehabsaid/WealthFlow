@@ -16,7 +16,10 @@ function _attachEventListeners(pane) {
     const curr = _whatIfData?.current_values || {};
     const baseSalary = Number(curr.monthly_salary || 0);
     const actualSalary = Math.max(0, baseSalary * (1 + _salaryChangePct / 100));
-    const pctStr = _salaryChangePct >= 0 ? `+${_salaryChangePct}%` : `${_salaryChangePct}%`;
+    const pctStr =
+      _salaryChangePct >= 0
+        ? `+${localizeDigits(_salaryChangePct)}${isArabicUI() ? "٪" : "%"}`
+        : `${localizeDigits(_salaryChangePct)}${isArabicUI() ? "٪" : "%"}`;
     const resignNote = _salaryChangePct === -100 ? " (Resigned)" : "";
     const tooltipText =
       baseSalary > 0
@@ -29,7 +32,10 @@ function _attachEventListeners(pane) {
     const curr = _whatIfData?.current_values || {};
     const baseExpenses = Number(curr.monthly_expenses || 0);
     const actualExpenses = baseExpenses * (1 + _expensesChangePct / 100);
-    const pctStr = _expensesChangePct >= 0 ? `+${_expensesChangePct}%` : `${_expensesChangePct}%`;
+    const pctStr =
+      _expensesChangePct >= 0
+        ? `+${localizeDigits(_expensesChangePct)}${isArabicUI() ? "٪" : "%"}`
+        : `${localizeDigits(_expensesChangePct)}${isArabicUI() ? "٪" : "%"}`;
     const tooltipText =
       baseExpenses > 0
         ? `${pctStr} (${baseCurrencyCode()} ${_money(actualExpenses)}${perMonthText})`
@@ -38,7 +44,7 @@ function _attachEventListeners(pane) {
   }
 
   function updateGoldTooltip() {
-    const tooltipText = `${Number(_goldTargetPct).toFixed(1)}%`;
+    const tooltipText = fmtPct(_goldTargetPct, 1);
     _showSliderTooltip(goldSlider, tooltipText);
   }
 
@@ -48,7 +54,9 @@ function _attachEventListeners(pane) {
       const badge = pane.querySelector("#whatif-salary-val-badge");
       if (badge)
         badge.textContent =
-          _salaryChangePct >= 0 ? `+${_salaryChangePct}%` : `${_salaryChangePct}%`;
+          _salaryChangePct >= 0
+            ? `+${localizeDigits(_salaryChangePct)}${isArabicUI() ? "٪" : "%"}`
+            : `${localizeDigits(_salaryChangePct)}${isArabicUI() ? "٪" : "%"}`;
       updateSalaryTooltip();
       _debouncedRecalculate();
     });
@@ -65,7 +73,9 @@ function _attachEventListeners(pane) {
       const badge = pane.querySelector("#whatif-expenses-val-badge");
       if (badge)
         badge.textContent =
-          _expensesChangePct >= 0 ? `+${_expensesChangePct}%` : `${_expensesChangePct}%`;
+          _expensesChangePct >= 0
+            ? `+${localizeDigits(_expensesChangePct)}${isArabicUI() ? "٪" : "%"}`
+            : `${localizeDigits(_expensesChangePct)}${isArabicUI() ? "٪" : "%"}`;
       updateExpensesTooltip();
       _debouncedRecalculate();
     });
@@ -80,7 +90,7 @@ function _attachEventListeners(pane) {
     goldSlider.addEventListener("input", (e) => {
       _goldTargetPct = Number(e.target.value);
       const badge = pane.querySelector("#whatif-gold-val-badge");
-      if (badge) badge.textContent = `${_goldTargetPct.toFixed(1)}%`;
+      if (badge) badge.textContent = fmtPct(_goldTargetPct, 1);
       updateGoldTooltip();
       _debouncedRecalculate();
     });
@@ -115,9 +125,10 @@ function _attachEventListeners(pane) {
       const salBadge = pane.querySelector("#whatif-salary-val-badge");
       const expBadge = pane.querySelector("#whatif-expenses-val-badge");
       const goldBadge = pane.querySelector("#whatif-gold-val-badge");
-      if (salBadge) salBadge.textContent = "+0%";
-      if (expBadge) expBadge.textContent = "+0%";
-      if (goldBadge) goldBadge.textContent = `${_goldTargetPct.toFixed(1)}%`;
+      const _pctSym = isArabicUI() ? "٪" : "%";
+      if (salBadge) salBadge.textContent = `+${localizeDigits("0")}${_pctSym}`;
+      if (expBadge) expBadge.textContent = `+${localizeDigits("0")}${_pctSym}`;
+      if (goldBadge) goldBadge.textContent = fmtPct(_goldTargetPct, 1);
 
       _hideSliderTooltip();
       _recalculateBackend();

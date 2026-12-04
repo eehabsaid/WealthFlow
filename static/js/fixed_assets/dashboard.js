@@ -29,7 +29,7 @@ function renderFixedAssetsDashboard(assets) {
       ${renderFixedAssetsKpi("bi bi-cash-stack", "total_purchase_value", fmt(metrics.totalPurchaseValue))}
       ${renderFixedAssetsKpi("bi bi-graph-up-arrow", "current_market_value", fmt(metrics.currentMarketValue))}
       ${renderFixedAssetsKpi("bi bi-plus-slash-minus", "total_gain", `<span style="color:${gainColor}">${fmt(metrics.totalGain)}</span>`)}
-      ${renderFixedAssetsKpi("bi bi-percent", "average_appreciation_percent", `${fmtpresent(metrics.averageAppreciation)}%`)}
+      ${renderFixedAssetsKpi("bi bi-percent", "average_appreciation_percent", `${fmtpresent(metrics.averageAppreciation)}${isArabicUI() ? "٪" : "%"}`)}
     </div>
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;">

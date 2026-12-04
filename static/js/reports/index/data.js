@@ -113,7 +113,7 @@ async function loadReportData() {
         </div>
       ${repKPI("total_expenses", fmt(totalExp), "bi-cart-x", "var(--accent-red)", "var(--accent-red-bg)")}
       ${repKPI("net_savings", fmt(netSav), "bi-piggy-bank", netSav >= 0 ? "var(--accent-green)" : "var(--accent-red)", netSav >= 0 ? "var(--accent-green-bg)" : "var(--accent-red-bg)")}
-      ${repKPI("savings_rate", savRate.toFixed(1) + "%", "bi-percent", "var(--accent-yellow)", "var(--accent-yellow-bg)")}`;
+      ${repKPI("savings_rate", fmtPct(savRate, 1), "bi-percent", "var(--accent-yellow)", "var(--accent-yellow-bg)")}`;
   }
 
   drawIncomeExpenseChart(totalInc, totalExp);

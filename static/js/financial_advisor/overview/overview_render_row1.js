@@ -25,7 +25,7 @@ function buildOverviewRow1Html(ctx) {
   } = ctx;
   const nwTrendCompact =
     kpis && kpis.net_worth_growth_yoy != null && nwTrendIsUp !== null
-      ? `${nwTrendIsUp ? "↑" : "↓"} ${fmt(Math.abs(kpis.net_worth_growth_yoy))}%`
+      ? `${nwTrendIsUp ? "↑" : "↓"} ${fmt(Math.abs(kpis.net_worth_growth_yoy))}${isArabicUI() ? "٪" : "%"}`
       : "";
   const asOf = (payload && payload.as_of) || {};
   const asOfText = asOf.day

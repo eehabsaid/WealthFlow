@@ -73,10 +73,10 @@ function _budgetRowHtml(b) {
         <div class="bud-progress__bar${state === "ok" ? "" : ` bud-progress__bar--${state === "warn" ? "warn" : "over"}`}" data-progress-pct="${percent}"></div>
       </div>
       <div class="bud-amounts">
-        <span><strong>${spent.toFixed(2)}</strong> / ${limit.toFixed(2)} ${wfEsc(b.currency_code)}</span>
-        <span class="bud-pill bud-pill--${state}"><i class="bi ${state === "ok" ? "bi-check-circle" : state === "warn" ? "bi-exclamation-triangle" : "bi-x-octagon"}"></i><span data-i18n="${statusKey}">${t(statusKey, statusText)}</span> · ${wfEsc(b.percent_used)}%</span>
+        <span><strong>${fmtNum(spent, 2)}</strong> / ${fmtNum(limit, 2)} ${wfEsc(b.currency_code)}</span>
+        <span class="bud-pill bud-pill--${state}"><i class="bi ${state === "ok" ? "bi-check-circle" : state === "warn" ? "bi-exclamation-triangle" : "bi-x-octagon"}"></i><span data-i18n="${statusKey}">${t(statusKey, statusText)}</span> · ${localizeDigits(b.percent_used)}${isArabicUI() ? "٪" : "%"}</span>
       </div>
-      <div class="bud-amounts"><span class="remain${state === "over" ? " tone-negative" : ""}">${(state === "over" ? overspent : remaining).toFixed(2)} ${wfEsc(b.currency_code)} <span data-i18n="${state === "over" ? "budget_over_by" : "budget_left"}">${t(state === "over" ? "budget_over_by" : "budget_left", state === "over" ? "over" : "left")}</span></span></div>
+      <div class="bud-amounts"><span class="remain${state === "over" ? " tone-negative" : ""}">${fmtNum(state === "over" ? overspent : remaining, 2)} ${wfEsc(b.currency_code)} <span data-i18n="${state === "over" ? "budget_over_by" : "budget_left"}">${t(state === "over" ? "budget_over_by" : "budget_left", state === "over" ? "over" : "left")}</span></span></div>
     </article>`;
 }
 

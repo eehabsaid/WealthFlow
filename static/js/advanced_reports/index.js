@@ -100,7 +100,7 @@ async function _renderCompanyReport() {
                         <div style="height:100%;background:var(--accent-primary);width:${Math.min(100, (c.total_paid / (d.grand.total_paid || 1)) * 100).toFixed(1)}%"></div>
                     </div>
                     <span style="font-size:12px;color:var(--text-muted);width:40px;text-align:right">
-                        ${((c.total_paid / (d.grand.total_paid || 1)) * 100).toFixed(1)}%
+                        ${fmtPct((c.total_paid / (d.grand.total_paid || 1)) * 100, 1)}
                     </span>
                 </div>
             </td>
@@ -155,7 +155,7 @@ function _kpi(icon, label, value, sub) {
 }
 
 function _fmt(n) {
-  return (parseFloat(n) || 0).toLocaleString("en-US", {
+  return (parseFloat(n) || 0).toLocaleString(getNumberLocale(), {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });

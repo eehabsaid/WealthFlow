@@ -19,7 +19,7 @@ async function renderBackupRestoreSettings() {
     backups.length > 0
       ? backups
           .map((b) => {
-            const formattedSize = (b.size / 1024).toFixed(1) + " KB";
+            const formattedSize = fmtNum(b.size / 1024, 1) + " KB";
             // Simple date formatting
             const formattedDate = formatDate(b.created_at);
 

@@ -33,7 +33,10 @@ function addRenovationRow(data = {}, expand = false) {
   const furnitureIdVal = data.furniture_id || "";
 
   const fmt = (n) =>
-    Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    Number(n || 0).toLocaleString(getNumberLocale(), {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
   const initialAmountPreview = amountBaseVal
     ? `${baseCurrencyCode()} ${fmt(parseFloat(amountBaseVal) || 0)}`
     : `${baseCurrencyCode()} 0.00`;

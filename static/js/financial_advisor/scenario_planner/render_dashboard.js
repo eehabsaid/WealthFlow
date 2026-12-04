@@ -39,7 +39,7 @@ window.SP.buildDashboardPaneHtml = function () {
     const colorClass = isGood ? "bg-success text-white" : "bg-danger text-white";
     const icon = isGood ? "bi-arrow-up-right" : "bi-arrow-down-right";
     const sign = delta > 0 ? "+" : "";
-    return `<span class="badge ${colorClass} extra-small"><i class="bi ${icon}"></i> ${sign}${typeof delta === "number" ? delta.toFixed(1) : delta}</span>`;
+    return `<span class="badge ${colorClass} extra-small"><i class="bi ${icon}"></i> ${sign}${typeof delta === "number" ? fmtNum(delta, 1) : delta}</span>`;
   }
 
   function _compactMoney(val) {
@@ -47,9 +47,9 @@ window.SP.buildDashboardPaneHtml = function () {
     const abs = Math.abs(val || 0);
     const compact =
       abs >= 1000000
-        ? (val / 1000000).toFixed(2) + "M"
+        ? fmtNum(val / 1000000, 2) + "M"
         : abs >= 1000
-          ? (val / 1000).toFixed(1) + "K"
+          ? fmtNum(val / 1000, 1) + "K"
           : full;
     return `<span title="${full}" style="white-space:nowrap;">${compact}</span>`;
   }

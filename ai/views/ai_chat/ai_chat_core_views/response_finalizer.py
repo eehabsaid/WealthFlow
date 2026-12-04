@@ -34,6 +34,14 @@ def is_non_answer(content: str) -> bool:
     return is_no_info(text) or is_announcement(text) or (len(text) < REFUSAL_MAX_CHARS and "|" not in text and is_refusal(text, True))
 
 
+def _is_instant_answer(executed_tool_calls) -> bool:
+    """True when the reply is a query-engine instant answer (direct_answer flag), not a model answer."""
+    for call in executed_tool_calls or []:
+        if isinstance(call, dict) and call.get("direct_answer"):
+            return True
+    return False
+
+
 def finalize_success(cache_mgr, progress_key, conversation, user_msg, user_text,
                       content_str, executed_tool_calls, sources, request, extra=None, export_target=None, offer_export=True):
     """Persist the assistant reply, extract knowledge, and build the response.
@@ -43,6 +51,12 @@ def finalize_success(cache_mgr, progress_key, conversation, user_msg, user_text,
     # Save successful assistant response with full tool execution audit trail
     content_str = strip_leaked_control_tokens(content_str, set(AI_TOOL_REGISTRY.keys()))
     content_str = strip_latex(content_str)
+    if not _is_instant_answer(executed_tool_calls):
+        # Only the model's free-text answers are localized here (in code, never relying on the model).
+        # Instant query-engine answers keep their Western-digit contract; the display layer localizes them.
+        from ai.views.ai_chat.ai_chat_core_views.answer_digits import localize_answer
+
+        content_str = localize_answer(content_str, language(user_text))
     executed_tool_calls = json_safe(executed_tool_calls or [])
     sources = json_safe(sources or [])
     meter = getattr(request, "_ai_token_meter", None)  # set by AIChatView; feeds the monthly token limit

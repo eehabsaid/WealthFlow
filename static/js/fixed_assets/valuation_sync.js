@@ -59,7 +59,7 @@ async function syncValuationRow(buttonEl) {
       row.querySelector(".valuation-notes").value = latestEntry.notes || "";
 
       const fmt = (n) =>
-        Number(n || 0).toLocaleString("en-US", {
+        Number(n || 0).toLocaleString(getNumberLocale(), {
           minimumFractionDigits: 2,
           maximumFractionDigits: 2,
         });

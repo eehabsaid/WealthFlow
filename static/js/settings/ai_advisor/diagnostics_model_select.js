@@ -21,7 +21,7 @@ window.AIA.renderAIDiagnosticResult = function (data) {
       dropdownList.innerHTML = models
         .map((m) => {
           const name = escapeHtml(m.name || m.model || "");
-          const size = m.size ? ` (${(m.size / (1024 * 1024 * 1024)).toFixed(1)} GB)` : "";
+          const size = m.size ? ` (${fmtNum(m.size / (1024 * 1024 * 1024), 1)} GB)` : "";
           return `<li><a class="dropdown-item" href="#" onclick="window.AIA.selectAIModel('${name}'); return false;">${name}${size}</a></li>`;
         })
         .join("");

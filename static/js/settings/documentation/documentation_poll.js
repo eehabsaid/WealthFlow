@@ -88,7 +88,8 @@ async function pollDocStatus() {
         document.getElementById("genFormat").textContent = statusData.current_format || "-";
         document.getElementById("genPage").textContent = statusData.page || "-";
         document.getElementById("genScreenshot").textContent = statusData.screenshots_count || "-";
-        document.getElementById("genPercent").textContent = `${statusData.progress || 0}%`;
+        document.getElementById("genPercent").textContent =
+          `${localizeDigits(statusData.progress || 0)}${isArabicUI() ? "٪" : "%"}`;
         const mm = String(Math.floor((statusData.elapsed_seconds || 0) / 60)).padStart(2, "0");
         const ss = String((statusData.elapsed_seconds || 0) % 60).padStart(2, "0");
         document.getElementById("genElapsed").textContent = `${mm}:${ss}`;

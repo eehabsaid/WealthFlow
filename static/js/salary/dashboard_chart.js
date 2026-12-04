@@ -27,7 +27,7 @@ function drawDashboardChart(companies, totalPaid) {
     legend.innerHTML = rows
       .map(
         (r) =>
-          `<li><span class="entity-dot" data-color="${wfEsc(r.color)}"></span>${wfEsc(r.name)}<b>${r.share.toFixed(1)}%</b></li>`
+          `<li><span class="entity-dot" data-color="${wfEsc(r.color)}"></span>${wfEsc(r.name)}<b>${fmtPct(r.share, 1)}</b></li>`
       )
       .join("");
     wfApplyDataColors(legend);
@@ -54,7 +54,7 @@ function drawDashboardChart(companies, totalPaid) {
         legend: { display: false },
         tooltip: {
           callbacks: {
-            label: (ctx) => ` ${fmt(rows[ctx.dataIndex].paid)} (${ctx.parsed.x.toFixed(1)}%)`,
+            label: (ctx) => ` ${fmt(rows[ctx.dataIndex].paid)} (${fmtPct(ctx.parsed.x, 1)})`,
           },
         },
       },
@@ -62,7 +62,10 @@ function drawDashboardChart(companies, totalPaid) {
         x: {
           min: 0,
           max: 100,
-          ticks: { color: theme.text, callback: (v) => `${v}%` },
+          ticks: {
+            color: theme.text,
+            callback: (v) => `${localizeDigits(v)}${isArabicUI() ? "٪" : "%"}`,
+          },
           grid: { color: theme.grid },
         },
         y: { ticks: { color: theme.text }, grid: { display: false } },

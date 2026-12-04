@@ -28,6 +28,7 @@ class PageTitleTests(SimpleTestCase):
 class CertificateRowTests(SimpleTestCase):
     def test_interest_rate_has_percent_and_closed_row_has_no_inline_red(self):
         src = (JS / "bank_certificates" / "list_view.js").read_text(encoding="utf-8")
-        self.assertIn("${c.interest_rate}%", src)
+        self.assertIn("localizeDigits(c.interest_rate)", src)
+        self.assertIn('"%"', src)
         self.assertNotIn("accent-red", src)
         self.assertIn("status-badge--closed", src)

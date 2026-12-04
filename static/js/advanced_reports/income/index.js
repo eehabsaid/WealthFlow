@@ -16,7 +16,7 @@ const INCOME_SOURCE_IDS = [
 
 function _incomeLocale() {
   const lang = localStorage.getItem("lang") || "en";
-  return { en: "en-GB", ar: "ar-EG-u-nu-latn", fr: "fr-FR", de: "de-DE" }[lang] || "en-GB";
+  return { en: "en-GB", ar: "ar-EG-u-nu-arab", fr: "fr-FR", de: "de-DE" }[lang] || "en-GB";
 }
 
 function _incomeIsAr() {

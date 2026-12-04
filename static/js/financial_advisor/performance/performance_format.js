@@ -13,7 +13,7 @@ function formatMoneyGold(val, code) {
   if (typeof fmtpresent === "function") {
     return `${cur} ${fmtpresent(num)}`;
   }
-  return `${cur} ${num.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  return `${cur} ${num.toLocaleString(getNumberLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
 function formatImpactBase(val) {
@@ -27,12 +27,12 @@ function formatImpactBase(val) {
   if (typeof fmtpresent === "function") {
     return `${sign}${code} ${fmtpresent(absVal)}`;
   }
-  return `${sign}${code} ${absVal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  return `${sign}${code} ${absVal.toLocaleString(getNumberLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
 function formatRateBase(val) {
   // current_rate is already expressed in the viewer's own default currency
   // (history is re-based server-side; see performance_service.py).
   const num = Number(val) || 0;
-  return `${num.toFixed(2)} ${baseCurrencyCode()}`;
+  return `${fmtNum(num, 2)} ${baseCurrencyCode()}`;
 }

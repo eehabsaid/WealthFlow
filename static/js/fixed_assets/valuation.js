@@ -28,7 +28,10 @@ function updateValuationSummary() {
   });
 
   const fmt = (n) =>
-    Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    Number(n || 0).toLocaleString(getNumberLocale(), {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
 
   if (summaryStrip) {
     summaryStrip.innerHTML = `
@@ -60,7 +63,10 @@ function addValuationRow(data = {}, expand = false) {
   const notesVal = data.notes || "";
 
   const fmt = (n) =>
-    Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    Number(n || 0).toLocaleString(getNumberLocale(), {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
   const initialAmountPreview = marketVal
     ? `${baseCurrencyCode()} ${fmt(parseFloat(marketVal) || 0)}`
     : `${baseCurrencyCode()} 0.00`;

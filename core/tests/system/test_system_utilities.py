@@ -11,13 +11,13 @@ class DateFormatterTest(TestCase):
         d = date(2026, 7, 27)
         self.assertEqual(format_date(d, "en"), "27-Jul-2026")
         self.assertEqual(format_date(d, "fr"), "27-Juil.-2026")
-        self.assertEqual(format_date(d, "ar"), "27-يوليو-2026")
+        self.assertEqual(format_date(d, "ar"), "٢٧-يوليو-٢٠٢٦")
         self.assertEqual(format_date(d, "de"), "27-Jul-2026")
 
         d_jan = date(2026, 1, 5)
         self.assertEqual(format_date(d_jan, "en"), "05-Jan-2026")
         self.assertEqual(format_date(d_jan, "fr"), "05-Janv.-2026")
-        self.assertEqual(format_date(d_jan, "ar"), "05-يناير-2026")
+        self.assertEqual(format_date(d_jan, "ar"), "٠٥-يناير-٢٠٢٦")
         self.assertEqual(format_date(d_jan, "de"), "05-Jan-2026")
 
     def test_format_date_iso_and_time_preservation(self):
