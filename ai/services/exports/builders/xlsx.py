@@ -10,6 +10,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
+from ai.services.exports.arabic_digits import localize_workbook
 from ai.services.exports.cells import typed_table
 from ai.services.exports.document import ExportDocument, plain
 from ai.services.exports.registry import ExportFormat, register
@@ -71,6 +72,7 @@ def _build(doc: ExportDocument, lang: str) -> bytes:
             row += 1
     for col, width in widths.items():
         ws.column_dimensions[get_column_letter(col)].width = max(_MIN_WIDTH, min(_MAX_WIDTH, width))
+    localize_workbook(wb, lang)
     buf = BytesIO()
     wb.save(buf)
     return buf.getvalue()

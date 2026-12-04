@@ -6,6 +6,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment
 
 from core.reports.excel_formatting_helpers import _f, _fill
+from ai.services.exports.arabic_digits import localize_workbook
 from core.reports.income_export.context import (
     SOURCE_COLORS,
     income_export_context,
@@ -21,7 +22,6 @@ from core.reports.income_export.excel_style import (
     finish,
     header_row,
     put,
-    set_arabic,
     style_row,
     text_on,
     title_band,
@@ -153,10 +153,9 @@ def income_excel_response(user, query):
     ]
     for ws, title, build in sheets:
         ws.title = title[:31]
-        set_arabic(ctx["lang"] == "ar")
         build(ws, ctx)
         ws.sheet_view.rightToLeft = ctx["rtl"]
-    set_arabic(False)
+    localize_workbook(wb, ctx["lang"])
     buf = BytesIO()
     wb.save(buf)
     resp = HttpResponse(buf.getvalue(), content_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")

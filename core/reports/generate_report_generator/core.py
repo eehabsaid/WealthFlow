@@ -8,6 +8,7 @@ phases in order: parse request -> data_phase (period + aggregates) ->
 build reportlab doc/styles -> section builders append to story -> render
 PDF bytes -> HttpResponse.
 """
+from ai.services.exports.arabic_digits import pdf_arabic_digits
 from core.validators.json_body import parse_json_body
 from core.reports.report_utils import get_translations, get_text
 from core.reports.report_context import set_report_base_code
@@ -86,7 +87,8 @@ class GenerateReportGenerator(object):
         append_category_section(ctx, pdf_t)
         append_expense_section(ctx, pdf_t)
 
-        doc.build(ctx.story, canvasmaker=make_canvas_class(ctx, period_text(ctx)))
+        with pdf_arabic_digits(lang):
+            doc.build(ctx.story, canvasmaker=make_canvas_class(ctx, period_text(ctx)))
         pdf_bytes = buffer.getvalue()
         buffer.close()
 

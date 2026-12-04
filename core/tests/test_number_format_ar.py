@@ -56,27 +56,6 @@ class AnswerDigitsTest(TestCase):
         self.assertEqual(localize_answer("123", "ar"), "١٢٣")
 
 
-class IncomeExcelArabicFormatTest(TestCase):
-    def test_set_arabic_prefixes_number_format(self):
-        from openpyxl import Workbook
-
-        from core.reports.income_export import excel_style
-
-        wb = Workbook()
-        ws = wb.active
-        excel_style.set_arabic(True)
-        try:
-            c = excel_style.put(ws, 1, 1, 1234.5, "money")
-            self.assertTrue(c.number_format.startswith("[$-2000401]"))
-            self.assertIsInstance(c.value, float)
-            p = excel_style.put(ws, 2, 1, 0.123, "pct")
-            self.assertTrue(p.number_format.startswith("[$-2000401]"))
-        finally:
-            excel_style.set_arabic(False)
-        c2 = excel_style.put(ws, 3, 1, 7, "count")
-        self.assertEqual(c2.number_format, "0")
-
-
 class AiMonthLabelArabicTest(TestCase):
     def test_arabic_year_localized(self):
         from ai.services.query_engine.labels import month_label

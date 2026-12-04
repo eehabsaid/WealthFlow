@@ -14,6 +14,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
+from ai.services.exports.arabic_digits import pdf_arabic_digits
 from ai.services.exports.pdf_fonts import get_arabic_pdf_font, process_pdf_text
 
 from ai.services.exports.document import ExportDocument, is_bold_cell, plain, runs
@@ -130,6 +131,11 @@ def _story(doc: ExportDocument, styles, rtl: bool, page, guide: bool, from_body:
 
 
 def _build(doc: ExportDocument, lang: str) -> bytes:
+    with pdf_arabic_digits(lang):
+        return _render(doc, lang)
+
+
+def _render(doc: ExportDocument, lang: str) -> bytes:
     rtl = lang == "ar"
     page = landscape(A4) if is_wide(doc) else A4
     styles = _styles(rtl)

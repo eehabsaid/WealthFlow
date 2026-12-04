@@ -45,4 +45,4 @@ class FixedAssetExcelReportGenerator(object):
 
         autofit_columns(wb)
 
-        return build_xlsx_response(wb, assets, scope)
+        return build_xlsx_response(wb, assets, scope, lang)

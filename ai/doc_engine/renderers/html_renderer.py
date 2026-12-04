@@ -1,5 +1,6 @@
 """HtmlRenderer: converts the generated markdown into a themed, standalone
 HTML document. See this package's __init__.py for the sibling list."""
+from ai.services.exports.arabic_digits import arabic_html
 
 
 class HtmlRenderer:
@@ -52,6 +53,8 @@ a:hover {{ text-decoration: underline; }}
 </style>
 </head>
 <body><div class='container'>{html_content}</div></body></html>"""
+        if str(context.get("language", "")).lower() == "ar":
+            final_html = arabic_html(final_html)
         with open(html_path, "w", encoding="utf-8") as f:
             f.write(final_html)
 

@@ -8,6 +8,8 @@ Display-only verification: no data is created or changed.
 
 import re
 
+from tests.modules.arabic_digits_screens import sweep_screens
+
 ARABIC_DIGIT = re.compile(r"[\u0660-\u0669]")
 WESTERN_DIGIT = re.compile(r"[0-9]")
 
@@ -44,6 +46,11 @@ def test_arabic_digits_module(context, reporter, screenshot_logger):
             bool(texts) and len(with_ar) > 0 and not western,
             f"checked={len(texts)} arabic={len(with_ar)} western={western[:3]}",
             "ar_balance",
+        )
+
+        sweep_screens(
+            context,
+            lambda name, ok, detail, tab: _step(reporter, screenshot_logger, page, name, ok, detail, tab),
         )
 
         # --- English UI: digits must be Western (other languages unchanged) ---

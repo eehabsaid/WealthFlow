@@ -34,6 +34,14 @@ def get_i18n_dict(lang: str) -> dict:
     return _TRANSLATION_CACHE[lang]
 
 
+def month_name(month: str, lang: str) -> str:
+    """A stored English month name ('January') in Arabic, from the month_* keys. Other languages are unchanged."""
+    text = str(month)
+    if lang != "ar":
+        return text
+    return get_i18n_dict(lang).get(f"month_{text.lower()}", text)
+
+
 def format_date(value, lang: str = None) -> str:
     """
     Formats a date object, datetime object, or date/datetime string into 'dd-mmm-yyyy' localized string.

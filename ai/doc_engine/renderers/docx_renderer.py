@@ -4,6 +4,7 @@ figures. See this package's __init__.py for the sibling list."""
 import os
 import logging
 
+from ai.services.exports.arabic_digits import localize_docx
 from docx import Document
 from docx.shared import Inches, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -132,4 +133,5 @@ class DocxRenderer:
                 doc.add_paragraph(context['related_title'] + ":", style='Heading 3')
                 for sib in item.siblings:
                     doc.add_paragraph(sib, style='List Bullet')
+        localize_docx(doc, str(context.get("language", "")).lower())
         doc.save(out_path)

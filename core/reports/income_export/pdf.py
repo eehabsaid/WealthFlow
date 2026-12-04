@@ -9,6 +9,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import cm
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
+from ai.services.exports.arabic_digits import pdf_arabic_digits
 from core.reports.income_export.context import income_export_context, income_filename
 from core.reports.income_export.pdf_result import result_tables
 from core.reports.income_export.pdf_layout import ACCENT, MUTED, NAVY, WIDTH, Layout, txt
@@ -90,7 +91,8 @@ def income_pdf_response(user, query):
     else:
         story += [Spacer(1, 0.4 * cm), Paragraph(txt(t.get("income_no_data", "No income recorded for this selection")), lay.st_h)]
     footer = _footer(lay, ctx)
-    doc.build(story, onFirstPage=footer, onLaterPages=footer)
+    with pdf_arabic_digits(ctx["lang"]):
+        doc.build(story, onFirstPage=footer, onLaterPages=footer)
     resp = HttpResponse(buf.getvalue(), content_type="application/pdf")
     resp["Content-Disposition"] = 'attachment; filename="%s"' % income_filename(d, ctx["lang"], "pdf")
     return resp

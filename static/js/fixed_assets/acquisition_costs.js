@@ -33,11 +33,7 @@ function updateAcquisitionSummary() {
     totalUSD += usd;
   });
 
-  const fmt = (n) =>
-    Number(n || 0).toLocaleString(getNumberLocale(), {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    });
+  const fmt = (n) => fmtMoney(n || 0);
 
   if (summaryStrip) {
     summaryStrip.innerHTML = `
@@ -75,11 +71,7 @@ function addAcquisitionRow(data = {}, expand = false) {
   const paymentMethodVal = data.payment_method || "Cash";
   const bankIdVal = data.bank_id || "";
 
-  const fmt = (n) =>
-    Number(n || 0).toLocaleString(getNumberLocale(), {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    });
+  const fmt = (n) => fmtMoney(n || 0);
   const initialAmountPreview = amountBaseVal
     ? `${baseCurrencyCode()} ${fmt(parseFloat(amountBaseVal) || 0)}`
     : `${baseCurrencyCode()} 0.00`;

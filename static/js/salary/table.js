@@ -34,7 +34,7 @@ function renderSalaryTable(allEntries, year, companyId) {
             <td>
                 <input type="checkbox" class="form-check-input" ${isEntryPaid(e) ? 'checked="checked" style="background-color: var(--bs-primary) !important; border-color: var(--bs-primary) !important;"' : ""} onchange="toggleSalaryPaid(${e.id}, this.checked, ${companyId})">
             </td>
-            <td>${e.month}</td>
+            <td>${salaryMonthLabel(e.month)}</td>
             <td class="text-end">${e.gross != null ? fmt(e.gross) : '<span class="amt-zero">—</span>'}</td>
             <td class="text-end">${fmt(e.expected)}</td>
             <td class="text-end amt-positive">${fmt(e.paid)}</td>

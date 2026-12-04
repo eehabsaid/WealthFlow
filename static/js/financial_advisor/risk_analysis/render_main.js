@@ -74,7 +74,10 @@ window.RA.renderRiskAnalysis = function (payload) {
     pane.querySelectorAll("[data-param]").forEach((el) => {
       const parent = el.closest("[data-i18n]");
       if (parent) {
-        parent.setAttribute(`data-i18n-param-${el.getAttribute("data-param")}`, el.textContent);
+        parent.setAttribute(
+          `data-i18n-param-${el.getAttribute("data-param")}`,
+          toWesternDigits(el.textContent)
+        );
       }
     });
     applyTranslations();

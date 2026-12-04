@@ -10,6 +10,7 @@ import base64
 import re
 from html import escape
 
+from ai.services.exports.arabic_digits import arabic_html
 from ai.services.exports.document import ExportDocument, runs
 from ai.services.exports.builders.guide_html_assets import CSS, JS, LABELS
 
@@ -144,4 +145,4 @@ def build_guide_html(doc: ExportDocument, lang: str) -> bytes:
 </body>
 </html>
 """
-    return page.encode("utf-8")
+    return (arabic_html(page) if doc.lang == "ar" else page).encode("utf-8")

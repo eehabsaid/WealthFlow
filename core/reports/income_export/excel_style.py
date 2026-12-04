@@ -1,23 +1,9 @@
 """Income Analytics Excel styling: title band, header row, typed cells (money / percent / count), row kinds."""
 import datetime
-from contextvars import ContextVar
 
 from openpyxl.styles import Alignment, Border, Side
 
 from core.reports.excel_formatting_helpers import _f, _fill, fmt_base
-
-# When the export language is Arabic, numeric cells get an Arabic-Egypt locale
-# tag so Excel displays Arabic-Indic digits (١٢٣) while the stored value stays a real number.
-_AR = ContextVar("wf_income_excel_ar", default=False)
-_AR_PREFIX = "[$-2000401]"
-
-
-def set_arabic(flag: bool) -> None:
-    _AR.set(bool(flag))
-
-
-def _ar(fmt: str) -> str:
-    return _AR_PREFIX + fmt if _AR.get() else fmt
 
 NAVY = "FF0D1530"
 ACCENT = "FF1A6EF5"
@@ -79,11 +65,11 @@ def put(ws, row, col, value, kind="text", bold=False, color=None):
     c.font = _f(bold=bold, size=10, color=color)
     c.border = Border(bottom=LINE)
     if kind == "money":
-        c.number_format = _ar(fmt_base())
+        c.number_format = fmt_base()
     elif kind == "pct":
-        c.number_format = _ar("0.0%")
+        c.number_format = "0.0%"
     elif kind == "count":
-        c.number_format = _ar("0")
+        c.number_format = "0"
     if kind != "text":
         c.alignment = Alignment(horizontal="right")
     return c

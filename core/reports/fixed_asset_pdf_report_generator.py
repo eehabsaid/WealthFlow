@@ -1,6 +1,7 @@
 import io
 from django.http import HttpResponse, JsonResponse
 from core.models import FixedAsset
+from ai.services.exports.arabic_digits import pdf_arabic_digits
 from reportlab.lib.pagesizes import A4
 from reportlab.lib import colors
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
@@ -127,7 +128,8 @@ class FixedAssetPdfReportGenerator(object):
             if index < len(assets) - 1:
                 story.append(PageBreak())
 
-        doc.build(story)
+        with pdf_arabic_digits(lang):
+            doc.build(story)
         pdf_bytes = buffer.getvalue()
         buffer.close()
 

@@ -8,6 +8,8 @@ operations, only relocated for file-size compliance.
 from openpyxl.styles import Font, Border, Side
 
 from core.reports.excel_formatting_helpers import fmt_base, _thin, _fill, _align
+from core.utils.date_formatter import month_name
+from core.utils.number_format import ui_lang
 from .constants import YEAR_ROW_HT
 
 
@@ -45,7 +47,7 @@ def build_year_group(ws, row, year, year_entries, name, cols, last_col, has_bonu
             ws.cell(row=row, column=c).border = _thin()
 
         ws.cell(row=row, column=1, value=int(entry.year))
-        ws.cell(row=row, column=2, value=str(entry.month))
+        ws.cell(row=row, column=2, value=month_name(entry.month, ui_lang()))
         ws.cell(row=row, column=3, value=float(entry.expected))
         ws.cell(row=row, column=3).number_format = fmt_base()
         gross = getattr(entry, "gross", None)

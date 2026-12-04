@@ -64,7 +64,11 @@ class NumberingAndPagesTest(SimpleTestCase):
         for lang in ("en", "ar"):
             reader = pypdf.PdfReader(BytesIO(pdf_builder._build(make_doc(guide_markdown(TEXT, 8), lang), lang)))
             self.assertGreaterEqual(len(reader.pages), 8 + 1, lang)          # contents + one page per chapter
-            starts = [i for i, p in enumerate(reader.pages) if re.search(r"Chapter \d", p.extract_text() or "") and "Tab" in (p.extract_text() or "")]
+            # pypdf cannot read lines that hold Arabic digits, so the chapter markers are read from the same
+            # layout without the digit shaping (covered by test_arabic_exports).
+            marked = pypdf.PdfReader(BytesIO(pdf_builder._render(make_doc(guide_markdown(TEXT, 8), lang), lang)))
+            self.assertEqual(len(marked.pages), len(reader.pages), lang)
+            starts = [i for i, p in enumerate(marked.pages) if re.search(r"Chapter \d", p.extract_text() or "") and "Tab" in (p.extract_text() or "")]
             self.assertGreaterEqual(len(starts), 8, lang)
 
     def test_word_chapters_page_break_before_except_the_first(self):

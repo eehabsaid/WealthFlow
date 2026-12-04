@@ -7,6 +7,8 @@ from itertools import groupby
 from openpyxl.styles import Font
 from openpyxl.utils import get_column_letter
 
+from core.utils.date_formatter import month_name
+from core.utils.number_format import ui_lang
 from core.reports.excel_formatting_helpers import (
     fmt_base_cert,
     FMT_DATE,
@@ -59,6 +61,7 @@ def build_expenses_sheet(ws, expenses_qs):
         for month, mg in groupby(year_entries, key=lambda e: e.month):
             month_entries = list(mg)
             mname = MONTH_ORDER[month - 1] if 1 <= month <= 12 else str(month)
+            mname = month_name(mname, ui_lang())
             mstart = row
             for exp in month_entries:
                 ws.cell(row=row, column=1, value=exp.date).number_format = FMT_DATE

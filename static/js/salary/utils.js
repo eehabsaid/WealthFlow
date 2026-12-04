@@ -17,3 +17,8 @@ const MONTHS = [
   "November",
   "December",
 ];
+
+// Display label from the existing month_* keys; the stored month stays the English name.
+function salaryMonthLabel(month) {
+  return MONTHS.includes(month) ? t(`month_${month.toLowerCase()}`, month) : month;
+}

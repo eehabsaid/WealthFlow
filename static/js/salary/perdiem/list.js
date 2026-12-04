@@ -3,7 +3,7 @@
 async function showPerDiemListModal(companyId, year) {
   if (!year) {
     year =
-      parseInt(document.querySelector(".year-pill.active")?.textContent) ||
+      parseInt(toWesternDigits(document.querySelector(".year-pill.active")?.textContent)) ||
       new Date().getFullYear();
   }
 

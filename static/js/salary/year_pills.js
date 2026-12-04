@@ -18,7 +18,9 @@ function renderYearPills(years, activeYear, companyId) {
 async function switchYear(year, companyId) {
   document
     .querySelectorAll(".year-pill")
-    .forEach((p) => p.classList.toggle("active", parseInt(p.textContent) === year));
+    .forEach((p) =>
+      p.classList.toggle("active", parseInt(toWesternDigits(p.textContent)) === year)
+    );
   const res = await fetch(`/api/salary/?company=${companyId}`);
   const data = await res.json();
   renderSalaryTable(data.entries, year, companyId);

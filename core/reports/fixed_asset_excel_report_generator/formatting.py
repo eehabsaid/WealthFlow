@@ -2,6 +2,8 @@ import io
 
 from django.http import HttpResponse
 
+from ai.services.exports.arabic_digits import localize_workbook
+
 
 def autofit_columns(wb):
     for ws in wb.worksheets:
@@ -16,7 +18,8 @@ def autofit_columns(wb):
             ws.column_dimensions[column].width = min(max_length + 2, 40)
 
 
-def build_xlsx_response(wb, assets, scope):
+def build_xlsx_response(wb, assets, scope, lang):
+    localize_workbook(wb, lang)
     buffer = io.BytesIO()
     wb.save(buffer)
     buffer.seek(0)

@@ -2,6 +2,9 @@
 import io
 from openpyxl import Workbook
 
+from ai.services.exports.arabic_digits import localize_workbook
+from core.utils.number_format import ui_lang
+
 from core.reports.excel_formatting_helpers import auto_adjust_columns
 from core.reports.report_context import set_report_base_code
 from core.services.shared.base_currency import get_user_base_code
@@ -73,6 +76,8 @@ def generate_excel(owner, output_path=None, lang="ar"):
     names = {c.name for c in companies}
     apply_brand(wb, names)
     build_summary_sheet(wb, [c.name for c in companies], get_user_base_code(owner))
+
+    localize_workbook(wb, ui_lang())
 
     if output_path:
         wb.save(output_path)

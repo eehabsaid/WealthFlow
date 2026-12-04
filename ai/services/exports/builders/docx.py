@@ -12,6 +12,7 @@ from docx.shared import Inches
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 
+from ai.services.exports.arabic_digits import localize_docx
 from ai.services.exports.document import ExportDocument, is_bold_cell, plain, runs
 from ai.services.exports.registry import ExportFormat, register
 from ai.services.exports.builders.common import intro_lines, is_wide, numbered_guide_blocks
@@ -114,6 +115,7 @@ def _build(doc: ExportDocument, lang: str) -> bytes:
     add_page_footer(document, doc.title, rtl)
     if guide:
         request_field_update(document)
+    localize_docx(document, lang)
     buf = BytesIO()
     document.save(buf)
     return buf.getvalue()

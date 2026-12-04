@@ -32,7 +32,7 @@ async function exportExpenses() {
     }
 
     rows.push([
-      formatDate(e.date),
+      toWesternDigits(formatDate(e.date)), // CSV keeps Western digits
       catName,
       subcatName,
       e.description || "",
