@@ -119,7 +119,9 @@ def main():
                     )
                     break
                 print(f"\n[RUNNING MODULE] Executing '{mod.upper()}' module test suite...")
+                started = time.time()
                 run_module(mod, ctx, reporter, screenshot_logger)
+                print(f"[MODULE TIMING] {mod}: {time.time() - started:.0f}s", flush=True)
 
             ctx.close()
 

@@ -22,6 +22,15 @@ def test_reports_income(context, reporter, screenshot_logger):
     context.page.wait_for_selector("#incomeModeSeg", timeout=20000)
     more_toggle = context.page.locator("#advancedReportsTabsBar .wf-more-toggle")
     more_toggle.click()
+    # The menu fades in over 0.3s; a person reads it once it is visible, so the test waits for that too.
+    context.page.wait_for_function(
+        """() => {
+            const item = document.querySelector('#advancedReportsTabsBar .wf-more-menu [data-i18n="income_tab"]');
+            const button = item && item.closest("button");
+            return Boolean(button) && getComputedStyle(button).visibility !== "hidden";
+        }""",
+        timeout=5000,
+    )
     tab_layout = context.page.evaluate(
         """() => {
             const bar = document.getElementById("advancedReportsTabsBar");
