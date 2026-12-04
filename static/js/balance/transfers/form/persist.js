@@ -61,7 +61,12 @@ async function deleteTransfer(id) {
   if (!confirm(t("confirm_delete", "Are you sure you want to delete this?"))) return;
   try {
     const res = await fetch(`/api/balance-transfers/${id}/`, { method: "DELETE" });
-    if (!res.ok) throw new Error("Delete failed");
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(
+        err.error ? t(err.error, err.error) : t("error_failed_to_delete", "Failed to delete")
+      );
+    }
 
     showToast(t("success_deleted", "Deleted successfully"), "success");
 

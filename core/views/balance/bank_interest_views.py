@@ -3,7 +3,8 @@ from django.views import View
 from django.shortcuts import get_object_or_404
 from django.db import transaction
 from core.validators.json_body import parse_json_body
-from core.models import BankInterest, Bank
+from core.validators.money_amounts import parse_amount
+from core.models import BalanceEntry, BankInterest, Bank
 from core.validators import _api_auth_required, _owned_object_or_404
 
 
@@ -26,7 +27,7 @@ class BankInterestListView(View):
             if bank_id:
                 get_object_or_404(Bank, pk=bank_id, owner=request.user)
             currency_id = data["currency_id"]
-            amount = float(data.get("amount", 0))
+            amount = parse_amount(data.get("amount"))
             notes = data.get("notes", "")
 
             with transaction.atomic():
@@ -57,8 +58,10 @@ class BankInterestDetailView(View):
                 get_object_or_404(Bank, pk=data["bank_id"], owner=request.user)
 
             with transaction.atomic():
-                # Reverse the old interest credit
-                entry.reverse_interest()
+                # Reverse the old interest credit; the final state is checked below
+                old_id = entry.touched_entry_id()
+                was_negative = BalanceEntry.objects.filter(pk=old_id, amount__lt=0).exists()
+                entry.reverse_interest(check=False)
 
                 if "interest_date" in data:
                     entry.interest_date = data["interest_date"]
@@ -67,7 +70,7 @@ class BankInterestDetailView(View):
                 if "currency_id" in data:
                     entry.currency_id = data["currency_id"]
                 if "amount" in data:
-                    entry.amount = float(data["amount"])
+                    entry.amount = parse_amount(data["amount"])
                 if "notes" in data:
                     entry.notes = data["notes"]
 
@@ -75,6 +78,12 @@ class BankInterestDetailView(View):
 
                 # Re-apply with the updated values
                 entry.apply_interest()
+                now_negative = set(
+                    BalanceEntry.objects.filter(pk__in={old_id, entry.touched_entry_id()}, amount__lt=0)
+                    .values_list("pk", flat=True)
+                )
+                if now_negative - ({old_id} if was_negative else set()):
+                    raise ValueError("insufficient_balance")
 
             return JsonResponse(entry.to_dict())
         except Exception as e:

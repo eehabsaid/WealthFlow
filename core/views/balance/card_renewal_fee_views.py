@@ -1,26 +1,12 @@
-from decimal import Decimal
 from django.http import JsonResponse
 from django.views import View
 from django.shortcuts import get_object_or_404
 from django.db import transaction
 from core.validators.json_body import parse_json_body
+from core.validators.money_amounts import parse_amount
+from core.views.balance.credit_card_payment_views import _balance_error_response
 from core.models import CardRenewalFee, Bank
 from core.validators import _api_auth_required, _owned_object_or_404
-
-
-def _balance_error_response(exc):
-    """Mirrors the error_key mapping used by credit_card_payment_views.py
-    / expense_views.py, so the frontend's existing insufficient_balance
-    handling works identically here."""
-    key = str(exc)
-    messages = {
-        "bank_account_required": "Bank account is required for this fee",
-        "matching_balance_entry_not_found": "Matching balance entry not found",
-        "insufficient_balance": "insufficient_balance",
-    }
-    if key in messages:
-        return JsonResponse({"error": messages[key], "error_key": key}, status=400)
-    raise exc
 
 
 class CardRenewalFeeListView(View):
@@ -41,7 +27,7 @@ class CardRenewalFeeListView(View):
             bank_id = data["bank_id"]
             get_object_or_404(Bank, pk=bank_id, owner=request.user)
             card_label = data.get("card_label", "")
-            amount_base = Decimal(str(data.get("amount_base", 0) or 0))
+            amount_base = parse_amount(data.get("amount_base"))
             notes = data.get("notes", "")
 
             with transaction.atomic():
@@ -85,7 +71,7 @@ class CardRenewalFeeDetailView(View):
                 if "card_label" in data:
                     entry.card_label = data["card_label"]
                 if "amount_base" in data:
-                    entry.amount_base = Decimal(str(data["amount_base"] or 0))
+                    entry.amount_base = parse_amount(data["amount_base"])
                 if "notes" in data:
                     entry.notes = data["notes"]
 

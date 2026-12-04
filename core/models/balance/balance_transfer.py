@@ -106,12 +106,19 @@ class BalanceTransfer(models.Model):
 
     @transaction.atomic
     def apply_transfer(self):
-        source_entry = self._get_or_create_balance_entry(is_source=True)
-        dest_entry = self._get_or_create_balance_entry(is_source=False)
-        
         amt = Decimal(str(self.amount))
         f = Decimal(str(self.fee))
-        
+        if amt <= 0:
+            raise ValueError("amount_must_be_positive")
+        if f < 0:
+            raise ValueError("fee_cannot_be_negative")
+
+        source_entry = self._get_or_create_balance_entry(is_source=True)
+        dest_entry = self._get_or_create_balance_entry(is_source=False)
+        if source_entry.pk == dest_entry.pk:
+            # Same account on both sides: the two in-memory copies would overwrite each other and mint money.
+            raise ValueError("transfer_same_account")
+
         if source_entry.amount < (amt + f):
             raise ValueError("insufficient_balance")
         
@@ -122,15 +129,24 @@ class BalanceTransfer(models.Model):
         dest_entry.save()
 
     @transaction.atomic
-    def reverse_transfer(self):
+    def reverse_transfer(self, check=True):
+        """Undo apply_transfer. With check=True (delete) it refuses when the destination already spent the money,
+        exactly like apply refuses an overdraft; the edit path passes check=False and verifies the final state."""
         source_entry = self._get_or_create_balance_entry(is_source=True)
         dest_entry = self._get_or_create_balance_entry(is_source=False)
-        
+
         amt = Decimal(str(self.amount))
         f = Decimal(str(self.fee))
-        
+        if check and source_entry.pk != dest_entry.pk and dest_entry.amount < amt:
+            raise ValueError("insufficient_balance")
+
         source_entry.amount = source_entry.amount + amt + f
         source_entry.save()
-        
+
+        dest_entry.refresh_from_db()  # same row on both sides (legacy data): re-read instead of overwriting
         dest_entry.amount = dest_entry.amount - amt
         dest_entry.save()
+        return [source_entry.pk, dest_entry.pk]
+
+    def touched_entry_ids(self):
+        return [self._get_or_create_balance_entry(is_source=True).pk, self._get_or_create_balance_entry(is_source=False).pk]

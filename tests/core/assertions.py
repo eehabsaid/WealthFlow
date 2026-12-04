@@ -105,17 +105,23 @@ def search_filter_sort_table(page, search_term, table_selector=".data-table, tab
 def verify_downstream_impact(page, source_action, target_route, expected_kpi_selector=None):
     """
     Immediate Cross-Module Downstream Verification:
-    Navigates immediately to affected target route (e.g., #dashboard, #financial-advisor, #reports)
-    and verifies that KPI cards, charts, and tables update cleanly without error.
+    Opens the affected target route (e.g. dashboard, financial-advisor, reports) and verifies that the app really
+    landed there and rendered content in the page area, with the expected KPI element when one is given.
+
+    The app is hash-routed: "/dashboard" is a real server 404 page, so the route must go after "#". The old check
+    visited "/dashboard" and only measured the whole <body> text (sidebar included), so it passed on a 404 page.
     """
-    page.goto(f"{e2e_base_url()}/{target_route}")
+    route = str(target_route).lstrip("#/")
+    page.goto(f"{e2e_base_url()}/#{route}")
     page.wait_for_timeout(1000)
+
+    landed = page.evaluate("() => (location.hash || '').replace(/^#\\/?/, '').split('?')[0]")
+    assert landed == route, f"Downstream route '{route}' did not open after {source_action} (landed on '{landed}')"
 
     if expected_kpi_selector:
         kpi_elem = page.query_selector(expected_kpi_selector)
-        assert kpi_elem is not None, f"Downstream KPI element '{expected_kpi_selector}' missing on route '{target_route}' after {source_action}"
-    
-    # Confirm no uncaught exceptions on downstream page load
-    is_content_rendered = page.evaluate("() => document.body.innerText.length > 50")
-    assert is_content_rendered, f"Downstream route '{target_route}' failed to render content after {source_action}"
+        assert kpi_elem is not None, f"Downstream KPI element '{expected_kpi_selector}' missing on route '{route}' after {source_action}"
+
+    rendered = page.evaluate("() => ((document.querySelector('#main-content') || {}).innerText || '').trim().length")
+    assert rendered > 50, f"Downstream route '{route}' failed to render content after {source_action}"
     return True

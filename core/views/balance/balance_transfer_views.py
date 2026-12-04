@@ -1,10 +1,31 @@
+import logging
+
 from django.http import JsonResponse
 from django.views import View
 from django.shortcuts import get_object_or_404
 from django.db import transaction
 from core.validators.json_body import parse_json_body
-from core.models import BalanceTransfer, Bank
+from core.validators.money_amounts import parse_amount
+from core.models import BalanceEntry, BalanceTransfer, Bank
 from core.validators import _api_auth_required, _owned_object_or_404
+
+logger = logging.getLogger(__name__)
+
+# i18n keys the UI already knows how to show; anything else is logged and reported generically.
+TRANSFER_ERROR_KEYS = {
+    "amount_must_be_positive",
+    "fee_cannot_be_negative",
+    "transfer_same_account",
+    "insufficient_balance",
+}
+
+
+def _transfer_error(exc):
+    key = str(exc)
+    if isinstance(exc, ValueError) and key in TRANSFER_ERROR_KEYS:
+        return JsonResponse({"error": key}, status=400)
+    logger.exception("Balance transfer request failed")
+    return JsonResponse({"error": "error_failed_to_save"}, status=400)
 
 class BalanceTransferListView(View):
     def get(self, request):
@@ -30,8 +51,8 @@ class BalanceTransferListView(View):
                 if bid:
                     get_object_or_404(Bank, pk=bid, owner=request.user)
             currency_id = data["currency_id"]
-            amount = float(data.get("amount", 0))
-            fee = float(data.get("fee", 0))
+            amount = parse_amount(data.get("amount"))
+            fee = parse_amount(data.get("fee"), positive=False, error_key="fee_cannot_be_negative")
             notes = data.get("notes", "")
 
             with transaction.atomic():
@@ -50,7 +71,7 @@ class BalanceTransferListView(View):
                 
             return JsonResponse(transfer.to_dict(), status=201)
         except Exception as e:
-            return JsonResponse({"error": str(e)}, status=400)
+            return _transfer_error(e)
 
 class BalanceTransferDetailView(View):
     def put(self, request, pk):
@@ -65,8 +86,13 @@ class BalanceTransferDetailView(View):
                     get_object_or_404(Bank, pk=data[key], owner=request.user)
 
             with transaction.atomic():
-                # Reverse the old transfer
-                transfer.reverse_transfer()
+                # Reverse the old transfer (the final state is checked below, so an edit that only changes notes
+                # still works when the destination already spent the money)
+                old_ids = transfer.touched_entry_ids()
+                already_negative = set(
+                    BalanceEntry.objects.filter(pk__in=old_ids, amount__lt=0).values_list("pk", flat=True)
+                )
+                transfer.reverse_transfer(check=False)
 
                 # Update fields
                 if "transfer_date" in data:
@@ -86,9 +112,9 @@ class BalanceTransferDetailView(View):
                 if "currency_id" in data:
                     transfer.currency_id = data["currency_id"]
                 if "amount" in data:
-                    transfer.amount = float(data["amount"])
+                    transfer.amount = parse_amount(data["amount"])
                 if "fee" in data:
-                    transfer.fee = float(data["fee"])
+                    transfer.fee = parse_amount(data["fee"], positive=False, error_key="fee_cannot_be_negative")
                 if "notes" in data:
                     transfer.notes = data["notes"]
 
@@ -96,10 +122,16 @@ class BalanceTransferDetailView(View):
                 
                 # Apply the new transfer
                 transfer.apply_transfer()
+                touched = set(old_ids) | set(transfer.touched_entry_ids())
+                went_negative = set(
+                    BalanceEntry.objects.filter(pk__in=touched, amount__lt=0).values_list("pk", flat=True)
+                ) - already_negative
+                if went_negative:
+                    raise ValueError("insufficient_balance")
 
             return JsonResponse(transfer.to_dict())
         except Exception as e:
-            return JsonResponse({"error": str(e)}, status=400)
+            return _transfer_error(e)
 
     def delete(self, request, pk):
         auth_error = _api_auth_required(request)
@@ -112,4 +144,4 @@ class BalanceTransferDetailView(View):
                 transfer.delete()
             return JsonResponse({"deleted": pk})
         except Exception as e:
-            return JsonResponse({"error": str(e)}, status=400)
+            return _transfer_error(e)

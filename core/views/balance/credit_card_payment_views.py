@@ -1,11 +1,19 @@
-from decimal import Decimal
 from django.http import JsonResponse
 from django.views import View
 from django.shortcuts import get_object_or_404
 from django.db import transaction
 from core.validators.json_body import parse_json_body
+from core.validators.money_amounts import parse_amount
 from core.models import CreditCardPayment, Bank
 from core.validators import _api_auth_required, _owned_object_or_404
+
+
+BALANCE_ERROR_KEYS = {
+    "bank_account_required",
+    "matching_balance_entry_not_found",
+    "insufficient_balance",
+    "amount_must_be_positive",
+}
 
 
 def _balance_error_response(exc):
@@ -13,13 +21,9 @@ def _balance_error_response(exc):
     fixed-asset money-movement endpoints, so the frontend's existing
     insufficient_balance handling works identically here."""
     key = str(exc)
-    messages = {
-        "bank_account_required": "Bank account is required for this payment method",
-        "matching_balance_entry_not_found": "Matching balance entry not found",
-        "insufficient_balance": "insufficient_balance",
-    }
-    if key in messages:
-        return JsonResponse({"error": messages[key], "error_key": key}, status=400)
+    if key in BALANCE_ERROR_KEYS:
+        # "error" carries the i18n key (the UI translates it); "error_key" is kept for older callers.
+        return JsonResponse({"error": key, "error_key": key}, status=400)
     raise exc
 
 
@@ -42,7 +46,7 @@ class CreditCardPaymentListView(View):
             get_object_or_404(Bank, pk=bank_id, owner=request.user)
             payment_method = data.get("payment_method", "Card")
             card_label = data.get("card_label", "")
-            amount_base = Decimal(str(data.get("amount_base", 0) or 0))
+            amount_base = parse_amount(data.get("amount_base"))
             notes = data.get("notes", "")
 
             with transaction.atomic():
@@ -89,7 +93,7 @@ class CreditCardPaymentDetailView(View):
                 if "card_label" in data:
                     entry.card_label = data["card_label"]
                 if "amount_base" in data:
-                    entry.amount_base = Decimal(str(data["amount_base"] or 0))
+                    entry.amount_base = parse_amount(data["amount_base"])
                 if "notes" in data:
                     entry.notes = data["notes"]
 

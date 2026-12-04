@@ -75,10 +75,18 @@ class BankInterest(models.Model):
         entry.save()
 
     @transaction.atomic
-    def reverse_interest(self):
+    def reverse_interest(self, check=True):
+        """Undo apply_interest. With check=True (delete) it refuses when the credited money was already spent,
+        like every other balance-moving record; the edit path passes check=False and verifies the final state."""
         entry = self._get_or_create_balance_entry()
-        entry.amount = entry.amount - Decimal(str(self.amount))
+        new_amount = entry.amount - Decimal(str(self.amount))
+        if check and new_amount < 0:
+            raise ValueError("insufficient_balance")
+        entry.amount = new_amount
         entry.save()
+
+    def touched_entry_id(self):
+        return self._get_or_create_balance_entry().pk
 
     def __str__(self):
         return f"{self.bank.name if self.bank else 'Unknown'} interest ({self.amount})"

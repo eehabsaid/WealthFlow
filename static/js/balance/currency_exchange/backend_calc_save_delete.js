@@ -117,7 +117,9 @@ async function deleteExchange(id) {
     const res = await fetch(`/api/currency-exchanges/${id}/`, { method: "DELETE" });
     if (!res.ok) {
       const err = await res.json();
-      throw new Error(err.error || "Delete failed");
+      throw new Error(
+        err.error ? t(err.error, err.error) : t("error_failed_to_delete", "Failed to delete")
+      );
     }
 
     showToast(t("success_reversed", "Transaction reversed successfully"), "success");

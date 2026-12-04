@@ -1,77 +1,70 @@
-"""Balance module phase 4: Bank Interest CRUD. Split out of tests/modules/balance.py."""
+"""Balance module phase 4: Bank Interest CRUD (funded E2E bank), with balance apply / reverse checks."""
 
 from tests.core.crud_verifier import CrudVerifier
+from tests.modules.financial_fixtures import SOURCE_BANK_TITLES, BalanceProbe, get_financial_fixture_ids
+
+
+def _submit(page):
+    save_btn = page.query_selector("#globalModal button[type='submit'], #globalModal .btn-primary-custom, #globalModal button:has-text('Save')")
+    if save_btn:
+        save_btn.click()
+        page.wait_for_timeout(800)
+    return save_btn is not None
 
 
 def test_bank_interest(context, reporter, screenshot_logger):
-    # 4. Bank Interest — real, API-verified. Requires a bank to select from;
-    # if none exist yet, the full create is skipped and only the modal's
-    # structural presence is verified (same convention as Currency Exchange).
-    interest_checker = CrudVerifier(context.page, api_list_url="/api/bank-interests/", list_key="bank_interests")
+    # 4. Bank Interest — API-verified create / edit / delete against the funded E2E bank; the interest is credited
+    # to that bank's balance and taken back on delete. (The source bank holds a balance and a cash entry; the
+    # interest may be credited to either, so their sum is checked.)
+    checker = CrudVerifier(context.page, api_list_url="/api/bank-interests/", list_key="bank_interests")
+    page = context.page
     try:
         context.goto_route("#balance")
-        context.page.evaluate("if (typeof switchTab === 'function') switchTab('bank_interest');")
-        context.page.wait_for_timeout(500)
+        page.evaluate("if (typeof switchTab === 'function') switchTab('bank_interest');")
+        page.wait_for_timeout(500)
 
-        before_ids = interest_checker.snapshot_ids()
+        before_ids = checker.snapshot_ids()
+        fixture = get_financial_fixture_ids(page)
+        probe = BalanceProbe(page, checker)
+        before = probe.read()
 
-        context.page.evaluate("if (typeof showBankInterestModal === 'function') showBankInterestModal();")
-        context.page.wait_for_timeout(600)
+        page.evaluate("if (typeof showBankInterestModal === 'function') showBankInterestModal();")
+        page.wait_for_timeout(600)
         reporter.modals_opened.add("Bank Interest Modal")
-        shot_bi = screenshot_logger.capture(context.page, "balance", "bank_interest_modal", "showBankInterestModal", "open", "ok")
-        interest_checker.add_manual_step(context.page.query_selector("#bankInterestForm") is not None)
+        shot = screenshot_logger.capture(page, "balance", "bank_interest_modal", "showBankInterestModal", "open", "ok")
+        checker.add_manual_step(page.query_selector("#bankInterestForm") is not None)
 
-        bank_options = context.page.evaluate("(() => { const el = document.getElementById('bi_bank'); return el ? el.options.length : 0; })()")
-        filled = False
-        interest_amount = "75.00"
-        if bank_options and bank_options > 1:
-            context.page.select_option("#bi_bank", index=1)
-            if context.page.query_selector("#bi_amount"):
-                context.page.fill("#bi_amount", interest_amount)
-                filled = True
-            save_btn = context.page.query_selector("#globalModal button[type='submit'], #globalModal .btn-primary-custom, #globalModal button:has-text('Save')")
-            if save_btn and filled:
-                save_btn.click()
-                context.page.wait_for_timeout(800)
-        else:
-            context.page.evaluate("if (typeof closeModal === 'function') closeModal();")
+        page.select_option("#bi_bank", str(fixture["sourceBankId"]))
+        page.select_option("#bi_currency", str(fixture["currencyId"]))
+        page.fill("#bi_amount", "75.00")
+        checker.add_manual_step(_submit(page))
 
-        interest_checker.add_manual_step(filled)
+        created = checker.verify_created(before_ids, match_field="amount", expected_value="75.00")
+        new_id = created.new_id
+        if new_id is None:
+            raise AssertionError(created.detail)
+        ok_bal, bal = probe.expect(before, [(SOURCE_BANK_TITLES, 75)], "Balance after create")
+        parts, passed = [f"Create: {created.detail}", bal], created.passed and ok_bal
 
-        if filled:
-            create_result = interest_checker.verify_created(before_ids, match_field="amount", expected_value=interest_amount)
-            new_id = create_result.new_id
+        page.evaluate(f"if (typeof showBankInterestModal === 'function') showBankInterestModal({new_id});")
+        page.wait_for_timeout(600)
+        page.fill("#bi_amount", "95.00")
+        _submit(page)
+        page.evaluate("if (typeof closeModal === 'function') closeModal();")
+        edited = checker.verify_field_updated(new_id, "amount", "95.00")
+        ok_bal, bal = probe.expect(before, [(SOURCE_BANK_TITLES, 95)], "Balance after edit")
+        parts += [f"Edit: {edited.detail}", bal]
+        passed = passed and edited.passed and ok_bal
 
-            if new_id is not None:
-                context.page.evaluate(f"if (typeof showBankInterestModal === 'function') showBankInterestModal({new_id});")
-                context.page.wait_for_timeout(600)
-                new_amount = "95.00"
-                if context.page.query_selector("#bi_amount"):
-                    context.page.fill("#bi_amount", new_amount)
-                    save_btn = context.page.query_selector("#globalModal button[type='submit'], #globalModal .btn-primary-custom, #globalModal button:has-text('Save')")
-                    if save_btn:
-                        save_btn.click()
-                        context.page.wait_for_timeout(800)
-                context.page.evaluate("if (typeof closeModal === 'function') closeModal();")
-                edit_result = interest_checker.verify_field_updated(new_id, "amount", new_amount)
+        page.evaluate(f"(async () => {{ if (typeof deleteBankInterest === 'function') {{ await deleteBankInterest({new_id}); }} }})()")
+        page.wait_for_timeout(1200)
+        deleted = checker.verify_deleted(new_id)
+        ok_bal, bal = probe.expect(before, [], "Balance after delete")
+        parts += [f"Delete: {deleted.detail}", bal]
+        passed = passed and deleted.passed and ok_bal
 
-                context.page.evaluate(f"(async () => {{ if (typeof deleteBankInterest === 'function') {{ await deleteBankInterest({new_id}); }} }})()")
-                context.page.wait_for_timeout(1200)
-                delete_result = interest_checker.verify_deleted(new_id)
-
-                overall_pass = create_result.passed and edit_result.passed and delete_result.passed
-                detail = f"Create: {create_result.detail} | Edit: {edit_result.detail} | Delete: {delete_result.detail}"
-                status = "PASS" if overall_pass else "FAIL"
-            else:
-                detail = create_result.detail
-                status = "FAIL"
-        else:
-            detail = "Skipped real save: no bank accounts exist yet to select from (needs prerequisite data)."
-            status = "SKIP"
-
-        reporter.record_crud("Bank Interest Entry", interest_checker.steps_passed, max(interest_checker.steps_total, 1))
-        reporter.add_step("Bank Interest CRUD (API-verified)", "Balance & Net Worth", status, detail, screenshot_path=shot_bi)
+        reporter.record_crud("Bank Interest Entry", checker.steps_passed, max(checker.steps_total, 1))
+        reporter.add_step("Bank Interest CRUD (API-verified)", "Balance & Net Worth", "PASS" if passed else "FAIL", " | ".join(parts), screenshot_path=shot)
     except Exception as ex:
-        reporter.record_crud("Bank Interest Entry", interest_checker.steps_passed, max(interest_checker.steps_total, 1))
+        reporter.record_crud("Bank Interest Entry", checker.steps_passed, max(checker.steps_total, 1))
         reporter.add_step("Bank Interest Modal Test", "Balance & Net Worth", "FAIL", f"Exception: {ex}")
-

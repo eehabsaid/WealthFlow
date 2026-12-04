@@ -6,10 +6,12 @@ Tests:
  3. Immediate downstream verification to Cash Flow Forecast & Wealth Growth Forecast.
 """
 
+import datetime
+
 from tests.core.assertions import verify_downstream_impact
 from tests.core.crud_verifier import CrudVerifier
 from tests.core.data_generator import get_unique_certificate_data
-from tests.modules.financial_fixtures import get_financial_fixture_ids
+from tests.modules.financial_fixtures import CASH_BALANCE_TITLE, BalanceProbe, get_financial_fixture_ids
 
 
 def test_certificates_module(context, reporter, screenshot_logger):
@@ -30,6 +32,8 @@ def test_certificates_module(context, reporter, screenshot_logger):
     try:
         before_ids = checker.snapshot_ids()
         fixture = get_financial_fixture_ids(context.page)
+        probe = BalanceProbe(context.page, checker)
+        before_balances = probe.read()
 
         context.page.evaluate("if (typeof showBankCertificateModal === 'function') showBankCertificateModal();")
         context.page.wait_for_timeout(600)
@@ -44,8 +48,12 @@ def test_certificates_module(context, reporter, screenshot_logger):
             # Date fields use the app's custom picker, which hides the
             # native <input> — setting .value via JS is the documented
             # supported path for external code.
-            context.page.evaluate("document.getElementById('bcIssue').value = '2026-01-01'")
-            context.page.evaluate("document.getElementById('bcExpiry').value = '2027-01-01'")
+            # Issued today: no interest period is due yet, so no catch-up interest is credited to the cash balance
+            # and the expected balance movement is exactly the principal (fixed past dates also expire over time).
+            issue_day = datetime.date.today()
+            expiry_day = issue_day + datetime.timedelta(days=365)
+            context.page.evaluate(f"document.getElementById('bcIssue').value = '{issue_day.isoformat()}'")
+            context.page.evaluate(f"document.getElementById('bcExpiry').value = '{expiry_day.isoformat()}'")
             context.page.fill("#bcAmount", str(test_amount))
             if context.page.query_selector("#bcInterestRate"):
                 context.page.fill("#bcInterestRate", str(cert_data["interest_rate"]))
@@ -58,6 +66,13 @@ def test_certificates_module(context, reporter, screenshot_logger):
                 context.page.wait_for_timeout(900)
 
         create_result = checker.verify_created(before_ids, match_field="amount", expected_value=test_amount)
+        # The certificate holds its principal: the bank's cash balance drops by the amount (nothing else moves).
+        balance_ok = [True]
+        balance_notes = []
+        if create_result.new_id is not None:
+            ok, note = probe.expect(before_balances, [((CASH_BALANCE_TITLE,), -test_amount)], "Cash balance after create")
+            balance_ok.append(ok)
+            balance_notes.append(note)
 
         # Edit: reopen, change interest rate, save via the real explicit-id path.
         new_rate = round(float(cert_data["interest_rate"]) + 1, 2)
@@ -69,17 +84,25 @@ def test_certificates_module(context, reporter, screenshot_logger):
                 context.page.evaluate(f"(async () => {{ if (typeof saveBankCertificate === 'function') {{ await saveBankCertificate({create_result.new_id}); }} }})()")
                 context.page.wait_for_timeout(900)
         edit_result = checker.verify_field_updated(create_result.new_id, "interest_rate", new_rate)
+        if create_result.new_id is not None:  # a rate change must not touch the held principal
+            ok, note = probe.expect(before_balances, [((CASH_BALANCE_TITLE,), -test_amount)], "Cash balance after edit")
+            balance_ok.append(ok)
+            balance_notes.append(note)
 
         # Delete via the real deleteBankCertificate() JS function.
         if create_result.new_id is not None:
             context.page.evaluate(f"(async () => {{ if (typeof deleteBankCertificate === 'function') {{ await deleteBankCertificate({create_result.new_id}); }} }})()")
             context.page.wait_for_timeout(900)
         delete_result = checker.verify_deleted(create_result.new_id)
+        if create_result.new_id is not None:  # deleting the certificate gives the principal back
+            ok, note = probe.expect(before_balances, [], "Cash balance after delete")
+            balance_ok.append(ok)
+            balance_notes.append(note)
 
-        overall_pass = create_result.passed and edit_result.passed and delete_result.passed
+        overall_pass = create_result.passed and edit_result.passed and delete_result.passed and all(balance_ok)
         reporter.record_crud("Bank Certificate", checker.steps_passed, checker.steps_total)
         status = "PASS" if overall_pass else "FAIL"
-        detail = f"Create: {create_result.detail} | Edit: {edit_result.detail} | Delete: {delete_result.detail}"
+        detail = " | ".join([f"Create: {create_result.detail}", f"Edit: {edit_result.detail}", f"Delete: {delete_result.detail}"] + balance_notes)
         reporter.add_step("Bank Certificate CRUD (API-verified)", "Bank Certificates", status, detail, screenshot_path=shot1)
     except Exception as ex:
         shot_err = screenshot_logger.capture(context.page, "certificates", "modal", "error", "fail", "fail")
