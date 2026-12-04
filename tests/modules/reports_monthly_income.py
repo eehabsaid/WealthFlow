@@ -72,3 +72,18 @@ def test_reports_monthly_income(context, reporter):
         reporter.add_step("Yearly Income Card Read-Only", PAGE, "PASS", "No edit handler on the Yearly tab")
     except Exception as ex:
         reporter.add_step("Yearly Income Card Read-Only", PAGE, "FAIL", f"Exception: {ex}")
+
+    try:
+        context.page.evaluate("switchReportTab('monthly')")
+        page.wait_for_timeout(800)
+        for month in (9, 10, 11, 12):
+            _select_month(page, month)
+            shown = _income_value(page)
+            api = page.evaluate(
+                "async ([y, m]) => (await (await fetch(`/api/expenses/summary/?year=${y}&month=${m}`)).json()).income_summary.total_income",
+                [year, month],
+            )
+            assert abs(shown - float(api)) < 0.01, f"month {month}: card {shown} != API {api}"
+        reporter.add_step("Income Card Matches Backend Per Month", PAGE, "PASS", "Months 9-12 card equals income_summary.total_income")
+    except Exception as ex:
+        reporter.add_step("Income Card Matches Backend Per Month", PAGE, "FAIL", f"Exception: {ex}")
