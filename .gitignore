@@ -38,3 +38,4 @@ unsloth_compiled_cache/
 db.sqlite3.bak.*
 db_e2e_test_*.sqlite3*
 e2e_server_*.log
+db.sqlite3
