@@ -1,3 +1,0 @@
-{"seq": 1, "t": "2026-11-19T07:34:08", "type": "status", "status": "queued", "reason": "waits for the running task to finish"}
-{"seq": 2, "t": "2026-11-19T07:34:13", "type": "status", "status": "stopped", "reason": "removed from the queue: the running task was stopped"}
-{"seq": 3, "t": "2026-11-19T07:34:13", "type": "done", "status": "stopped"}
