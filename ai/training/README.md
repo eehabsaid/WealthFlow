@@ -246,3 +246,21 @@ python manage.py ai_training --profile mature --stages train
 python manage.py ai_training --profile mature --stages register
 python manage.py ai_training --profile mature --stages evaluate   # compares with qwen3.8:27b-coding_agent
 ```
+
+## Next version (`python manage.py ai_next_version`)
+
+The command to use from now on. It needs no new profile or code for each version.
+
+```powershell
+python manage.py ai_next_version                      # collect, review, train
+python manage.py ai_next_version --stages collect     # only save new examples
+python manage.py ai_next_version --stages evaluate    # test the new version against the one in Settings (hours)
+```
+
+- **collect** saves into `<work_dir>\wealthflow_versions\approved.jsonl`: Agent runs that passed the code judges (approved), real chats and
+  dev-agent task logs (waiting for you). Once collected, the AgentTrace table can be emptied.
+- **review** shows each waiting example: `y` use, `n` never use, Enter later, `q` stop.
+- **train** continues from the model selected in Settings > AI Advisor, replays that version's `train.jsonl`, needs at least `min_traces`
+  new approved examples, and registers `qwen3.8:27b-wealthflow-vN`. Nothing is overwritten and Settings is never switched.
+- Keep the `run-wealthflow...` folder of the version you use. Settings: `profiles/next.json`.
+- AI memory notes are not training data: the app looks them up at question time.
