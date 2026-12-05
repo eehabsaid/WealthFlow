@@ -1,0 +1,230 @@
+{
+ "id": "20261112-150712-add-docstrings-to-the-function",
+ "goal": "Add docstrings to the functions in core/services/shared/scheduler_service.py that lack one.",
+ "created": "2026-11-12T15:07:12",
+ "updated": "2026-11-12T15:08:20",
+ "status": "completed",
+ "stop_reason": "",
+ "plan": {
+  "summary": "Add docstrings to the functions and methods in core/services/shared/scheduler_service.py that lack one (ScheduledJobResult, to_dict, SchedulerService, __init__, _build_registry, list_jobs, run_job, run_all). _run_reminders_for_all_owners already has a docstring.",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Add docstrings to missing functions/methods",
+    "files": [
+     "core/services/shared/scheduler_service.py"
+    ]
+   }
+  ],
+  "files_add": [],
+  "files_edit": [
+   "core/services/shared/scheduler_service.py"
+  ],
+  "files_delete": [],
+  "files_rename": [],
+  "tests": [
+   "No behavior change; run the existing scheduler tests if present (grep core/tests for SchedulerService). I did not run them."
+  ],
+  "risks": [
+   "None: docstrings only, no logic or signature changes."
+  ],
+  "needs_owner_approval": []
+ },
+ "plan_sha": "245126211389a24a0c22476bd7b3b254a5b9e7fd2a65dd9e16db7c050afde87d",
+ "approved_at": "2026-11-12T15:07:32",
+ "packages": [
+  {
+   "id": "P1",
+   "title": "Add docstrings to missing functions/methods",
+   "steps": [
+    "S1"
+   ],
+   "files": [
+    "core/services/shared/scheduler_service.py"
+   ],
+   "est_tokens": 5202,
+   "status": "done",
+   "summary": "Added docstrings to ScheduledJobResult, to_dict, SchedulerService, __init__, _build_registry, list_jobs, run_job, and run_all in core/services/shared/scheduler_service.py. Did not run tests.",
+   "oversize": false
+  }
+ ],
+ "files": {
+  "core/services/shared/scheduler_service.py": {
+   "state": "written",
+   "sha_before": "c96f35fe24cf2944e77f71a1478fd81f5b451af9aa1dec5bf26ceef509185a75",
+   "sha_now": "30f70ea7c07aa1199da5b20b93505cf1fb7ed0e7ea5ac66c33c0db178e286bdc",
+   "package": "P1",
+   "detail": ""
+  }
+ },
+ "approvals": [],
+ "verification": [
+  {
+   "t": "2026-11-12T15:08:03",
+   "label": "P1",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "t": "2026-11-12T15:08:20",
+   "label": "final",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  }
+ ],
+ "proposals": [],
+ "agent_summaries": [
+  {
+   "package": "P1",
+   "text": "Added docstrings to ScheduledJobResult, to_dict, SchedulerService, __init__, _build_registry, list_jobs, run_job, and run_all in core/services/shared/scheduler_service.py. Did not run tests."
+  }
+ ],
+ "usage": {
+  "input_tokens": 20421,
+  "output_tokens": 1858
+ },
+ "events": [
+  {
+   "t": "2026-11-12T15:07:32",
+   "kind": "status",
+   "status": "awaiting_approval",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-12T15:07:34",
+   "kind": "status",
+   "status": "approved",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-12T15:07:34",
+   "kind": "status",
+   "status": "executing",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-12T15:08:20",
+   "kind": "status",
+   "status": "completed",
+   "reason": ""
+  }
+ ],
+ "snapshots": {
+  "core/services/shared/scheduler_service.py": {
+   "file": "2d25aa79509a65ac.orig"
+  }
+ },
+ "result_diffs": {
+  "core/services/shared/scheduler_service.py": "--- a/core/services/shared/scheduler_service.py\n+++ b/core/services/shared/scheduler_service.py\n@@ -29,12 +29,15 @@\n \n @dataclass\n class ScheduledJobResult:\n+    \"\"\"Outcome of running a single scheduled job.\"\"\"\n+\n     job_id: str\n     success: bool\n     result: dict | None = None\n     error: str | None = None\n \n     def to_dict(self):\n+        \"\"\"Return the job result as a plain dictionary.\"\"\"\n         return {\n             \"job_id\": self.job_id,\n             \"success\": self.success,\n@@ -47,10 +50,14 @@\n     runner: Callable[[Optional[date]], dict]\n \n class SchedulerService:\n+    \"\"\"Registry and runner for the system's scheduled jobs.\"\"\"\n+\n     def __init__(self):\n+        \"\"\"Build the registry of available scheduled jobs.\"\"\"\n         self._registry: dict[str, SchedulerJobSpec] = self._build_registry()\n \n     def _build_registry(self) -> dict[str, SchedulerJobSpec]:\n+        \"\"\"Return the mapping of job id to its label and runner.\"\"\"\n         return {\n             \"reminders\": {\n                 \"label\": \"Automatic reminders\",\n@@ -83,18 +90,21 @@\n         }\n \n     def list_jobs(self) -> list[dict[str, str]]:\n+        \"\"\"Return the id and label of every registered job.\"\"\"\n         return [\n             {\"job_id\": job_id, \"label\": spec[\"label\"]}\n             for job_id, spec in self._registry.items()\n         ]\n \n     def run_job(self, job_id: str, today: Optional[date] = None) -> dict[str, object]:\n+        \"\"\"Run a single job by id and return its result dict.\"\"\"\n         spec = self._registry.get(job_id)\n         if not spec:\n             raise KeyError(job_id)\n         return spec[\"runner\"](today)\n \n     def run_all(self, today: Optional[date] = None) -> list[dict[str, object]]:\n+        \"\"\"Run every registered job, collecting a result entry per job.\"\"\"\n         results: list[dict[str, object]] = []\n         for job_id in self._registry:\n             try:"
+ }
+}

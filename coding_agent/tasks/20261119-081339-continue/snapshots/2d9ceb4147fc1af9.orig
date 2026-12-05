@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WealthFlow — دليل المستخدم الكامل</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#1c2430;--muted:#5b6b7f;--accent:#0f766e;--accent-soft:#e6f4f2;--border:#e3e8ee;--code-bg:#f1f5f9}
+@media(prefers-color-scheme:dark){:root{--bg:#0f141a;--card:#161d26;--text:#e6edf5;--muted:#9fb0c3;--accent:#2dd4bf;--accent-soft:#12312e;--border:#263140;--code-bg:#1b2430}}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+.container{max-width:900px;margin:0 auto;padding:24px 20px 80px}
+h1{font-size:1.9rem;margin:0 0 4px}
+h2{font-size:1.4rem;margin:2.2em 0 .6em;padding-top:.4em;border-top:2px solid var(--accent-soft)}
+h3{font-size:1.1rem;margin:1.6em 0 .4em;color:var(--accent)}
+.subtitle{color:var(--muted);margin:0 0 1.5em}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin:14px 0}
+.toc{columns:2;column-gap:28px}
+.toc a{color:var(--accent);text-decoration:none;display:block;padding:3px 0}
+.toc a:hover{text-decoration:underline}
+ol.steps{padding-inline-start:1.4em}
+ol.steps li{margin:6px 0}
+code{background:var(--code-bg);border-radius:5px;padding:1px 6px;font-size:.9em;direction:ltr;unicode-bidi:embed}
+.badge{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:1px 10px;font-size:.8rem;margin-inline-start:8px}
+a.top{font-size:.8rem;color:var(--muted);text-decoration:none}
+@media print{body{background:#fff}.card{border:1px solid #ccc;page-break-inside:avoid}h2{page-break-before:always}a.top{display:none}}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>WealthFlow — دليل المستخدم الكامل</h1>
+<p class="subtitle">دليل شامل بكل الشاشات والبنود المتاحة لحسابك، يقرأ من اليمين إلى اليسار.</p>
+
+<div class="card toc">
+<strong>المحتويات</strong>
+<a href="#auth">1. الحساب وتسجيل الدخول</a>
+<a href="#dashboard">2. لوحة المعلومات</a>
+<a href="#ai">3. مساحة عمل الذكاء الاصطناعي</a>
+<a href="#advisor">4. المستشار المالي</a>
+<a href="#employment">5. التوظيف والرواتب</a>
+<a href="#balance">6. الأرصدة والبنوك</a>
+<a href="#certificates">7. شهادات البنك</a>
+<a href="#fixed-assets">8. الأصول الثابتة</a>
+<a href="#markets">9. أسعار الصرف وسعر الذهب</a>
+<a href="#expenses">10. المصروفات</a>
+<a href="#reports">11. التقارير</a>
+<a href="#budgets">12. الميزانيات والمدفوعات المتكررة</a>
+<a href="#settings">13. الإعدادات</a>
+<a href="#dev-agent">14. وكيل البرمجة (Dev Agent)</a>
+</div>
+
+<h2 id="auth">1. الحساب وتسجيل الدخول</h2>
+
+<h3>تسجيل الدخول <a class="top" href="#">↑</a></h3>
+<div class="card"><p>الدخول الآمن إلى حسابك في WealthFlow.</p><ol class="steps">
+<li>أدخل عنوان بريدك الإلكتروني.</li>
+<li>أدخل كلمة المرور الخاصة بك.</li>
+<li>اضغط «تسجيل الدخول» للوصول إلى لوحة المعلومات.</li>
+</ol></div>
+
+<h3>إنشاء حساب جديد <a class="top" href="#">↑</a></h3>
+<div class="card"><p>سجّل حسابًا جديدًا لتبدأ بمتابعة ثروتك. يجب أن توافق على شروط الخدمة وسياسة الخصوصية.</p><ol class="steps">
+<li>املأ بياناتك الشخصية.</li>
+<li>أنشئ كلمة مرور آمنة.</li>
+<li>علّم خانة الموافقة على شروط الخدمة وسياسة الخصوصية (تُفتحان في علامة تبويب جديدة).</li>
+<li>أرسل النموذج لإنشاء حسابك ثم أكّد بريدك الإلكتروني.</li>
+</ol></div>
+
+<h3>استعادة حساب محذوف <a class="top" href="#">↑</a></h3>
+<div class="card"><p>إلغاء حذف حساب مقرر مسبقًا. الحساب المحذوف يُعطَّل ويحفظ لفترة سماح؛ يمكنك استعادته خلال هذه الفترة.</p><ol class="steps">
+<li>أدخل اسم المستخدم وكلمة المرور. إن نسيت كلمة المرور استخدم «نسيان كلمة المرور»؛ بعد إعادة التعيين عبر البريد تُعاد إليك مباشرة.</li>
+<li>اختر «استعادة حسابي».</li>
+<li>سجّل الدخول كالمعتاد؛ جميع بياناتك عادت.</li>
+</ol></div>
+
+<h3>استعادة كلمة المرور <a class="top" href="#">↑</a></h3>
+<div class="card"><p>استعادة الوصول إلى حسابك إذا نسيت كلمة المرور.</p><ol class="steps">
+<li>أدخل البريد الإلكتروني المسجّل.</li>
+<li>تفقد صندوق الوارد بحثًا عن رابط إعادة التعيين.</li>
+<li>اتبع الرابط لإنشاء كلمة مرور جديدة.</li>
+</ol></div>
+
+<!--NEXT-->
+</div>
+</body>
+</html>

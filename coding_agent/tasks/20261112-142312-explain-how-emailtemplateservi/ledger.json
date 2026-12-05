@@ -1,0 +1,30 @@
+{
+ "id": "20261112-142312-explain-how-emailtemplateservi",
+ "goal": "Explain how EmailTemplateService.render_preview fills in a template's placeholders.",
+ "created": "2026-11-12T14:23:12",
+ "updated": "2026-11-12T14:23:28",
+ "status": "answered",
+ "stop_reason": "",
+ "plan": null,
+ "plan_sha": "",
+ "approved_at": "",
+ "packages": [],
+ "files": {},
+ "approvals": [],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 19775,
+  "output_tokens": 637
+ },
+ "events": [
+  {
+   "t": "2026-11-12T14:23:28",
+   "kind": "status",
+   "status": "answered",
+   "reason": ""
+  }
+ ],
+ "answer": "EmailTemplateService.render_preview(cls, subject, body, context) (core/services/shared/email_template_service.py, lines 75-81) does not perform the substitution itself. It imports AuthWorkflowService from core/services/shared/auth_workflow_service (a compatibility shim that re-exports AuthWorkflowService from core.authentication.services) and returns a dict {\"subject\": AuthWorkflowService.replace_placeholders(subject, context), \"body\": AuthWorkflowService.replace_placeholders(body, context)}.\n\nThe actual placeholder filling happens in AuthWorkflowService.replace_placeholders (core/authentication/services/auth_service/shared_mixin.py, lines 28-29), which is a one-line wrapper around the module-level replace_placeholders in core/authentication/emails/auth_emails/body_builder.py (lines 8-12):\n\n    def replace_placeholders(text: str, context: dict) -> str:\n        out = str(text or \"\")\n        for key, value in (context or {}).items():\n            out = out.replace(f\"{{{{{key}}}}}\", str(value or \"\"))\n        return out\n\nSo the mechanism is simple string replacement:\n1. The template text (subject and body are handled independently) is coerced to a string.\n2. For every key/value pair in the context dict, every literal occurrence of the double-brace token {key} (i.e. \"{\" + key + \"}\") is replaced with str(value or \"\").\n3. Keys not present in the context are left as-is in the output, and a None/empty value is replaced with an empty string.\n\nThere is no templating engine (no Django Template, no format()): it is a direct str.replace loop over the context keys, applied to the subject and the body separately, and the results are returned as a dict without writing anything back to the EmailTemplate model."
+}

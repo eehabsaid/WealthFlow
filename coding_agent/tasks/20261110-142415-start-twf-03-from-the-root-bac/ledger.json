@@ -1,0 +1,142 @@
+{
+ "id": "20261110-142415-start-twf-03-from-the-root-bac",
+ "goal": "Start TWF-03 from the root BACKLOG.md.\n\nDesign a proposed dataset schema for training examples extracted from real coding-agent task ledgers.\n\nRequirements:\n\n1. Inspect the actual ledger and report structures identified in TWF-01.\n2. Define separate example types for:\n   - Investigation / question-answer tasks.\n   - Implementation / patch tasks.\n3. Identify the source fields required for each example.\n4. Define how task status, verification results, approval state, and completeness affect eligibility.\n5. Define metadata needed for traceability, deduplication, and deterministic train/held-out splitting.\n6. Address missing transcripts, truncated summaries, incomplete tasks, and unavailable snapshots.\n7. Ensure the proposed format remains compatible with the existing Git-based dataset pipeline without mixing incompatible training objectives.\n\nConstraints:\n- This is a design and inspection task only.\n- Do not implement the schema.\n- Do not modify application code or training files.\n- Do not extract or generate datasets.\n- Do not start model training.\n- Update only BACKLOG.md to mark TWF-03 complete, and only after all acceptance criteria are met.\n- Return the proposed schema with concrete JSON examples for both example types, explain the design decisions, and identify unresolved questions.\n- Wait for my review before starting TWF-04.",
+ "created": "2026-11-10T14:24:15",
+ "updated": "2026-11-10T14:28:24",
+ "status": "stopped",
+ "stop_reason": "P1: the model gave 3 replies in a row that were not valid protocol JSON (no usable JSON object; the reply began: {\"tool\": \"edit_files\", \"args\": {\"edits\": [{\"path\": \"BACKLOG.md\", \"replacements\": [{\"old\": \"### TWF-04 - Confirm compatib)",
+ "plan": {
+  "summary": "TWF-03 (design only): I have inspected the real ledger structures (ai/dev_agent/ledger/ledger.py, two sample ledgers, coding_agent/memory/tasks.jsonl) and the existing Git-based pipeline (ai/services/coding/training/dataset.py, coding_agent/training.json). I will document the proposed versioned dataset schema for investigation/QA and implementation/patch examples directly in BACKLOG.md (the only file I may modify), including concrete JSON examples, eligibility rules, metadata, missing-data handling, pipeline compatibility, and unresolved questions, then mark TWF-03 complete. No code, no extraction, no training.",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Document the TWF-03 schema design in BACKLOG.md and set its status to complete",
+    "files": [
+     "BACKLOG.md"
+    ]
+   }
+  ],
+  "files_add": [],
+  "files_edit": [
+   "BACKLOG.md"
+  ],
+  "files_delete": [],
+  "files_rename": [],
+  "tests": [],
+  "risks": [
+   "Appending a long design section to BACKLOG.md makes the file larger; I will keep it compact and structured",
+   "Design decisions (e.g. SKIPPED/NOT RUN check handling, untracked-ledger eligibility) are proposals the owner may want to change before TWF-05 extraction starts — they are recorded as unresolved questions, not commitments"
+  ],
+  "needs_owner_approval": []
+ },
+ "plan_sha": "3810766741cd69937375d1f0d3b227e2d0086e6a99a6393120c066f268035324",
+ "approved_at": "2026-11-10T14:25:42",
+ "packages": [
+  {
+   "id": "P1",
+   "title": "Document the TWF-03 schema design in BACKLOG.md and set its status to complete",
+   "steps": [
+    "S1"
+   ],
+   "files": [
+    "BACKLOG.md"
+   ],
+   "est_tokens": 6234,
+   "status": "stopped",
+   "summary": "",
+   "oversize": false
+  }
+ ],
+ "files": {
+  "BACKLOG.md": {
+   "state": "written",
+   "sha_before": "dc868813780b34f62835404bac0cc510181883fa72c6afe675791f697bb961f2",
+   "sha_now": "fb1fa9113a2faf7de91ec0207722e6f4e6af8c93b2600693abe9be022df17de8",
+   "package": "P1",
+   "detail": ""
+  }
+ },
+ "approvals": [
+  {
+   "t": "2026-11-10T14:26:02",
+   "kind": "command",
+   "key": "cmd:ls coding_agent/tasks",
+   "approved": true,
+   "message": "run `ls coding_agent/tasks` (list task ledgers | not on the command whitelist)"
+  }
+ ],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 329213,
+  "output_tokens": 13056
+ },
+ "events": [
+  {
+   "t": "2026-11-10T14:25:42",
+   "kind": "status",
+   "status": "awaiting_approval",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-10T14:25:48",
+   "kind": "status",
+   "status": "approved",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-10T14:25:48",
+   "kind": "status",
+   "status": "executing",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-10T14:26:58",
+   "kind": "invalid_reply",
+   "text": "{\"tool\": \"edit_files\", \"args\": {\"edits\": [{\"path\": \"BACKLOG.md\", \"replacements\": [{\"old\": \"### TWF-03 - Design formats for investigation/QA and implementation/patch examples\\nStatus: pending\\nAcceptance: Specify a concrete versioned format for investigation/QA examples; specify a concrete versioned format for implementation/patch examples (request, context, diff, verification evidence); document both in this backlog or a linked note.\", \"new\": \"### TWF-03 - Design formats for investigation/QA and implementation/patch examples\\nStatus: complete\\nAcceptance: Specify a concrete versioned format for investigation/QA examples; specify a concrete versioned format for implementation/patch examples (request, context, diff, verification evidence); document both in this backlog or a linked note.\\n\\n#### TWF-03 design note (2026-11-10)\\n\\n**1. Source structures identified (from TWF-01 inspection).**\\n- Ledger: `coding_agent/tasks/<id>/ledger.json`, written by `ai/dev_agent/ledger/ledger.py`. Fields: `id`, `goal`, `created`, `updated`, `status` (e.g. `planning`, `awaiting_approval`, `answered`, `rejected`, `done`), `stop_reason`, `plan` (summary, steps, files_*, tests, risks), `plan_sha`, `approved_at`, `packages[]`, `files{}` (per-file `state`, `sha_before`, `sha_now`, `package`), `approvals[]`, `verification[]`, `proposals[]`, `agent_summaries[]`, `usage`, `events[]` (capped at 300), optional `answer` (investigation tasks), optional `snapshots{}` (pre-change file content, referenced by ",
+   "tail": "investigation_train.jsonl`, `investigation_heldout.json`, `patch_train.jsonl`, `patch_heldout.json` + a report, in the same output-dir convention as `dataset.py`. The existing `coding_train.jsonl`/`coding_heldout.json` pipeline is untouched (TWF-17).\\n- `implementation_patch` `messages` reuse the exact `{system, user: TASK + FILES BEFORE, assistant: diff}` shape of the existing pipeline, so an implementation dataset can be fed through the same Agent2 training path (TWF-21/22) under its own named config; `investigation_qa` uses a different system prompt and a non-diff target, so it MUST use a separate config and dataset files — the `type` field and separate filenames enforce no mixing (TWF-14/22).\\n\\n**Unresolved questions.**\\n- What is `repo_sha_at_task` for old ledgers that predate recording it (fallback: nearest commit by `created` timestamp, or drop context and use plan-only request)?\\n- Is an investigation answer that lists unverified claims (e.g. \\\"worth verifying\\\") acceptable as a target, or must it be stripped of hedged items?\\n- Should `implementation_patch` include the plan as part of the user message (as designed here) or keep it out to stay byte-compatible with the existing pipeline's user message?\\n- Min/max sizes for answer and diff (existing cfg has `max_diff_chars`, `max_context_chars` — reuse those values or new keys?)\\n- How to treat the two duplicate `explain-what-dev-agent-guard-c` ledgers (same slug, different ids) — separate tasks or one canonical?\"}]}}}",
+   "chars": 9617,
+   "note": "no usable JSON object; the reply began: {\"tool\": \"edit_files\", \"args\": {\"edits\": [{\"path\": \"BACKLOG.md\", \"replacements\": [{\"old\": \"### TWF-03 - Design formats f",
+   "finish_reason": "stop"
+  },
+  {
+   "t": "2026-11-10T14:28:00",
+   "kind": "invalid_reply",
+   "text": "{\"tool\": \"edit_files\", \"args\": {\"edits\": [{\"path\": \"BACKLOG.md\", \"replacements\": [{\"old\": \"### TWF-04 - Confirm compatibility with current Agent2 training format\", \"new\": \"#### TWF-03 design note (2026-11-10)\\n\\n**1. Source structures identified (from TWF-01 inspection).**\\n- Ledger: `coding_agent/tasks/<id>/ledger.json`, written by `ai/dev_agent/ledger/ledger.py`. Fields: `id`, `goal`, `created`, `updated`, `status` (e.g. `planning`, `awaiting_approval`, `answered`, `rejected`, `done`), `stop_reason`, `plan` (summary, steps, files_*, tests, risks), `plan_sha`, `approved_at`, `packages[]`, `files{}` (per-file `state`, `sha_before`, `sha_now`, `package`), `approvals[]`, `verification[]`, `proposals[]`, `agent_summaries[]`, `usage`, `events[]` (capped at 300), optional `answer` (investigation tasks), optional `snapshots{}` (pre-change file content, referenced by sha1-hex `.orig` files under `tasks/<id>/snapshots/`).\\n- Report: `coding_agent/tasks/<id>/report.md` — goal, status, answer, work done, files changed, verification, tokens.\\n- Existing Git-based pipeline: `ai/services/coding/training/dataset.py` builds `{messages: [system, user(TASK + FILES BEFORE), assistant(diff)]}` examples from verified commits; held-out split is deterministic (`held_out(sha, cfg)`); output is `coding_train.jsonl` / `coding_heldout.json` / report.\\n\\n**2. Example types (separate, never mixed in one dataset file).**\\n- `investigation_qa`: request = `goal`; target = a grounded, read-only answer with ",
+   "tail": "train.jsonl`, `patch_heldout.json` + a report, in the same output-dir convention as `dataset.py`. The existing `coding_train.jsonl`/`coding_heldout.json` pipeline is untouched (TWF-17).\\n- `implementation_patch` `messages` reuse the exact `{system, user: TASK + FILES BEFORE, assistant: diff}` shape of the existing pipeline, so an implementation dataset can be fed through the same Agent2 training path (TWF-21/22) under its own named config; `investigation_qa` uses a different system prompt and a non-diff target, so it MUST use a separate config and dataset files - the `type` field and separate filenames enforce no mixing (TWF-14/22).\\n\\n**Unresolved questions.**\\n- What is `repo_sha_at_task` for old ledgers that predate recording it (fallback: nearest commit by `created` timestamp, or drop context and use plan-only request)?\\n- Is an investigation answer that lists unverified claims (e.g. \\\"worth verifying\\\") acceptable as a target, or must it be stripped of hedged items?\\n- Should `implementation_patch` include the plan in the user message (as designed here) or keep it out to stay byte-compatible with the existing pipeline's user message?\\n- Min/max sizes for answer and diff (existing cfg has `max_diff_chars`, `max_context_chars` - reuse those values or new keys?)\\n- How to treat the two duplicate `explain-what-dev-agent-guard-c` ledgers (same slug, different ids) - separate tasks or one canonical?\\n\\n### TWF-04 - Confirm compatibility with current Agent2 training format\"}]}}",
+   "chars": 8972,
+   "note": "no usable JSON object; the reply began: {\"tool\": \"edit_files\", \"args\": {\"edits\": [{\"path\": \"BACKLOG.md\", \"replacements\": [{\"old\": \"### TWF-04 - Confirm compatib",
+   "finish_reason": "stop"
+  },
+  {
+   "t": "2026-11-10T14:28:19",
+   "kind": "invalid_reply",
+   "text": "{\"tool\": \"edit_files\", \"args\": {\"edits\": [{\"path\": \"BACKLOG.md\", \"replacements\": [{\"old\": \"### TWF-04 - Confirm compatibility with current Agent2 training format\", \"new\": \"#### TWF-03 design note (2026-11-10)\\n\\n1. Source structures (TWF-01): ledger.json at coding_agent/tasks/<id>/ (fields: id, goal, status, stop_reason, plan, plan_sha, approved_at, packages, files with state/sha_before/sha_now, approvals, verification, proposals, agent_summaries, usage, events capped at 300, optional answer, optional snapshots of pre-change file content); report.md per task; existing Git pipeline ai/services/coding/training/dataset.py builds {system, user: TASK + FILES BEFORE, assistant: diff} messages with a deterministic held_out(sha) split and coding_train.jsonl / coding_heldout.json outputs.\\n\\n2. Two separate example types, never mixed in one dataset file: investigation_qa (request = goal; target = grounded read-only answer) and implementation_patch (request = goal + approved plan.summary; target = unified diff, with verification evidence).\\n\\n3. Versioned format v1, one JSON object per line in JSONL. Common envelope: {\\\"format\\\": \\\"wfcoding.example\\\", \\\"version\\\": 1, \\\"type\\\": \\\"investigation_qa\\\" | \\\"implementation_patch\\\", \\\"id\\\": \\\"ex-\\\" + first 16 hex of sha256 of the canonical source payload, \\\"source\\\": {\\\"task_id\\\", \\\"ledger_sha\\\", \\\"repo\\\", \\\"repo_sha_at_task\\\", \\\"extracted_at\\\", \\\"extractor_version\\\"}, \\\"eligibility\\\": {\\\"task_status\\\", \\\"verification\\\", \\\"approval\\\", \\\"comple",
+   "tail": "er field is canonical over report.md; truncated summaries (end mid-sentence or below min_answer_chars) drop the example (dropped:truncated), agent_summaries are metadata only and never the target; incomplete tasks excluded per 4 and re-extraction is idempotent; unavailable snapshots drop the patch example (dropped:no_snapshot) unless recovered from repo_sha_at_task checkout, with the recovery source recorded in eligibility.notes.\\n\\n7. Pipeline compatibility: new separate outputs investigation_train.jsonl, investigation_heldout.json, patch_train.jsonl, patch_heldout.json plus a report, in the same output-dir convention; existing coding_train.jsonl pipeline untouched (TWF-17). Patch examples reuse the exact existing message shape so they can feed the same Agent2 training path under their own named config; investigation examples use a different system prompt and non-diff target and MUST use separate config and files; the type field and separate filenames enforce no mixing (TWF-14/22).\\n\\nUnresolved questions: repo_sha_at_task for old ledgers (fallback nearest commit by created timestamp, or plan-only request); are hedged unverified claims acceptable in investigation targets; include plan in patch user message or omit for byte-compatibility with the existing pipeline; reuse max_diff_chars/max_context_chars or new keys; are the two explain-what-dev-agent-guard-c ledgers separate tasks or one canonical.\\n\\n### TWF-04 - Confirm compatibility with current Agent2 training format\"}]}}",
+   "chars": 4863,
+   "note": "no usable JSON object; the reply began: {\"tool\": \"edit_files\", \"args\": {\"edits\": [{\"path\": \"BACKLOG.md\", \"replacements\": [{\"old\": \"### TWF-04 - Confirm compatib",
+   "finish_reason": "stop"
+  },
+  {
+   "t": "2026-11-10T14:28:24",
+   "kind": "invalid_reply",
+   "text": "{\"tool\": \"edit_files\", \"args\": {\"edits\": [{\"path\": \"BACKLOG.md\", \"replacements\": [{\"old\": \"### TWF-04 - Confirm compatibility with current Agent2 training format\", \"new\": \"#### TWF-03 design note (2026-11-10)\\n\\n1. Source structures (TWF-01): ledger.json at coding_agent/tasks/<id>/ with fields id, goal, status, stop_reason, plan, plan_sha, approved_at, packages, files (state/sha_before/sha_now), approvals, verification, proposals, agent_summaries, usage, events (capped 300), optional answer, optional snapshots of pre-change file content; report.md per task; existing Git pipeline ai/services/coding/training/dataset.py builds {system, user: TASK + FILES BEFORE, assistant: diff} messages with a deterministic held_out(sha) split and coding_train.jsonl / coding_heldout.json outputs.\\n\\n2. Two separate example types, never mixed in one dataset file: investigation_qa (request = goal; target = grounded read-only answer) and implementation_patch (request = goal + approved plan.summary; target = unified diff with verification evidence).\\n\\n### TWF-04 - Confirm compatibility with current Agent2 training format\"}]}}",
+   "tail": "{\"tool\": \"edit_files\", \"args\": {\"edits\": [{\"path\": \"BACKLOG.md\", \"replacements\": [{\"old\": \"### TWF-04 - Confirm compatibility with current Agent2 training format\", \"new\": \"#### TWF-03 design note (2026-11-10)\\n\\n1. Source structures (TWF-01): ledger.json at coding_agent/tasks/<id>/ with fields id, goal, status, stop_reason, plan, plan_sha, approved_at, packages, files (state/sha_before/sha_now), approvals, verification, proposals, agent_summaries, usage, events (capped 300), optional answer, optional snapshots of pre-change file content; report.md per task; existing Git pipeline ai/services/coding/training/dataset.py builds {system, user: TASK + FILES BEFORE, assistant: diff} messages with a deterministic held_out(sha) split and coding_train.jsonl / coding_heldout.json outputs.\\n\\n2. Two separate example types, never mixed in one dataset file: investigation_qa (request = goal; target = grounded read-only answer) and implementation_patch (request = goal + approved plan.summary; target = unified diff with verification evidence).\\n\\n### TWF-04 - Confirm compatibility with current Agent2 training format\"}]}}",
+   "chars": 1121,
+   "note": "no usable JSON object; the reply began: {\"tool\": \"edit_files\", \"args\": {\"edits\": [{\"path\": \"BACKLOG.md\", \"replacements\": [{\"old\": \"### TWF-04 - Confirm compatib",
+   "finish_reason": "stop"
+  },
+  {
+   "t": "2026-11-10T14:28:24",
+   "kind": "status",
+   "status": "stopped",
+   "reason": "P1: the model gave 3 replies in a row that were not valid protocol JSON (no usable JSON object; the reply began: {\"tool\": \"edit_files\", \"args\": {\"edits\": [{\"path\": \"BACKLOG.md\", \"replacements\": [{\"old\": \"### TWF-04 - Confirm compatib)"
+  }
+ ],
+ "snapshots": {
+  "BACKLOG.md": {
+   "file": "5c89d75c06ea7b6f.orig"
+  }
+ }
+}

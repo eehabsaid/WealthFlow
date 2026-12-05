@@ -1,0 +1,30 @@
+{
+ "id": "20261116-125913-summarize-the-module-ai-migrat",
+ "goal": "Summarize the module `ai/migrations_support.py`: its purpose and its public functions. Answer only; do not plan or change anything.",
+ "created": "2026-11-16T12:59:13",
+ "updated": "2026-11-16T12:59:30",
+ "status": "answered",
+ "stop_reason": "",
+ "plan": null,
+ "plan_sha": "",
+ "approved_at": "",
+ "packages": [],
+ "files": {},
+ "approvals": [],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 5746,
+  "output_tokens": 414
+ },
+ "events": [
+  {
+   "t": "2026-11-16T12:59:30",
+   "kind": "status",
+   "status": "answered",
+   "reason": ""
+  }
+ ],
+ "answer": "ai/migrations_support.py (80 lines) provides helpers for the ai app's initial migration (ai/migrations/0001_initial) so it works whether or not the host project already created the AI tables. Its purpose: make the ai app's migration idempotent and preserve existing ContentType rows.\n\nContents:\n- Constants: NEW_LABEL = \"ai\" and MODELS (the 9 ai model names).\n- _legacy(): reads optional host hooks from settings, AI_LEGACY_APP_LABEL (old ContentType app label) and AI_LEGACY_CREATOR_NODES (host migration nodes that already create the AI tables); both unset on a fresh host.\n- _core_history_creates_tables(connection): checks the migration graph to see if another chain will create the tables.\n- CreateModelIfMissing: a subclass of migrations.CreateModel whose database_forwards skips table creation if the table already exists or core will create it, and whose database_backwards is a no-op (never drops data on reversal).\n- _assigned(apps, db, ct_row): True if any permission of a ContentType row is granted to a group or user.\n- _relabel(apps, schema_editor, src, dst): moves ContentType rows from src to dst, keeping the oldest id and deleting unassigned duplicates (skips if django_content_type is absent or a duplicate is assigned).\n\nPublic entry points used by the migration: the CreateModelIfMissing class, and the run Python functions relabel_forward(apps, schema_editor) and relabel_backward(apps, schema_editor), which relabel ContentType rows between the legacy label and \"ai\" (no-op when no legacy label is set). The _-prefixed functions are internal helpers."
+}

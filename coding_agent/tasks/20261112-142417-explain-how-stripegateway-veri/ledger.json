@@ -1,0 +1,30 @@
+{
+ "id": "20261112-142417-explain-how-stripegateway-veri",
+ "goal": "Explain how StripeGateway.verify_webhook validates a webhook signature.",
+ "created": "2026-11-12T14:24:17",
+ "updated": "2026-11-12T14:24:28",
+ "status": "answered",
+ "stop_reason": "",
+ "plan": null,
+ "plan_sha": "",
+ "approved_at": "",
+ "packages": [],
+ "files": {},
+ "approvals": [],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 10925,
+  "output_tokens": 399
+ },
+ "events": [
+  {
+   "t": "2026-11-12T14:24:28",
+   "kind": "status",
+   "status": "answered",
+   "reason": ""
+  }
+ ],
+ "answer": "StripeGateway.verify_webhook (core/services/billing/stripe_gateway.py:112-130) validates a Stripe webhook like this:\n1. It fetches the webhook secret from AppSettings via get_config() (Fernet-decrypted `stripe_webhook_secret`). If the secret or the signature header is missing/empty it returns False immediately.\n2. It parses the Stripe-Signature header as comma-separated key=value pairs and collects the `t` (timestamp) and `v1` (HMAC) components. If either is absent, or the timestamp is not an integer, it returns False.\n3. It checks replay tolerance: the absolute difference between the current time (or the injected `now`) and the timestamp must be within SIGNATURE_TOLERANCE_SECONDS (300); older/newer events are rejected.\n4. It computes the expected signature as the hex HMAC-SHA256 of `\"<timestamp>.\" + raw body` using the webhook secret as the key.\n5. It compares the expected digest against each `v1` value using hmac.compare_digest (constant-time) and returns True if any matches, False otherwise.\nBehavior is covered by core/tests/billing/test_stripe_gateway.py::test_signature_verification (valid sig, wrong secret, tampered body, out-of-tolerance timestamp, empty header, malformed header)."
+}

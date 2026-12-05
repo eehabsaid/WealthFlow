@@ -1,0 +1,238 @@
+{
+ "id": "20261116-132145-add-a-short-docstring-to-seman",
+ "goal": "Add a short docstring to `semantic_advisor_matches` in `ai/services/context_builder_service/advisor_semantic.py` saying what it does, what it takes and what it returns. Change nothing else.",
+ "created": "2026-11-16T13:21:45",
+ "updated": "2026-11-16T13:27:18",
+ "status": "completed",
+ "stop_reason": "",
+ "plan": {
+  "summary": "Add a short docstring to `semantic_advisor_matches` in `ai/services/context_builder_service/advisor_semantic.py` describing what it does, its parameters, and its return value. No other changes.",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Read the function to understand behavior and signature",
+    "files": [
+     "ai/services/context_builder_service/advisor_semantic.py"
+    ]
+   },
+   {
+    "id": "S2",
+    "title": "Insert the docstring as the first statement in the function",
+    "files": [
+     "ai/services/context_builder_service/advisor_semantic.py"
+    ]
+   }
+  ],
+  "files_add": [],
+  "files_edit": [
+   "ai/services/context_builder_service/advisor_semantic.py"
+  ],
+  "files_delete": [],
+  "files_rename": [],
+  "tests": [
+   "No behavior change; run `python -m pyflakes ai/services/context_builder_service/advisor_semantic.py` to confirm syntax"
+  ],
+  "risks": [
+   "None — docstring-only change to a single function in an unprotected file"
+  ],
+  "needs_owner_approval": []
+ },
+ "plan_sha": "1f00b772dbaa302c7a4c55471d88c7db4c713002d914ee000990d78debe46e64",
+ "approved_at": "2026-11-16T13:21:59",
+ "packages": [
+  {
+   "id": "P1",
+   "title": "Read the function to understand behavior and signature + 1 more",
+   "steps": [
+    "S1",
+    "S2"
+   ],
+   "files": [
+    "ai/services/context_builder_service/advisor_semantic.py"
+   ],
+   "est_tokens": 9000,
+   "status": "done",
+   "summary": "Added a short docstring to semantic_advisor_matches in ai/services/context_builder_service/advisor_semantic.py describing what it does, its parameters, and its return value; no other changes. Did not run tests or verify behavior.",
+   "oversize": false
+  }
+ ],
+ "files": {
+  "ai/services/context_builder_service/advisor_semantic.py": {
+   "state": "written",
+   "sha_before": "0596cfe4eea9902f5958bc9a180231b75ab95746e488b5769c326394d3b2abbc",
+   "sha_now": "fe1d3d57b184857ed5e0448e1a36099dd342e1d77b6793d871a9bfff4cc0e9a5",
+   "package": "P1",
+   "detail": ""
+  }
+ },
+ "approvals": [],
+ "verification": [
+  {
+   "t": "2026-11-16T13:24:41",
+   "label": "P1",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "t": "2026-11-16T13:27:18",
+   "label": "final",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  }
+ ],
+ "proposals": [],
+ "agent_summaries": [
+  {
+   "package": "P1",
+   "text": "Added a short docstring to semantic_advisor_matches in ai/services/context_builder_service/advisor_semantic.py describing what it does, its parameters, and its return value; no other changes. Did not run tests or verify behavior."
+  }
+ ],
+ "usage": {
+  "input_tokens": 7829,
+  "output_tokens": 505
+ },
+ "events": [
+  {
+   "t": "2026-11-16T13:21:59",
+   "kind": "status",
+   "status": "awaiting_approval",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T13:21:59",
+   "kind": "status",
+   "status": "approved",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T13:21:59",
+   "kind": "status",
+   "status": "executing",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T13:27:18",
+   "kind": "status",
+   "status": "completed",
+   "reason": ""
+  }
+ ],
+ "snapshots": {
+  "ai/services/context_builder_service/advisor_semantic.py": {
+   "file": "21df72cc30f05c61.orig"
+  }
+ },
+ "result_diffs": {
+  "ai/services/context_builder_service/advisor_semantic.py": "--- a/ai/services/context_builder_service/advisor_semantic.py\n+++ b/ai/services/context_builder_service/advisor_semantic.py\n@@ -34,6 +34,12 @@\n \n \n def semantic_advisor_matches(query: str, available: list[str]) -> list[str]:\n+    \"\"\"Rank advisor services semantically against a user query.\n+\n+    Takes the raw query and the list of available advisor service keys, and\n+    returns up to MAX_SEMANTIC_ADVISORS service keys ranked by embedding\n+    similarity. Returns [] on an empty query, no candidates, or any embedding\n+    failure (falling back to the old defaults).\"\"\"\n     # Lazy imports: importing the providers/retrieval packages at module load pulls\n     # core.services in a different order and creates an auth-services import cycle.\n     from ai.services.providers.registry.scoring_semantic import select_semantic_matches"
+ }
+}

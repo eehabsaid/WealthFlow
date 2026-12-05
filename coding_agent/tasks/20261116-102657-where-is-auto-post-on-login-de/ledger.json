@@ -1,0 +1,30 @@
+{
+ "id": "20261116-102657-where-is-auto-post-on-login-de",
+ "goal": "Where is `auto_post_on_login` (defined in `core/services/budgets/auto_post.py`) used in this project? List the files and say what each one does with it. Answer only; do not plan or change anything.",
+ "created": "2026-11-16T10:26:57",
+ "updated": "2026-11-16T10:27:16",
+ "status": "answered",
+ "stop_reason": "",
+ "plan": null,
+ "plan_sha": "",
+ "approved_at": "",
+ "packages": [],
+ "files": {},
+ "approvals": [],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 13192,
+  "output_tokens": 469
+ },
+ "events": [
+  {
+   "t": "2026-11-16T10:27:16",
+   "kind": "status",
+   "status": "answered",
+   "reason": ""
+  }
+ ],
+ "answer": "`auto_post_on_login` is used in three files:\n1. **`core/services/budgets/auto_post.py`** — defines it: `def auto_post_on_login(user) -> int` (line 19), returning the number of recurring budget entries posted for that user.\n2. **`core/authentication/views/api_views.py`** — `LoginAPIView.post` calls it (line 40) right after `login(request, user)` and includes the returned count in the JSON response as `\"recurring_posted\"`.\n3. **`core/authentication/views/page_views.py`** — `login_view` calls it (line 34) after a successful form login, ignoring the return value, then redirects to `/`.\n\nIt is also exercised in tests: **`core/tests/budgets/test_recurring_auto_post.py`** imports and calls `auto_post_on_login(user)` to assert the posted-entry counts (0 or 1) across enabled/disabled and re-run scenarios. (Other matches for `recurring_auto_post_on_login` in `core/constants/user_scoped_settings.py`, `core/services/budgets/auto_post.py`'s `AUTO_POST_KEY`, `static/js/budgets/api.js`, `static/js/budgets/page.js`, and `tests/modules/recurring_auto_post.py` reference only the settings key, not the function.)"
+}

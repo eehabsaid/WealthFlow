@@ -1,0 +1,118 @@
+{
+ "id": "20261113-063207-explain-how-table-text-in-ai-s",
+ "goal": "Explain how _table_text in ai/services/attachments/extract.py turns spreadsheet rows into text for the AI.",
+ "created": "2026-11-13T06:32:07",
+ "updated": "2026-11-13T06:32:30",
+ "status": "completed",
+ "stop_reason": "",
+ "plan": {
+  "summary": "Explain how _table_text in ai/services/attachments/extract.py turns spreadsheet rows into text for the AI.",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Read extract.py",
+    "files": [
+     "ai/services/attachments/extract.py"
+    ]
+   },
+   {
+    "id": "S2",
+    "title": "Check callers/context if needed",
+    "files": [
+     "ai/services/attachments"
+    ]
+   }
+  ],
+  "files_add": [],
+  "files_edit": [],
+  "files_delete": [],
+  "files_rename": [],
+  "tests": [],
+  "risks": [],
+  "needs_owner_approval": []
+ },
+ "plan_sha": "dfe39599e9b4af281bb706e40a93ec7b0a3d23077d850ecb10eb9339c195655e",
+ "approved_at": "2026-11-13T06:32:12",
+ "packages": [
+  {
+   "id": "P1",
+   "title": "Read extract.py + 1 more",
+   "steps": [
+    "S1",
+    "S2"
+   ],
+   "files": [
+    "ai/services/attachments",
+    "ai/services/attachments/extract.py"
+   ],
+   "est_tokens": 9252,
+   "status": "done",
+   "summary": "Explanation (no changes made): _table_text (extract.py:41-58) takes `sheets` (dict of sheet name -> list of rows, capped at SHEET_ROWS=2000 read rows) and `total_rows` (true row counts). Per sheet it: (1) treats rows[0] as the header, strips/casts cells to str, and emits a markdown heading `## {name}: {total_rows-1} data rows, columns: ...` (empty sheets skipped); (2) for each header column, parse",
+   "oversize": false
+  }
+ ],
+ "files": {},
+ "approvals": [],
+ "verification": [
+  {
+   "t": "2026-11-13T06:32:30",
+   "label": "P1",
+   "results": [
+    {
+     "step": "checks",
+     "status": "SKIPPED",
+     "detail": "no files were written"
+    }
+   ]
+  },
+  {
+   "t": "2026-11-13T06:32:30",
+   "label": "final",
+   "results": [
+    {
+     "step": "checks",
+     "status": "SKIPPED",
+     "detail": "no files were written"
+    }
+   ]
+  }
+ ],
+ "proposals": [],
+ "agent_summaries": [
+  {
+   "package": "P1",
+   "text": "Explanation (no changes made): _table_text (extract.py:41-58) takes `sheets` (dict of sheet name -> list of rows, capped at SHEET_ROWS=2000 read rows) and `total_rows` (true row counts). Per sheet it: (1) treats rows[0] as the header, strips/casts cells to str, and emits a markdown heading `## {name}: {total_rows-1} data rows, columns: ...` (empty sheets skipped); (2) for each header column, parses the body cells with _num() (Decimal, tolerates commas, rejects non-numerics) and, if at least half"
+  }
+ ],
+ "usage": {
+  "input_tokens": 6285,
+  "output_tokens": 575
+ },
+ "events": [
+  {
+   "t": "2026-11-13T06:32:12",
+   "kind": "status",
+   "status": "awaiting_approval",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-13T06:32:20",
+   "kind": "status",
+   "status": "approved",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-13T06:32:20",
+   "kind": "status",
+   "status": "executing",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-13T06:32:30",
+   "kind": "status",
+   "status": "completed",
+   "reason": ""
+  }
+ ],
+ "result_diffs": {}
+}

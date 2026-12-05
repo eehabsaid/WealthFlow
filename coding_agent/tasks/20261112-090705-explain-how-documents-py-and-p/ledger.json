@@ -1,0 +1,30 @@
+{
+ "id": "20261112-090705-explain-how-documents-py-and-p",
+ "goal": "Explain how documents.py and photos.py attach files to other records.",
+ "created": "2026-11-12T09:07:05",
+ "updated": "2026-11-12T09:07:30",
+ "status": "answered",
+ "stop_reason": "",
+ "plan": null,
+ "plan_sha": "",
+ "approved_at": "",
+ "packages": [],
+ "files": {},
+ "approvals": [],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 40774,
+  "output_tokens": 940
+ },
+ "events": [
+  {
+   "t": "2026-11-12T09:07:30",
+   "kind": "status",
+   "status": "answered",
+   "reason": ""
+  }
+ ],
+ "answer": "Both models store file bytes in the database (BinaryField) and link to a parent record, but they use different attachment mechanisms.\n\n**core/models/documents.py — `Document` (generic, polymorphic)**\n- Attaches to ANY model via Django's generic relation: `content_type` (FK to `ContentType`) + `object_id` (PositiveIntegerField), exposed as `parent_object = GenericForeignKey(\"content_type\", \"object_id\")`. A denormalized `parent_object_type` CharField (indexed, plus a composite index on [parent_object_type, content_type, object_id]) is kept for quick grouping/filtering.\n- Stores the file inline: `file_content` BinaryField, plus `original_file_name`, `mime_type`, `file_size`, `file_hash` (dedupe), `document_category`, `uploaded_by`, `notes`, `upload_date`.\n- Writes go through `core/services/shared/document_service/crud_mixin.py` (`DocumentCrudMixin`): `upload_document(parent_type, parent_id, ...)` resolves the parent instance (`_get_parent_instance`), gets its `ContentType`, validates the category for that parent type, checks for duplicates by hash/name/size, then `Document.objects.create(...)` with the content_type/object_id pair. `list_documents` filters on the same triple; `get_document` enforces ownership by resolving `doc.parent_object` (falling back to `parent.asset.owner`); `replace_document`/`delete_document` operate by id.\n\n**core/models/photos.py — `AssetPhoto` (specific, direct FK)**\n- Attaches to a single concrete model only: `asset = models.ForeignKey(FixedAsset, on_delete=models.CASCADE, related_name=\"photos\")`. No ContentType needed.\n- Stores the image inline: `image_data` BinaryField, `filename`, `mime_type`, `title`, `uploaded_at`. `to_dict()` returns a URL `/api/fixed-assets/photo/{id}/`.\n- Writes go through `core/views/fixed_assets/fixed_asset_photo_views.py`: `FixedAssetPhotoView.post` looks up the asset with `owner=request.user`, reads each uploaded file and calls `AssetPhoto.objects.create(asset=asset, image_data=file.read(), ...)`; `delete` removes by `asset_id`+owner; `AssetPhotoView.get` streams `image_data` back as an HttpResponse with the stored mime_type. Ownership is enforced by scoping queries to `asset__owner=request.user`.\n\n**Summary of the difference:** `Document` is a generic attachment usable on any model (ContentType/GFK + denormalized type string) managed through a shared document service with category validation and duplicate detection; `AssetPhoto` is a fixed one-to-many attachment only for `FixedAsset` (plain FK, related_name `photos`) managed directly in the fixed-asset photo views. Both keep file bytes in the DB rather than on the filesystem."
+}

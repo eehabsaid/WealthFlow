@@ -1,0 +1,30 @@
+{
+ "id": "20261113-063405-explain-how-create-prompt-in-a",
+ "goal": "Explain how create_prompt in ai/services/prompt_service/mutation_mixin.py validates and saves a prompt.",
+ "created": "2026-11-13T06:34:05",
+ "updated": "2026-11-13T06:34:17",
+ "status": "answered",
+ "stop_reason": "",
+ "plan": null,
+ "plan_sha": "",
+ "approved_at": "",
+ "packages": [],
+ "files": {},
+ "approvals": [],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 14905,
+  "output_tokens": 428
+ },
+ "events": [
+  {
+   "t": "2026-11-13T06:34:17",
+   "kind": "status",
+   "status": "answered",
+   "reason": ""
+  }
+ ],
+ "answer": "create_prompt (ai/services/prompt_service/mutation_mixin.py, lines 13-37) works in two phases. 1) Validation: it calls AIPromptService.validate_prompt_data(data) (defined in PromptValidationMixin, ai/services/prompt_service/validation_mixin.py). That validator strips and checks the name (required, max 255 chars, and unique case-insensitively among active prompts), checks the content (required, max 10000 chars), and resolves a category: by category_id, else by category_code, falling back to the active 'general' category, else any active category, else a 'Valid prompt category is required' error. It returns (is_valid, errors, category); if invalid, create_prompt returns (False, errors, None) and creates nothing. 2) Save: on success it re-reads/normalizes the fields (name, content, description stripped; is_favorite as bool; display_order as int default 0) and calls AIPrompt.objects.create(...) with user set only if the passed user is authenticated, is_active=True, and the resolved category. It then returns (True, None, serialize_prompt(prompt)) using ai.services.prompt_serializer.serialize_prompt. Note: there is no ownership check beyond optional user assignment, and validation is not enforced at the model level."
+}

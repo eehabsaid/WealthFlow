@@ -1,0 +1,30 @@
+{
+ "id": "20261112-090339-explain-how-deleting-a-fixed-a",
+ "goal": "Explain how deleting a fixed asset affects its mirrored expense entries.",
+ "created": "2026-11-12T09:03:39",
+ "updated": "2026-11-12T09:04:13",
+ "status": "answered",
+ "stop_reason": "",
+ "plan": null,
+ "plan_sha": "",
+ "approved_at": "",
+ "packages": [],
+ "files": {},
+ "approvals": [],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 56899,
+  "output_tokens": 1164
+ },
+ "events": [
+  {
+   "t": "2026-11-12T09:04:13",
+   "kind": "status",
+   "status": "answered",
+   "reason": ""
+  }
+ ],
+ "answer": "Deleting a fixed asset removes its mirrored Expense rows automatically, via a cascade chain — no manual expense cleanup needed. Here's how it works (confirmed by reading the code):\n\n1. Cascade from the asset. Each history record points at the asset with `on_delete=models.CASCADE`: `AssetRenovation.asset` (core/models/fixed_assets_history/renovation.py:23-27), and likewise `AssetAcquisitionCost` and `AssetFurniture`. So when the FixedAsset is deleted, Django deletes all of its renovation/acquisition-cost/furniture rows in the same transaction.\n\n2. post_delete signal fires on each child row. Each history model has a `post_delete` receiver: renovation.py:122-125 `handle_asset_renovation_delete` calls `delete_renovation_mirror(instance.id)` (same pattern in acquisition_cost.py and furniture.py).\n\n3. The mirror row is deleted. `delete_renovation_mirror` → `delete_mirror(SOURCE_RENOVATION, renovation_id)` in core/services/fixed_assets/asset_expense_mirror_service.py:92-93 → core/services/shared/expense_mirror_engine.py:66-69, which simply runs `Expense.objects.filter(source_type=source_type, source_id=source_id).delete()`.\n\nKey mechanics behind the mirror:\n- Each mirror Expense row is uniquely identified by `(source_type, source_id)` — e.g. source_type `asset_renovation` + the renovation's id (expense_mirror_engine.py:105-109). That's how the engine finds exactly the right Expense row to delete.\n- Mirrors are read-only: rows with `source_type` set cannot be edited or deleted directly through ExpenseService (error `readonly_mirrored_expense`); the notes on each mirror even say \"edit/delete it from the Fixed Assets tab instead\" (asset_expense_mirror_service.py:78,101,124).\n- The mirror is spend-only: it accumulates the amount in Expenses/dashboards but never touches the balance, which stays single-sourced from the asset record (asset_expense_mirror_service.py:2-5).\n- Deleting one mirror does NOT delete the shared \"Fixed Assets\" category/subcategory rows — only the Expense row itself is removed.\n\nOne nuance worth knowing: `sync_mirror` also self-deletes the mirror when the source amount is zero/blank (expense_mirror_engine.py:81-84), so a zero-amount renovation never leaves a $0 expense row.\n\nI did not run the test suite; this is a read-only trace of the code paths."
+}

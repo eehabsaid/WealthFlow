@@ -1,0 +1,230 @@
+{
+ "id": "20261116-125933-money-in-ai-services-actions-c",
+ "goal": "`money` in `ai/services/actions/common.py` has no docstring: write a clear two or three line one from reading its code. Change nothing else.",
+ "created": "2026-11-16T12:59:33",
+ "updated": "2026-11-16T13:05:06",
+ "status": "completed",
+ "stop_reason": "",
+ "plan": {
+  "summary": "Add a 2-3 line docstring to money() in ai/services/actions/common.py describing that it coerces a value to a positive 2-decimal Decimal bounded by MAX_AMOUNT, raising ActionError otherwise. Change nothing else.",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Insert docstring into money()",
+    "files": [
+     "ai/services/actions/common.py"
+    ]
+   }
+  ],
+  "files_add": [],
+  "files_edit": [
+   "ai/services/actions/common.py"
+  ],
+  "files_delete": [],
+  "files_rename": [],
+  "tests": [
+   "No behavior change; run python manage.py check (no new tests needed)"
+  ],
+  "risks": [
+   "None: docstring-only change, no logic touched"
+  ],
+  "needs_owner_approval": []
+ },
+ "plan_sha": "b9f09504e1f8922f744c2d81c4da8209041e0bee97ed824931e2bac16044c75b",
+ "approved_at": "2026-11-16T12:59:46",
+ "packages": [
+  {
+   "id": "P1",
+   "title": "Insert docstring into money()",
+   "steps": [
+    "S1"
+   ],
+   "files": [
+    "ai/services/actions/common.py"
+   ],
+   "est_tokens": 4122,
+   "status": "done",
+   "summary": "Added a 3-line docstring to money() in ai/services/actions/common.py; no other code changed. Did not run tests or verify behavior.",
+   "oversize": false
+  }
+ ],
+ "files": {
+  "ai/services/actions/common.py": {
+   "state": "written",
+   "sha_before": "c5d99d4356c5a03325b03ed0253bf15858eca48b356a3a8f05b1eb1aeda6cc47",
+   "sha_now": "914413b89382eef93f043b996fb3e7500aa99c3e06e1de6c76e78536c70cc21a",
+   "package": "P1",
+   "detail": ""
+  }
+ },
+ "approvals": [],
+ "verification": [
+  {
+   "t": "2026-11-16T13:02:29",
+   "label": "P1",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "t": "2026-11-16T13:05:06",
+   "label": "final",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  }
+ ],
+ "proposals": [],
+ "agent_summaries": [
+  {
+   "package": "P1",
+   "text": "Added a 3-line docstring to money() in ai/services/actions/common.py; no other code changed. Did not run tests or verify behavior."
+  }
+ ],
+ "usage": {
+  "input_tokens": 10873,
+  "output_tokens": 426
+ },
+ "events": [
+  {
+   "t": "2026-11-16T12:59:46",
+   "kind": "status",
+   "status": "awaiting_approval",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T12:59:46",
+   "kind": "status",
+   "status": "approved",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T12:59:46",
+   "kind": "status",
+   "status": "executing",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T13:05:06",
+   "kind": "status",
+   "status": "completed",
+   "reason": ""
+  }
+ ],
+ "snapshots": {
+  "ai/services/actions/common.py": {
+   "file": "dd1c7d5ff84a39ef.orig"
+  }
+ },
+ "result_diffs": {
+  "ai/services/actions/common.py": "--- a/ai/services/actions/common.py\n+++ b/ai/services/actions/common.py\n@@ -13,6 +13,10 @@\n \n \n def money(value, field: str = \"amount\") -> Decimal:\n+    \"\"\"Coerce a value to a positive, 2-decimal Decimal bounded by MAX_AMOUNT.\n+\n+    Raises ActionError if it is not a number or is not positive below MAX_AMOUNT.\n+    \"\"\"\n     try:\n         amount = Decimal(str(value).replace(\",\", \"\").strip())\n     except (InvalidOperation, ValueError):"
+ }
+}

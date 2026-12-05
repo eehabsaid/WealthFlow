@@ -1,0 +1,30 @@
+{
+ "id": "20261116-123600-what-does-the-javascript-funct",
+ "goal": "What does the JavaScript function `renderDashboardSettings` in `static/js/settings/dashboard.js` do? Explain it from the code. Answer only; do not plan or change anything.",
+ "created": "2026-11-16T12:36:00",
+ "updated": "2026-11-16T12:36:16",
+ "status": "answered",
+ "stop_reason": "",
+ "plan": null,
+ "plan_sha": "",
+ "approved_at": "",
+ "packages": [],
+ "files": {},
+ "approvals": [],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 5409,
+  "output_tokens": 280
+ },
+ "events": [
+  {
+   "t": "2026-11-16T12:36:16",
+   "kind": "status",
+   "status": "answered",
+   "reason": ""
+  }
+ ],
+ "answer": "renderDashboardSettings (static/js/settings/dashboard.js, lines 5-38) renders the dashboard section of the settings screen. It fetches the user's settings from /api/settings/ (the same whitelist endpoint non-admins get) and reads the .settings object. It then builds a card into the #settingsContent element containing three toggle rows: dashboard_show_certs, dashboard_show_reminders, and dashboard_show_salary. Each row has a label and description marked with data-i18n attributes plus a checkbox. All three default to checked unless the stored value is the string 'false' (s.<key> !== 'false'). Flipping a checkbox calls saveAppSetting(key, 'true'/'false') to persist it. A small toggle(key, i18nLabel, i18nDesc, checked) helper generates the first two rows; the salary row is written inline because it uses the same pattern. After setting innerHTML it calls applyTranslations() to fill in the i18n label/description text. If #settingsContent does not exist it returns silently."
+}

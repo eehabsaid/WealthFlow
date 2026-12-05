@@ -1,0 +1,30 @@
+{
+ "id": "20261113-063417-explain-how-duplicate-prompt-i",
+ "goal": "Explain how duplicate_prompt in ai/services/prompt_service/mutation_mixin.py copies a prompt.",
+ "created": "2026-11-13T06:34:17",
+ "updated": "2026-11-13T06:34:27",
+ "status": "answered",
+ "stop_reason": "",
+ "plan": null,
+ "plan_sha": "",
+ "approved_at": "",
+ "packages": [],
+ "files": {},
+ "approvals": [],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 6168,
+  "output_tokens": 340
+ },
+ "events": [
+  {
+   "t": "2026-11-13T06:34:27",
+   "kind": "status",
+   "status": "answered",
+   "reason": ""
+  }
+ ],
+ "answer": "duplicate_prompt (ai/services/prompt_service/mutation_mixin.py:104-129) works as follows: 1) It looks up the source with AIPrompt.objects.filter(id=prompt_id, is_active=True).first() and returns (False, \"Source prompt not found.\", None) if absent — so it only duplicates active prompts. 2) It builds a unique copy name: starts with f\"{source.name} (Copy)\" and, while a case-insensitive match (name__iexact) exists among active prompts, increments a counter producing \"<name> (Copy) 2\", \"<name> (Copy) 3\", etc. (note: uniqueness is not enforced by a DB constraint, just checked at copy time). 3) It creates a new AIPrompt row copying user, content, category, description, and is_favorite from the source, with is_active=True and display_order = source.display_order + 1. Usage counters are not copied (they default to fresh values). 4) It returns (True, None, serialize_prompt(new_prompt)) — the serialized new prompt. All mutations are plain ORM create/save with no transaction wrapper or permission check beyond the is_active filter."
+}

@@ -1,0 +1,228 @@
+{
+ "id": "20261116-112135-add-a-short-docstring-to-delet",
+ "goal": "Add a short docstring to `delete_voice_sample` in `ai/services/speech/voice_sample.py` saying what it does, what it takes and what it returns. Change nothing else.",
+ "created": "2026-11-16T11:21:35",
+ "updated": "2026-11-16T11:27:39",
+ "status": "completed",
+ "stop_reason": "",
+ "plan": {
+  "summary": "Add a short docstring to delete_voice_sample in ai/services/speech/voice_sample.py describing what it does, that it takes no arguments, and that it returns None.",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Insert docstring on delete_voice_sample",
+    "files": [
+     "ai/services/speech/voice_sample.py"
+    ]
+   }
+  ],
+  "files_add": [],
+  "files_edit": [
+   "ai/services/speech/voice_sample.py"
+  ],
+  "files_delete": [],
+  "files_rename": [],
+  "tests": [],
+  "risks": [
+   "Docstring only; no behavior change, nothing to run."
+  ],
+  "needs_owner_approval": []
+ },
+ "plan_sha": "b080173c6cda6870d9c32827a86d815494a713b1783dfc5f7ab72ee9b3a1cc2d",
+ "approved_at": "2026-11-16T11:21:49",
+ "packages": [
+  {
+   "id": "P1",
+   "title": "Insert docstring on delete_voice_sample",
+   "steps": [
+    "S1"
+   ],
+   "files": [
+    "ai/services/speech/voice_sample.py"
+   ],
+   "est_tokens": 4204,
+   "status": "done",
+   "summary": "Added a one-line docstring to delete_voice_sample in ai/services/speech/voice_sample.py describing that it removes the saved reference voice sample file and clears its AISetting keys, takes no arguments, and returns None. Did not run tests or verify behavior.",
+   "oversize": false
+  }
+ ],
+ "files": {
+  "ai/services/speech/voice_sample.py": {
+   "state": "written",
+   "sha_before": "b9e5f89c2ff040f00f37a99a9d7a5b2648e5d41079c51911724a0952164c425b",
+   "sha_now": "4023865f114b2352ed873c728a5fbdb9ff745460a99fc5ecdef70d1861e2b33b",
+   "package": "P1",
+   "detail": ""
+  }
+ },
+ "approvals": [],
+ "verification": [
+  {
+   "t": "2026-11-16T11:24:46",
+   "label": "P1",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "t": "2026-11-16T11:27:39",
+   "label": "final",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  }
+ ],
+ "proposals": [],
+ "agent_summaries": [
+  {
+   "package": "P1",
+   "text": "Added a one-line docstring to delete_voice_sample in ai/services/speech/voice_sample.py describing that it removes the saved reference voice sample file and clears its AISetting keys, takes no arguments, and returns None. Did not run tests or verify behavior."
+  }
+ ],
+ "usage": {
+  "input_tokens": 11099,
+  "output_tokens": 430
+ },
+ "events": [
+  {
+   "t": "2026-11-16T11:21:49",
+   "kind": "status",
+   "status": "awaiting_approval",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T11:21:49",
+   "kind": "status",
+   "status": "approved",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T11:21:49",
+   "kind": "status",
+   "status": "executing",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T11:27:39",
+   "kind": "status",
+   "status": "completed",
+   "reason": ""
+  }
+ ],
+ "snapshots": {
+  "ai/services/speech/voice_sample.py": {
+   "file": "ffa5ff5b9ee28853.orig"
+  }
+ },
+ "result_diffs": {
+  "ai/services/speech/voice_sample.py": "--- a/ai/services/speech/voice_sample.py\n+++ b/ai/services/speech/voice_sample.py\n@@ -59,6 +59,7 @@\n \n \n def delete_voice_sample() -> None:\n+    \"\"\"Remove the saved reference voice sample file and clear its AISetting keys. Takes no arguments; returns None.\"\"\"\n     path = str(AISetting.get(KEY, \"\", user=None) or \"\")\n     if path and os.path.isfile(path) and os.path.dirname(os.path.abspath(path)) == os.path.abspath(_folder()):\n         os.remove(path)"
+ }
+}

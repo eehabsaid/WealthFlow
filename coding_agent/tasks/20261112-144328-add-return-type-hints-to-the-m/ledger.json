@@ -1,0 +1,30 @@
+{
+ "id": "20261112-144328-add-return-type-hints-to-the-m",
+ "goal": "Add return type hints to the methods in core/models/settings.py.",
+ "created": "2026-11-12T14:43:28",
+ "updated": "2026-11-12T14:43:39",
+ "status": "answered",
+ "stop_reason": "",
+ "plan": null,
+ "plan_sha": "",
+ "approved_at": "",
+ "packages": [],
+ "files": {},
+ "approvals": [],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 5959,
+  "output_tokens": 337
+ },
+ "events": [
+  {
+   "t": "2026-11-12T14:43:39",
+   "kind": "status",
+   "status": "answered",
+   "reason": ""
+  }
+ ],
+ "answer": "Read core/models/settings.py (100 lines). Methods to annotate: AppSettings.__str__ -> str, AppSettings.get -> str (returns a value field or the passed default), AppSettings._on_general_ai -> bool, AppSettings.set -> AppSettings, EmailTemplate.get_subject/get_body/get_description -> str, EmailTemplate.to_dict -> dict, EmailTemplate.__str__ -> str. Plan: one edit call adding the `-> ...` hints on those method signatures; no new files, no migration needed (annotations don't change schema)."
+}

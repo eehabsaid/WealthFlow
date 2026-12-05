@@ -1,0 +1,230 @@
+{
+ "id": "20261112-144339-add-docstrings-to-the-function",
+ "goal": "Add docstrings to the functions in core/services/legal/content.py that lack one.",
+ "created": "2026-11-12T14:43:39",
+ "updated": "2026-11-12T14:44:29",
+ "status": "completed",
+ "stop_reason": "",
+ "plan": {
+  "summary": "Add docstrings to the five functions in core/services/legal/content.py that lack one: _latest, current_label, current_requires_reconsent, current_version_id, _clean_sections.",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Insert a one-line docstring under each function's def line",
+    "files": [
+     "core/services/legal/content.py"
+    ]
+   }
+  ],
+  "files_add": [],
+  "files_edit": [
+   "core/services/legal/content.py"
+  ],
+  "files_delete": [],
+  "files_rename": [],
+  "tests": [
+   "No behavior change; existing tests covering core/services/legal (e.g. tests touching get_document/get_editor_payload) should still pass — nothing new to add."
+  ],
+  "risks": [
+   "None — docstrings only, no code changes."
+  ],
+  "needs_owner_approval": []
+ },
+ "plan_sha": "99d1434c284cc2e593040a1fe48c5f19406d0565b6aeefb99102e220ccddd986",
+ "approved_at": "2026-11-12T14:43:47",
+ "packages": [
+  {
+   "id": "P1",
+   "title": "Insert a one-line docstring under each function's def line",
+   "steps": [
+    "S1"
+   ],
+   "files": [
+    "core/services/legal/content.py"
+   ],
+   "est_tokens": 4896,
+   "status": "done",
+   "summary": "Added one-line docstrings to _latest, current_label, current_requires_reconsent, current_version_id, and _clean_sections in core/services/legal/content.py. Did not run tests or check anything else.",
+   "oversize": false
+  }
+ ],
+ "files": {
+  "core/services/legal/content.py": {
+   "state": "written",
+   "sha_before": "b89d14bde7a5dbab144f16e04fd53e3b299052daa2ff095daed43a765977238f",
+   "sha_now": "fdb20d2b9472b80d9b8581a4b00b2966c6f1829d9fc0737fc91eb3e5e5357745",
+   "package": "P1",
+   "detail": ""
+  }
+ },
+ "approvals": [],
+ "verification": [
+  {
+   "t": "2026-11-12T14:44:13",
+   "label": "P1",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "t": "2026-11-12T14:44:29",
+   "label": "final",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  }
+ ],
+ "proposals": [],
+ "agent_summaries": [
+  {
+   "package": "P1",
+   "text": "Added one-line docstrings to _latest, current_label, current_requires_reconsent, current_version_id, and _clean_sections in core/services/legal/content.py. Did not run tests or check anything else."
+  }
+ ],
+ "usage": {
+  "input_tokens": 12907,
+  "output_tokens": 693
+ },
+ "events": [
+  {
+   "t": "2026-11-12T14:43:47",
+   "kind": "status",
+   "status": "awaiting_approval",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-12T14:43:50",
+   "kind": "status",
+   "status": "approved",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-12T14:43:50",
+   "kind": "status",
+   "status": "executing",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-12T14:44:29",
+   "kind": "status",
+   "status": "completed",
+   "reason": ""
+  }
+ ],
+ "snapshots": {
+  "core/services/legal/content.py": {
+   "file": "ae6280b689fa1eb0.orig"
+  }
+ },
+ "result_diffs": {
+  "core/services/legal/content.py": "--- a/core/services/legal/content.py\n+++ b/core/services/legal/content.py\n@@ -35,6 +35,7 @@\n \n \n def _latest():\n+    \"\"\"The newest LegalVersion row, or None.\"\"\"\n     from core.models import LegalVersion\n \n     return LegalVersion.objects.order_by(\"-created_at\", \"-id\").first()\n@@ -54,18 +55,22 @@\n \n \n def current_label() -> str:\n+    \"\"\"The current legal label (version string).\"\"\"\n     return _current_snapshot()[0]\n \n \n def current_requires_reconsent() -> bool:\n+    \"\"\"Whether the current version requires re-consent.\"\"\"\n     return _current_snapshot()[1]\n \n \n def current_version_id():\n+    \"\"\"The current LegalVersion pk, or None.\"\"\"\n     return _current_snapshot()[2]\n \n \n def _clean_sections(raw) -> list:\n+    \"\"\"Keep only dict items with a non-empty title or body, as plain strings.\"\"\"\n     out = []\n     for item in raw or []:\n         if isinstance(item, dict) and (str(item.get(\"title\", \"\")).strip() or str(item.get(\"body\", \"\")).strip()):"
+ }
+}

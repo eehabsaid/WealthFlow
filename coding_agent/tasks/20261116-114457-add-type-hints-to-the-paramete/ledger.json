@@ -1,0 +1,230 @@
+{
+ "id": "20261116-114457-add-type-hints-to-the-paramete",
+ "goal": "Add type hints to the parameters and the return value of `handler` in `ai/services/screen_data/tool.py`. Do not change what it does and do not touch any other function.",
+ "created": "2026-11-16T11:44:57",
+ "updated": "2026-11-16T11:53:32",
+ "status": "completed",
+ "stop_reason": "",
+ "plan": {
+  "summary": "Add type hints to `handler` in ai/services/screen_data/tool.py: user as User, params as dict[str, Any], return dict. No behavior change.",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Annotate handler signature",
+    "files": [
+     "ai/services/screen_data/tool.py"
+    ]
+   }
+  ],
+  "files_add": [],
+  "files_edit": [
+   "ai/services/screen_data/tool.py"
+  ],
+  "files_delete": [],
+  "files_rename": [],
+  "tests": [
+   "No new tests; the signature change is annotations only (file already uses `from __future__ import annotations`). Run the existing AI screen-data tests if present to confirm nothing breaks."
+  ],
+  "risks": [
+   "None expected — annotations only, `from __future__ import annotations` already present so no runtime evaluation."
+  ],
+  "needs_owner_approval": []
+ },
+ "plan_sha": "56b47479173c474c41341a007d2966cfcdec11d3511369220747d3a562144a55",
+ "approved_at": "2026-11-16T11:45:18",
+ "packages": [
+  {
+   "id": "P1",
+   "title": "Annotate handler signature",
+   "steps": [
+    "S1"
+   ],
+   "files": [
+    "ai/services/screen_data/tool.py"
+   ],
+   "est_tokens": 4000,
+   "status": "done",
+   "summary": "Added type hints to `handler` in ai/services/screen_data/tool.py: `user: User`, `params: dict[str, Any]`, return `dict`; imported `Any` from typing and `User` from django.contrib.auth.models, kept the catalog/reader import. No behavior change. Tests: `python manage.py test ai.tests` passed (287 tests, OK).",
+   "oversize": false
+  }
+ ],
+ "files": {
+  "ai/services/screen_data/tool.py": {
+   "state": "written",
+   "sha_before": "2be01c0f476bae855d7c43ceec293da90fe68164f1e6cb4573f3df6023707419",
+   "sha_now": "66975de8f554dc2dd25acf7cb531c14c2493df2fcf30d1421d9bfa89b1852cbd",
+   "package": "P1",
+   "detail": ""
+  }
+ },
+ "approvals": [],
+ "verification": [
+  {
+   "t": "2026-11-16T11:50:55",
+   "label": "P1",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "t": "2026-11-16T11:53:32",
+   "label": "final",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  }
+ ],
+ "proposals": [],
+ "agent_summaries": [
+  {
+   "package": "P1",
+   "text": "Added type hints to `handler` in ai/services/screen_data/tool.py: `user: User`, `params: dict[str, Any]`, return `dict`; imported `Any` from typing and `User` from django.contrib.auth.models, kept the catalog/reader import. No behavior change. Tests: `python manage.py test ai.tests` passed (287 tests, OK)."
+  }
+ ],
+ "usage": {
+  "input_tokens": 65478,
+  "output_tokens": 1599
+ },
+ "events": [
+  {
+   "t": "2026-11-16T11:45:18",
+   "kind": "status",
+   "status": "awaiting_approval",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T11:45:18",
+   "kind": "status",
+   "status": "approved",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T11:45:18",
+   "kind": "status",
+   "status": "executing",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T11:53:32",
+   "kind": "status",
+   "status": "completed",
+   "reason": ""
+  }
+ ],
+ "snapshots": {
+  "ai/services/screen_data/tool.py": {
+   "file": "2d3bd6d5a5eec1ee.orig"
+  }
+ },
+ "result_diffs": {
+  "ai/services/screen_data/tool.py": "--- a/ai/services/screen_data/tool.py\n+++ b/ai/services/screen_data/tool.py\n@@ -2,6 +2,10 @@\n calculation. Two uses: search (find the endpoint for a screen or figure and see its query parameters) and read (call it).\"\"\"\n \n from __future__ import annotations\n+\n+from typing import Any\n+\n+from django.contrib.auth.models import User\n \n from ai.services.screen_data import catalog, reader\n \n@@ -13,7 +17,7 @@\n     \"these numbers instead of computing a figure by hand.\")\n \n \n-def handler(user, params):\n+def handler(user: User, params: dict[str, Any]) -> dict:\n     path = str(params.get(\"path\") or \"\").strip()\n     if path:\n         return reader.read(user, path, params.get(\"query\"))"
+ }
+}

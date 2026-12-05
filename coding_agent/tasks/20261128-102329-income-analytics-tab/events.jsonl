@@ -1,0 +1,2 @@
+{"seq": 1, "t": "2026-11-28T10:23:29", "type": "phase", "phase": "start", "note": "Task approved with conditions: seeded Django tests + separate real-DB 2025 check; cert = real postings only; gross field in to_dict/serializer/import scope; salary scoped like SalaryReportView + owner-isolation test"}
+{"seq": 2, "t": "2026-11-28T10:23:29", "type": "status", "status": "approved", "note": "Owner approved plan + conditions A (gross field) and B (full E2E)"}

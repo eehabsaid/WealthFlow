@@ -1,0 +1,30 @@
+{
+ "id": "20261116-111821-what-is-ai-doc-engine-models-p",
+ "goal": "What is `ai/doc_engine/models.py` for? List its main functions or classes with one line each. Answer only; do not plan or change anything.",
+ "created": "2026-11-16T11:18:21",
+ "updated": "2026-11-16T11:18:39",
+ "status": "answered",
+ "stop_reason": "",
+ "plan": null,
+ "plan_sha": "",
+ "approved_at": "",
+ "packages": [],
+ "files": {},
+ "approvals": [],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 6936,
+  "output_tokens": 286
+ },
+ "events": [
+  {
+   "t": "2026-11-16T11:18:39",
+   "kind": "status",
+   "status": "answered",
+   "reason": ""
+  }
+ ],
+ "answer": "ai/doc_engine/models.py builds the in-memory documentation tree for the app's auto-generated docs. It takes a capture manifest (pages, tabs, nested tabs, modals, screenshots) plus hand-written content (page descriptions) and assembles them into a hierarchy of DocNode objects. Main contents:\n\n- DocNode (line 5): a single documentation node — id, title, purpose, navigation breadcrumb, steps, screenshots, children, route, is_admin.\n- DocumentationModel (line 21): holds manifest + content, builds the node tree on init; exposes nodes and validation_warnings.\n- DocumentationModel._auto_purpose (line 29): generates a generic purpose sentence for pages/tabs/modals lacking a hand-written description.\n- DocumentationModel._get_stable_key (line 45): builds the stable route::tab::nested_tab::modal key used to look up content entries.\n- DocumentationModel._build_tree (line 55): sorts pages by capture timestamp, maps each entry to a route/tab/nested-tab/modal node (creating intermediate nodes as needed) and links the final tree into self.nodes."
+}

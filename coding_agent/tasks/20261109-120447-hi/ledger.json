@@ -1,0 +1,30 @@
+{
+ "id": "20261109-120447-hi",
+ "goal": "hi",
+ "created": "2026-11-09T12:04:47",
+ "updated": "2026-11-09T12:04:49",
+ "status": "answered",
+ "stop_reason": "",
+ "plan": null,
+ "plan_sha": "",
+ "approved_at": "",
+ "packages": [],
+ "files": {},
+ "approvals": [],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 683,
+  "output_tokens": 53
+ },
+ "events": [
+  {
+   "t": "2026-11-09T12:04:49",
+   "kind": "status",
+   "status": "answered",
+   "reason": ""
+  }
+ ],
+ "answer": "Hi! I'm ready to help with your project. What would you like me to work on?"
+}

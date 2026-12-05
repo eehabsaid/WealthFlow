@@ -1,0 +1,30 @@
+{
+ "id": "20261113-063815-explain-how-limit-status-in-ai",
+ "goal": "Explain how limit_status in ai/services/usage/limits.py reports usage against the limit.",
+ "created": "2026-11-13T06:38:15",
+ "updated": "2026-11-13T06:38:24",
+ "status": "answered",
+ "stop_reason": "",
+ "plan": null,
+ "plan_sha": "",
+ "approved_at": "",
+ "packages": [],
+ "files": {},
+ "approvals": [],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 5446,
+  "output_tokens": 302
+ },
+ "events": [
+  {
+   "t": "2026-11-13T06:38:24",
+   "kind": "status",
+   "status": "answered",
+   "reason": ""
+  }
+ ],
+ "answer": "limit_status(user) in ai/services/usage/limits.py builds a dict with five fields. First it checks uses_general_settings(user): the user's USE_GENERAL_KEY AISetting flag (defaults to true when absent) decides whether the limits apply at all. If the user is on general settings, effective_limit(user) is used: the per-user USER_LIMIT_KEY row wins (parsed as int, clamped to >= 0, where 0 means unlimited), otherwise the global DEFAULT_LIMIT_KEY is used; if the user is NOT on general settings the limit is forced to 0. used = used_tokens(user) sums prompt_tokens + completion_tokens (each Coalesced to 0) over assistant-role AIMessage rows in the user's conversations created on or after the current month's first day (timezone.localtime-based month_start). The returned dict: 'use_general' (bool), 'limit' (int, 0 = unlimited), 'used' (int tokens this month), 'limited' (true only if on general settings AND limit > 0), and 'exceeded' (true only if limited AND used >= limit — i.e. usage is compared against the limit with >=, so reaching the limit already counts as exceeded)."
+}

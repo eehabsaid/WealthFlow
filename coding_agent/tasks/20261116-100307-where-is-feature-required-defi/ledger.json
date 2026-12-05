@@ -1,0 +1,30 @@
+{
+ "id": "20261116-100307-where-is-feature-required-defi",
+ "goal": "Where is `feature_required` (defined in `ai/host.py`) used in this project? List the files and say what each one does with it. Answer only; do not plan or change anything.",
+ "created": "2026-11-16T10:03:07",
+ "updated": "2026-11-16T10:03:29",
+ "status": "answered",
+ "stop_reason": "",
+ "plan": null,
+ "plan_sha": "",
+ "approved_at": "",
+ "packages": [],
+ "files": {},
+ "approvals": [],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 9894,
+  "output_tokens": 623
+ },
+ "events": [
+  {
+   "t": "2026-11-16T10:03:29",
+   "kind": "status",
+   "status": "answered",
+   "reason": ""
+  }
+ ],
+ "answer": "`feature_required` is defined in `ai/host.py:53` (a hook that delegates to `core.services.billing.feature_required`). Its usages:\n\n1. **ai/urls_chat.py** — imports it (`from ai.host import feature_required`) and wraps every AI chat/speech route (`api/financial-advisor/ai/...`: speech capabilities/transcribe/synthesize, chat, voice chat, voice sentence poll, conversation list/detail/search, attachment upload/detail, block confirm/cancel, message rewind/export/feedback, progress, chat mode, memory list/detail, stop) with `feature_required(\"allows_ai_workspace\")`, gating each view behind the AI workspace plan flag.\n\n2. **ai/urls_platform.py** — imports it, assigns `_ai = feature_required(\"allows_ai_workspace\")` once, and uses `_ai(...)` to gate all AI-platform routes: knowledge list/detail and the AI prompt library routes (categories, list, detail, favorite, use, duplicate).\n\n3. **core/ai_pack/urls.py** — imports it and gates `api/financial-advisor/ai/insights/` (AIInsightsView) with `feature_required(\"allows_ai_workspace\")`.\n\nRelated but not direct consumers: `core/ai_pack/host.py` imports `feature_required` from `core.services.billing` and re-exports it as the pack's host hook (this is what `ai/host.py`'s definition ultimately calls); `core/services/billing/{decorators.py,__init__.py}` define/export the real decorator. Docs and tests that mention it: `coding_agent/skills/django-architecture.md`, `core/tests/billing/test_support.py` (test setup for the gate), `.continue/AI_WORK_LOG.md`."
+}

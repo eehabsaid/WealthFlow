@@ -1,0 +1,30 @@
+{
+ "id": "20261112-090606-explain-how-reminders-py-sched",
+ "goal": "Explain how reminders.py schedules and triggers a reminder.",
+ "created": "2026-11-12T09:06:06",
+ "updated": "2026-11-12T09:06:36",
+ "status": "answered",
+ "stop_reason": "",
+ "plan": null,
+ "plan_sha": "",
+ "approved_at": "",
+ "packages": [],
+ "files": {},
+ "approvals": [],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 60960,
+  "output_tokens": 1208
+ },
+ "events": [
+  {
+   "t": "2026-11-12T09:06:36",
+   "kind": "status",
+   "status": "answered",
+   "reason": ""
+  }
+ ],
+ "answer": "Reminders work in two layers — scheduling (when they get checked) and triggering (deciding which rules fire).\n\n**Scheduling**\n- `core/services/shared/scheduler_service.py` registers a job named `\"reminders\"` (label \"Automatic reminders\") whose runner is `_run_reminders_for_all_owners(today)`. `SchedulerService.run_job(\"reminders\")` / `run_all()` invoke it — the service itself contains no cron/APS logic, it's a job registry the scheduler runs.\n- `_run_reminders_for_all_owners` finds every distinct owner that has at least one `is_active=True` `ReminderRule`, and for each owner calls `ReminderAutomationService().evaluate(owner, today=today)`, collecting all reminder dicts into one result `{\"reminders\": [...], \"count\": n}`.\n\n**Triggering (evaluation)**\n- `core/services/shared/reminder_automation_service/__init__.py`: `ReminderAutomationService.evaluate(owner, today)` takes `today = today or timezone.localdate()`, iterates the owner's active `ReminderRule` rows inside a `transaction.atomic()`, and dispatches each rule to a per-type method via `_evaluate_rule` based on `rule.rule_type`.\n- The concrete logic lives in mixins: `certificate_insurance_mixin.py` (cert_maturity, insurance_expiry), `vehicle_property_mixin.py` (vehicle_license_expiry, property_tax_reminder), `salary_custom_mixin.py` (salary_unpaid, salary_day, custom).\n- Examples of the firing logic:\n  - `cert_maturity`: fires for each active `BankCertificate` whose `expiry_date` is between `today` and `today + rule.days_before`; message includes bank, amount, days left.\n  - `salary_day` / `custom`: computes a trigger day from `rule.salary_trigger` + `rule.salary_day` via `_salary_trigger_day` (day_of_month, days_before_eom, days_after_som); fires only when `today.day >= trigger_day`.\n  - `salary_unpaid`: fires on/after the trigger day if any active `Company` has no `SalaryEntry` for the current month or one with `paid == 0`.\n\n**Deduplication**\n- Each fired reminder is recorded with `ReminderLog.objects.get_or_create(rule=..., related_model=..., related_id=..., fired_on=today, defaults={\"message\": ...})`. The `ReminderLog` model (`core/models/reminders.py`) has `unique_together = [rule, related_model, related_id, fired_on]`, so the same rule+entity can only log once per day — the job is effectively idempotent per day.\n\n**Data model**\n- `ReminderRule` (`core/models/reminders.py`) is the fully configurable rule: owner, name, `rule_type` (choices in `core.constants.REMINDER_TYPE_CHOICES`), `is_active`, plus type-specific fields (`days_before`, `salary_trigger`, `salary_day`, `salary_message`). `ReminderLog` stores fired instances.\n- Rules are created/edited/deleted via the AI action layer `core/ai_pack/actions/reminder.py` (`propose`/`execute`), not by the scheduler.\n\nSo: the scheduler periodically runs the `reminders` job → for each user with active rules, `ReminderAutomationService.evaluate` checks each rule type against today's date and related objects → matching reminders are returned and stamped in `ReminderLog` to prevent duplicate firing on the same day."
+}

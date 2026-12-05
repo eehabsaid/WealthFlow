@@ -1,0 +1,30 @@
+{
+ "id": "20261112-104350-explain-how-onboardingservice-",
+ "goal": "Explain how OnboardingService decides the wizard is complete versus just started.",
+ "created": "2026-11-12T10:43:50",
+ "updated": "2026-11-12T10:44:00",
+ "status": "answered",
+ "stop_reason": "",
+ "plan": null,
+ "plan_sha": "",
+ "approved_at": "",
+ "packages": [],
+ "files": {},
+ "approvals": [],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 3743,
+  "output_tokens": 353
+ },
+ "events": [
+  {
+   "t": "2026-11-12T10:44:00",
+   "kind": "status",
+   "status": "answered",
+   "reason": ""
+  }
+ ],
+ "answer": "OnboardingService (core/services/onboarding/wizard_service.py) decides the wizard's state with a single persisted flag on the user's profile, not by inspecting what data exists.\n\nJust started / needs the wizard: OnboardingService.status(user) calls AuthWorkflowService.get_profile(user) and reports \"needs_wizard\": not profile.onboarding_completed. A new user's profile has onboarding_completed = False, so needs_wizard is True and the wizard is shown. status() also assembles the payload the wizard needs (default currency, currency list, categories, rates_missing), but the started-vs-complete decision itself is entirely the onboarding_completed boolean.\n\nComplete: OnboardingService.complete(user, data) is the one-shot completion. Inside an atomic transaction it either applies the submitted setup (base currency via ensure_base_catalog/set_user_base_currency, employer Company, cash BalanceEntry, and _sync_categories for expense categories) or skips all of that when data.get(\"skip\") is set. In both branches it then sets profile.onboarding_completed = True and saves that single field. After that, status() returns needs_wizard: False, so the wizard is considered done.\n\nKey points: completion is a profile flag, not derived from whether a currency/category/account actually exists; skipping still marks it complete; and the flag is only ever set to True in this service (never reset here)."
+}

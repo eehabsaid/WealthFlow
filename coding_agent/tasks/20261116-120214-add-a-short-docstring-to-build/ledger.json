@@ -1,0 +1,228 @@
+{
+ "id": "20261116-120214-add-a-short-docstring-to-build",
+ "goal": "Add a short docstring to `build_facts` in `ai/services/query_engine/facts.py` saying what it does, what it takes and what it returns. Change nothing else.",
+ "created": "2026-11-16T12:02:14",
+ "updated": "2026-11-16T12:07:47",
+ "status": "completed",
+ "stop_reason": "",
+ "plan": {
+  "summary": "Add a short docstring to build_facts describing what it does, its arguments, and its return value.",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Add docstring to build_facts",
+    "files": [
+     "ai/services/query_engine/facts.py"
+    ]
+   }
+  ],
+  "files_add": [],
+  "files_edit": [
+   "ai/services/query_engine/facts.py"
+  ],
+  "files_delete": [],
+  "files_rename": [],
+  "tests": [],
+  "risks": [
+   "None — docstring only, no behavior change."
+  ],
+  "needs_owner_approval": []
+ },
+ "plan_sha": "7b3f42b0a25ab6b974cf9a3e503296c46604ed9fbff2210c1f6cbc8ce96c0110",
+ "approved_at": "2026-11-16T12:02:27",
+ "packages": [
+  {
+   "id": "P1",
+   "title": "Add docstring to build_facts",
+   "steps": [
+    "S1"
+   ],
+   "files": [
+    "ai/services/query_engine/facts.py"
+   ],
+   "est_tokens": 4214,
+   "status": "done",
+   "summary": "Added a docstring to build_facts in ai/services/query_engine/facts.py describing that it builds a small block of code-computed facts from a user and a QueryRequest/dict, returns a short string of exact figures or None. No other changes. Did not run tests.",
+   "oversize": false
+  }
+ ],
+ "files": {
+  "ai/services/query_engine/facts.py": {
+   "state": "written",
+   "sha_before": "2197c88ce208b6cbcb91029adc6637cf5ac9a81a9605490f5a927b7783137352",
+   "sha_now": "cefb0a77470ac368c201628c604d6c3b23c154fcf5a3f15de98f67808f88a873",
+   "package": "P1",
+   "detail": ""
+  }
+ },
+ "approvals": [],
+ "verification": [
+  {
+   "t": "2026-11-16T12:05:12",
+   "label": "P1",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "t": "2026-11-16T12:07:47",
+   "label": "final",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  }
+ ],
+ "proposals": [],
+ "agent_summaries": [
+  {
+   "package": "P1",
+   "text": "Added a docstring to build_facts in ai/services/query_engine/facts.py describing that it builds a small block of code-computed facts from a user and a QueryRequest/dict, returns a short string of exact figures or None. No other changes. Did not run tests."
+  }
+ ],
+ "usage": {
+  "input_tokens": 10873,
+  "output_tokens": 471
+ },
+ "events": [
+  {
+   "t": "2026-11-16T12:02:27",
+   "kind": "status",
+   "status": "awaiting_approval",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T12:02:27",
+   "kind": "status",
+   "status": "approved",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T12:02:27",
+   "kind": "status",
+   "status": "executing",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T12:07:47",
+   "kind": "status",
+   "status": "completed",
+   "reason": ""
+  }
+ ],
+ "snapshots": {
+  "ai/services/query_engine/facts.py": {
+   "file": "2cdf041badfeabb0.orig"
+  }
+ },
+ "result_diffs": {
+  "ai/services/query_engine/facts.py": "--- a/ai/services/query_engine/facts.py\n+++ b/ai/services/query_engine/facts.py\n@@ -29,6 +29,12 @@\n \n \n def build_facts(user: Any, request: QueryRequest | dict[str, Any]) -> str | None:\n+    \"\"\"Build a small block of code-computed facts for a query request.\n+\n+    Takes the user and a QueryRequest (or a plain dict of its fields), runs the\n+    request's capability, and returns a short (<= MAX_CHARS) string of exact\n+    computed figures, or None if the request can't be answered or fails.\n+    \"\"\"\n     if isinstance(request, dict):\n         request = QueryRequest(capability=request[\"capability\"], metric=request.get(\"metric\", \"\"), group_by=request.get(\"group_by\", \"\"),\n                                periods=[(int(p[:4]), int(p[5:7])) for p in request.get(\"periods\", [])], latest=bool(request.get(\"latest\")),"
+ }
+}

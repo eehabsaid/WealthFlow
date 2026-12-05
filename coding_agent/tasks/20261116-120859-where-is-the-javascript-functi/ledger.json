@@ -1,0 +1,30 @@
+{
+ "id": "20261116-120859-where-is-the-javascript-functi",
+ "goal": "Where is the JavaScript function `renderAllCompanies` (defined in `static/js/companies/render.js`) used? List the files, scripts and templates, and say what each one does with it. Answer only; do not plan or change anything.",
+ "created": "2026-11-16T12:08:59",
+ "updated": "2026-11-16T12:09:22",
+ "status": "answered",
+ "stop_reason": "",
+ "plan": null,
+ "plan_sha": "",
+ "approved_at": "",
+ "packages": [],
+ "files": {},
+ "approvals": [],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 18106,
+  "output_tokens": 585
+ },
+ "events": [
+  {
+   "t": "2026-11-16T12:09:22",
+   "kind": "status",
+   "status": "answered",
+   "reason": ""
+  }
+ ],
+ "answer": "`renderAllCompanies` is defined in `static/js/companies/render.js` (line 5, `async function renderAllCompanies()`) and is called exactly twice, both in `static/js/companies/actions.js`:\n\n1. `static/js/companies/actions.js:45` — inside the company save handler (create/update via POST/PUT to `/api/companies/...`): after the API call succeeds it closes the modal, refreshes company data (`refreshCompanies()`) and calls `renderAllCompanies()` to re-render the companies list on screen.\n2. `static/js/companies/actions.js:63` — inside `deleteCompany(companyId)`: after a successful DELETE it refreshes data and calls `renderAllCompanies()` to re-render the list, then `renderSidebar()`.\n\nTemplates involved: `templates/partials/scripts/05_financial_advisor_core_documents_companies.html` loads both files in order — `js/companies/render.js` (line 14) then `js/companies/actions.js` (line 16) — so the definition is available when actions.js runs. (Note: `08_settings_billing.html` loads a different, unrelated `js/settings/companies/render.js`, which does not define or use this function.)\n\nNo other files, scripts or templates reference `renderAllCompanies` (only an unrelated task description in `scripts/traj_tasks.json`)."
+}

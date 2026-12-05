@@ -1,0 +1,109 @@
+{
+ "id": "20261116-125548-explain-what-the-function-tran",
+ "goal": "Explain what the function `transcribe_audio` in `ai/services/speech/client.py` does and when it is called. Answer only; do not plan or change anything.",
+ "created": "2026-11-16T12:55:48",
+ "updated": "2026-11-16T12:56:10",
+ "status": "completed",
+ "stop_reason": "",
+ "plan": {
+  "summary": "Answer question about transcribe_audio",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Read speech client and find callers",
+    "files": [
+     "ai/services/speech/client.py"
+    ]
+   }
+  ],
+  "files_add": [],
+  "files_edit": [],
+  "files_delete": [],
+  "files_rename": [],
+  "tests": [],
+  "risks": [],
+  "needs_owner_approval": []
+ },
+ "plan_sha": "100f77a5662fef806b806577cdad67a4bd5c42f9ab8934691f61e76ecac1e9e4",
+ "approved_at": "2026-11-16T12:56:00",
+ "packages": [
+  {
+   "id": "P1",
+   "title": "Read speech client and find callers",
+   "steps": [
+    "S1"
+   ],
+   "files": [
+    "ai/services/speech/client.py"
+   ],
+   "est_tokens": 4608,
+   "status": "done",
+   "summary": "I read ai/services/speech/client.py, ai/views/ai_speech/speech_views.py and grepped callers. `transcribe_audio(audio_bytes, filename, content_type)` performs speech-to-text against a configured OpenAI-compatible endpoint: it loads the 'stt' config (raising RuntimeError if disabled/unconfigured), builds a multipart/form-data body (model, response_format=json, optional language, and the audio file),",
+   "oversize": false
+  }
+ ],
+ "files": {},
+ "approvals": [],
+ "verification": [
+  {
+   "t": "2026-11-16T12:56:10",
+   "label": "P1",
+   "results": [
+    {
+     "step": "checks",
+     "status": "SKIPPED",
+     "detail": "no files were written"
+    }
+   ]
+  },
+  {
+   "t": "2026-11-16T12:56:10",
+   "label": "final",
+   "results": [
+    {
+     "step": "checks",
+     "status": "SKIPPED",
+     "detail": "no files were written"
+    }
+   ]
+  }
+ ],
+ "proposals": [],
+ "agent_summaries": [
+  {
+   "package": "P1",
+   "text": "I read ai/services/speech/client.py, ai/views/ai_speech/speech_views.py and grepped callers. `transcribe_audio(audio_bytes, filename, content_type)` performs speech-to-text against a configured OpenAI-compatible endpoint: it loads the 'stt' config (raising RuntimeError if disabled/unconfigured), builds a multipart/form-data body (model, response_format=json, optional language, and the audio file), POSTs it with the API-key auth header via `_request` (2 retries, timeouts), parses the JSON respons"
+  }
+ ],
+ "usage": {
+  "input_tokens": 15184,
+  "output_tokens": 488
+ },
+ "events": [
+  {
+   "t": "2026-11-16T12:56:00",
+   "kind": "status",
+   "status": "awaiting_approval",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T12:56:00",
+   "kind": "status",
+   "status": "approved",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T12:56:00",
+   "kind": "status",
+   "status": "executing",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T12:56:10",
+   "kind": "status",
+   "status": "completed",
+   "reason": ""
+  }
+ ],
+ "result_diffs": {}
+}

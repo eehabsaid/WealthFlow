@@ -1,0 +1,228 @@
+{
+ "id": "20261116-120925-add-type-hints-to-the-paramete",
+ "goal": "Add type hints to the parameters and the return value of `trim_history` in `ai/services/investigation/loop_helpers.py`. Do not change what it does and do not touch any other function.",
+ "created": "2026-11-16T12:09:25",
+ "updated": "2026-11-16T12:15:02",
+ "status": "completed",
+ "stop_reason": "",
+ "plan": {
+  "summary": "Add type hints to trim_history's parameters and return value without changing behavior.",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Hint trim_history signature",
+    "files": [
+     "ai/services/investigation/loop_helpers.py"
+    ]
+   }
+  ],
+  "files_add": [],
+  "files_edit": [
+   "ai/services/investigation/loop_helpers.py"
+  ],
+  "files_delete": [],
+  "files_rename": [],
+  "tests": [],
+  "risks": [
+   "None: annotations only, file already uses `from __future__ import annotations` so `list | None` is safe on older Python too."
+  ],
+  "needs_owner_approval": []
+ },
+ "plan_sha": "157395b0797744fc848e472a99b3c3e354a913c78a500207bc119500cc6a33cb",
+ "approved_at": "2026-11-16T12:09:40",
+ "packages": [
+  {
+   "id": "P1",
+   "title": "Hint trim_history signature",
+   "steps": [
+    "S1"
+   ],
+   "files": [
+    "ai/services/investigation/loop_helpers.py"
+   ],
+   "est_tokens": 5696,
+   "status": "done",
+   "summary": "Added type hints to trim_history in ai/services/investigation/loop_helpers.py: history: list | None, return list[dict] (limit/chars were already hinted). No behavior change, no other function touched. Did not run tests.",
+   "oversize": false
+  }
+ ],
+ "files": {
+  "ai/services/investigation/loop_helpers.py": {
+   "state": "written",
+   "sha_before": "1704040032a785d17e3f662cf1420e45c9923d58c713fffeb3d2cc2854dbb19f",
+   "sha_now": "85d34f2213c5495908f80018d7ff5ff3e051f673999e1c2e6ea8c26cf4cea35c",
+   "package": "P1",
+   "detail": ""
+  }
+ },
+ "approvals": [],
+ "verification": [
+  {
+   "t": "2026-11-16T12:12:25",
+   "label": "P1",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "t": "2026-11-16T12:15:02",
+   "label": "final",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  }
+ ],
+ "proposals": [],
+ "agent_summaries": [
+  {
+   "package": "P1",
+   "text": "Added type hints to trim_history in ai/services/investigation/loop_helpers.py: history: list | None, return list[dict] (limit/chars were already hinted). No behavior change, no other function touched. Did not run tests."
+  }
+ ],
+ "usage": {
+  "input_tokens": 13855,
+  "output_tokens": 605
+ },
+ "events": [
+  {
+   "t": "2026-11-16T12:09:40",
+   "kind": "status",
+   "status": "awaiting_approval",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T12:09:40",
+   "kind": "status",
+   "status": "approved",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T12:09:40",
+   "kind": "status",
+   "status": "executing",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T12:15:02",
+   "kind": "status",
+   "status": "completed",
+   "reason": ""
+  }
+ ],
+ "snapshots": {
+  "ai/services/investigation/loop_helpers.py": {
+   "file": "6dd11e7d00a9f318.orig"
+  }
+ },
+ "result_diffs": {
+  "ai/services/investigation/loop_helpers.py": "--- a/ai/services/investigation/loop_helpers.py\n+++ b/ai/services/investigation/loop_helpers.py\n@@ -19,7 +19,7 @@\n }\n \n \n-def trim_history(history, limit: int = 4, chars: int = 1200) -> list:\n+def trim_history(history: list | None, limit: int = 4, chars: int = 1200) -> list[dict]:\n     keep = [m for m in (history or []) if m.get(\"role\") in (\"user\", \"assistant\") and str(m.get(\"content\") or \"\").strip()]\n     return [{\"role\": m[\"role\"], \"content\": str(m[\"content\"])[:chars]} for m in keep[-limit:]]\n "
+ }
+}

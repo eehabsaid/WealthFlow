@@ -1,0 +1,239 @@
+{
+ "id": "20261112-105148-add-type-hints-to-the-function",
+ "goal": "Add type hints to the function signatures in core/services/onboarding/wizard_service.py.",
+ "created": "2026-11-12T10:51:48",
+ "updated": "2026-11-12T10:53:54",
+ "status": "completed",
+ "stop_reason": "",
+ "plan": {
+  "summary": "Add type hints to all function signatures in core/services/onboarding/wizard_service.py using built-in types (User, dict, Decimal, str) without changing behavior.",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Read the file",
+    "files": [
+     "core/services/onboarding/wizard_service.py"
+    ]
+   },
+   {
+    "id": "S2",
+    "title": "Add type hints to status, _parse_amount, _create_employer, _create_cash_account, _sync_categories, complete",
+    "files": [
+     "core/services/onboarding/wizard_service.py"
+    ]
+   }
+  ],
+  "files_add": [],
+  "files_edit": [
+   "core/services/onboarding/wizard_service.py"
+  ],
+  "files_delete": [],
+  "files_rename": [],
+  "tests": [
+   "Run existing tests covering onboarding, e.g. core/tests/settings/test_default_currency.py (and any other OnboardingService tests found by grep), to confirm behavior is unchanged"
+  ],
+  "risks": [
+   "Using dict (unparameterized) for the data/account/employer params keeps it simple and avoids importing Any; acceptable since JSON payloads are untyped",
+   "No type-checker configured in the repo that I saw, so hints are conventional only"
+  ],
+  "needs_owner_approval": []
+ },
+ "plan_sha": "22247ede0a586d9c7a1182358bd89610bcf920dba90b9b5965376bf303426b7f",
+ "approved_at": "2026-11-12T10:52:17",
+ "packages": [
+  {
+   "id": "P1",
+   "title": "Read the file + 1 more",
+   "steps": [
+    "S1",
+    "S2"
+   ],
+   "files": [
+    "core/services/onboarding/wizard_service.py"
+   ],
+   "est_tokens": 10200,
+   "status": "done",
+   "summary": "Added type hints to all six methods in core/services/onboarding/wizard_service.py (status, _parse_amount, _create_employer, _create_cash_account, _sync_categories, complete) using User, Optional, dict, list, Decimal, and return types; imports for typing.Optional and django.contrib.auth.models.User were added. Behavior unchanged. Auth tests (51) pass.",
+   "oversize": false
+  }
+ ],
+ "files": {
+  "core/services/onboarding/wizard_service.py": {
+   "state": "written",
+   "sha_before": "04b35bab05e32ed3f2b094c8ffe4a01c0cf8beb54aa2b53a7d86385ddf44e59d",
+   "sha_now": "958153e10e8c88347273b4a4c5346ba070ac4e5eaa43cf9c7bdab409273bf738",
+   "package": "P1",
+   "detail": ""
+  }
+ },
+ "approvals": [],
+ "verification": [
+  {
+   "t": "2026-11-12T10:53:30",
+   "label": "P1",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "t": "2026-11-12T10:53:54",
+   "label": "final",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  }
+ ],
+ "proposals": [],
+ "agent_summaries": [
+  {
+   "package": "P1",
+   "text": "Added type hints to all six methods in core/services/onboarding/wizard_service.py (status, _parse_amount, _create_employer, _create_cash_account, _sync_categories, complete) using User, Optional, dict, list, Decimal, and return types; imports for typing.Optional and django.contrib.auth.models.User were added. Behavior unchanged. Auth tests (51) pass."
+  }
+ ],
+ "usage": {
+  "input_tokens": 60504,
+  "output_tokens": 1840
+ },
+ "events": [
+  {
+   "t": "2026-11-12T10:52:17",
+   "kind": "status",
+   "status": "awaiting_approval",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-12T10:52:32",
+   "kind": "status",
+   "status": "approved",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-12T10:52:32",
+   "kind": "status",
+   "status": "executing",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-12T10:53:54",
+   "kind": "status",
+   "status": "completed",
+   "reason": ""
+  }
+ ],
+ "snapshots": {
+  "core/services/onboarding/wizard_service.py": {
+   "file": "ebe65767a50dfde6.orig"
+  }
+ },
+ "result_diffs": {
+  "core/services/onboarding/wizard_service.py": "--- a/core/services/onboarding/wizard_service.py\n+++ b/core/services/onboarding/wizard_service.py\n@@ -1,7 +1,9 @@\n \"\"\"First-run setup wizard: status + one-shot completion.\"\"\"\n \n from decimal import Decimal, InvalidOperation\n+from typing import Optional\n \n+from django.contrib.auth.models import User\n from django.db import transaction\n \n from core.authentication.services import AuthWorkflowService\n@@ -12,7 +14,7 @@\n \n class OnboardingService:\n     @staticmethod\n-    def status(user):\n+    def status(user: User) -> dict:\n         profile = AuthWorkflowService.get_profile(user)\n         return {\n             \"needs_wizard\": not profile.onboarding_completed,\n@@ -30,7 +32,7 @@\n         }\n \n     @staticmethod\n-    def _parse_amount(raw):\n+    def _parse_amount(raw: Optional[str]) -> Decimal:\n         try:\n             amount = Decimal(str(raw if raw not in (None, \"\") else 0))\n         except InvalidOperation:\n@@ -40,7 +42,7 @@\n         return amount\n \n     @classmethod\n-    def _create_employer(cls, user, employer):\n+    def _create_employer(cls, user: User, employer: Optional[dict]) -> None:\n         name = str((employer or {}).get(\"name\") or \"\").strip()[:200]\n         if name:\n             Company.objects.get_or_create(\n@@ -48,7 +50,7 @@\n             )\n \n     @classmethod\n-    def _create_cash_account(cls, user, account):\n+    def _create_cash_account(cls, user: User, account: Optional[dict]) -> None:\n         if not account:\n             return\n         currency = Currency.objects.filter(owner=user, id=account.get(\"currency_id\")).first()\n@@ -62,7 +64,7 @@\n         )\n \n     @classmethod\n-    def _sync_categories(cls, user, names):\n+    def _sync_categories(cls, user: User, names: list) -> None:\n         \"\"\"Keep exactly the chosen names; unchecked defaults are removed unless\n         an expense already uses them.\"\"\"\n         wanted = [str(n).strip()[:100] for n in names if str(n).strip()]\n@@ -80,7 +82,7 @@\n \n     @classmethod\n     @transaction.atomic\n-    def complete(cls, user, data):\n+    def complete(cls, user: User, data: dict) -> None:\n         if not data.get(\"skip\"):\n             if data.get(\"default_currency\"):\n                 from core.services.shared.market_profile import ensure_base_catalog, prune_egp_for_gulf_user"
+ }
+}

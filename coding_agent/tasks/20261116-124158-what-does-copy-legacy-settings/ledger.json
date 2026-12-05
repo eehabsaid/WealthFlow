@@ -1,0 +1,30 @@
+{
+ "id": "20261116-124158-what-does-copy-legacy-settings",
+ "goal": "What does `copy_legacy_settings` in `ai/legacy.py` do? Explain it from the code. Answer only; do not plan or change anything.",
+ "created": "2026-11-16T12:41:58",
+ "updated": "2026-11-16T12:42:14",
+ "status": "answered",
+ "stop_reason": "",
+ "plan": null,
+ "plan_sha": "",
+ "approved_at": "",
+ "packages": [],
+ "files": {},
+ "approvals": [],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 7913,
+  "output_tokens": 335
+ },
+ "events": [
+  {
+   "t": "2026-11-16T12:42:14",
+   "kind": "status",
+   "status": "answered",
+   "reason": ""
+  }
+ ],
+ "answer": "`copy_legacy_settings` (ai/legacy.py) is a one-time migration helper that copies host settings stored in a legacy key/value table into the AI app's `AISetting` model. It reads the `AI_LEGACY_SETTINGS_MODEL` setting (\"app_label.Model\"); if unset it returns 0. It then guards against running before the target table exists (checks the table via introspection) and skips if the marker row `ai_legacy_settings_copied` already exists. It loads all rows (key, value, description, owner_id) from the legacy model, and for each row whose key starts with one of the configured prefixes (default `ai_`, `speech_`, `image_gen_`), it runs `get_or_create` on `AISetting` — so existing AISetting rows win and are never overwritten. It finally creates the marker row so the copy runs only once, and returns the number of newly created rows. Any failure to load the legacy model/table is swallowed and returns 0 so a later migrate can retry. A `post_migrate_copy` hook wires it to run automatically after the `ai` app is migrated. Old rows are never modified or deleted."
+}

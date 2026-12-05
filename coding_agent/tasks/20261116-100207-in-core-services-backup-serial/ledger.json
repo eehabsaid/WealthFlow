@@ -1,0 +1,230 @@
+{
+ "id": "20261116-100207-in-core-services-backup-serial",
+ "goal": "In `core/services/backup_serializer/signal_management.py`, add type annotations to `reconnect_signals` (every parameter and the return type). Keep the behavior exactly the same and change nothing else.",
+ "created": "2026-11-16T10:02:07",
+ "updated": "2026-11-16T10:03:03",
+ "status": "completed",
+ "stop_reason": "",
+ "plan": {
+  "summary": "Add a `-> None` return type annotation to `reconnect_signals` in core/services/backup_serializer/signal_management.py; its only parameter `disconnected: list[tuple]` is already annotated. No behavior change.",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Annotate return type of reconnect_signals",
+    "files": [
+     "core/services/backup_serializer/signal_management.py"
+    ]
+   }
+  ],
+  "files_add": [],
+  "files_edit": [
+   "core/services/backup_serializer/signal_management.py"
+  ],
+  "files_delete": [],
+  "files_rename": [],
+  "tests": [
+   "Run a quick import/compile check of core.services.backup_serializer (e.g. python -m py_compile) — no dedicated test exists for this helper and behavior is unchanged."
+  ],
+  "risks": [
+   "None: annotation-only change, no runtime effect (from __future__ import annotations present)."
+  ],
+  "needs_owner_approval": []
+ },
+ "plan_sha": "0a9133fd414d5e4c7c338c36987b26b3167b781e019080362590ffa4932b2690",
+ "approved_at": "2026-11-16T10:02:24",
+ "packages": [
+  {
+   "id": "P1",
+   "title": "Annotate return type of reconnect_signals",
+   "steps": [
+    "S1"
+   ],
+   "files": [
+    "core/services/backup_serializer/signal_management.py"
+   ],
+   "est_tokens": 4552,
+   "status": "done",
+   "summary": "Added `-> None` return type annotation to `reconnect_signals` in core/services/backup_serializer/signal_management.py (parameter was already annotated). No behavior change. Did not run tests or check importers.",
+   "oversize": false
+  }
+ ],
+ "files": {
+  "core/services/backup_serializer/signal_management.py": {
+   "state": "written",
+   "sha_before": "34adec9276e3a1e4abe7c890be62126584dca4b87050a186814a547cb8901d92",
+   "sha_now": "78d62f95af165cb5e03c9000570d9faf37b2a1606047e80868b0e39b0570b56a",
+   "package": "P1",
+   "detail": ""
+  }
+ },
+ "approvals": [],
+ "verification": [
+  {
+   "t": "2026-11-16T10:02:46",
+   "label": "P1",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "t": "2026-11-16T10:03:03",
+   "label": "final",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  }
+ ],
+ "proposals": [],
+ "agent_summaries": [
+  {
+   "package": "P1",
+   "text": "Added `-> None` return type annotation to `reconnect_signals` in core/services/backup_serializer/signal_management.py (parameter was already annotated). No behavior change. Did not run tests or check importers."
+  }
+ ],
+ "usage": {
+  "input_tokens": 14794,
+  "output_tokens": 529
+ },
+ "events": [
+  {
+   "t": "2026-11-16T10:02:24",
+   "kind": "status",
+   "status": "awaiting_approval",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T10:02:24",
+   "kind": "status",
+   "status": "approved",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T10:02:24",
+   "kind": "status",
+   "status": "executing",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T10:03:03",
+   "kind": "status",
+   "status": "completed",
+   "reason": ""
+  }
+ ],
+ "snapshots": {
+  "core/services/backup_serializer/signal_management.py": {
+   "file": "d9e4e51a7dfb4497.orig"
+  }
+ },
+ "result_diffs": {
+  "core/services/backup_serializer/signal_management.py": "--- a/core/services/backup_serializer/signal_management.py\n+++ b/core/services/backup_serializer/signal_management.py\n@@ -54,7 +54,7 @@\n     return disconnected\n \n \n-def reconnect_signals(disconnected: list[tuple]):\n+def reconnect_signals(disconnected: list[tuple]) -> None:\n     \"\"\"Reconnect all signals that were previously disconnected.\"\"\"\n     for signal, receiver_func, sender in disconnected:\n         signal.connect(receiver_func, sender=sender)"
+ }
+}

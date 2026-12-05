@@ -1,0 +1,230 @@
+{
+ "id": "20261116-131931-in-core-reports-excel-formatti",
+ "goal": "In `core/reports/excel_formatting_helpers.py`, add type annotations to `fmt_for_code` (every parameter and the return type). Keep the behavior exactly the same and change nothing else.",
+ "created": "2026-11-16T13:19:31",
+ "updated": "2026-11-16T13:20:09",
+ "status": "completed",
+ "stop_reason": "",
+ "plan": {
+  "summary": "Add type annotation to the `code` parameter of `fmt_for_code` in core/reports/excel_formatting_helpers.py (return type already annotated). Behavior unchanged.",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Annotate `code` parameter as `str | None`",
+    "files": [
+     "core/reports/excel_formatting_helpers.py"
+    ]
+   }
+  ],
+  "files_add": [],
+  "files_edit": [
+   "core/reports/excel_formatting_helpers.py"
+  ],
+  "files_delete": [],
+  "files_rename": [],
+  "tests": [
+   "No new tests needed; optionally run `python -m pyflakes core/reports/excel_formatting_helpers.py` to confirm no syntax errors"
+  ],
+  "risks": [
+   "None expected — annotation-only change, no runtime behavior change"
+  ],
+  "needs_owner_approval": []
+ },
+ "plan_sha": "14b391079c5212f823630541434bf0bf77676929b2568b9627744082a758b3b8",
+ "approved_at": "2026-11-16T13:19:46",
+ "packages": [
+  {
+   "id": "P1",
+   "title": "Annotate `code` parameter as `str | None`",
+   "steps": [
+    "S1"
+   ],
+   "files": [
+    "core/reports/excel_formatting_helpers.py"
+   ],
+   "est_tokens": 5650,
+   "status": "done",
+   "summary": "Annotated the `code` parameter of `fmt_for_code` as `str | None = None` in core/reports/excel_formatting_helpers.py; nothing else changed. Did not run tests or a type checker.",
+   "oversize": false
+  }
+ ],
+ "files": {
+  "core/reports/excel_formatting_helpers.py": {
+   "state": "written",
+   "sha_before": "7abdf7894b396df5bc0badd9956d06e71decd6e9df51d9cf7a42b77dd9bbcf72",
+   "sha_now": "ce69ad2364af9067eb216f7111e9fa43020376e85e28d8a0d12e774f8fca2c6c",
+   "package": "P1",
+   "detail": ""
+  }
+ },
+ "approvals": [],
+ "verification": [
+  {
+   "t": "2026-11-16T13:20:00",
+   "label": "P1",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "t": "2026-11-16T13:20:09",
+   "label": "final",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  }
+ ],
+ "proposals": [],
+ "agent_summaries": [
+  {
+   "package": "P1",
+   "text": "Annotated the `code` parameter of `fmt_for_code` as `str | None = None` in core/reports/excel_formatting_helpers.py; nothing else changed. Did not run tests or a type checker."
+  }
+ ],
+ "usage": {
+  "input_tokens": 15063,
+  "output_tokens": 433
+ },
+ "events": [
+  {
+   "t": "2026-11-16T13:19:46",
+   "kind": "status",
+   "status": "awaiting_approval",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T13:19:46",
+   "kind": "status",
+   "status": "approved",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T13:19:46",
+   "kind": "status",
+   "status": "executing",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T13:20:09",
+   "kind": "status",
+   "status": "completed",
+   "reason": ""
+  }
+ ],
+ "snapshots": {
+  "core/reports/excel_formatting_helpers.py": {
+   "file": "62fe50afdff01320.orig"
+  }
+ },
+ "result_diffs": {
+  "core/reports/excel_formatting_helpers.py": "--- a/core/reports/excel_formatting_helpers.py\n+++ b/core/reports/excel_formatting_helpers.py\n@@ -27,7 +27,7 @@\n     return get_report_base_code()\n \n \n-def fmt_for_code(code=None) -> str:\n+def fmt_for_code(code: str | None = None) -> str:\n     c = str(code or _report_base_code()).strip().upper()\n     return f\"[${c}]\\\\ #,##0.00_-\"\n "
+ }
+}

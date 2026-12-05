@@ -1,0 +1,230 @@
+{
+ "id": "20261116-114341-in-core-services-backup-serial",
+ "goal": "In `core/services/backup_serializer/instance_serialization.py`, add type annotations to `serialize_instance` (every parameter and the return type). Keep the behavior exactly the same and change nothing else.",
+ "created": "2026-11-16T11:43:41",
+ "updated": "2026-11-16T11:44:35",
+ "status": "completed",
+ "stop_reason": "",
+ "plan": {
+  "summary": "Add type annotations to serialize_instance's parameters and return type without changing behavior.",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Annotate serialize_instance signature",
+    "files": [
+     "core/services/backup_serializer/instance_serialization.py"
+    ]
+   }
+  ],
+  "files_add": [],
+  "files_edit": [
+   "core/services/backup_serializer/instance_serialization.py"
+  ],
+  "files_delete": [],
+  "files_rename": [],
+  "tests": [
+   "Run python -m py_compile core/services/backup_serializer/instance_serialization.py (or import check) to confirm the module still loads; behavior unchanged so existing backup tests in core/tests/system/ cover it."
+  ],
+  "risks": [
+   "instance is a generic model instance; using django_models.Model as the annotation is the standard generic type and does not affect runtime since annotations are not enforced."
+  ],
+  "needs_owner_approval": []
+ },
+ "plan_sha": "57a8a419141691a0d2b283069b009d7f578bb55102bba049b32f0b414d1e085b",
+ "approved_at": "2026-11-16T11:43:57",
+ "packages": [
+  {
+   "id": "P1",
+   "title": "Annotate serialize_instance signature",
+   "steps": [
+    "S1"
+   ],
+   "files": [
+    "core/services/backup_serializer/instance_serialization.py"
+   ],
+   "est_tokens": 5080,
+   "status": "done",
+   "summary": "Added type annotations to serialize_instance in core/services/backup_serializer/instance_serialization.py: instance parameter annotated as Any (it accepts any model instance), field_map already annotated dict, return type already dict[str, Any]. No other changes. Did not run tests.",
+   "oversize": false
+  }
+ ],
+ "files": {
+  "core/services/backup_serializer/instance_serialization.py": {
+   "state": "written",
+   "sha_before": "d9985213424ca186aa21599b4e7b0c88ef73cd20f763f3f79657778e1a24ef8d",
+   "sha_now": "a401e219196dae5505400ad796cebea36117846fe261f8db44ac896c2d8a64f5",
+   "package": "P1",
+   "detail": ""
+  }
+ },
+ "approvals": [],
+ "verification": [
+  {
+   "t": "2026-11-16T11:44:19",
+   "label": "P1",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "t": "2026-11-16T11:44:35",
+   "label": "final",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  }
+ ],
+ "proposals": [],
+ "agent_summaries": [
+  {
+   "package": "P1",
+   "text": "Added type annotations to serialize_instance in core/services/backup_serializer/instance_serialization.py: instance parameter annotated as Any (it accepts any model instance), field_map already annotated dict, return type already dict[str, Any]. No other changes. Did not run tests."
+  }
+ ],
+ "usage": {
+  "input_tokens": 12202,
+  "output_tokens": 521
+ },
+ "events": [
+  {
+   "t": "2026-11-16T11:43:57",
+   "kind": "status",
+   "status": "awaiting_approval",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T11:43:57",
+   "kind": "status",
+   "status": "approved",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T11:43:57",
+   "kind": "status",
+   "status": "executing",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T11:44:35",
+   "kind": "status",
+   "status": "completed",
+   "reason": ""
+  }
+ ],
+ "snapshots": {
+  "core/services/backup_serializer/instance_serialization.py": {
+   "file": "38085412c9fbc80e.orig"
+  }
+ },
+ "result_diffs": {
+  "core/services/backup_serializer/instance_serialization.py": "--- a/core/services/backup_serializer/instance_serialization.py\n+++ b/core/services/backup_serializer/instance_serialization.py\n@@ -23,7 +23,7 @@\n             if isinstance(f, django_models.Field) and not f.many_to_many and getattr(f, \"concrete\", True)}\n \n \n-def serialize_instance(instance, field_map: dict) -> dict[str, Any]:\n+def serialize_instance(instance: Any, field_map: dict) -> dict[str, Any]:\n     \"\"\"\n     Serialise one model instance to a plain dict.\n     All values are JSON-safe primitives."
+ }
+}

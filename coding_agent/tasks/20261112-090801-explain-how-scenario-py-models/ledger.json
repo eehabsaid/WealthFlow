@@ -1,0 +1,30 @@
+{
+ "id": "20261112-090801-explain-how-scenario-py-models",
+ "goal": "Explain how scenario.py models a what-if financial scenario.",
+ "created": "2026-11-12T09:08:01",
+ "updated": "2026-11-12T09:08:22",
+ "status": "answered",
+ "stop_reason": "",
+ "plan": null,
+ "plan_sha": "",
+ "approved_at": "",
+ "packages": [],
+ "files": {},
+ "approvals": [],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 29758,
+  "output_tokens": 757
+ },
+ "events": [
+  {
+   "t": "2026-11-12T09:08:22",
+   "kind": "status",
+   "status": "answered",
+   "reason": ""
+  }
+ ],
+ "answer": "scenario.py defines a what-if financial scenario as two models in core/models/scenario.py:\n\n1. **Scenario** — a named, user-owned container (owner FK, name, description, is_baseline_pinned flag, created_at/updated_at). It holds no money itself; it is just a set of assumed future events. `to_dict()` serializes it together with its events.\n\n2. **ScenarioEvent** — one assumed life event attached to a Scenario, with:\n   - `event_type`: a fixed choice list (house, car, salary_change, marriage, child, retirement, inheritance, medical, business, job_loss)\n   - `event_date`: when it happens\n   - `params`: a free-form JSONField holding event-specific numbers (e.g. purchase_price, down_payment, monthly_installment, salary_change_pct, one_time_cost, lump_sum_amount)\n   - `order`: sequencing.\n\n**How it becomes a what-if calculation:** the model is purely declarative; the translation happens in `core/services/financial_advisor/scenario_planner_service/overrides.py` (`OverridesMixin._events_to_overrides`). For each event it computes a month index (1–12) relative to today and maps `params` onto forecast override keys: `monthly_salary_scale`/`monthly_salary_delta`, `monthly_expense_delta`, `lump_sum_outflows`/`lump_sum_inflows` (each tagged with its month_index), plus tracked `added_debt` and an optional `scenario_target_age` (from retirement events). Examples: house/car → down payment as a lump outflow, installments+maintenance as expense delta, (price−down payment) as added debt; salary_change → scale or delta; inheritance → lump inflow; job_loss → a lump outflow of lost salary; business → capital outflow plus monthly profit as salary delta.\n\nThen in `payload_scenarios.py` (`build_scenarios`), those overrides feed `WealthGrowthForecastService.forecast_with_overrides(\"expected\", overrides)` to produce an alternative net-worth series, which is compared against the baseline and scored through RiskAnalysisService, GoalPlanningService, retirement readiness, cash coverage, etc. So the model captures *what* the user imagines (typed events + params), while the service layer translates it into numeric overrides driving the forecast comparison."
+}

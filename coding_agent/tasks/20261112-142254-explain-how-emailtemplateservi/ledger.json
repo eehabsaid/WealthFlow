@@ -1,0 +1,39 @@
+{
+ "id": "20261112-142254-explain-how-emailtemplateservi",
+ "goal": "Explain how EmailTemplateService.ensure_defaults seeds templates and which languages it covers.",
+ "created": "2026-11-12T14:22:54",
+ "updated": "2026-11-12T14:23:12",
+ "status": "answered",
+ "stop_reason": "",
+ "plan": null,
+ "plan_sha": "",
+ "approved_at": "",
+ "packages": [],
+ "files": {},
+ "approvals": [],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 20751,
+  "output_tokens": 779
+ },
+ "events": [
+  {
+   "t": "2026-11-12T14:23:07",
+   "kind": "invalid_reply",
+   "text": "",
+   "tail": "",
+   "chars": 0,
+   "note": "no usable JSON object; the reply began: (empty reply)",
+   "finish_reason": "stop"
+  },
+  {
+   "t": "2026-11-12T14:23:12",
+   "kind": "status",
+   "status": "answered",
+   "reason": ""
+  }
+ ],
+ "answer": "EmailTemplateService.ensure_defaults (core/services/shared/email_template_service.py) seeds templates as follows: (1) It discovers available languages by globbing static/i18n/*.json (_available_languages), so it covers exactly the languages that have a locale JSON file there — e.g. 'en', 'ar', etc. (the stems of those files), and loads each into a locale_map. (2) For each entry in EMAIL_TEMPLATE_DEFINITIONS (core/authentication/emails/auth_emails/templates_config.py) — the three templates welcome_email, email_verification, password_reset, each carrying subject_key, body_key and description_key — it calls EmailTemplate.objects.get_or_create(key=...) to get-or-create the row. (3) For every language it looks up the three i18n keys in that language's JSON and merges the values into the row's subject_translations / body_translations / description_translations dicts, but only when a value exists and the language is not already present (existing translations are never overwritten). (4) If anything changed, it saves with update_fields limited to the three translation fields plus updated_at. The method is idempotent and is invoked automatically by list_templates and update_template before they run."
+}

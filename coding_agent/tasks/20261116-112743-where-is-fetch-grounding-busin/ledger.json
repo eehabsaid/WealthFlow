@@ -1,0 +1,30 @@
+{
+ "id": "20261116-112743-where-is-fetch-grounding-busin",
+ "goal": "Where is `fetch_grounding_business_data` (defined in `ai/services/context_builder_service/business_data.py`) used in this project? List the files and say what each one does with it. Answer only; do not plan or change anything.",
+ "created": "2026-11-16T11:27:43",
+ "updated": "2026-11-16T11:28:03",
+ "status": "answered",
+ "stop_reason": "",
+ "plan": null,
+ "plan_sha": "",
+ "approved_at": "",
+ "packages": [],
+ "files": {},
+ "approvals": [],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 8494,
+  "output_tokens": 353
+ },
+ "events": [
+  {
+   "t": "2026-11-16T11:28:03",
+   "kind": "status",
+   "status": "answered",
+   "reason": ""
+  }
+ ],
+ "answer": "fetch_grounding_business_data is used in exactly two places:\n\n1. ai/services/context_builder_service/business_data.py — this is where the function is defined (line 33): it deterministically gathers business-data grounding (balances, certificates, expenses, salary, fixed assets/gold, market data) for a user query and returns (sources, high_priority_blocks, low_priority_blocks).\n\n2. ai/services/context_builder_service/service.py — the only caller. It imports the function (line 19) and calls it at line 162 inside the context-building method: biz_sources, biz_high, biz_low = fetch_grounding_business_data(user, user_query). It then extends its sources list and high/low priority block lists with the results, records block ownership for fair budget sharing, and feeds those blocks into the budgeted \"=== FINANCIAL CONTEXT DATA ===\" section of the system prompt. It is prioritized ahead of the generic advisor blocks because it is the literal answer to what the user asked.\n\nNo other files reference it (the only other grep hit is the task description itself in scripts/traj_tasks.json)."
+}

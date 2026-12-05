@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل المستخدم — WealthFlow</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1c2333;--muted:#5c6678;--accent:#1f5eff;--accent-soft:#e8efff;--border:#e3e7ef;--ok:#0f8a5f;--warn:#b45309}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;font-size:16px}
+.layout{display:grid;grid-template-columns:290px 1fr;min-height:100vh}
+nav.toc{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;background:var(--card);border-left:1px solid var(--border);padding:1.2rem 1rem}
+nav.toc h2{font-size:1rem;margin:0 0 .6rem;color:var(--accent)}nav.toc a{display:block;color:var(--muted);text-decoration:none;padding:.3rem .5rem;border-radius:.4rem;font-size:.9rem}
+nav.toc a:hover,nav.toc a:focus{background:var(--accent-soft);color:var(--accent)}
+main{padding:2rem clamp(1rem,4vw,3rem) 4rem;max-width:60rem}h1{font-size:1.9rem;margin:.2rem 0 .5rem}
+h2{font-size:1.4rem;margin:2.4rem 0 .8rem;padding-bottom:.35rem;border-bottom:2px solid var(--accent-soft);color:var(--accent)}
+h3{font-size:1.1rem;margin:1.4rem 0 .5rem}p.lead{color:var(--muted);font-size:1.05rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:.8rem;padding:1rem 1.2rem;margin:1rem 0}
+table{width:100%;border-collapse:collapse;margin:1rem 0;background:var(--card)}
+th,td{text-align:right;padding:.55rem .7rem;border-bottom:1px solid var(--border);font-size:.93rem}th{background:var(--accent-soft);color:var(--accent)}
+code{background:var(--accent-soft);color:var(--accent);padding:.1rem .35rem;border-radius:.3rem;font-size:.85rem}
+.tip{border-right:4px solid var(--ok);background:#f0faf6}.note{border-right:4px solid var(--warn);background:#fff8ee}
+.badge{display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:.75rem;padding:.1rem .5rem;border-radius:1rem;margin-inline-end:.4rem}
+@media(max-width:860px){.layout{grid-template-columns:1fr}nav.toc{position:static;max-height:none;border-left:none;border-bottom:1px solid var(--border)}}
+@media print{nav.toc{display:none}.layout{display:block}body{background:#fff;font-size:11pt}main{max-width:none;padding:0}h2{page-break-after:avoid}.card,table{border-color:#ccc}a{color:inherit;text-decoration:none}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="المحتويات">
+<h2>المحتويات</h2>
+<a href="#intro">١. مقدمة</a> <a href="#getting-started">٢. البدء السريع</a> <a href="#dashboard">٣. لوحة التحكم</a> <a href="#ai">٤. مساعد WealthFlow الذكي</a> <a href="#advisor">٥. المستشار المالي</a> <a href="#employment">٦. التوظيف والراتب</a>
+<a href="#balance">٧. الأرصدة والبنوك</a> <a href="#certificates">٨. شهادات البنك</a> <a href="#fixed-assets">٩. الأصول الثابتة</a> <a href="#expenses">١٠. المصروفات</a> <a href="#categories">١١. الفئات</a> <a href="#budgets">١٢. الميزانيات</a>
+<a href="#import">١٣. استيراد البيانات</a> <a href="#exchange">١٤. أسعار الصرف</a> <a href="#gold">١٥. سعر الذهب</a> <a href="#reports">١٦. التقارير</a> <a href="#settings">١٧. الإعدادات</a> <a href="#glossary">١٨. مسرد المصطلحات</a>
+</nav>
+<main>
+<h1>دليل المستخدم — تطبيق WealthFlow</h1>
+<p class="lead">دليلك الشامل لاستخدام كل شاشات وتبويبات تطبيق WealthFlow لإدارة الثروة والمال الشخصي. اقرأ الأقسام بالترتيب أو انتقل مباشرة إلى القسم المطلوب من فهرس المحتويات.</p>
+
+<h2 id="intro">١. مقدمة</h2>
+<div class="card">
+<p>WealthFlow هو تطبيق متكامل لإدارة مالية شخصية ومنزلية، يتيح لك متابعة أرصدتك البنكية، المصروفات، الميزانيات، شهادات البنك، الأصول الثابتة، أسعار الصرف والذهب، مع مساعد ذكي ومستشار مالي متقدم وتقارير شاملة.</p>
+<p>يتيح التطبيق تعدد العملات واللغات (مع دعم كامل للعربية من اليمين إلى اليسار)، وتعدد المستخدمين مع صلاحيات ودور، والنسخ الاحتياطي والاستعادة.</p>
+</div>
+<div class="card note">
+<p><strong>ملاحظة:</strong> بعض الشاشات مثل «الإعدادات» متاحة لمستخدمي الإدارة فقط. إذا لم تظهر لك خيارًا معينًا فاتصل بمسؤول النظام لمراجعة صلاحياتك.</p>
+</div>
+
+<h2 id="getting-started">٢. البدء السريع</h2>
+<div class="card">
+<ol>
+<li><strong>سجّل الدخول</strong> باستخدام بريدك الإلكتروني وكلمة المرور.</li>
+<li><strong>اطّلع على لوحة التحكم</strong> لمراجعة ملخص أرصدتك وإشعاراتك.</li>
+<li><strong>أضف عملاتك وبنوكك</strong> من «الإعدادات» ثم أنشئ أرصدتك في «الأرصدة».</li>
+<li><strong>سجّل مصروفاتك</strong> في «المصروفات» ورتّبها ضمن «الفئات».</li>
+<li><strong>حدّد ميزانياتك</strong> في «الميزانيات» لمتابعة إنفاقك شهريًا.</li>
+<li><strong>اسأل المساعد الذكي</strong> في «WealthFlow AI» عن أي سؤال مالي أو اطلب إنشاء هذا الدليل.</li>
+</ol>
+</div>
+<h2 id="dashboard">٣. لوحة التحكم (Dashboard)</h2>
+<div class="card">
+<p>لوحة التحكم هي نقطة البداية بعد تسجيل الدخول، وتعرض لك ملخصًا سريعًا لأهم أرقامك المالية: إجمالي الأرصدة، المصروفات الأخيرة، والميزانيات الحالية، مع إشعارات تحتاج إلى انتباهك في أعلى الشاشة (أيقونة الجرس).</p>
+<ul>
+<li><strong>ملخص الأرصدة:</strong> قيمة أموالك الموزعة على حساباتك البنكية وجميع العملات.</li>
+<li><strong>الإشعارات:</strong> تنبيهات الذكاء الاصطناعي والأحداث المهمة؛ انقر عليها للانتقال إلى مصدرها.</li>
+<li><strong>ملف المستخدم:</strong> من أيقونة حسابك في الأعلى يمكنك فتح نافذة «ملف المستخدم» لعرض بياناتك الشخصية وتعديل صورتك وكلمة المرور.</li>
+</ul>
+</div>
+
+<h2 id="ai">٤. مساعد WealthFlow الذكي</h2>
+<div class="card">
+<p>المساعد الذكي يتيح لك محادثة طبيعية مع تطبيقك المالي. اطلب منه شرح أي شاشة أو تبويب، أو أسئلة عن أرصدتك ومصروفاتك، أو أن ينشئ لك دليل مستخدم كاملًا بصيغ Word أو PDF أو HTML.</p>
+<h3>الإمكانات الأساسية</h3>
+<ul>
+<li><strong>إنشاء دليل المستخدم:</strong> اطلب «أنشئ لي دليل مستخدم كاملًا»، واختر الصيغة: صفحات Word وPDF مرقّمة بفصول تبدأ كل منها في صفحة جديدة، ودليل HTML بمحتويات مرتبطة يدعم العربية من اليمين إلى اليسار.</li>
+<li><strong>مرفقات الملفات:</strong> استخدم أيقونة مشبك الورق (📎) لإرفاق ملفات تسأل عنها.</li>
+<li><strong>إدارة المحادثات:</strong> يمكنك البحث في محادثاتك السابقة وإعادة تسميتها وتثبيتها في الأعلى.</li>
+<li><strong>تأكيد الإجراءات:</strong> عندما يريد المساعد تنفيذ إجراء في تطبيقك يظهر لك بطاقة تأكيد؛ لا يتم التنفيذ إلا بعد موافقتك.</li>
+<li><strong>الرسوم البيانية:</strong> قد تظهر نتائج تحليلية كرسوم بيانية مع عناصر تستحق انتباهك (تظهر أيضًا في جرس الإشعارات).</li>
+</ul>
+<h3>المحادثات المثبتة ومكتبة الأوامر</h3>
+<ul>
+<li><strong>المحادثات المثبتة:</strong> نافذة لعرض محادثاتك المثبتة وسرعة الوصول إليها.</li>
+<li><strong>مكتبة الأوامر (Prompt Library):</strong> أوامر جاهزة محفوظة؛ يمكنك فتح «إنشاء أمر» لحفظ سؤال أو مهمة متكررة للاستخدام السريع.</li>
+</ul>
+<h3>الإجابات المتعلمة وذاكرة الذكاء الاصطناعي</h3>
+<ul>
+<li><strong>الإجابات المتعلمة:</strong> عرض الإجابات التي تعلّمها المساعد من محادثاتك السابقة.</li>
+<li><strong>ذاكرة الذكاء الاصطناعي:</strong> عرض وإدارة ما يحفظه المساعد عنك لتخصيص إجاباته.</li>
+</ul>
+<h3>قاعدة المعرفة</h3>
+<ul>
+<li><strong>البحث في المعرفة:</strong> ابحث في قاعدة معرفتك الشخصية.</li>
+<li><strong>قاعدة المعرفة:</strong> إدارة مدخلات المعرفة التي يبني عليها المساعد إجاباته.</li>
+<li><strong>إضافة مدخل معرفة:</strong> أضف نصًا أو معلومة جديدة ليأخذها المساعد في الاعتبار.</li>
+</ul>
+</div>
+<div class="card tip">
+<p><strong>الصوت:</strong> إذا فعّلت «الإملاء الصوتي» من الإعدادات > المستشار الذكي، اضغط مطوّلًا على زر الميكروفون لتسأل صوتيًا وتُرسل السؤال تلقائيًا، وتُقرأ الإجابات المسموعة أثناء ظهورها؛ زر «مكبر الصوت» يقرأ آخر إجابة وزر «إيقاف» يوقف الصوت فورًا. وإذا فعّلت «توليد الصور»، اطلب من المساعد رسم أو تصميم صورة، أو أرفق صورة واطلب تعديلها؛ تظهر النتيجة تحت الإجابة مع زر «تنزيل».</p>
+</div>
+<h2 id="advisor">٥. المستشار المالي (Financial Advisor)</h2>
+<div class="card">
+<p>قسم تحليلي متقدم يقدم صورة شاملة عن وضعك المالي عبر تبويبات متعددة:</p>
+<table>
+<tr><th>التبويب</th><th>الغرض</th></tr>
+<tr><td>نظرة عامة (Overview)</td><td>ملخص شامل لأهم مؤشراتك المالية.</td></tr><tr><td>التدفق النقدي (Cash Flow)</td><td>متابعة دخول وخروج الأموال عبر الزمن.</td></tr>
+<tr><td>نمو الثروة (Wealth Growth)</td><td>منحنى نمو صافي ثروتك مع التحليلات.</td></tr><tr><td>المحفظة (Portfolio)</td><td>توزيع أصولك بين الحسابات والأصول الثابتة وغيرها.</td></tr>
+<tr><td>تخطيط الأهداف (Goal Planning)</td><td>حدد أهدافك المالية وتابع تقدمك؛ زر «إضافة هدف» يفتح نافذة إنشاء هدف جديد.</td></tr><tr><td>تحليل المخاطر (Risk Analysis)</td><td>تقييم مخاطر توزيع أصولك واقتراحات التوازن.</td></tr>
+<tr><td>ذكاء الإنفاق (Spending Intelligence)</td><td>تحليل أنماط إنفاقك والمصروفات غير المعتادة.</td></tr><tr><td>اكتشاف الفرص (Opportunity Detection)</td><td>فرص محتملة للادخار أو الاستثمار بناءً على بياناتك.</td></tr>
+<tr><td>الأداء (Performance)</td><td>مقارنة أداءك المالي عبر الفترات.</td></tr><tr><td>محاكي «ماذا لو» (What If Simulator)</td><td>جرّب سيناريوهات افتراضية (زيادة دخل، شراء أصل...) وتأثيرها على ثروتك.</td></tr>
+<tr><td>مخطط السيناريوهات (Scenario Planner)</td><td>خطط متعددة المراحل لأهدافك المستقبلية.</td></tr>
+</table>
+</div>
+
+<h2 id="employment">٦. التوظيف والراتب</h2>
+<div class="card">
+<p>شاشة «التوظيف» تتيح لك تسجيل معلومات وظيفتك وراتبك، ومتابعة دخل الشهري، مع تقارير الرواتب في «التقارير المتقدمة» (تبويب الراتب). استخدمها لضبط بياناتك إذا تغيّر راتبك أو أضاف صاحب العمل مزايا جديدة.</p>
+</div>
+<h2 id="balance">٧. الأرصدة والبنوك (Balance)</h2>
+<div class="card">
+<p>شاشة إدارة أرصدتك البنكية والحسابات وحركاتها، وتتضمن تبويبات:</p>
+<table>
+<tr><th>التبويب</th><th>الغرض</th></tr>
+<tr><td>نظرة عامة (Overview)</td><td>ملخص أرصدتك وإجمالياتها.</td></tr><tr><td>الحسابات (Accounts)</td><td>قائمة حساباتك؛ زر «إضافة رصيد» يفتح نافذة إنشاء، وزر التعديل على كل صف يفتح تعديل الرصيد.</td></tr>
+<tr><td>التحويلات (Transfers)</td><td>تحويل الأموال بين حساباتك؛ «إضافة تحويل» أو «تعديل تحويل».</td></tr><tr><td>تبادل العملات (Currency Exchange)</td><td>تسجيل عمليات صرف عملة مقابل أخرى؛ «تحويل جديد» أو «تعديل».</td></tr>
+<tr><td>فوائد البنك (Bank Interest)</td><td>تسجيل فوائد إيداعاتك البنكية؛ إضافة أو تعديل.</td></tr><tr><td>دفع بطاقة الائتمان (Credit Card Payment)</td><td>تسجيل أقساط ودفوعات بطاقة الائتمان؛ إضافة أو تعديل.</td></tr>
+<tr><td>رسوم تجديد البطاقة (Card Renewal Fee)</td><td>تسجيل رسوم تجديد بطاقات الائتمان؛ إضافة أو تعديل.</td></tr><tr><td>التوزيع (Allocation)</td><td>توزيع المبالغ على الأغراض أو الفئات.</td></tr>
+<tr><td>التوقعات (Forecasts)</td><td>توقعات أرصدتك المستقبلية.</td></tr><tr><td>التوصيات (Recommendations)</td><td>توصيات مبنية على بيانات حساباتك.</td></tr>
+</table>
+</div>
+
+<h2 id="certificates">٨. شهادات البنك (Bank Certificates)</h2>
+<div class="card">
+<p>سجّل شهادات الإيداع البنكية وتابع قيمتها واستحقاقاتها:</p>
+<ul>
+<li><strong>إضافة شهادة:</strong> أنشئ شهادة جديدة بالبنك والمبلغ ومدة الشهادة ومعدل الفوائد.</li>
+<li><strong>سجل الفوائد:</strong> اعرض تاريخ الفوائد المستحقة والمحصودة لكل شهادة.</li>
+</ul>
+</div>
+
+<h2 id="fixed-assets">٩. الأصول الثابتة (Fixed Assets)</h2>
+<div class="card">
+<p>إدارة أصولك الثابتة (عقارات، سيارات، أجهزة...) عبر تبويبات:</p>
+<ul>
+<li><strong>الأصول (Assets):</strong> قائمة أصولك مع إضافة وتعديل وحذف.</li>
+<li><strong>لوحة التحكم (Dashboard):</strong> ملخص قيمة الأصول وتوزيعها.</li>
+<li><strong>التحليلات (Analytics):</strong> تحليلات أداء وقيمة أصولك عبر الزمن.</li>
+<li><strong>التقارير (Reports):</strong> تقارير مفصلة عن الأصول.</li>
+</ul>
+</div>
+<h2 id="expenses">١٠. المصروفات (Expenses)</h2>
+<div class="card">
+<p>سجّل ورتّب جميع مصروفاتك. استخدم زر «إضافة مصروف» لفتح نافذة إنشاء مصروف جديد (التاريخ، المبلغ، العملة، الفئة، المصدر/الحساب، ملاحظة). يمكنك تصفية المصروفات حسب الفترة والفئة والعملة، وتعديل أو حذف أي سجل.</p>
+</div>
+
+<h2 id="categories">١١. الفئات (Categories)</h2>
+<div class="card">
+<p>نظّم مصروفاتك في فئات وفئات فرعية:</p>
+<ul>
+<li><strong>إضافة فئة:</strong> أنشئ فئة رئيسية (مثال: «الطعام والشراب»).</li>
+<li><strong>إضافة فئة فرعية:</strong> أضف فئة فرعية تحت فئة رئيسية (مثال: «مطاعم» تحت «الطعام والشراب»).</li>
+</ul>
+</div>
+
+<h2 id="budgets">١٢. الميزانيات (Budgets)</h2>
+<div class="card">
+<p>حدّد ميزانيات شهرية أو سنوية لفئات إنفاقك وتابع التزامك بها:</p>
+<ul>
+<li><strong>إضافة ميزانية:</strong> اختر الفئة والمبلغ والفترة.</li>
+<li><strong>إضافة مصروف متكرر:</strong> سجّل مصروفات دورية (إيجار، اشتراكات...) تتكرر تلقائيًا.</li>
+</ul>
+</div>
+
+<h2 id="import">١٣. استيراد البيانات (Import Data)</h2>
+<div class="card">
+<p>استورد بياناتك المالية من ملفات (مثل ملفات Excel أو CSV) إلى التطبيق، مع مطابقة الأعمدة والفئات. استخدمه عند الانتقال من دفاتر قديمة أو عند أرشفة بيانات بنكك.</p>
+</div>
+
+<h2 id="exchange">١٤. أسعار الصرف (Exchange Rates)</h2>
+<div class="card">
+<p>تابع أسعار صرف العملات مقابل عملتك الأساسية، وسجّل عمليات التحويل. يمكنك عرض الأسعار الحالية وتحديثها من هنا.</p>
+</div>
+
+<h2 id="gold">١٥. سعر الذهب (Gold Price)</h2>
+<div class="card">
+<p>تابع أسعار الذهب حسب النوع والنقاء (21 و22 و24 قيراطًا) وعملتك. تُستخدم هذه البيانات في حساب قيمة أصولك من الذهب في التقارير ولوحة الثروة. تُدار أنواع الذهب ونقاءه من «الإعدادات > إعدادات الذهب».</p>
+</div>
+<h2 id="reports">١٦. التقارير (Reports)</h2>
+<div class="card">
+<p><strong>التقارير:</strong> ثلاث تبويبات — «شهري» و«سنوي» و«فترة مخصصة» — لعرض ملخص دخلك وإنفاقك وأرصدتك خلال الفترة المختارة مع رسوم بيانية.</p>
+<p><strong>التقارير المتقدمة:</strong> تقارير تفصيلية حسب التبويب: «الراتب» لتفاصيل الرواتب، «الشركة» لتقارير جهة العمل، «الأرصدة» لتحليل الحسابات، و«الشهادات» لتقارير شهادات البنك.</p>
+</div>
+
+<h2 id="settings">١٧. الإعدادات (Settings)</h2>
+<div class="card">
+<p>الإعدادات متاحة لمستخدمي الإدارة، وتتضمن تبويبات:</p>
+<table>
+<tr><th>التبويب</th><th>الغرض</th></tr>
+<tr><td>اللغات (Languages)</td><td>إضافة وتعديل اللغات المتاحة في التطبيق.</td></tr><tr><td>الشركات (Companies)</td><td>إدارة جهات العمل؛ «إضافة شركة» أو «تعديل».</td></tr>
+<tr><td>البنوك (Banks)</td><td>إدارة البنوك المستخدمة في حساباتك وشهاداتك.</td></tr><tr><td>العملات (Currency)</td><td>إدارة العملات؛ إضافة عملة أو تعديلها.</td></tr>
+<tr><td>المستخدمون (Users)</td><td>إدارة حسابات المستخدمين؛ «إضافة مستخدم»، «تعديل»، «إدارة الصلاحيات».</td></tr><tr><td>الأدوار (Roles)</td><td>إنشاء أدوار بصلاحيات محددة؛ «إضافة دور» أو «تعديل».</td></tr>
+<tr><td>خطط الفوترة (Billing Plans)</td><td>إدارة خطط الاشتراك والعملاء؛ «إضافة خطة»، «تعديل خطة»، «فواتير العملاء».</td></tr><tr><td>قوالب البريد (Email Templates)</td><td>إنشاء قوالب رسائل البريد؛ «تعديل قالب».</td></tr>
+<tr><td>الترجمات (Translations)</td><td>إدارة نصوص الترجمة في التطبيق.</td></tr><tr><td>تغطية الترجمة (Translation Coverage)</td><td>متابعة اكتمال الترجمة؛ «تقرير النواقص» يعرض النصوص غير مترجمة.</td></tr>
+<tr><td>التذكيرات (Reminders)</td><td>قواعد تنبيهات دورية؛ «إضافة تذكير» أو «تعديل».</td></tr><tr><td>حالة الشهادات (Certificate Status)</td><td>حالات شهادات البنك؛ «إضافة حالة» أو «تعديل».</td></tr>
+<tr><td>إعدادات الذهب (Gold Settings)</td><td>أنواع الذهب ونقاؤها؛ «إضافة نوع ذهب»، «تعديل نوع»، «إضافة نقاء»، «تعديل نقاء».</td></tr><tr><td>إعدادات تقييم العقارات (Property Valuation)</td><td>إعدادات تقييم قيم العقارات.</td></tr>
+<tr><td>لوحة التحكم (Dashboard)</td><td>تخصيص ما يظهر في لوحة التحكم.</td></tr><tr><td>النسخ الاحتياطي والاستعادة (Backup and Restore)</td><td>إنشاء نسخة احتياطية من بياناتك أو استعادتها.</td></tr>
+<tr><td>التوثيق (Documentation)</td><td>دلائل ووثائق التطبيق.</td></tr><tr><td>المستشار الذكي (AI Advisor)</td><td>إعدادات المساعد الذكي: الإملاء الصوتي، توليد الصور، وخصائصه العامة.</td></tr>
+<tr><td>النص القانوني (Legal Text)</td><td>النصوص القانونية وشروط الاستخدام المعروضة للمستخدمين.</td></tr><tr><td>إعداداتي للذكاء الاصطناعي (My AI Settings)</td><td>إعداداتك الشخصية للمساعد الذكي.</td></tr>
+</table>
+</div>
+
+<h2 id="glossary">١٨. مسرد المصطلحات</h2>
+<div class="card">
+<table>
+<tr><th>المصطلح</th><th>الشرح</th></tr>
+<tr><td>صافي الثروة</td><td>إجمالي أصولك مطروحًا منه التزاماتك.</td></tr>
+<tr><td>التدفق النقدي</td><td>حركة الأموال الداخلة والخارجة خلال فترة.</td></tr>
+<tr><td>شهادة إيداع</td><td>أداة ادخار بنكية بمدة ومعدل فوائد محددين.</td></tr>
+<tr><td>الأصل الثابت</td><td>نشط طويل الأجل (عقار، سيارة، جهاز) يُستخدم لا للبيع.</td></tr>
+<tr><td>الميزانية</td><td>مبلغ مخصص لإنفاق فئة خلال فترة زمنية.</td></tr>
+<tr><td>سعر الصرف</td><td>قيمة عملة مقابل عملة أخرى.</td></tr>
+<tr><td>النقاء (قيراط)</td><td>نسبة عيار الذهب (21/22/24 قيراطًا).</td></tr>
+</table>
+</div>
+
+<p style="color:var(--muted);font-size:.85rem;margin-top:3rem">WealthFlow — دليل المستخدم (نسخة HTML بالعربية). هذا الملف مكتفٍ بذاته ويعمل دون اتصال.</p>
+
+</main>
+</div>
+</body>
+</html>

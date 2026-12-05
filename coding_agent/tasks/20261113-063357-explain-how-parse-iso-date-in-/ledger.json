@@ -1,0 +1,30 @@
+{
+ "id": "20261113-063357-explain-how-parse-iso-date-in-",
+ "goal": "Explain how parse_iso_date in core/reports/report_utils.py handles bad input.",
+ "created": "2026-11-13T06:33:57",
+ "updated": "2026-11-13T06:34:04",
+ "status": "answered",
+ "stop_reason": "",
+ "plan": null,
+ "plan_sha": "",
+ "approved_at": "",
+ "packages": [],
+ "files": {},
+ "approvals": [],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 5336,
+  "output_tokens": 252
+ },
+ "events": [
+  {
+   "t": "2026-11-13T06:34:04",
+   "kind": "status",
+   "status": "answered",
+   "reason": ""
+  }
+ ],
+ "answer": "parse_iso_date (core/reports/report_utils.py:49-57) handles bad input by returning None rather than raising. It first returns None for falsy values or the strings '' and 'None' (after strip). If the value is already a datetime.date (or subclass) it's returned as-is. Otherwise it tries datetime.date.fromisoformat(str(value).strip()); if that raises ValueError (unparseable/malformed date string) or TypeError (value that can't be coerced), the exception is caught and None is returned. So every bad input — None, empty/whitespace strings, 'None', malformed date strings, or non-string non-date objects that fail conversion — silently yields None, and callers must check for None to detect an invalid date."
+}

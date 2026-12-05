@@ -1,0 +1,30 @@
+{
+ "id": "20261116-122817-where-is-the-javascript-functi",
+ "goal": "Where is the JavaScript function `_ruleSummary` (defined in `static/js/reminders/rules.js`) used? List the files, scripts and templates, and say what each one does with it. Answer only; do not plan or change anything.",
+ "created": "2026-11-16T12:28:17",
+ "updated": "2026-11-16T12:28:36",
+ "status": "answered",
+ "stop_reason": "",
+ "plan": null,
+ "plan_sha": "",
+ "approved_at": "",
+ "packages": [],
+ "files": {},
+ "approvals": [],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 14849,
+  "output_tokens": 401
+ },
+ "events": [
+  {
+   "t": "2026-11-16T12:28:36",
+   "kind": "status",
+   "status": "answered",
+   "reason": ""
+  }
+ ],
+ "answer": "The function `_ruleSummary` is defined in static/js/reminders/rules.js (line 3) and used in exactly one place: static/js/reminders/index.js, line 46, where it is called as `${_ruleSummary(r)}` while rendering each reminder-rule row in the rules list table — it fills the 'trigger' cell with a short human-readable summary (e.g. 'N days before expiry' for cert_maturity rules, or 'trigger: day' for salary rules). Both scripts are loaded from the template templates/partials/scripts/09_other_modules.html (lines 32 and 34, rules.js then index.js). No other files, scripts or templates reference `_ruleSummary`."
+}

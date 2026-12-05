@@ -1,0 +1,30 @@
+{
+ "id": "20261113-065002-add-docstrings-to-the-classes-",
+ "goal": "Add docstrings to the classes in ai/services/exports/builders/pdf_contents.py that lack one.",
+ "created": "2026-11-13T06:50:02",
+ "updated": "2026-11-13T06:50:09",
+ "status": "answered",
+ "stop_reason": "",
+ "plan": null,
+ "plan_sha": "",
+ "approved_at": "",
+ "packages": [],
+ "files": {},
+ "approvals": [],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 6032,
+  "output_tokens": 100
+ },
+ "events": [
+  {
+   "t": "2026-11-13T06:50:09",
+   "kind": "status",
+   "status": "answered",
+   "reason": ""
+  }
+ ],
+ "answer": "Both classes in ai/services/exports/builders/pdf_contents.py (Mark and Anchors) already have docstrings, as do the functions that need one; no changes required."
+}

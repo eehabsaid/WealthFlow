@@ -1,0 +1,228 @@
+{
+ "id": "20261116-113452-in-ai-training-services-fam-ut",
+ "goal": "In `ai/training/services/fam_util.py`, add type annotations to `unique_names` (every parameter and the return type). Keep the behavior exactly the same and change nothing else.",
+ "created": "2026-11-16T11:34:52",
+ "updated": "2026-11-16T11:35:29",
+ "status": "completed",
+ "stop_reason": "",
+ "plan": {
+  "summary": "Add type annotations to unique_names in ai/training/services/fam_util.py: annotate the queryset parameter (django QuerySet) and the return type dict[str, str]; no behavior change.",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Annotate unique_names",
+    "files": [
+     "ai/training/services/fam_util.py"
+    ]
+   }
+  ],
+  "files_add": [],
+  "files_edit": [
+   "ai/training/services/fam_util.py"
+  ],
+  "files_delete": [],
+  "files_rename": [],
+  "tests": [],
+  "risks": [
+   "Importing QuerySet for the annotation is a type-only use; runtime behavior unchanged."
+  ],
+  "needs_owner_approval": []
+ },
+ "plan_sha": "d77895c1d1a7304d8c46670c7d737cc06aa880879421db6b172d064546cbdc1a",
+ "approved_at": "2026-11-16T11:35:10",
+ "packages": [
+  {
+   "id": "P1",
+   "title": "Annotate unique_names",
+   "steps": [
+    "S1"
+   ],
+   "files": [
+    "ai/training/services/fam_util.py"
+   ],
+   "est_tokens": 4284,
+   "status": "done",
+   "summary": "Annotated unique_names in ai/training/services/fam_util.py: queryset: QuerySet (imported from django.db.models.query) and return type dict[str, str]; behavior unchanged. Did not run tests.",
+   "oversize": false
+  }
+ ],
+ "files": {
+  "ai/training/services/fam_util.py": {
+   "state": "written",
+   "sha_before": "2934525c94f0371d5d0607c25ee9ec628bd0a098c32e6d0e008a09e3eb714e8a",
+   "sha_now": "d822de979f7bda41b2ed85774b762a8e301bce63177e3ca0bda765ef57cf787e",
+   "package": "P1",
+   "detail": ""
+  }
+ },
+ "approvals": [],
+ "verification": [
+  {
+   "t": "2026-11-16T11:35:25",
+   "label": "P1",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "t": "2026-11-16T11:35:29",
+   "label": "final",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  }
+ ],
+ "proposals": [],
+ "agent_summaries": [
+  {
+   "package": "P1",
+   "text": "Annotated unique_names in ai/training/services/fam_util.py: queryset: QuerySet (imported from django.db.models.query) and return type dict[str, str]; behavior unchanged. Did not run tests."
+  }
+ ],
+ "usage": {
+  "input_tokens": 11040,
+  "output_tokens": 927
+ },
+ "events": [
+  {
+   "t": "2026-11-16T11:35:10",
+   "kind": "status",
+   "status": "awaiting_approval",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T11:35:10",
+   "kind": "status",
+   "status": "approved",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T11:35:10",
+   "kind": "status",
+   "status": "executing",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T11:35:29",
+   "kind": "status",
+   "status": "completed",
+   "reason": ""
+  }
+ ],
+ "snapshots": {
+  "ai/training/services/fam_util.py": {
+   "file": "b6fe196811c28e17.orig"
+  }
+ },
+ "result_diffs": {
+  "ai/training/services/fam_util.py": "--- a/ai/training/services/fam_util.py\n+++ b/ai/training/services/fam_util.py\n@@ -5,6 +5,8 @@\n \n import random\n from decimal import ROUND_HALF_UP, Decimal\n+\n+from django.db.models.query import QuerySet\n \n from ai.services.investigation import scope\n \n@@ -52,7 +54,7 @@\n     return out\n \n \n-def unique_names(queryset, field: str = \"name\") -> dict:\n+def unique_names(queryset: QuerySet, field: str = \"name\") -> dict[str, str]:\n     \"\"\"{id: name} for rows whose name is filled and appears only once (a question naming one of two same-named things is ambiguous).\"\"\"\n     names = {}\n     for pk, name in queryset.values_list(\"pk\", field):"
+ }
+}

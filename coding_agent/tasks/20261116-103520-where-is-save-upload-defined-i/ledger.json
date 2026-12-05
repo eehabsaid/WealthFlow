@@ -1,0 +1,109 @@
+{
+ "id": "20261116-103520-where-is-save-upload-defined-i",
+ "goal": "Where is `save_upload` (defined in `ai/services/attachments/__init__.py`) used in this project? List the files and say what each one does with it. Answer only; do not plan or change anything.",
+ "created": "2026-11-16T10:35:20",
+ "updated": "2026-11-16T10:35:38",
+ "status": "completed",
+ "stop_reason": "",
+ "plan": {
+  "summary": "Find all usages of save_upload in the project",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Search for save_upload references",
+    "files": [
+     "ai/services/attachments/__init__.py"
+    ]
+   }
+  ],
+  "files_add": [],
+  "files_edit": [],
+  "files_delete": [],
+  "files_rename": [],
+  "tests": [],
+  "risks": [],
+  "needs_owner_approval": []
+ },
+ "plan_sha": "d1590b0d2b523b53257b75672e2eee0f5c7dd18dd8127b2a281d66998870016e",
+ "approved_at": "2026-11-16T10:35:31",
+ "packages": [
+  {
+   "id": "P1",
+   "title": "Search for save_upload references",
+   "steps": [
+    "S1"
+   ],
+   "files": [
+    "ai/services/attachments/__init__.py"
+   ],
+   "est_tokens": 4030,
+   "status": "done",
+   "summary": "save_upload is used in exactly one place outside its definition: ai/views/ai_chat/ai_attachment_views.py. In AIAttachmentUploadView.post (line 28) it is imported (line 7) and called as save_upload(request.user, upload.name, upload.read()) to store the uploaded file bytes as an AIAttachment for the requesting user; on AttachmentError it returns a 400 JSON error, otherwise it returns 201 with the at",
+   "oversize": false
+  }
+ ],
+ "files": {},
+ "approvals": [],
+ "verification": [
+  {
+   "t": "2026-11-16T10:35:38",
+   "label": "P1",
+   "results": [
+    {
+     "step": "checks",
+     "status": "SKIPPED",
+     "detail": "no files were written"
+    }
+   ]
+  },
+  {
+   "t": "2026-11-16T10:35:38",
+   "label": "final",
+   "results": [
+    {
+     "step": "checks",
+     "status": "SKIPPED",
+     "detail": "no files were written"
+    }
+   ]
+  }
+ ],
+ "proposals": [],
+ "agent_summaries": [
+  {
+   "package": "P1",
+   "text": "save_upload is used in exactly one place outside its definition: ai/views/ai_chat/ai_attachment_views.py. In AIAttachmentUploadView.post (line 28) it is imported (line 7) and called as save_upload(request.user, upload.name, upload.read()) to store the uploaded file bytes as an AIAttachment for the requesting user; on AttachmentError it returns a 400 JSON error, otherwise it returns 201 with the attachment's to_dict(). ai/services/attachments/__init__.py only defines it (lines 9, 13). No other fi"
+  }
+ ],
+ "usage": {
+  "input_tokens": 6540,
+  "output_tokens": 335
+ },
+ "events": [
+  {
+   "t": "2026-11-16T10:35:31",
+   "kind": "status",
+   "status": "awaiting_approval",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T10:35:31",
+   "kind": "status",
+   "status": "approved",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T10:35:31",
+   "kind": "status",
+   "status": "executing",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T10:35:38",
+   "kind": "status",
+   "status": "completed",
+   "reason": ""
+  }
+ ],
+ "result_diffs": {}
+}

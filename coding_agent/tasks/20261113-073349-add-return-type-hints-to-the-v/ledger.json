@@ -1,0 +1,239 @@
+{
+ "id": "20261113-073349-add-return-type-hints-to-the-v",
+ "goal": "Add return type hints to the views in ai/views/ai_chat/ai_memory_views.py.",
+ "created": "2026-11-13T07:33:49",
+ "updated": "2026-11-13T07:42:05",
+ "status": "completed",
+ "stop_reason": "",
+ "plan": {
+  "summary": "Add return type hints to the views in ai/views/ai_chat/ai_memory_views.py.",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Read the target file and check imports/types used in the project",
+    "files": [
+     "ai/views/ai_chat/ai_memory_views.py"
+    ]
+   },
+   {
+    "id": "S2",
+    "title": "Add return type hints to each view method and add necessary imports (e.g. HttpResponse)",
+    "files": [
+     "ai/views/ai_chat/ai_memory_views.py"
+    ]
+   }
+  ],
+  "files_add": [],
+  "files_edit": [
+   "ai/views/ai_chat/ai_memory_views.py"
+  ],
+  "files_delete": [],
+  "files_rename": [],
+  "tests": [
+   "Run Django tests for the ai_chat app to confirm nothing breaks (existing tests, e.g. ai/tests/test_ai_chat_manage.py)"
+  ],
+  "risks": [
+   "View methods may return different response types (JsonResponse, HttpResponseRedirect) - need a compatible return annotation",
+   "File must stay <= 200 lines after edits"
+  ],
+  "needs_owner_approval": []
+ },
+ "plan_sha": "9eaec3831d9f002b017963fad741535c9201ac88afe051a54ed269ea0877cc93",
+ "approved_at": "2026-11-13T07:33:56",
+ "packages": [
+  {
+   "id": "P1",
+   "title": "Read the target file and check imports/types used in the project + 1 more",
+   "steps": [
+    "S1",
+    "S2"
+   ],
+   "files": [
+    "ai/views/ai_chat/ai_memory_views.py"
+   ],
+   "est_tokens": 8588,
+   "status": "done",
+   "summary": "Added return type hints (-> JsonResponse) to AIMemoryListView.get and AIMemoryDetailView.patch/delete, and request: HttpRequest parameter hints on all view methods plus _note; imported HttpRequest from django.http. Did not run tests or a type checker.",
+   "oversize": false
+  }
+ ],
+ "files": {
+  "ai/views/ai_chat/ai_memory_views.py": {
+   "state": "written",
+   "sha_before": "b1b396ba8333fc80975c6762f777d6d2a4aa82b0f977764a874f4c5c16c79ecd",
+   "sha_now": "b1edd437c69b3c8c18ab3f902cc70ff890dacd6b5193ceef70fd5fe7e27f19b2",
+   "package": "P1",
+   "detail": ""
+  }
+ },
+ "approvals": [],
+ "verification": [
+  {
+   "t": "2026-11-13T07:38:20",
+   "label": "P1",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "t": "2026-11-13T07:42:05",
+   "label": "final",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  }
+ ],
+ "proposals": [],
+ "agent_summaries": [
+  {
+   "package": "P1",
+   "text": "Added return type hints (-> JsonResponse) to AIMemoryListView.get and AIMemoryDetailView.patch/delete, and request: HttpRequest parameter hints on all view methods plus _note; imported HttpRequest from django.http. Did not run tests or a type checker."
+  }
+ ],
+ "usage": {
+  "input_tokens": 12824,
+  "output_tokens": 832
+ },
+ "events": [
+  {
+   "t": "2026-11-13T07:33:56",
+   "kind": "status",
+   "status": "awaiting_approval",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-13T07:34:18",
+   "kind": "status",
+   "status": "approved",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-13T07:34:18",
+   "kind": "status",
+   "status": "executing",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-13T07:42:05",
+   "kind": "status",
+   "status": "completed",
+   "reason": ""
+  }
+ ],
+ "snapshots": {
+  "ai/views/ai_chat/ai_memory_views.py": {
+   "file": "131194a47107d52e.orig"
+  }
+ },
+ "result_diffs": {
+  "ai/views/ai_chat/ai_memory_views.py": "--- a/ai/views/ai_chat/ai_memory_views.py\n+++ b/ai/views/ai_chat/ai_memory_views.py\n@@ -1,4 +1,4 @@\n-from django.http import JsonResponse\n+from django.http import HttpRequest, JsonResponse\n from django.utils.dateparse import parse_datetime\n from django.views import View\n \n@@ -13,7 +13,7 @@\n     URL: GET /api/financial-advisor/ai/memory/            all notes\n          GET /api/financial-advisor/ai/memory/?since=ISO  only notes saved or changed after that moment (the \"Saved memory\" chip)\"\"\"\n \n-    def get(self, request):\n+    def get(self, request: HttpRequest) -> JsonResponse:\n         auth_error = _api_auth_required(request)\n         if auth_error:\n             return auth_error\n@@ -28,10 +28,10 @@\n     \"\"\"Edit or delete one note of the requesting user.\n     URL: PATCH /api/financial-advisor/ai/memory/<id>/   body {\"title\"?, \"body\"?, \"always\"?}      DELETE the same URL\"\"\"\n \n-    def _note(self, request, pk):\n+    def _note(self, request: HttpRequest, pk):\n         return AIMemoryNote.objects.filter(user=request.user, pk=pk).first()\n \n-    def patch(self, request, pk):\n+    def patch(self, request: HttpRequest, pk) -> JsonResponse:\n         auth_error = _api_auth_required(request)\n         if auth_error:\n             return auth_error\n@@ -52,7 +52,7 @@\n         note.save()\n         return JsonResponse({\"item\": note.to_dict()})\n \n-    def delete(self, request, pk):\n+    def delete(self, request: HttpRequest, pk) -> JsonResponse:\n         auth_error = _api_auth_required(request)\n         if auth_error:\n             return auth_error"
+ }
+}

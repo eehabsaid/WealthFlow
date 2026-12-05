@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WealthFlow — دليل المستخدم الكامل</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#1c2430;--muted:#5b6b7f;--accent:#0f766e;--accent-soft:#e6f4f2;--border:#e3e8ee;--code-bg:#f1f5f9}
+@media(prefers-color-scheme:dark){:root{--bg:#0f141a;--card:#161d26;--text:#e6edf5;--muted:#9fb0c3;--accent:#2dd4bf;--accent-soft:#12312e;--border:#263140;--code-bg:#1b2430}}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+.container{max-width:900px;margin:0 auto;padding:24px 20px 80px}
+h1{font-size:1.9rem;margin:0 0 4px}
+h2{font-size:1.4rem;margin:2.2em 0 .6em;padding-top:.4em;border-top:2px solid var(--accent-soft)}
+h3{font-size:1.1rem;margin:1.6em 0 .4em;color:var(--accent)}
+.subtitle{color:var(--muted);margin:0 0 1.5em}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin:14px 0}
+.toc{columns:2;column-gap:28px}
+.toc a{color:var(--accent);text-decoration:none;display:block;padding:3px 0}
+.toc a:hover{text-decoration:underline}
+ol.steps{padding-inline-start:1.4em}
+ol.steps li{margin:6px 0}
+code{background:var(--code-bg);border-radius:5px;padding:1px 6px;font-size:.9em;direction:ltr;unicode-bidi:embed}
+.badge{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:1px 10px;font-size:.8rem;margin-inline-start:8px}
+a.top{font-size:.8rem;color:var(--muted);text-decoration:none}
+@media print{body{background:#fff}.card{border:1px solid #ccc;page-break-inside:avoid}h2{page-break-before:always}a.top{display:none}}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>WealthFlow — دليل المستخدم الكامل</h1>
+<p class="subtitle">دليل شامل بكل الشاشات والبنود المتاحة لحسابك، يقرأ من اليمين إلى اليسار.</p>
+<div class="card toc">
+<strong>المحتويات</strong>
+<a href="#auth">1. الحساب وتسجيل الدخول</a>
+<a href="#dashboard">2. لوحة المعلومات</a>
+<a href="#ai">3. مساحة عمل الذكاء الاصطناعي</a>
+<a href="#advisor">4. المستشار المالي</a>
+<a href="#employment">5. التوظيف والرواتب</a>
+<a href="#balance">6. الأرصدة والبنوك</a>
+<a href="#certificates">7. شهادات البنك</a>
+<a href="#fixed-assets">8. الأصول الثابتة</a>
+<a href="#markets">9. أسعار الصرف وسعر الذهب</a>
+<a href="#expenses">10. المصروفات</a>
+<a href="#reports">11. التقارير</a>
+<a href="#budgets">12. الميزانيات والمدفوعات المتكررة</a>
+<a href="#settings">13. الإعدادات</a>
+<a href="#dev-agent">14. وكيل البرمجة (Dev Agent)</a>
+</div>
+<h2 id="auth">1. الحساب وتسجيل الدخول</h2>
+<h3>تسجيل الدخول <a class="top" href="#">↑</a></h3></ol></div>
+<h3>إنشاء حساب جديد <a class="top" href="#">↑</a></h3></ol></div>
+<h3>استعادة حساب محذوف <a class="top" href="#">↑</a></h3></ol></div>
+<h3>استعادة كلمة المرور <a class="top" href="#">↑</a></h3></ol></div>
+<h2 id="dashboard">2. لوحة المعلومات</h2>
+<h3>نظرة عامة <a class="top" href="#">↑</a></h3></ol></div>
+<h3>الملف الشخصي <a class="top" href="#">↑</a></h3></ol></div>
+<h2 id="ai">3. مساحة عمل الذكاء الاصطناعي</h2>
+<h3>نظرة عامة <a class="top" href="#">↑</a></h3></ol></div>
+<h3>البيانات الفورية والملفات <a class="top" href="#">↑</a></h3></ol></div>
+<h3>مكتبة الأوامر (Prompt Library) <a class="top" href="#">↑</a></h3></ol></div>
+<h3>إنشاء أوامر مخصصة <a class="top" href="#">↑</a></h3></ol></div>
+<h3>المحادثات المثبتة والإجابات المتعلمة <a class="top" href="#">↑</a></h3><div class="card"><p>المحادثات المثبتة: قائمة سريعة لكل محادثاتك المثبتة منفصلة عن سجل المحادثات الكامل. افتحها من بطاقة الشريط الجانبي، وانقر محادثة مثبتة للانتقال إليها، وأزل التثبيت لإخفائها عن القائمة.</p><p>الإجابات المتعلمة: راجع الإجابات التي قيّمتها بالإبهام أعلى أو أسفل، وشاهد أي إجابات how-to معتمدة يعيد الذكاء الاصطناعي استعمالها لأسئلة مشابهة، وازِل التقييم. الشارة الخضراء تعني أن الإجابة تُعاد استعمالها، والرمادية أنها لا. انقر زر المسح على صف لإزالة تقييمك.</p></div>
+<h3>ذاكرة الذكاء الاصطناعي <a class="top" href="#">↑</a></h3></ol></div>
+<h3>البحث في المعرفة وقاعدتها <a class="top" href="#">↑</a></h3></ol></div>
+<h3>وضع Ask ووضع Agent <a class="top" href="#">↑</a></h3></ol></div>
+<h3>الصوت والصورة والملفات المرفقة <a class="top" href="#">↑</a></h3><div class="card"><p>التحدث والاستماع (عندما يفعّل المشرف النظامي الصوت): اضغط وأبقَ زر الميكروفون بجانب زر الإرسال، وتحدث، ثم أفلت؛ يُنقل التسجيل ويُرسل إلى WealthFlow AI تلقائيًا، وتظهر موجة متحركة أثناء التسجيل والمعالجة. بعد سؤال متحدث تُقرأ الإجابة جملةً جملةً بينما يظهر النص مع الصوت. اضغط زر السماعة لسماع أحدث إجابة في أي وقت؛ أثناء تشغيل الصوت يظهر زر Stop يوقف الصوت فورًا ويبقي الإجابة كاملة على الشاشة. لا تُنطق رموز Markdown، وتُقرأ العربية بالصوت العربي عند ضبطه. تبقى الأزرار مخفية بينما الصوت مطفأ.</p><p>عند تفعيل توليد الصور في Settings > AI Advisor، اطلب من المساعد رسم أو تصميم صورة، أو أرفق صورة بالمشبك واطلب تغييرًا؛ يظهر الناتج تحت الإجابة مع زر Download.</p><p>أرفق ملفات بالمشبك بجانب صندوق الرسالة (Excel, CSV, PDF, Word, نص أو صور، حتى 5 ملفات من 10 MB). تقرأها التطبيق؛ يُحسب إجمالي الجداول من التطبيق، وتحتاج صورة نموذجًا يملك رؤية الصور. يجيب النموذج من الملفات ويتخطى رسالة فيها ملفات الإجابات الفورية.</p></div>
+<h3>إدارة المحادثات والأوامر <a class="top" href="#">↑</a></h3><div class="card"><p>الشريط الجانبي: يترتب الشات حسب آخر نشاط (الشات الذي استعملته للتو يذهب إلى الأعلى). استعمل صندوق البحث فوق القائمة للبحث عن نص في أي شات، والقلم لتغيير اسم شات، والقلم تحت واحدة من رسائلك لتعديلها وإرسالها مجددًا (يُحذف الردود بعدها).</p><p>اطلب من الذكاء الاصطناعي إضافة أو تغيير أو حذف مصروف أو تذكير أو سجل راتب (في وضع Ask ووضع Agent على حد سواء). يعرض فقط بطاقة بما سيُغيّر؛ لا يُحفظ شيء حتى تضغط Confirm، و Cancel يترك كل شيء كما هو. بطاقة المصروف هي نموذج صغير: يمكنك تغيير المبلغ والتاريخ والوصف وطريقة الدفع واختيار Category و Subcategory (قائمة Subcategory تتبع Category وكلاهما من Expense Categories) قبل الضغط Confirm؛ يفسَّر أي قيمة خاطئة وتبقى البطاقة مفتوحة.</p><p>اطلب مخططًا لمصروفاتك حسب الفئة، أو المصروفات حسب الشهر، أو الراتب حسب الشهر؛ يُرسم المخطط من بياناتك الحقيقية وليس من أرقام كتبها النموذج.</p><p>استعن بـ «Worth your attention»: على شاشة الترحيب وفي جرس الشريط العلوي يدرّ التطبيق الميزانيات التي تجاوزت حدّها، والمدفوعات المتكررة المستحقة أو المتأخرة، والراتب غير المدفوع هذا الشهر، وأنفاقك هذا الشهر مقارنة بالأيام نفسها من الشهر الماضي؛ كلها محسوبة من بياناتك.</p><p>للمشرفين النظاميين: في وضع Agent يمكن للذكاء الاصطناعي أيضًا اختيار ملاحظات المشروع لمهمة برمجية، والتحقق من أي ملفات محمية ومن يستدعيها، والبحث في فهرس المستودع (قراءة فقط). على خادم تطوير محلي يمكن للذكاء الاصطناعي أيضًا اقتراح تغيير كود كبطاقة تعرض الملف والأسطر والتغيير؛ لا يُكتب شيء حتى تضغط Confirm، وتُرفض الملفات المحمية، ويمكن للذكاء الاصطناعي تشغيل الفحوصات وإظهار git diff. ملاحظات المشروع والسكربتات وقائمة الملفات المحمية في مجلد coding_agent.</p></div>
+<h2 id="advisor">4. المستشار المالي</h2>
+<h3>نظرة عامة <a class="top" href="#">↑</a></h3></ol></div>
+<h3>تدفق النقدية <a class="top" href="#">↑</a></h3></ol></div>
+<h3>نمو الثروة <a class="top" href="#">↑</a></h3></ol></div>
+<h3>المحفظة <a class="top" href="#">↑</a></h3></ol></div>
+<h3>تخطيط الأهداف <a class="top" href="#">↑</a></h3></ol></div>
+<h3>تحليل المخاطر <a class="top" href="#">↑</a></h3></ol></div>
+<h3>ذكاء الإنفاق <a class="top" href="#">↑</a></h3></ol></div>
+<h3>اكتشاف الفرص <a class="top" href="#">↑</a></h3></ol></div>
+<h3>الأداء <a class="top" href="#">↑</a></h3></ol></div>
+<h3>محاكي ماذا-إن <a class="top" href="#">↑</a></h3></ol></div>
+<h3>مخطط السيناريوهات <a class="top" href="#">↑</a></h3></ol></div>
+<h2 id="employment">5. التوظيف والرواتب</h2>
+<h3>نظرة عامة <a class="top" href="#">↑</a></h3></ol></div>
+<h3>شركاتي (salary-1 إلى salary-7) <a class="top" href="#">↑</a></h3></ol></div>
+<h3>إضافة سجل راتب <a class="top" href="#">↑</a></h3></ol></div>
+<h3>إضافة بدل سفر (Per Diem) <a class="top" href="#">↑</a></h3></ol></div>
+<h3>إدارة بدلات السفر <a class="top" href="#">↑</a></h3></ol></div>
+<h3>كل الشركات <a class="top" href="#">↑</a></h3></ol></div>
+<h3>إضافة شركة <a class="top" href="#">↑</a></h3></ol></div>
+<h2 id="balance">6. الأرصدة والبنوك</h2>
+<h3>نظرة عامة <a class="top" href="#">↑</a></h3></ol></div>
+<h3>الحسابات <a class="top" href="#">↑</a></h3></ol></div>
+<h3>إضافة رصيد <a class="top" href="#">↑</a></h3></ol></div>
+<h3>التحويلات <a class="top" href="#">↑</a></h3></ol></div>
+<h3>إضافة تحويل <a class="top" href="#">↑</a></h3></ol></div>
+<h3>تعديل تحويل <a class="top" href="#">↑</a></h3></ol></div>
+<h3>استبدال العملات <a class="top" href="#">↑</a></h3></ol></div>
+<h3>استبدال جديد <a class="top" href="#">↑</a></h3></ol></div>
+<h3>تعديل استبدال <a class="top" href="#">↑</a></h3></ol></div>
+<h3>التوزيع <a class="top" href="#">↑</a></h3></ol></div>
+<h3>التوقعات <a class="top" href="#">↑</a></h3></ol></div>
+<h3>التوصيات <a class="top" href="#">↑</a></h3></ol></div>
+<h3>فوائد البنك <a class="top" href="#">↑</a></h3></ol></div>
+<h3>دفع بطاقة الائتمان <a class="top" href="#">↑</a></h3></ol></div>
+<h3>رسوم تجديد البطاقة <a class="top" href="#">↑</a></h3></ol></div>
+<h2 id="certificates">7. شهادات البنك</h2>
+<h3>نظرة عامة <a class="top" href="#">↑</a></h3></ol></div>
+<h3>إضافة شهادة <a class="top" href="#">↑</a></h3></ol></div>
+<h3>سجل الفوائد <a class="top" href="#">↑</a></h3></ol></div>
+<h2 id="fixed-assets">8. الأصول الثابتة</h2>
+<h3>الأصول <a class="top" href="#">↑</a></h3></ol></div>
+<h3>معلومات عامة <a class="top" href="#">↑</a></h3></ol></div>
+<h3>تفاصيل الذهب <a class="top" href="#">↑</a></h3></ol></div>
+<h3>الصور <a class="top" href="#">↑</a></h3></ol></div>
+<h3>البيع <a class="top" href="#">↑</a></h3></ol></div>
+<h3>الوثائق <a class="top" href="#">↑</a></h3></ol></div>
+<h3>العقار <a class="top" href="#">↑</a></h3></ol></div>
+<h3>التشغيلات <a class="top" href="#">↑</a></h3></ol></div>
+<h3>تكاليف الاكتساب <a class="top" href="#">↑</a></h3></ol></div>
+<h3>الأثاث <a class="top" href="#">↑</a></h3></ol></div>
+<h3>الرهن <a class="top" href="#">↑</a></h3></ol></div>
+<h3>الإيجار <a class="top" href="#">↑</a></h3></ol></div>
+<h3>سجل التقييم <a class="top" href="#">↑</a></h3></ol></div>
+<h3>لوحة الأصول الثابتة <a class="top" href="#">↑</a></h3></ol></div>
+<h3>تقارير الأصول الثابتة <a class="top" href="#">↑</a></h3></ol></div>
+<h3>تحليلات الأصول الثابتة <a class="top" href="#">↑</a></h3></ol></div>
+<h2 id="markets">9. أسعار الصرف وسعر الذهب</h2>
+<h3>أسعار الصرف <a class="top" href="#">↑</a></h3></ol></div>
+<h3>سعر الذهب <a class="top" href="#">↑</a></h3></ol></div>
+<h2 id="expenses">10. المصروفات</h2>
+<h3>نظرة عامة <a class="top" href="#">↑</a></h3></ol></div>
+<h3>إضافة أو تعديل مصروف <a class="top" href="#">↑</a></h3></ol></div>
+<h3>فئات المصروفات <a class="top" href="#">↑</a></h3></ol></div>
+<h3>إضافة فئة <a class="top" href="#">↑</a></h3></ol></div>
+<h3>إضافة فئة فرعية <a class="top" href="#">↑</a></h3></ol></div>
+<h2 id="reports">11. التقارير</h2>
+<h3>التقرير الشهري <a class="top" href="#">↑</a></h3></ol></div>
+<h3>التقرير السنوي <a class="top" href="#">↑</a></h3></ol></div>
+<h3>تقرير نطاق مخصص <a class="top" href="#">↑</a></h3></ol></div>
+<h3>التقارير المتقدمة <a class="top" href="#">↑</a></h3></ol></div>
+<h2 id="budgets">12. الميزانيات والمدفوعات المتكررة</h2>
+<h3>نظرة عامة <a class="top" href="#">↑</a></h3></ol></div>
+<h3>إضافة ميزانية <a class="top" href="#">↑</a></h3></ol></div>
+<h3>إضافة معاملة متكررة <a class="top" href="#">↑</a></h3></ol></div>
+<h3>استيراد البيانات <a class="top" href="#">↑</a></h3></ol></div>
+<h3>خطط الفوترة <a class="top" href="#">↑</a></h3></ol></div>
+<h2 id="settings">13. الإعدادات</h2>
+<h3>مستشار الذكاء الاصطناعي (AI Advisor) <a class="top" href="#">↑</a></h3></ol></div>
+<h3>المشرف القانوني (Legal) <a class="top" href="#">↑</a></h3></ol></div>
+<h3>إعداداتي الخاصة (My AI) <a class="top" href="#">↑</a></h3></ol></div>
+<h3>اللغات <a class="top" href="#">↑</a></h3></ol></div>
+<h3>الشركات (Settings) <a class="top" href="#">↑</a></h3></ol></div>
+<h3>العملات <a class="top" href="#">↑</a></h3></ol></div>
+<h3>المستخدمون <a class="top" href="#">↑</a></h3></ol></div>
+<h3>الأدوار (Roles) <a class="top" href="#">↑</a></h3></ol></div>
+<h3>قوالب البريد <a class="top" href="#">↑</a></h3></ol></div>
+<h3>الترجمات وتغطيتها <a class="top" href="#">↑</a></h3></ol></div>
+<h3>التذكيرات <a class="top" href="#">↑</a></h3></ol></div>
+<h3>حالة الشهادات <a class="top" href="#">↑</a></h3></ol></div>
+<h3>إعدادات الذهب <a class="top" href="#">↑</a></h3></ol></div>
+<h3>لوحة المعلومات (Settings) <a class="top" href="#">↑</a></h3></ol></div>
+<h3>البنوك (Settings) <a class="top" href="#">↑</a></h3></ol></div>
+<h3>النسخ الاحتياطي والاستعادة <a class="top" href="#">↑</a></h3></ol></div>
+<h3>الوثائق (Settings) <a class="top" href="#">↑</a></h3></ol></div>
+<h3>تقييم العقارات <a class="top" href="#">↑</a></h3></ol></div>
+<h3>خطط الفوترة (Settings) <a class="top" href="#">↑</a></h3></ol></div>
+<h2 id="dev-agent">14. وكيل البرمجة (Dev Agent)</h2>
+<h3>نظرة عامة <a class="top" href="#">↑</a></h3></ol></div>
+<h3>إعدادات الوكيل <a class="top" href="#">↑</a></h3></ol></div>
+<h3>تشغيل المهام وقراءة النتيجة <a class="top" href="#">↑</a></h3></ol></div>
+<h3>تدريب الوكيل <a class="top" href="#">↑</a></h3></ol></div>
+</div>
+</body>
+</html>

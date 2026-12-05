@@ -1,0 +1,30 @@
+{
+ "id": "20261112-142547-explain-how-documentvalidation",
+ "goal": "Explain how DocumentValidationMixin._max_upload_size is determined.",
+ "created": "2026-11-12T14:25:47",
+ "updated": "2026-11-12T14:25:54",
+ "status": "answered",
+ "stop_reason": "",
+ "plan": null,
+ "plan_sha": "",
+ "approved_at": "",
+ "packages": [],
+ "files": {},
+ "approvals": [],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 3608,
+  "output_tokens": 242
+ },
+ "events": [
+  {
+   "t": "2026-11-12T14:25:54",
+   "kind": "status",
+   "status": "answered",
+   "reason": ""
+  }
+ ],
+ "answer": "DocumentValidationMixin._max_upload_size (core/services/shared/document_service/validation_mixin.py, lines 25-33) reads a runtime setting via AppSettings.get(\"documents_max_upload_mb\", \"10\"). It parses the value as a float; if the value is missing, not numeric (TypeError/ValueError), or <= 0, it falls back to 10 MB. Finally it converts megabytes to bytes: int(mb * 1024 * 1024), so the default is 10 * 1024 * 1024 = 10485760 bytes. The caller _extract_file uses this as the max file size and raises ValidationError(\"file_too_large\") when the uploaded file's size exceeds it."
+}

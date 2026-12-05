@@ -1,0 +1,30 @@
+{
+ "id": "20261116-132105-what-does-the-javascript-funct",
+ "goal": "What does the JavaScript function `showCenterAlert` in `static/js/app/center_alert.js` do? Explain it from the code. Answer only; do not plan or change anything.",
+ "created": "2026-11-16T13:21:05",
+ "updated": "2026-11-16T13:21:21",
+ "status": "answered",
+ "stop_reason": "",
+ "plan": null,
+ "plan_sha": "",
+ "approved_at": "",
+ "packages": [],
+ "files": {},
+ "approvals": [],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 5367,
+  "output_tokens": 305
+ },
+ "events": [
+  {
+   "t": "2026-11-16T13:21:21",
+   "kind": "status",
+   "status": "answered",
+   "reason": ""
+  }
+ ],
+ "answer": "`showCenterAlert(msg, type = \"error\")` displays a centered, full-screen overlay alert for blocking validation errors (e.g. certificate balance-deduction failures). Behavior: (1) It finds the mount point `#center-alert-container`; if that element doesn't exist, it falls back to the existing corner toast by calling `showToast(msg, type)` and returns. (2) Otherwise it generates a unique id (`center-alert-<timestamp>`), picks a border color — green (`--accent-green`) when `type === \"success\"`, red (`--accent-red`) otherwise — and appends an overlay div containing a card with the message, a colored left border, and a close button. (3) It wires up two dismissal paths: clicking the close button, or clicking the overlay background itself (checking `e.target === overlay`) removes the element. There is deliberately no auto-dismiss — the alert stays until the user closes it, because it signals an action the user must take (e.g. fixing a bank/currency mapping or balance). Note: the message `msg` is inserted via template string without HTML escaping, and the function is a standalone addition that does not modify `showToast`/`#toast-container`."
+}

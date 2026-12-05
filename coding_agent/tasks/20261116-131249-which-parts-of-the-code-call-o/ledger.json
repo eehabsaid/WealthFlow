@@ -1,0 +1,30 @@
+{
+ "id": "20261116-131249-which-parts-of-the-code-call-o",
+ "goal": "Which parts of the code call or import `resolve_period` from `core/reports/generate_report_generator/data_phase.py`? Say briefly what each caller needs it for. Answer only; do not plan or change anything.",
+ "created": "2026-11-16T13:12:49",
+ "updated": "2026-11-16T13:13:08",
+ "status": "answered",
+ "stop_reason": "",
+ "plan": null,
+ "plan_sha": "",
+ "approved_at": "",
+ "packages": [],
+ "files": {},
+ "approvals": [],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 14684,
+  "output_tokens": 367
+ },
+ "events": [
+  {
+   "t": "2026-11-16T13:13:08",
+   "kind": "status",
+   "status": "answered",
+   "reason": ""
+  }
+ ],
+ "answer": "Only one caller: `build_report_data()` in the same file (`core/reports/generate_report_generator/data_phase.py:57`) calls `resolve_period(data, t, owner)` to determine the report period type (monthly/yearly/custom), the title, the PDF filename, and the filtered Expense queryset, which it then uses to compute income/expense/savings aggregates and category totals for the report. No other module imports or calls it — the package `__init__.py` only re-exports `GenerateReportGenerator` and merely mentions `resolve_period` in its docstring."
+}

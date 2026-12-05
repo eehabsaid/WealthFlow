@@ -1,0 +1,228 @@
+{
+ "id": "20261116-105047-add-a-one-line-module-docstrin",
+ "goal": "Add a one-line module docstring at the top of `ai/models/ai_attachment.py` that says what the module is for (read the file first). Change nothing else.",
+ "created": "2026-11-16T10:50:47",
+ "updated": "2026-11-16T10:56:40",
+ "status": "completed",
+ "stop_reason": "",
+ "plan": {
+  "summary": "Add a one-line module docstring at the top of ai/models/ai_attachment.py describing the module (the AIAttachment model for chat message attachments). Change nothing else.",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Add module docstring as first line",
+    "files": [
+     "ai/models/ai_attachment.py"
+    ]
+   }
+  ],
+  "files_add": [],
+  "files_edit": [
+   "ai/models/ai_attachment.py"
+  ],
+  "files_delete": [],
+  "files_rename": [],
+  "tests": [],
+  "risks": [
+   "None: docstring-only change, no behavior affected."
+  ],
+  "needs_owner_approval": []
+ },
+ "plan_sha": "7066e289e9d8401b712a341eb7b388c5e52f9d79f009cec6220672df0715622f",
+ "approved_at": "2026-11-16T10:51:03",
+ "packages": [
+  {
+   "id": "P1",
+   "title": "Add module docstring as first line",
+   "steps": [
+    "S1"
+   ],
+   "files": [
+    "ai/models/ai_attachment.py"
+   ],
+   "est_tokens": 4000,
+   "status": "done",
+   "summary": "Added a one-line module docstring as the first line of ai/models/ai_attachment.py describing the AIAttachment model. Did not run tests or verify imports.",
+   "oversize": false
+  }
+ ],
+ "files": {
+  "ai/models/ai_attachment.py": {
+   "state": "written",
+   "sha_before": "c8b9685fc5038069adfb675623dc86067516a20464610f267551c1a27802a8dd",
+   "sha_now": "20bba1db3cb810483df8952b828c27b802fdd17692693e530df4862fa3c19459",
+   "package": "P1",
+   "detail": ""
+  }
+ },
+ "approvals": [],
+ "verification": [
+  {
+   "t": "2026-11-16T10:53:54",
+   "label": "P1",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "t": "2026-11-16T10:56:40",
+   "label": "final",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  }
+ ],
+ "proposals": [],
+ "agent_summaries": [
+  {
+   "package": "P1",
+   "text": "Added a one-line module docstring as the first line of ai/models/ai_attachment.py describing the AIAttachment model. Did not run tests or verify imports."
+  }
+ ],
+ "usage": {
+  "input_tokens": 12227,
+  "output_tokens": 460
+ },
+ "events": [
+  {
+   "t": "2026-11-16T10:51:03",
+   "kind": "status",
+   "status": "awaiting_approval",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T10:51:03",
+   "kind": "status",
+   "status": "approved",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T10:51:03",
+   "kind": "status",
+   "status": "executing",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T10:56:40",
+   "kind": "status",
+   "status": "completed",
+   "reason": ""
+  }
+ ],
+ "snapshots": {
+  "ai/models/ai_attachment.py": {
+   "file": "fe647436d955c666.orig"
+  }
+ },
+ "result_diffs": {
+  "ai/models/ai_attachment.py": "--- a/ai/models/ai_attachment.py\n+++ b/ai/models/ai_attachment.py\n@@ -1,3 +1,4 @@\n+\"\"\"AIAttachment model: file attachments on chat messages (text, tables, images).\"\"\"\n from django.conf import settings\n from django.db import models\n "
+ }
+}

@@ -1,0 +1,234 @@
+{
+ "id": "20261112-150145-add-type-hints-and-one-line-do",
+ "goal": "Add type hints and one-line docstrings to the functions in core/services/bank/bank_service.py.",
+ "created": "2026-11-12T15:01:45",
+ "updated": "2026-11-12T15:02:22",
+ "status": "completed",
+ "stop_reason": "",
+ "plan": {
+  "summary": "Add type hints and one-line docstrings to the functions in core/services/bank/bank_service.py.",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Read the file and identify all functions",
+    "files": [
+     "core/services/bank/bank_service.py"
+    ]
+   },
+   {
+    "id": "S2",
+    "title": "Add type hints and one-line docstrings to each function",
+    "files": [
+     "core/services/bank/bank_service.py"
+    ]
+   }
+  ],
+  "files_add": [],
+  "files_edit": [
+   "core/services/bank/bank_service.py"
+  ],
+  "files_delete": [],
+  "files_rename": [],
+  "tests": [],
+  "risks": [],
+  "needs_owner_approval": []
+ },
+ "plan_sha": "0cfdd0019e6b2daa57194912e689251f7bf42da03cfea46fdf80ad4d02f590a1",
+ "approved_at": "2026-11-12T15:01:50",
+ "packages": [
+  {
+   "id": "P1",
+   "title": "Read the file and identify all functions + 1 more",
+   "steps": [
+    "S1",
+    "S2"
+   ],
+   "files": [
+    "core/services/bank/bank_service.py"
+   ],
+   "est_tokens": 8000,
+   "status": "done",
+   "summary": "Added type hints (Dict[str, Any], int, 'User' via TYPE_CHECKING import, Bank return type) and one-line docstrings to create_bank, update_bank, and delete_bank in core/services/bank/bank_service.py. Did not run tests (no test module found for the file) and did not run a linter.",
+   "oversize": false
+  }
+ ],
+ "files": {
+  "core/services/bank/bank_service.py": {
+   "state": "written",
+   "sha_before": "53ccbdd78be42d254b8577cc4833e92cce5dc1a65ba9b81cadf843c1ac7c5033",
+   "sha_now": "f50bf2dcea9e1e6c996711c14e7e3714f49dfe1192d922eb0f3711ec69c832b5",
+   "package": "P1",
+   "detail": ""
+  }
+ },
+ "approvals": [],
+ "verification": [
+  {
+   "t": "2026-11-12T15:02:19",
+   "label": "P1",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "NOT RUN",
+     "detail": "no test module is mapped to the changed files (test_areas in config.json)"
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "NOT RUN",
+     "detail": "1 changed Python file(s) have NO test mapping, so no automated test covers them: core/services/bank/bank_service.py (add them to test_areas / pytest_areas in coding_agent/config.json, or test them by hand and say so)"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "t": "2026-11-12T15:02:22",
+   "label": "final",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "NOT RUN",
+     "detail": "no test module is mapped to the changed files (test_areas in config.json)"
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "NOT RUN",
+     "detail": "1 changed Python file(s) have NO test mapping, so no automated test covers them: core/services/bank/bank_service.py (add them to test_areas / pytest_areas in coding_agent/config.json, or test them by hand and say so)"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  }
+ ],
+ "proposals": [],
+ "agent_summaries": [
+  {
+   "package": "P1",
+   "text": "Added type hints (Dict[str, Any], int, 'User' via TYPE_CHECKING import, Bank return type) and one-line docstrings to create_bank, update_bank, and delete_bank in core/services/bank/bank_service.py. Did not run tests (no test module found for the file) and did not run a linter."
+  }
+ ],
+ "usage": {
+  "input_tokens": 28675,
+  "output_tokens": 1152
+ },
+ "events": [
+  {
+   "t": "2026-11-12T15:01:50",
+   "kind": "status",
+   "status": "awaiting_approval",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-12T15:01:56",
+   "kind": "status",
+   "status": "approved",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-12T15:01:56",
+   "kind": "status",
+   "status": "executing",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-12T15:02:22",
+   "kind": "status",
+   "status": "completed",
+   "reason": ""
+  }
+ ],
+ "snapshots": {
+  "core/services/bank/bank_service.py": {
+   "file": "2fff960f21b41589.orig"
+  }
+ },
+ "result_diffs": {
+  "core/services/bank/bank_service.py": "--- a/core/services/bank/bank_service.py\n+++ b/core/services/bank/bank_service.py\n@@ -1,8 +1,14 @@\n+from typing import TYPE_CHECKING, Any, Dict\n+\n from core.models import Bank\n+\n+if TYPE_CHECKING:\n+    from django.contrib.auth.models import User\n \n class BankService(object):\n     @staticmethod\n-    def create_bank(data, owner):\n+    def create_bank(data: Dict[str, Any], owner: \"User\") -> Bank:\n+        \"\"\"Create a new Bank record from the provided data for the given owner.\"\"\"\n         bank = Bank.objects.create(\n             owner=owner,\n             name=data[\"name\"],\n@@ -17,7 +23,8 @@\n         return bank\n \n     @staticmethod\n-    def update_bank(bank_id, data, owner):\n+    def update_bank(bank_id: int, data: Dict[str, Any], owner: \"User\") -> Bank:\n+        \"\"\"Update the provided fields of a Bank record and save it.\"\"\"\n         from django.shortcuts import get_object_or_404\n         bank = get_object_or_404(Bank, pk=bank_id, owner=owner)\n         for field in [\n@@ -36,7 +43,8 @@\n         return bank\n \n     @staticmethod\n-    def delete_bank(bank_id, owner):\n+    def delete_bank(bank_id: int, owner: \"User\") -> None:\n+        \"\"\"Delete the Bank record with the given id owned by the given user.\"\"\"\n         from django.shortcuts import get_object_or_404\n         bank = get_object_or_404(Bank, pk=bank_id, owner=owner)\n         bank.delete()"
+ }
+}

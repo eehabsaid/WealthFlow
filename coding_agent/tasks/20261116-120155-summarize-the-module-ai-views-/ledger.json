@@ -1,0 +1,30 @@
+{
+ "id": "20261116-120155-summarize-the-module-ai-views-",
+ "goal": "Summarize the module `ai/views/mixins.py`: its purpose and its public functions. Answer only; do not plan or change anything.",
+ "created": "2026-11-16T12:01:55",
+ "updated": "2026-11-16T12:02:11",
+ "status": "answered",
+ "stop_reason": "",
+ "plan": null,
+ "plan_sha": "",
+ "approved_at": "",
+ "packages": [],
+ "files": {},
+ "approvals": [],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 4987,
+  "output_tokens": 320
+ },
+ "events": [
+  {
+   "t": "2026-11-16T12:02:11",
+   "kind": "status",
+   "status": "answered",
+   "reason": ""
+  }
+ ],
+ "answer": "ai/views/mixins.py (29 lines) provides class-based-view access mixins for the AI app, with the actual permission rules delegated to the host via ai.host (user_is_sysadmin, user_has_permission).\n\nPublic classes:\n- SysadminRequiredMixin: extends UserPassesTestMixin; admits a request only if the user is authenticated AND user_is_sysadmin(user) is true. On denial it returns JSON: 401 {\"error\": \"Authentication required\"} for anonymous users, 403 {\"error\": \"Admin access required\"} otherwise (inherited from the private base _JsonDenied). Used for sysadmin-only AI views.\n- AdminRequiredMixin: a no-op alias of SysadminRequiredMixin, kept only for backward compatibility with existing views.\n- PermissionRequiredMixin: like the above but checks a single named permission; the view sets the required_key attribute and test_func returns user_has_permission(user, self.required_key). Denials use the same 401/403 JSON responses.\n\nThe only non-public name is the private base class _JsonDenied, which centralizes the JSON denial handler."
+}

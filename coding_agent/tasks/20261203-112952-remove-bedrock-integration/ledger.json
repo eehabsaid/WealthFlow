@@ -1,0 +1,385 @@
+{
+  "id": "20261203-112952-remove-bedrock-integration",
+  "agent": "hermes",
+  "goal": "Remove Bedrock implementation and tests while preserving all five later commits and protected local artifacts.",
+  "created": "2026-12-03T11:29:52+02:00",
+  "updated": "2026-12-03T11:56:43+02:00",
+  "status": "completed",
+  "stop_reason": "completed",
+  "plan_sha": "318f57c53a0eace5fec026878e4665dd839f554d3fb13b7d8b1ec75fc067f6d1",
+  "approved_at": "2026-12-03T11:29:52+02:00",
+  "plan": {
+    "summary": "Remove only Amazon Bedrock/Ergo integration and its tests, preserve every change from the five later commits, restore the VSIX to pre-Bedrock functionality, and leave db.sqlite3 and ignored docs/ untouched.",
+    "steps": [
+      {
+        "id": "S1",
+        "title": "Remove Bedrock provider registration, server integration, settings persistence and Bedrock-only views while preserving generic provider behavior.",
+        "files": [
+          "ai/constants.py",
+          "ai/dev_agent/providers/bedrock.py",
+          "ai/dev_agent/providers/registry.py",
+          "ai/dev_agent/settings/store.py",
+          "ai/integrations/ai_provider/__init__.py",
+          "ai/integrations/ai_provider/factory.py",
+          "ai/integrations/bedrock_provider",
+          "ai/views/settings/ai_connection_test_views.py",
+          "ai/views/settings/ai_settings_get_helpers.py",
+          "ai/views/settings/ai_settings_save_helpers.py",
+          "ai/views/settings/ai_settings_views.py",
+          "ai/views/settings/ai_user_settings_helpers.py",
+          "ai/views/settings/ai_user_settings_views.py",
+          "ai/views/settings/bedrock_settings.py",
+          "static/js/settings/ai_advisor"
+        ]
+      },
+      {
+        "id": "S2",
+        "title": "Remove Bedrock UI, extension, translation and documentation-source changes; rebuild the VSIX from its version 0.1.0 pre-Bedrock source behavior.",
+        "files": [
+          "ai/dev_agent/README.md",
+          "ai/dev_agent/vscode_extension",
+          "ai/dev_agent/web/js/app.js",
+          "ai/dev_agent/web/js/settings.js",
+          "ai/doc_engine/content/page_descriptions.json",
+          "static/i18n/ar.json",
+          "static/i18n/de.json",
+          "static/i18n/en.json",
+          "static/i18n/fr.json"
+        ]
+      },
+      {
+        "id": "S3",
+        "title": "Delete Bedrock-only tests and remove only Bedrock cases/registrations from mixed test files.",
+        "files": [
+          "ai/dev_agent/tests/test_bedrock.py",
+          "ai/dev_agent/tests/test_web_e2e_shared.py",
+          "ai/dev_agent/vscode_extension/src/test/extension.test.ts",
+          "ai/dev_agent/vscode_extension/src/test/webview.test.ts",
+          "ai/tests/test_ai_multi_provider_providers.py",
+          "ai/tests/test_ai_multi_provider_security.py",
+          "ai/tests/test_bedrock_provider",
+          "tests/modules/settings/__init__.py",
+          "tests/modules/settings/ai_bedrock.py"
+        ]
+      },
+      {
+        "id": "S4",
+        "title": "Run focused tests and extension packaging, then verify only intended Bedrock removals, all later-commit changes, the protected database, and ignored docs remain intact.",
+        "files": [
+          "coding_agent/tasks",
+          "coding_agent/memory"
+        ]
+      }
+    ]
+  },
+  "packages": [],
+  "files": {
+    "ai/constants.py": {
+      "sha_before": "6D0617E55D9E290D25BCC2139214B94CD956A846346B6BFAE2F0A68EE335FDC6",
+      "sha_now": "FF76654B44AB249E142FB57D9D8FE46C547C7ED0D72327B0A405FD81F1D69A28"
+    },
+    "ai/dev_agent/README.md": {
+      "sha_before": "C2A04C7CA7FA9C911AD2C690C5CF46821B5C3C45A660057FB5279E60F1AABA60",
+      "sha_now": "09112A753F5BD65AB8BAB4B0C485E0B541193CC00071A291F48289CC384ACB20"
+    },
+    "ai/dev_agent/providers/bedrock.py": {
+      "sha_before": "68CD2E81AD126825B115AB8DB3D711432CBE537B821427090795390A6851CC3B",
+      "sha_now": null
+    },
+    "ai/dev_agent/providers/registry.py": {
+      "sha_before": "0BF342B96A5B0C28BA50F82D7E8B5BEAF3A336C8DBB820DDBC9196A7697CBDEE",
+      "sha_now": "B1B18C3CAC10995CB031D9004C397675A63DBFB9352A32C6843A5BE50244FC40"
+    },
+    "ai/dev_agent/settings/store.py": {
+      "sha_before": "85A1D241C4173330ACE1C4ABA06D754710F663375E22456592AF66607750C50C",
+      "sha_now": "8686645CB2C061C0265897B06C93559C8937585CD5FF3A6B3055688B85BD5648"
+    },
+    "ai/dev_agent/tests/test_bedrock.py": {
+      "sha_before": "D717CAB60057D4250CED2C88B874FCC264DE3702AC0CCE05FCD2A5CF7A019C11",
+      "sha_now": null
+    },
+    "ai/dev_agent/tests/test_web_e2e_shared.py": {
+      "sha_before": "7C0F20BBA7F72F0D6765619EEBF145309E78BC047521D46334ADADF22056CD7A",
+      "sha_now": "268079C103344FADC4274EB6796BAE417DF9FCBD736A44E87693582A1CFC287F"
+    },
+    "ai/dev_agent/vscode_extension/package.json": {
+      "sha_before": "C4DB262C1F2BB11DB1CABD5A90161AA392126AB47F587CA10F74F190E4F33B78",
+      "sha_now": "B972FD380F42D86DE2BA9510029E8EFB64F513A4E4626C01221A9AE578CD041F"
+    },
+    "ai/dev_agent/vscode_extension/src/bridge.ts": {
+      "sha_before": "2A560BD90F9B128D9F2A2BCC094B02FCD486BA3360258C611B4F28E4B5CEB81E",
+      "sha_now": "604D05E99D66F94B6B445FDCCE89E754BDE1B7139ECF1BA7853DB29B601ADC1B"
+    },
+    "ai/dev_agent/vscode_extension/src/commands.ts": {
+      "sha_before": "C243917ED62C69193C0441B917145F465F24FEB11DA4BFC5D13CC35134662ECD",
+      "sha_now": "E67EB1C516286FD06FD736C792810D5114FEB89CF2F607AF0FEA0DDBAD8EE7F0"
+    },
+    "ai/dev_agent/vscode_extension/src/host.ts": {
+      "sha_before": "E858352ACC18B75E1643468CD018FB4BA749EAB8CD665809E15BBB13F0F7AE82",
+      "sha_now": "6D6283D451F143D83BD1DF6E959004E38F11DDBEDC0A9795D8F5592096DAF410"
+    },
+    "ai/dev_agent/vscode_extension/src/test/extension.test.ts": {
+      "sha_before": "7646752675DCF20B0ED4745B54E2D9A198563D66D125B6E9756D8D6F888C0E50",
+      "sha_now": "69330724302EE36A7DCC7E629EF54D54DCB25C1FC2C6DB9BD7606B530740E3D5"
+    },
+    "ai/dev_agent/vscode_extension/src/test/webview.test.ts": {
+      "sha_before": "D87964B324C787156C6F544166E15DC74F1686D5C4485E36B010342BCCE3CA7E",
+      "sha_now": "70FBCB1D3151398B0A9D3AACA6A1C8F5424BF65E8BE0CFDA90372826B3A595F0"
+    },
+    "ai/dev_agent/web/js/app.js": {
+      "sha_before": "C7FB8CD2566D20BE0AE20793FECD94D899382A1A2133BC9F5B567784786692B7",
+      "sha_now": "61A68E94B9CCAFA79892F33A5C33501970081F3C1BEB3AC7A97E442A5FE19451"
+    },
+    "ai/dev_agent/web/js/settings.js": {
+      "sha_before": "F463110101A4F8AC55262D54B1779A2101C532207D819EF22D1F55AAC032A1F1",
+      "sha_now": "968B2E23D8930888C09B661DB2996BC10F470D7E0C0009BC02B572853E324F57"
+    },
+    "ai/doc_engine/content/page_descriptions.json": {
+      "sha_before": "12D3CAEC4FB10665D494A5D3557409FA88E875E246B51294B6D36B164A040ABD",
+      "sha_now": "24D32D85C3DB90B8402E0EC49FA71AA9082541D0B25C4842F0287346F100E7AE"
+    },
+    "ai/integrations/ai_provider/__init__.py": {
+      "sha_before": "808AD42468CC557DF174C3B252852825B5330F70E55C6C75A1F5A60D926C0CE6",
+      "sha_now": "4CEBD433D9CB8DA4285CFCBB50DA414398EC1F86B6127EBDE2201427A56D726D"
+    },
+    "ai/integrations/ai_provider/factory.py": {
+      "sha_before": "54B6B6CFD8D86470489FEBE16B70DAB496DCA833DC671495BE88A4A836773D74",
+      "sha_now": "A2095315AEC1559B31C07C18F9999098F8D412B68BD59D4927B3618E4EEF1D45"
+    },
+    "ai/integrations/bedrock_provider/__init__.py": {
+      "sha_before": "E5A6895D5B2415A8F655270963D02280774EDA2EBC37B34AF6C09B492BFD7A6E",
+      "sha_now": null
+    },
+    "ai/integrations/bedrock_provider/codec.py": {
+      "sha_before": "F8D48237BCC582B6FD2FD90FFE46E4BCDF24A5CD9E18F39A3DDBEE2547DF5B2C",
+      "sha_now": null
+    },
+    "ai/integrations/bedrock_provider/config.py": {
+      "sha_before": "6B52E3B1FBEDBCB97AA713A74109311878E85AF1BAF7A9C999E0B091D36B5ECD",
+      "sha_now": null
+    },
+    "ai/integrations/bedrock_provider/provider.py": {
+      "sha_before": "E93DE6BE2F6C03A98F6F1E0564DD1E79561C66AEF61E30ACA61E6B433355D116",
+      "sha_now": null
+    },
+    "ai/integrations/bedrock_provider/validation.py": {
+      "sha_before": "C28C104114ED6E0A68658558C26AA4EE4C9BE1D2DCC2DC2A9AE493E245B077AB",
+      "sha_now": null
+    },
+    "ai/tests/test_ai_multi_provider_providers.py": {
+      "sha_before": "55C6478D76FD884FAE2B962ED37AAE6AC3B5CD757BEA829C014821DBA6693155",
+      "sha_now": "A3C78B576F972A643BC46AB4DF6761E2A90DFC55DB9613A7F7EDB4B6F3C989ED"
+    },
+    "ai/tests/test_ai_multi_provider_security.py": {
+      "sha_before": "9AB1CB89FD0D042FC82B20AD7DFF6E00179F8FD7B396D9933F6597DDDDFDD328",
+      "sha_now": "EED7999FF486AD107B8BB78D1C53EC24C1568239C5636A0F59DA4EE2B69C4BC7"
+    },
+    "ai/tests/test_bedrock_provider/__init__.py": {
+      "sha_before": "EE8099E79EDE9519CBA3F65F41E281560032A1C8DF7E164985A49B223EB91A53",
+      "sha_now": null
+    },
+    "ai/tests/test_bedrock_provider/test_provider.py": {
+      "sha_before": "CAB08823CCE96AEFA8A9E16C563DBF5E28272E2E4C70443195B1C4228F4B3F71",
+      "sha_now": null
+    },
+    "ai/tests/test_bedrock_provider/test_settings.py": {
+      "sha_before": "A9A8BE6DD9A59299BC39EF1DC8E715E23A98A795B59562D57C3ED17FCE3455EC",
+      "sha_now": null
+    },
+    "ai/views/settings/ai_connection_test_views.py": {
+      "sha_before": "FBC0EDA45CF924E95BFC34F2D08767680967A4A863D419CCBA8817DACF052032",
+      "sha_now": "4B2D13C672D1F60A4D583E7CBBD30309AB74733C5A3B6F63CBF2102F1AC1D148"
+    },
+    "ai/views/settings/ai_settings_get_helpers.py": {
+      "sha_before": "41BE9DA90101AAC30C51856B8652A35F24B95AAC29DE84F375F24AF1512F0CB0",
+      "sha_now": "CF2F1B6D0AB09535BC12D9683FCA8291FDB914E9EE1E3ACD8F971EF829C254C1"
+    },
+    "ai/views/settings/ai_settings_save_helpers.py": {
+      "sha_before": "0789E9F80BB1B183A8B07D6D55F2DECD43A57B4B5334D8808B6DFBF6D26FFEBE",
+      "sha_now": "9E1E63CDEB34356890702142296223928DFD622FE5CD2D5BCABD96ABD39BAB4E"
+    },
+    "ai/views/settings/ai_settings_views.py": {
+      "sha_before": "415E7555BE5E0B62076329FEE6665D2D423CEA7A75C1522D0FF933E5E13742C7",
+      "sha_now": "FE8862B86C87DC18ED55F4246D82F3858D54E126D266DC372E3FAEF46BE74DF6"
+    },
+    "ai/views/settings/ai_user_settings_helpers.py": {
+      "sha_before": "485CC23FA2FFC8B971F8EA726531F2DAE99F12B8A87E53A3E0D2C8606EAB5F63",
+      "sha_now": "869B7BC2926478D099D552739F58D41755CE9364674B1407741AC23896BE2E0C"
+    },
+    "ai/views/settings/ai_user_settings_views.py": {
+      "sha_before": "7120EA2ADD3C56807ACCC8BFC37F5964C184BF2F06528280A895E1FBDB81C971",
+      "sha_now": "F600F41D51497A41FC825B8BD15531BA7B2A5013EBCCA73FAD5D99D637BEB0B5"
+    },
+    "ai/views/settings/bedrock_settings.py": {
+      "sha_before": "9DA0B507725B525B1C6A12FA056AAFF5B5BE9AC539F879E0428B35D8A8A77096",
+      "sha_now": null
+    },
+    "coding_agent/memory/lessons.md": {
+      "sha_before": "ADF1F2DD32F3797F24CC48D9E43D48755DC3455EC8B5369481BB0AEB1FA5C570",
+      "sha_now": "650523F4315F120B245A0A933BA59E686927F429E78D8235E8B48F60A3C21A65"
+    },
+    "coding_agent/memory/tasks.jsonl": {
+      "sha_before": "A2822BC10F84F6AFE88BB686C4829053BA6659AD91E04DCF1C30C34787CE9164",
+      "sha_now": "266A71326BE30A5775FBE7A43EDA188361C6A5768CE184CEDD204119521527F9"
+    },
+    "static/i18n/ar.json": {
+      "sha_before": "E89757392AE58682D3A366B44922FE302DBA69DC2DCA2AD42AC3813BE6892FA5",
+      "sha_now": "66A34ECAF468DFDDBCD4155EAACD27FD76A536FEEF571542A4CA0A6B8197952F"
+    },
+    "static/i18n/de.json": {
+      "sha_before": "7FF1957466125C4DAAE2AC4460BB22CB37085B912AF494353D422F4CB4D70CA0",
+      "sha_now": "6464F65CDDDA0B31B403EEC0B08A171BF3E834FC5B6B94C6931415E9B6FA73B8"
+    },
+    "static/i18n/en.json": {
+      "sha_before": "1A5CCAC151B3C3B82CD2E4B24AE66B6CFB95E6A74CAF290C5F42FB8DBC638C1C",
+      "sha_now": "68F1ED9B94FE9B07C76ED70AC35BE2B37EBE2F90D1A6C668269075A99A2A2A20"
+    },
+    "static/i18n/fr.json": {
+      "sha_before": "92D699A62128D75D0D66D4FF1EC517B4FCD6F8055DE23065D8FC5D48E0C5F8A2",
+      "sha_now": "02A2C1D2F73FC7888E7E20130FA17EA60E96BB6A5E21806F6547791D2F9C45C9"
+    },
+    "static/js/settings/ai_advisor/connection_test.js": {
+      "sha_before": "9DC539FB912D9207B6C90BF8CB63CD7C65387D0D313F1F3A70BF25B2F8124AEE",
+      "sha_now": "14A258E57CB3713DCF549086A8C7EA086A0A2EB87C1674A03097FCFCC5027000"
+    },
+    "static/js/settings/ai_advisor/my_settings.js": {
+      "sha_before": "5BF776E666914C7B36DFEBE28C4BEE2A2C7BA29D81357861ABE903361523D227",
+      "sha_now": "02A8E29F5D1246229B0F3E509D6CB47BA1B247695E302A00DCC9B01E91C45E7A"
+    },
+    "static/js/settings/ai_advisor/provider_fields.js": {
+      "sha_before": "C9576E854483235571F58E365F929C8B51B2A249337360F006B623D15ADDC17A",
+      "sha_now": "D01BF0CA93136660EF82D1CB6A4B8E5969FC02A874FCE96019B700107DA56FC4"
+    },
+    "static/js/settings/ai_advisor/save_settings.js": {
+      "sha_before": "64F20778D253801068867F47C4452606E149DFCF88D6DFCADCEDEFE35B330682",
+      "sha_now": "D059D3069D84F305B9BE923BF1622F251276F38A09450ED43560EE7302501B13"
+    },
+    "tests/modules/settings/__init__.py": {
+      "sha_before": "A25F09E1A64B29DAD43C8A097379F2A7AF05905C2F7826847E3C0C8256CE739A",
+      "sha_now": "D4364BC65FC1B2E76D4CA6D20336F188E65F51249CAA3F3715EF7C34E72725B5"
+    },
+    "tests/modules/settings/ai_bedrock.py": {
+      "sha_before": "94DB606C628D837155D0824332DFC4A25F0E4F04CD6B135B814FD8C4719D4A72",
+      "sha_now": null
+    }
+  },
+  "files_add": [],
+  "files_edit": [
+    "ai/constants.py",
+    "ai/dev_agent/README.md",
+    "ai/dev_agent/providers/registry.py",
+    "ai/dev_agent/settings/store.py",
+    "ai/dev_agent/tests/test_web_e2e_shared.py",
+    "ai/dev_agent/vscode_extension/package.json",
+    "ai/dev_agent/vscode_extension/src/bridge.ts",
+    "ai/dev_agent/vscode_extension/src/commands.ts",
+    "ai/dev_agent/vscode_extension/src/host.ts",
+    "ai/dev_agent/vscode_extension/src/test/extension.test.ts",
+    "ai/dev_agent/vscode_extension/src/test/webview.test.ts",
+    "ai/dev_agent/web/js/app.js",
+    "ai/dev_agent/web/js/settings.js",
+    "ai/doc_engine/content/page_descriptions.json",
+    "ai/integrations/ai_provider/__init__.py",
+    "ai/integrations/ai_provider/factory.py",
+    "ai/tests/test_ai_multi_provider_providers.py",
+    "ai/tests/test_ai_multi_provider_security.py",
+    "ai/views/settings/ai_connection_test_views.py",
+    "ai/views/settings/ai_settings_get_helpers.py",
+    "ai/views/settings/ai_settings_save_helpers.py",
+    "ai/views/settings/ai_settings_views.py",
+    "ai/views/settings/ai_user_settings_helpers.py",
+    "ai/views/settings/ai_user_settings_views.py",
+    "coding_agent/memory/lessons.md",
+    "coding_agent/memory/tasks.jsonl",
+    "static/i18n/ar.json",
+    "static/i18n/de.json",
+    "static/i18n/en.json",
+    "static/i18n/fr.json",
+    "static/js/settings/ai_advisor/connection_test.js",
+    "static/js/settings/ai_advisor/my_settings.js",
+    "static/js/settings/ai_advisor/provider_fields.js",
+    "static/js/settings/ai_advisor/save_settings.js",
+    "tests/modules/settings/__init__.py"
+  ],
+  "tests": [
+    {
+      "command": "VS Code extension npm test",
+      "result": "13 passed, 3 skipped, 0 failed."
+    },
+    {
+      "command": "Coding Agent test suite",
+      "result": "704 passed, 5 skipped."
+    },
+    {
+      "command": "Focused WealthFlow provider/security tests",
+      "result": "14 passed."
+    },
+    {
+      "command": ".\\venv\\Scripts\\python.exe manage.py check",
+      "result": "Passed."
+    },
+    {
+      "command": ".\\venv\\Scripts\\python.exe manage.py test --parallel auto",
+      "result": "2,624 tests; command succeeded."
+    },
+    {
+      "command": "scripts/run_full_e2e.py --headless",
+      "result": "327 passed, 0 failed. Main database hash unchanged. The Documentation scenario regenerated ignored docs; latest outputs were restored from the immediately preceding snapshot and the test-created snapshot/log were removed."
+    },
+    {
+      "command": "npm run validate; npm run format",
+      "result": "Passed/completed."
+    },
+    {
+      "command": "Changed-file Pyright and pyflakes",
+      "result": "Passed; Pyright 0 errors, 0 warnings, 0 infos."
+    },
+    {
+      "command": "Locale JSON/key comparison",
+      "result": "All four locale files parse and have identical 3,112-key sets."
+    },
+    {
+      "command": "isort --check-only on changed Python files",
+      "result": "11 current failures; compared with HEAD, the same 11 files already failed. Two other baseline failures are now clean; no new failures."
+    },
+    {
+      "command": "Repo-wide pyflakes",
+      "result": "Failed on existing unused imports under unsloth_compiled_cache."
+    },
+    {
+      "command": "djLint",
+      "result": "Reported formatting differences in 19 untouched templates."
+    },
+    {
+      "command": "npm audit",
+      "result": "Reported 9 existing dependency advisories; no dependency changes."
+    },
+    {
+      "command": "Black",
+      "result": "Not run: unavailable; no package installed."
+    },
+    {
+      "command": "VSIX package verification",
+      "result": "Version 0.1.0; 53 entries; 64,585 bytes; SHA-256 EE23CAB1C29ED9EF9DD8C3E679D1F0346E5446693D14EF5127E4E38DE291D5B9; packaging warned no LICENSE file was present."
+    },
+    {
+      "command": "git diff --check and final state",
+      "result": "Passed. 45 tracked files changed (33 modified, 12 deleted); no Bedrock/Ergo references in active ai/, static/, or tests/. Main database SHA-256 162AD2585B00E10229ABDEDC2F6CC9472927C486B405505138BA3D876EB2F8FA."
+    }
+  ],
+  "events": 8,
+  "files_delete": [
+    "ai/dev_agent/providers/bedrock.py",
+    "ai/dev_agent/tests/test_bedrock.py",
+    "ai/integrations/bedrock_provider/__init__.py",
+    "ai/integrations/bedrock_provider/codec.py",
+    "ai/integrations/bedrock_provider/config.py",
+    "ai/integrations/bedrock_provider/provider.py",
+    "ai/integrations/bedrock_provider/validation.py",
+    "ai/tests/test_bedrock_provider/__init__.py",
+    "ai/tests/test_bedrock_provider/test_provider.py",
+    "ai/tests/test_bedrock_provider/test_settings.py",
+    "ai/views/settings/bedrock_settings.py",
+    "tests/modules/settings/ai_bedrock.py"
+  ]
+}

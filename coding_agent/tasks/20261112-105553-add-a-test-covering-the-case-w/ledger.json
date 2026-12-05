@@ -1,0 +1,220 @@
+{
+ "id": "20261112-105553-add-a-test-covering-the-case-w",
+ "goal": "Add a test covering the case where ExchangeRateHistory is queried for a currency with no history rows.",
+ "created": "2026-11-12T10:55:53",
+ "updated": "2026-11-12T10:56:34",
+ "status": "completed",
+ "stop_reason": "",
+ "plan": {
+  "summary": "Add a test to core/tests/rates_and_automation/test_exchange_rate_queries.py asserting that get_rate_range returns an empty queryset for a currency with no ExchangeRateHistory rows.",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Add test_get_rate_range_empty_for_unknown_currency to ExchangeRateQueriesTest",
+    "files": [
+     "core/tests/rates_and_automation/test_exchange_rate_queries.py"
+    ]
+   }
+  ],
+  "files_add": [],
+  "files_edit": [
+   "core/tests/rates_and_automation/test_exchange_rate_queries.py"
+  ],
+  "files_delete": [],
+  "files_rename": [],
+  "tests": [
+   "core/tests/rates_and_automation/test_exchange_rate_queries.py — run: python manage.py test core.tests.rates_and_automation.test_exchange_rate_queries"
+  ],
+  "risks": [
+   "None — read-only query behavior, test-only change"
+  ],
+  "needs_owner_approval": []
+ },
+ "plan_sha": "68dfe6c1df134707b63be95da27aa70d3d218725d0183edfed5c506cfec69924",
+ "approved_at": "2026-11-12T10:56:05",
+ "packages": [
+  {
+   "id": "P1",
+   "title": "Add test_get_rate_range_empty_for_unknown_currency to ExchangeRateQueriesTest",
+   "steps": [
+    "S1"
+   ],
+   "files": [
+    "core/tests/rates_and_automation/test_exchange_rate_queries.py"
+   ],
+   "est_tokens": 5154,
+   "status": "done",
+   "summary": "Added test_get_rate_range_empty_for_unknown_currency to ExchangeRateQueriesTest in core/tests/rates_and_automation/test_exchange_rate_queries.py, asserting get_rate_range returns an empty queryset for currency 'XYZ'. Did not run the tests.",
+   "oversize": false
+  }
+ ],
+ "files": {
+  "core/tests/rates_and_automation/test_exchange_rate_queries.py": {
+   "state": "written",
+   "sha_before": "96ff6e7f4c65ac86d997edf8a86b1c76238b3739848de8a69b070e2f52bd78ca",
+   "sha_now": "c33b27dbbfd028ea4e75db6587e75e19629d7be872d4322cebfe082ebc0c1475",
+   "package": "P1",
+   "detail": ""
+  }
+ },
+ "approvals": [],
+ "verification": [
+  {
+   "t": "2026-11-12T10:56:31",
+   "label": "P1",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "NOT RUN",
+     "detail": "no test module is mapped to the changed files (test_areas in config.json)"
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "t": "2026-11-12T10:56:34",
+   "label": "final",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "NOT RUN",
+     "detail": "no test module is mapped to the changed files (test_areas in config.json)"
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  }
+ ],
+ "proposals": [],
+ "agent_summaries": [
+  {
+   "package": "P1",
+   "text": "Added test_get_rate_range_empty_for_unknown_currency to ExchangeRateQueriesTest in core/tests/rates_and_automation/test_exchange_rate_queries.py, asserting get_rate_range returns an empty queryset for currency 'XYZ'. Did not run the tests."
+  }
+ ],
+ "usage": {
+  "input_tokens": 26363,
+  "output_tokens": 723
+ },
+ "events": [
+  {
+   "t": "2026-11-12T10:56:05",
+   "kind": "status",
+   "status": "awaiting_approval",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-12T10:56:20",
+   "kind": "status",
+   "status": "approved",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-12T10:56:20",
+   "kind": "status",
+   "status": "executing",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-12T10:56:34",
+   "kind": "status",
+   "status": "completed",
+   "reason": ""
+  }
+ ],
+ "snapshots": {
+  "core/tests/rates_and_automation/test_exchange_rate_queries.py": {
+   "file": "00c74ec67c2eb32f.orig"
+  }
+ },
+ "result_diffs": {
+  "core/tests/rates_and_automation/test_exchange_rate_queries.py": "--- a/core/tests/rates_and_automation/test_exchange_rate_queries.py\n+++ b/core/tests/rates_and_automation/test_exchange_rate_queries.py\n@@ -106,3 +106,10 @@\n         qs = ExchangeRateHistoryService().get_rate_range(\"USD\", snap, snap)\n         self.assertEqual(qs.count(), 1)\n         self.assertEqual(qs.first().currency_code, \"USD\")\n+\n+    def test_get_rate_range_empty_for_unknown_currency(self):\n+        from core.services.exchange_rate_history_service import ExchangeRateHistoryService\n+        from datetime import date\n+\n+        qs = ExchangeRateHistoryService().get_rate_range(\"XYZ\", date(2020, 1, 1), date(2020, 1, 31))\n+        self.assertEqual(qs.count(), 0)"
+ }
+}

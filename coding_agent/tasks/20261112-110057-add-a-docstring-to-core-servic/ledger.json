@@ -1,0 +1,296 @@
+{
+ "id": "20261112-110057-add-a-docstring-to-core-servic",
+ "goal": "Add a docstring to core/services/backup_serializer/export_order.py explaining why the ordering matters.",
+ "created": "2026-11-12T11:00:57",
+ "updated": "2026-11-12T11:04:55",
+ "status": "completed",
+ "stop_reason": "",
+ "plan": {
+  "summary": "Expand the module docstring of core/services/backup_serializer/export_order.py to explain why the model ordering matters (FK dependencies, stable prefixes, restore contract).",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Replace the 3-line module docstring with a longer one explaining why ordering matters",
+    "files": [
+     "core/services/backup_serializer/export_order.py"
+    ]
+   }
+  ],
+  "files_add": [],
+  "files_edit": [
+   "core/services/backup_serializer/export_order.py"
+  ],
+  "files_delete": [],
+  "files_rename": [],
+  "tests": [
+   "No functional change; existing core/tests/system/test_backup_coverage.py remains the relevant guard. Run: python manage.py test core.tests.system"
+  ],
+  "risks": [
+   "None: docstring-only change, no behavior affected."
+  ],
+  "needs_owner_approval": []
+ },
+ "plan_sha": "cac162081e88168a273ceb1be4d7be5a508aeb129019a2d3fc6051ba75ecc7f1",
+ "approved_at": "2026-11-12T11:01:11",
+ "packages": [
+  {
+   "id": "P1",
+   "title": "Replace the 3-line module docstring with a longer one explaining why ordering matters",
+   "steps": [
+    "S1"
+   ],
+   "files": [
+    "core/services/backup_serializer/export_order.py"
+   ],
+   "est_tokens": 6892,
+   "status": "done",
+   "summary": "Expanded the module docstring of core/services/backup_serializer/export_order.py to explain why the model ordering matters: FK dependencies (parents before children), stable prefixes (part of the backup file format), and the restore contract (natural-key re-keying). Did not run any tests or verify against the backup/restore implementation beyond reading the file.",
+   "oversize": false
+  }
+ ],
+ "files": {
+  "core/services/backup_serializer/export_order.py": {
+   "state": "written",
+   "sha_before": "87215108b70fe02e007f60efaadc68ba8b70e1abed1ba6a867f4d941f0776473",
+   "sha_now": "c04ed82333c6c9e1a38ec781603091f2b5ebfe05a00487e098d90c0698a09d95",
+   "package": "P1",
+   "detail": ""
+  }
+ },
+ "approvals": [],
+ "verification": [
+  {
+   "t": "2026-11-12T11:04:13",
+   "label": "P1",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "FAILED",
+     "detail": "core/services/backup_serializer/export_order.py (206 lines)"
+    }
+   ]
+  },
+  {
+   "t": "2026-11-12T11:04:40",
+   "label": "P1",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "t": "2026-11-12T11:04:55",
+   "label": "final",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  }
+ ],
+ "proposals": [],
+ "agent_summaries": [
+  {
+   "package": "P1",
+   "text": "Expanded the module docstring of core/services/backup_serializer/export_order.py to explain why the model ordering matters: FK dependencies (parents before children), stable prefixes (part of the backup file format), and the restore contract (natural-key re-keying). Did not run any tests or verify against the backup/restore implementation beyond reading the file."
+  },
+  {
+   "package": "P1",
+   "fix": true,
+   "text": "Shortened the module docstring in core/services/backup_serializer/export_order.py to fit the 200-line limit while keeping the three ordering explanations (FK dependencies, stable prefixes, restore contract). Did not run tests."
+  }
+ ],
+ "usage": {
+  "input_tokens": 29290,
+  "output_tokens": 1649
+ },
+ "events": [
+  {
+   "t": "2026-11-12T11:01:11",
+   "kind": "status",
+   "status": "awaiting_approval",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-12T11:03:46",
+   "kind": "status",
+   "status": "approved",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-12T11:03:46",
+   "kind": "status",
+   "status": "executing",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-12T11:04:55",
+   "kind": "status",
+   "status": "completed",
+   "reason": ""
+  }
+ ],
+ "snapshots": {
+  "core/services/backup_serializer/export_order.py": {
+   "file": "7a8ac0caf16caaa6.orig"
+  }
+ },
+ "result_diffs": {
+  "core/services/backup_serializer/export_order.py": "--- a/core/services/backup_serializer/export_order.py\n+++ b/core/services/backup_serializer/export_order.py\n@@ -1,6 +1,15 @@\n \"\"\"\n-The ordered list of (prefix, model, natural_key_field) tuples that both\n-backup export and restore walk in sequence, to respect FK dependencies.\n+Ordered (prefix, model, natural_key_field) tuples for backup export and restore.\n+\n+Why the ordering matters:\n+- FK dependencies: parents (ContentType, Group, User, Currency, Asset) must\n+  be exported/restored before their children; out-of-order restore raises\n+  IntegrityError or leaves dangling foreign keys.\n+- Stable prefixes: each prefix is part of the backup file format and must\n+  stay unique and stable across versions; never reorder or rename casually.\n+- Restore contract: restore replays this exact order and re-keys rows via\n+  natural_key_field when set, so models whose ids differ between databases\n+  (ContentType, Permission, Group, User) must keep their natural-key entry.\n \"\"\"\n \n from __future__ import annotations"
+ }
+}

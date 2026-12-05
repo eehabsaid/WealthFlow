@@ -1,0 +1,230 @@
+{
+ "id": "20261113-064719-add-docstrings-to-the-function",
+ "goal": "Add docstrings to the functions in core/ai_pack/host.py that lack one.",
+ "created": "2026-11-13T06:47:19",
+ "updated": "2026-11-13T06:47:44",
+ "status": "completed",
+ "stop_reason": "",
+ "plan": {
+  "summary": "Add docstrings to all 7 functions in core/ai_pack/host.py that lack one.",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Add a docstring to each function (sysadmin_check, permission_check, audit_hook, feature_gate, base_currency, default_currency, exchange_rate) in core/ai_pack/host.py",
+    "files": [
+     "core/ai_pack/host.py"
+    ]
+   }
+  ],
+  "files_add": [],
+  "files_edit": [
+   "core/ai_pack/host.py"
+  ],
+  "files_delete": [],
+  "files_rename": [],
+  "tests": [
+   "No new tests needed; run python -m pyflakes core/ai_pack/host.py and python manage.py check to confirm no breakage (not yet run)."
+  ],
+  "risks": [
+   "Docstring-only change, no behavior change; risk is minimal."
+  ],
+  "needs_owner_approval": []
+ },
+ "plan_sha": "e86d5d625677905cbe3a558e11d945e063f59ac3c69471bee420cc23836d4fee",
+ "approved_at": "2026-11-13T06:47:27",
+ "packages": [
+  {
+   "id": "P1",
+   "title": "Add a docstring to each function (sysadmin_check, permission_check, audit_hook, feature_gate, base_currency, default_currency, exchange_rate) in core/ai_pack/host.py",
+   "steps": [
+    "S1"
+   ],
+   "files": [
+    "core/ai_pack/host.py"
+   ],
+   "est_tokens": 4000,
+   "status": "done",
+   "summary": "Added one-line docstrings to all 7 functions in core/ai_pack/host.py (sysadmin_check, permission_check, audit_hook, feature_gate, base_currency, default_currency, exchange_rate). Did not run tests.",
+   "oversize": false
+  }
+ ],
+ "files": {
+  "core/ai_pack/host.py": {
+   "state": "written",
+   "sha_before": "ec9d3a225daa5342ee961487ed867df2d844d5e5806c541fe5cea43f24bfd89c",
+   "sha_now": "89a5ac655e3d2afb3a39bd475f6eb509e996bf7271c1262cbb552e1e163960f3",
+   "package": "P1",
+   "detail": ""
+  }
+ },
+ "approvals": [],
+ "verification": [
+  {
+   "t": "2026-11-13T06:47:41",
+   "label": "P1",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "NOT RUN",
+     "detail": "no test module is mapped to the changed files (test_areas in config.json)"
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "NOT RUN",
+     "detail": "1 changed Python file(s) have NO test mapping, so no automated test covers them: core/ai_pack/host.py (add them to test_areas / pytest_areas in coding_agent/config.json, or test them by hand and say so)"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "t": "2026-11-13T06:47:44",
+   "label": "final",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "NOT RUN",
+     "detail": "no test module is mapped to the changed files (test_areas in config.json)"
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "NOT RUN",
+     "detail": "1 changed Python file(s) have NO test mapping, so no automated test covers them: core/ai_pack/host.py (add them to test_areas / pytest_areas in coding_agent/config.json, or test them by hand and say so)"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  }
+ ],
+ "proposals": [],
+ "agent_summaries": [
+  {
+   "package": "P1",
+   "text": "Added one-line docstrings to all 7 functions in core/ai_pack/host.py (sysadmin_check, permission_check, audit_hook, feature_gate, base_currency, default_currency, exchange_rate). Did not run tests."
+  }
+ ],
+ "usage": {
+  "input_tokens": 9723,
+  "output_tokens": 714
+ },
+ "events": [
+  {
+   "t": "2026-11-13T06:47:27",
+   "kind": "status",
+   "status": "awaiting_approval",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-13T06:47:31",
+   "kind": "status",
+   "status": "approved",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-13T06:47:31",
+   "kind": "status",
+   "status": "executing",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-13T06:47:44",
+   "kind": "status",
+   "status": "completed",
+   "reason": ""
+  }
+ ],
+ "snapshots": {
+  "core/ai_pack/host.py": {
+   "file": "6e3023442965c13d.orig"
+  }
+ },
+ "result_diffs": {
+  "core/ai_pack/host.py": "--- a/core/ai_pack/host.py\n+++ b/core/ai_pack/host.py\n@@ -2,35 +2,42 @@\n \n \n def sysadmin_check(user):\n+    \"\"\"Return True if the user is a system administrator.\"\"\"\n     from core.authentication.utils.auth_utils import user_is_sysadmin\n     return user_is_sysadmin(user)\n \n \n def permission_check(user, key):\n+    \"\"\"Return True if the user's effective permissions include the given key.\"\"\"\n     from core.authentication.utils.auth_utils import effective_permission_keys\n     return key in effective_permission_keys(user)\n \n \n def audit_hook(user, event_type, actor=None, details=\"\"):\n+    \"\"\"Record an audit event for the user.\"\"\"\n     from core.authentication.utils.auth_utils import record_audit\n     record_audit(user, event_type, actor=actor, details=details)\n \n \n def feature_gate(flag):\n+    \"\"\"Return True if the billing feature flag is required/active.\"\"\"\n     from core.services.billing import feature_required\n     return feature_required(flag)\n \n \n def base_currency(user):\n+    \"\"\"Return the user's base currency code.\"\"\"\n     from core.services.shared.base_currency import get_user_base_code\n     return get_user_base_code(user)\n \n \n def default_currency():\n+    \"\"\"Return the platform's default currency code.\"\"\"\n     from core.services.shared.base_currency import platform_default_code\n     return platform_default_code()\n \n \n def exchange_rate(from_code, to_code):\n+    \"\"\"Return the exchange rate for converting from one currency code to another.\"\"\"\n     from core.services.shared.currency_conversion_service import CurrencyConversionService\n     return CurrencyConversionService.calculate_exchange_rate(from_code, to_code)"
+ }
+}

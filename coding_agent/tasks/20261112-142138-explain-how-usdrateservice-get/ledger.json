@@ -1,0 +1,30 @@
+{
+ "id": "20261112-142138-explain-how-usdrateservice-get",
+ "goal": "Explain how UsdRateService.get_rate_for_currency picks the rate and when it raises UsdRateError.",
+ "created": "2026-11-12T14:21:38",
+ "updated": "2026-11-12T14:22:10",
+ "status": "answered",
+ "stop_reason": "",
+ "plan": null,
+ "plan_sha": "",
+ "approved_at": "",
+ "packages": [],
+ "files": {},
+ "approvals": [],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 4151,
+  "output_tokens": 447
+ },
+ "events": [
+  {
+   "t": "2026-11-12T14:22:10",
+   "kind": "status",
+   "status": "answered",
+   "reason": ""
+  }
+ ],
+ "answer": "UsdRateService.get_rate_for_currency(currency_id) returns a UsdRateResult whose rate is always \"units of the purchase currency per 1 USD\" (so converting to USD is always amount / rate).\n\nSteps:\n1. Look up the Currency by pk. If it's USD, it immediately returns rate=1.0 (no lookup, no error).\n2. Otherwise it builds a dict of the latest exchange-rate rows keyed by currency code via _latest_rate_by_code() (which uses core.services.shared.latest_rates.latest_exchange_rates()).\n3. It reads usd_buy_rate = the buy_rate for the \"USD\" row. If that row is missing/zero, it raises UsdRateError(\"Error loading exchange rates.\").\n4. If the currency code equals the pivot code (get_rate_pivot_code()) or the currency wasn't found at all, it returns usd_buy_rate rounded to 5 decimals — because the table is pivoted through that code and stores \"pivot per 1 USD\", which is already the target convention.\n5. For any other currency it reads currency_buy_rate (buy_rate for that currency). If missing/zero it again raises UsdRateError(\"Error loading exchange rates.\"). Otherwise it computes rate = usd_buy_rate / currency_buy_rate (i.e. (pivot/USD) / (pivot/currency) = currency per USD) and returns it rounded to 5 decimals.\n\nSo UsdRateError is raised only in two cases: the USD reference row is absent in the latest rates, or (for a non-pivot, non-USD currency) that currency's row is absent. A missing Currency row does not raise — it falls back to the pivot-code path. Note _get_buy_rate returns 0.0 for a missing row, so a genuinely zero buy_rate would also trigger the same error."
+}

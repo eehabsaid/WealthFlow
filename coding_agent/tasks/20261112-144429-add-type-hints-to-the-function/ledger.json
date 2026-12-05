@@ -1,0 +1,230 @@
+{
+ "id": "20261112-144429-add-type-hints-to-the-function",
+ "goal": "Add type hints to the function signatures in core/services/account/scope.py.",
+ "created": "2026-11-12T14:44:29",
+ "updated": "2026-11-12T15:00:17",
+ "status": "completed",
+ "stop_reason": "",
+ "plan": {
+  "summary": "Add type hints to the six function signatures in core/services/account/scope.py.",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Add type hints to function signatures",
+    "files": [
+     "core/services/account/scope.py"
+    ]
+   }
+  ],
+  "files_add": [],
+  "files_edit": [
+   "core/services/account/scope.py"
+  ],
+  "files_delete": [],
+  "files_rename": [],
+  "tests": [
+   "Run core/tests/account/test_scope_coverage.py to confirm no behavior change (type hints only)."
+  ],
+  "risks": [
+   "Minimal: annotations only, `from __future__ import annotations` already present so forward references are safe."
+  ],
+  "needs_owner_approval": []
+ },
+ "plan_sha": "a1151428912643b917651cb4065c5cc82505fe6fbf25402c5a28fa96ca9121e9",
+ "approved_at": "2026-11-12T14:44:38",
+ "packages": [
+  {
+   "id": "P1",
+   "title": "Add type hints to function signatures",
+   "steps": [
+    "S1"
+   ],
+   "files": [
+    "core/services/account/scope.py"
+   ],
+   "est_tokens": 4888,
+   "status": "done",
+   "summary": "Added type hints to all six function signatures in core/services/account/scope.py (_owner_path, classify, _document_q, owned_queryset, _axes_queryset, name_has_field). Did not run tests.",
+   "oversize": false
+  }
+ ],
+ "files": {
+  "core/services/account/scope.py": {
+   "state": "written",
+   "sha_before": "cf8a8aac078b9d8b278410454f7e81abf37fcc2bb9108089296e7290bb634de3",
+   "sha_now": "0c4eb0b1ce399478dc27ae7d7463f0e9d996228a910733119286b3195104d8a3",
+   "package": "P1",
+   "detail": ""
+  }
+ },
+ "approvals": [],
+ "verification": [
+  {
+   "t": "2026-11-12T14:59:40",
+   "label": "P1",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "t": "2026-11-12T15:00:17",
+   "label": "final",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  }
+ ],
+ "proposals": [],
+ "agent_summaries": [
+  {
+   "package": "P1",
+   "text": "Added type hints to all six function signatures in core/services/account/scope.py (_owner_path, classify, _document_q, owned_queryset, _axes_queryset, name_has_field). Did not run tests."
+  }
+ ],
+ "usage": {
+  "input_tokens": 12031,
+  "output_tokens": 757
+ },
+ "events": [
+  {
+   "t": "2026-11-12T14:44:38",
+   "kind": "status",
+   "status": "awaiting_approval",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-12T14:59:01",
+   "kind": "status",
+   "status": "approved",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-12T14:59:01",
+   "kind": "status",
+   "status": "executing",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-12T15:00:17",
+   "kind": "status",
+   "status": "completed",
+   "reason": ""
+  }
+ ],
+ "snapshots": {
+  "core/services/account/scope.py": {
+   "file": "d10a118227268e99.orig"
+  }
+ },
+ "result_diffs": {
+  "core/services/account/scope.py": "--- a/core/services/account/scope.py\n+++ b/core/services/account/scope.py\n@@ -29,7 +29,7 @@\n SPECIAL_MODELS = {\"User\", \"Document\", \"CurrencyExchange\"} | AXES_MODELS\n \n \n-def _owner_path(model, depth=0, seen=()):\n+def _owner_path(model: type[models.Model], depth: int = 0, seen: tuple[type[models.Model], ...] = ()) -> str | None:\n     if depth > 3 or model in seen:\n         return None\n     for name in OWNER_FIELD_NAMES:\n@@ -47,7 +47,7 @@\n     return None\n \n \n-def classify(model) -> str:\n+def classify(model: type[models.Model]) -> str:\n     name = model.__name__\n     if name in GLOBAL_MODELS or name in EXCLUDED_SECRET_MODELS:\n         return \"global\"\n@@ -56,7 +56,7 @@\n     return \"owned\" if _owner_path(model) else \"unclassified\"\n \n \n-def _document_q(user):\n+def _document_q(user: User) -> Q:\n     from django.contrib.contenttypes.models import ContentType\n \n     from core.models import FixedAsset\n@@ -66,7 +66,7 @@\n     return Q(content_type=ct, object_id__in=ids) | Q(uploaded_by=user)\n \n \n-def owned_queryset(model, user):\n+def owned_queryset(model: type[models.Model], user: User) -> models.QuerySet:\n     \"\"\"Rows of `model` that belong to `user` (empty queryset for global tables).\"\"\"\n     kind, name = classify(model), model.__name__\n     if kind == \"owned\":\n@@ -82,7 +82,7 @@\n     return model.objects.none()\n \n \n-def _axes_queryset(model, user):\n+def _axes_queryset(model: type[models.Model], user: User) -> models.QuerySet:\n     if name_has_field(model, \"username\"):\n         return model.objects.filter(username=user.username)\n     if name_has_field(model, \"access_attempt\"):  # AccessAttemptExpiration -> AccessAttempt\n@@ -90,5 +90,5 @@\n     return model.objects.none()\n \n \n-def name_has_field(model, field):\n+def name_has_field(model: type[models.Model], field: str) -> bool:\n     return any(f.name == field for f in model._meta.get_fields())"
+ }
+}

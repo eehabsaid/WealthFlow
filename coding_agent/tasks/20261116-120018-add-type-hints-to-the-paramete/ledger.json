@@ -1,0 +1,239 @@
+{
+ "id": "20261116-120018-add-type-hints-to-the-paramete",
+ "goal": "Add type hints to the parameters and the return value of `append_cover_and_summary` in `core/reports/generate_report_generator/section_summary.py`. Do not change what it does and do not touch any other function.",
+ "created": "2026-11-16T12:00:18",
+ "updated": "2026-11-16T12:01:31",
+ "status": "completed",
+ "stop_reason": "",
+ "plan": {
+  "summary": "Add type hints to the parameters and return value of append_cover_and_summary in section_summary.py. First identify the concrete types of ctx and pdf_t from callers, then annotate only that function's signature.",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Find the type of ctx and the signature of pdf_t used by callers",
+    "files": [
+     "core/reports/generate_report_generator"
+    ]
+   },
+   {
+    "id": "S2",
+    "title": "Annotate append_cover_and_summary signature only",
+    "files": [
+     "core/reports/generate_report_generator/section_summary.py"
+    ]
+   }
+  ],
+  "files_add": [],
+  "files_edit": [
+   "core/reports/generate_report_generator/section_summary.py"
+  ],
+  "files_delete": [],
+  "files_rename": [],
+  "tests": [
+   "Run python manage.py check and pyflakes on the edited file; no behavior change so no new tests"
+  ],
+  "risks": [
+   "If ctx is a dataclass, importing it into section_summary.py could create a circular import — prefer a quoted or existing import that is already safe"
+  ],
+  "needs_owner_approval": []
+ },
+ "plan_sha": "93c66eddf22b7065d0436c3b129ecc0acb017bbd7e22c5d99ed2889a8e58b417",
+ "approved_at": "2026-11-16T12:00:33",
+ "packages": [
+  {
+   "id": "P1",
+   "title": "Find the type of ctx and the signature of pdf_t used by callers + 1 more",
+   "steps": [
+    "S1",
+    "S2"
+   ],
+   "files": [
+    "core/reports/generate_report_generator",
+    "core/reports/generate_report_generator/section_summary.py"
+   ],
+   "est_tokens": 9328,
+   "status": "done",
+   "summary": "Annotated append_cover_and_summary in core/reports/generate_report_generator/section_summary.py: ctx: ReportContext (imported from core.reports.generate_report_generator.context, confirmed via the caller in core.py), pdf_t: Callable[[str, str], str] (matches the local def pdf_t(key, default=\"\") in core.py), return -> None. Added a one-line docstring and imports (typing.Callable, ReportContext). Di",
+   "oversize": false
+  }
+ ],
+ "files": {
+  "core/reports/generate_report_generator/section_summary.py": {
+   "state": "written",
+   "sha_before": "b3184fb83c432083c75fc5dea03e7ec2f0d81be020d55326bd6855b566e65ccc",
+   "sha_now": "3ac9b3871627c3cc51ac5c0f8661e4e722b3020948c19bfb846c30d9c6acb030",
+   "package": "P1",
+   "detail": ""
+  }
+ },
+ "approvals": [],
+ "verification": [
+  {
+   "t": "2026-11-16T12:01:19",
+   "label": "P1",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "t": "2026-11-16T12:01:31",
+   "label": "final",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  }
+ ],
+ "proposals": [],
+ "agent_summaries": [
+  {
+   "package": "P1",
+   "text": "Annotated append_cover_and_summary in core/reports/generate_report_generator/section_summary.py: ctx: ReportContext (imported from core.reports.generate_report_generator.context, confirmed via the caller in core.py), pdf_t: Callable[[str, str], str] (matches the local def pdf_t(key, default=\"\") in core.py), return -> None. Added a one-line docstring and imports (typing.Callable, ReportContext). Did not run a type checker; the test run for this file passed (39 tests, certificates module)."
+  }
+ ],
+ "usage": {
+  "input_tokens": 46657,
+  "output_tokens": 1422
+ },
+ "events": [
+  {
+   "t": "2026-11-16T12:00:33",
+   "kind": "status",
+   "status": "awaiting_approval",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T12:00:33",
+   "kind": "status",
+   "status": "approved",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T12:00:33",
+   "kind": "status",
+   "status": "executing",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T12:01:31",
+   "kind": "status",
+   "status": "completed",
+   "reason": ""
+  }
+ ],
+ "snapshots": {
+  "core/reports/generate_report_generator/section_summary.py": {
+   "file": "ff1076679acccdfe.orig"
+  }
+ },
+ "result_diffs": {
+  "core/reports/generate_report_generator/section_summary.py": "--- a/core/reports/generate_report_generator/section_summary.py\n+++ b/core/reports/generate_report_generator/section_summary.py\n@@ -6,10 +6,14 @@\n table (total income, total expenses, net savings, savings rate) to\n ctx.story.\n \"\"\"\n+from typing import Callable\n+\n from core.reports.pdf_font_utils import process_pdf_text\n+from core.reports.generate_report_generator.context import ReportContext\n \n \n-def append_cover_and_summary(ctx, pdf_t):\n+def append_cover_and_summary(ctx: ReportContext, pdf_t: Callable[[str, str], str]) -> None:\n+    \"\"\"Append the cover title block and KPI summary table to ctx.story.\"\"\"\n     from reportlab.lib.units import cm\n     from reportlab.lib import colors\n     from reportlab.platypus import Paragraph, Spacer, Table, TableStyle, HRFlowable"
+ }
+}

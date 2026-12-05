@@ -1,0 +1,236 @@
+{
+ "id": "20261113-063940-add-type-hints-to-the-function",
+ "goal": "Add type hints to the functions in ai/services/speech/tts.py.",
+ "created": "2026-11-13T06:39:40",
+ "updated": "2026-11-13T06:47:19",
+ "status": "completed",
+ "stop_reason": "",
+ "plan": {
+  "summary": "Add type hints to the functions in ai/services/speech/tts.py",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Read tts.py and add type hints",
+    "files": [
+     "ai/services/speech/tts.py"
+    ]
+   }
+  ],
+  "files_add": [],
+  "files_edit": [
+   "ai/services/speech/tts.py"
+  ],
+  "files_delete": [],
+  "files_rename": [],
+  "tests": [],
+  "risks": [
+   "Type hints must not change runtime behavior; verify hints match actual argument/return types"
+  ],
+  "needs_owner_approval": []
+ },
+ "plan_sha": "ef93d38ddefe38b1cedbddde9798c7570136d4acf6fc747f2baa42f9451f02ed",
+ "approved_at": "2026-11-13T06:39:45",
+ "packages": [
+  {
+   "id": "P1",
+   "title": "Read tts.py and add type hints",
+   "steps": [
+    "S1"
+   ],
+   "files": [
+    "ai/services/speech/tts.py"
+   ],
+   "est_tokens": 5252,
+   "status": "done",
+   "summary": "Added type hints to all functions in ai/services/speech/tts.py (is_arabic_text, _usable, _with_uploaded_voice, select_tts_profile, tts_available, build_tts_payload, _synthesize_chunk, _combine_wav_chunks, has_speakable_text, synthesize_speech) using dict[str, object] for config and a new `from typing import Any` import for the wave params variable. Verified it compiles with py_compile; did not run",
+   "oversize": false
+  }
+ ],
+ "files": {
+  "ai/services/speech/tts.py": {
+   "state": "written",
+   "sha_before": "0c364d67416a6be541dae024bad0f1eebf3e621091a8a954afc8ed30e873f598",
+   "sha_now": "c0d11c57a5d23866aa4953aafcb9afda9cc57776b7b4363effba47dc010ee18e",
+   "package": "P1",
+   "detail": ""
+  }
+ },
+ "approvals": [
+  {
+   "t": "2026-11-13T06:40:10",
+   "kind": "command",
+   "key": "cmd:python -m py_compile ai/services/speech/tts.py",
+   "approved": true,
+   "message": "run `python -m py_compile ai/services/speech/tts.py` (syntax check | not on the command whitelist)"
+  }
+ ],
+ "verification": [
+  {
+   "t": "2026-11-13T06:43:53",
+   "label": "P1",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "t": "2026-11-13T06:47:19",
+   "label": "final",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  }
+ ],
+ "proposals": [],
+ "agent_summaries": [
+  {
+   "package": "P1",
+   "text": "Added type hints to all functions in ai/services/speech/tts.py (is_arabic_text, _usable, _with_uploaded_voice, select_tts_profile, tts_available, build_tts_payload, _synthesize_chunk, _combine_wav_chunks, has_speakable_text, synthesize_speech) using dict[str, object] for config and a new `from typing import Any` import for the wave params variable. Verified it compiles with py_compile; did not run the test suite."
+  }
+ ],
+ "usage": {
+  "input_tokens": 24414,
+  "output_tokens": 1447
+ },
+ "events": [
+  {
+   "t": "2026-11-13T06:39:45",
+   "kind": "status",
+   "status": "awaiting_approval",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-13T06:39:48",
+   "kind": "status",
+   "status": "approved",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-13T06:39:48",
+   "kind": "status",
+   "status": "executing",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-13T06:47:19",
+   "kind": "status",
+   "status": "completed",
+   "reason": ""
+  }
+ ],
+ "snapshots": {
+  "ai/services/speech/tts.py": {
+   "file": "b4bbbaefdae67485.orig"
+  }
+ },
+ "result_diffs": {
+  "ai/services/speech/tts.py": "--- a/ai/services/speech/tts.py\n+++ b/ai/services/speech/tts.py\n@@ -7,34 +7,36 @@\n import io\n import json\n import wave\n+from typing import Any\n \n from ai.services.speech import client\n from ai.services.speech.settings import get_speech_config, speech_runtime_enabled\n from ai.services.speech.text_prep import speech_chunks\n from ai.services.speech.voice_sample import voice_sample_path\n \n+\n _ARABIC_RANGES = ((0x0600, 0x06FF), (0x0750, 0x077F), (0x08A0, 0x08FF), (0xFB50, 0xFDFF), (0xFE70, 0xFEFF))\n \n \n-def is_arabic_text(text):\n+def is_arabic_text(text: object) -> bool:\n     \"\"\"True when most letters of the text are Arabic script (structural check, no word lists).\"\"\"\n     letters = [ord(c) for c in str(text or \"\") if c.isalpha()]\n     arabic = sum(1 for cp in letters if any(lo <= cp <= hi for lo, hi in _ARABIC_RANGES))\n     return bool(letters) and arabic * 2 >= len(letters)\n \n \n-def _usable(cfg):\n+def _usable(cfg: dict[str, object]) -> bool:\n     return cfg[\"enabled\"] and cfg[\"is_configured\"]\n \n \n-def _with_uploaded_voice(cfg):\n+def _with_uploaded_voice(cfg: dict[str, object]) -> dict[str, object]:\n     \"\"\"A Chatterbox profile with no voice of its own speaks in the voice sample uploaded in Settings (any language).\"\"\"\n     if \"chatterbox\" in str(cfg.get(\"model\") or \"\").lower() and not cfg.get(\"voice\") and (sample := voice_sample_path()):\n         return {**cfg, \"voice\": sample}\n     return cfg\n \n \n-def select_tts_profile(text):\n+def select_tts_profile(text: str) -> dict[str, object]:\n     arabic = get_speech_config(\"tts_ar\", include_secret=True)\n     if is_arabic_text(text) and _usable(arabic):\n         if arabic.get(\"language\") in {\"\", \"auto\"}:\n@@ -46,14 +48,14 @@\n     raise RuntimeError(\"Text-to-speech is disabled or not configured for this text\")\n \n \n-def tts_available():\n+def tts_available() -> bool:\n     return speech_runtime_enabled() and any(\n         _usable(get_speech_config(kind)) for kind in (\"tts\", \"tts_ar\")\n     )\n \n \n-def build_tts_payload(cfg, text):\n-    payload = {\"model\": cfg[\"model\"], \"input\": text}\n+def build_tts_payload(cfg: dict[str, object], text: str) -> dict[str, object]:\n+    payload: dict[str, object] = {\"model\": cfg[\"model\"], \"input\": text}\n     if cfg.get(\"voice\"):\n         payload[\"voice\"] = cfg[\"voice\"]\n     if cfg.get(\"format\"):\n@@ -63,8 +65,8 @@\n     return payload\n \n \n-def _synthesize_chunk(cfg, text):\n-    headers = client._auth_headers(cfg)\n+def _synthesize_chunk(cfg: dict[str, object], text: str) -> tuple[bytes, str]:\n+    headers: dict[str, str] = client._auth_headers(cfg)\n     headers[\"Content-Type\"] = \"application/json\"\n     raw, mime = client._request(cfg[\"endpoint\"], json.dumps(build_tts_payload(cfg, text)).encode(), headers, cfg[\"timeout\"])\n     if not raw:\n@@ -74,9 +76,10 @@\n     return raw, mime\n \n \n-def _combine_wav_chunks(chunks):\n+def _combine_wav_chunks(chunks: list[bytes]) -> bytes:\n     \"\"\"Join WAV responses into one valid WAV file instead of concatenating headers.\"\"\"\n-    frames, params = [], None\n+    frames: list[bytes] = []\n+    params: Any = None\n     for chunk in chunks:\n         with wave.open(io.BytesIO(chunk), \"rb\") as source:\n             current = source.getparams()\n@@ -95,11 +98,11 @@\n     return output.getvalue()\n \n \n-def has_speakable_text(text):\n+def has_speakable_text(text: str) -> bool:\n     return bool(speech_chunks(text))\n \n \n-def synthesize_speech(text):\n+def synthesize_speech(text: str) -> tuple[bytes, str]:\n     \"\"\"Markdown text -> (audio bytes, mime). One voice profile is chosen for the whole text.\"\"\"\n     chunks = speech_chunks(text)\n     if not chunks:"
+ }
+}

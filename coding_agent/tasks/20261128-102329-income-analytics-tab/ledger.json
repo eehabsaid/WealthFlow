@@ -1,0 +1,168 @@
+{
+ "id": "20261128-102329-income-analytics-tab",
+ "agent": "hermes",
+ "goal": "Add a 5th 'Income' tab (Income Analytics dashboard) to Advanced Reports: read-only service + API + Excel/PDF exports, 8 income sources, off/yoy/mom compare modes, drill-down drawer, i18n en/ar/fr/de, SalaryEntry.gross field + form input (approved), Django tests, full E2E, docs",
+ "created": "2026-11-28T10:23:29",
+ "updated": "2026-11-28T10:23:29",
+ "status": "in_progress",
+ "stop_reason": "",
+ "plan": {
+  "summary": "Advanced Reports -> Income tab (Income Analytics): new read-only service package core/services/reports/income_analytics/, GET /api/reports/income/ + /api/reports/income/export/ (xlsx|pdf), 8 income sources (salary, bonus, perdiem, cert postings-only, bank, rent, manual, sale), modes off/yoy/mom, months+sources filters, net/gross basis, frontend in static/js/advanced_reports/income/ (6 files <=200 lines), CSS in static/css/features/income_report.css, ~55 i18n keys in en/ar/fr/de, SalaryEntry.gross nullable field + salary form input (approved protected-area change), Django tests (seeded, no constants) + real-DB 2025 check, E2E module advanced_income, docs inventory+descriptions+screenshots.",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Task folder + ledger",
+    "files": [
+     "coding_agent/tasks/<ts>-income-analytics-tab/"
+    ]
+   },
+   {
+    "id": "S2",
+    "title": "SalaryEntry.gross field + migration + to_dict + CRUD field lists",
+    "files": [
+     "core/models/salary.py",
+     "core/services/salary/salary_service.py",
+     "core/views/salary/salary_crud_views.py",
+     "static/js/salary/modal.js"
+    ]
+   },
+   {
+    "id": "S3",
+    "title": "Income analytics service package",
+    "files": [
+     "core/services/reports/income_analytics/__init__.py",
+     "core/services/reports/income_analytics/sources.py",
+     "core/services/reports/income_analytics/periods.py",
+     "core/services/reports/income_analytics/service.py"
+    ]
+   },
+   {
+    "id": "S4",
+    "title": "API view + URLs",
+    "files": [
+     "core/reports/income_report_view.py",
+     "core/views/report_views.py",
+     "core/urls/misc_urls.py"
+    ]
+   },
+   {
+    "id": "S5",
+    "title": "Excel + PDF export package",
+    "files": [
+     "core/reports/income_export/__init__.py",
+     "core/reports/income_export/context.py",
+     "core/reports/income_export/excel.py",
+     "core/reports/income_export/pdf.py"
+    ]
+   },
+   {
+    "id": "S6",
+    "title": "i18n keys en/ar/fr/de",
+    "files": [
+     "static/i18n/en.json",
+     "static/i18n/ar.json",
+     "static/i18n/fr.json",
+     "static/i18n/de.json"
+    ]
+   },
+   {
+    "id": "S7",
+    "title": "Frontend income tab JS + CSS + script tags",
+    "files": [
+     "static/js/advanced_reports/income/index.js",
+     "static/js/advanced_reports/income/filters.js",
+     "static/js/advanced_reports/income/content.js",
+     "static/js/advanced_reports/income/charts.js",
+     "static/js/advanced_reports/income/drawer.js",
+     "static/js/advanced_reports/income/exports.js",
+     "static/js/advanced_reports/index.js",
+     "templates/partials/scripts/09_other_modules.html",
+     "static/css/features/income_report.css",
+     "static/css/main/index.css"
+    ]
+   },
+   {
+    "id": "S8",
+    "title": "Django tests (seeded) incl. gross fallback + owner isolation + exports 4 langs",
+    "files": [
+     "core/tests/reports/test_income_analytics.py"
+    ]
+   },
+   {
+    "id": "S9",
+    "title": "E2E module advanced_income + dispatch registration",
+    "files": [
+     "tests/modules/advanced_income.py",
+     "scripts/e2e_module_dispatch.py",
+     "scripts/test_ui_human_full_e2e.py"
+    ]
+   },
+   {
+    "id": "S10",
+    "title": "Docs: inventory tab + page descriptions + screenshots EN/AR",
+    "files": [
+     "ai/doc_engine/inventory.json",
+     "ai/doc_engine/content/page_descriptions.json"
+    ]
+   },
+   {
+    "id": "S11",
+    "title": "Validation (check/tests/pyflakes/eslint/html/css/i18n) + full E2E + real-DB 2025 check + report",
+    "files": []
+   }
+  ],
+  "files_add": [
+   "core/services/reports/income_analytics/__init__.py",
+   "core/services/reports/income_analytics/sources.py",
+   "core/services/reports/income_analytics/periods.py",
+   "core/services/reports/income_analytics/service.py",
+   "core/reports/income_report_view.py",
+   "core/reports/income_export/__init__.py",
+   "core/reports/income_export/context.py",
+   "core/reports/income_export/excel.py",
+   "core/reports/income_export/pdf.py",
+   "static/js/advanced_reports/income/index.js",
+   "static/js/advanced_reports/income/filters.js",
+   "static/js/advanced_reports/income/content.js",
+   "static/js/advanced_reports/income/charts.js",
+   "static/js/advanced_reports/income/drawer.js",
+   "static/js/advanced_reports/income/exports.js",
+   "static/css/features/income_report.css",
+   "core/tests/reports/test_income_analytics.py",
+   "tests/modules/advanced_income.py"
+  ],
+  "files_edit": [
+   "core/models/salary.py",
+   "core/services/salary/salary_service.py",
+   "core/views/salary/salary_crud_views.py",
+   "static/js/salary/modal.js",
+   "core/views/report_views.py",
+   "core/urls/misc_urls.py",
+   "static/i18n/en.json",
+   "static/i18n/ar.json",
+   "static/i18n/fr.json",
+   "static/i18n/de.json",
+   "static/js/advanced_reports/index.js",
+   "templates/partials/scripts/09_other_modules.html",
+   "static/css/main/index.css",
+   "scripts/e2e_module_dispatch.py",
+   "scripts/test_ui_human_full_e2e.py",
+   "ai/doc_engine/inventory.json",
+   "ai/doc_engine/content/page_descriptions.json"
+  ],
+  "files_delete": [],
+  "tests": [
+   "core.tests.reports.test_income_analytics (service totals per source/mode, months/sources filters, gross fallback, owner isolation, auth, exports xlsx/pdf 4 langs, seeded 2025-style acceptance)"
+  ],
+  "risks": [
+   "SalaryEntry.gross touches a protected area (approved by owner): only the nullable field, to_dict, CRUD field lists and the form input; no balance logic change.",
+   "Full E2E suite is long and shares index.html/i18n/tab bar — run last, report real results."
+  ]
+ },
+ "plan_sha": "255aeb63b3c24f8f7972f99100438ad51f1688f6a44f1404a12b1dedf2b54128",
+ "approved_at": "2026-11-28T10:23:29",
+ "packages": [],
+ "files": {},
+ "usage": {},
+ "events": "events.jsonl"
+}

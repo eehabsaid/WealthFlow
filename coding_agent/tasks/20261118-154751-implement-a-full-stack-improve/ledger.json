@@ -1,0 +1,84 @@
+{
+ "id": "20261118-154751-implement-a-full-stack-improve",
+ "goal": "Implement a full-stack improvement to WealthFlow's existing Expense Categories management page.\n\n**Feature:** Add server-side search and Expense/Income type filtering.\n\nRequirements:\n1. Inspect the existing implementation first. Reuse existing endpoints, models, and UI components wherever possible. Do not duplicate existing functionality.\n2. Backend: implement or extend category filtering and searching using the existing Django architecture.\n3. Frontend: integrate search and type filtering using the existing vanilla JavaScript conventions.\n4. UI: provide a polished search field, type selector, result count, and useful empty state.\n5. Add translations to en.json, ar.json, fr.json, and de.json.\n6. Preserve RTL support and existing category CRUD behavior.\n7. Add appropriate backend tests.\n8. Do not modify balance calculations, expense mirroring, or unrelated financial logic.\n9. Avoid database migrations unless demonstrably necessary.\n10. Keep files within the 200-line project limit.\n11. Follow existing security, ownership, and multi-tenancy conventions.\n\n**Workflow:**\n- First inspect and trace the existing implementation.\n- Present a concise implementation plan and affected files.\n- Wait for approval before changing files.\n- Implement the complete feature.\n- Run relevant tests, linting, and validation.\n- Report changed files, test results, and any remaining manual browser tests.\n\nDo not claim UI verification unless the feature has actually been tested in a browser.",
+ "created": "2026-11-18T15:47:51",
+ "updated": "2026-11-18T15:50:28",
+ "status": "rejected",
+ "stop_reason": "plan rejected by the owner",
+ "plan": {
+  "summary": "Add server-side search (q) and type filtering (type=expense|income) to the existing /api/expense-categories/ GET endpoint, extend the Expense Categories page UI with a search field, type selector, result count and empty state, add i18n keys to en/ar/fr/de, and add backend tests. NOTE: the current ExpenseCategory model has no type field and no IncomeCategory model exists — see risks.",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Inspect remaining files (api.js, i18n files, existing tests) to confirm conventions",
+    "files": [
+     "static/js/expenses/api.js",
+     "locale/en/LC_MESSAGES/en.json",
+     "core/tests"
+    ]
+   }
+  ],
+  "files_add": [],
+  "files_edit": [
+   "core/views/expense_category_views.py",
+   "static/js/expenses/categories.js",
+   "locale/en/LC_MESSAGES/en.json",
+   "locale/ar/LC_MESSAGES/ar.json",
+   "locale/fr/LC_MESSAGES/fr.json",
+   "locale/de/LC_MESSAGES/de.json",
+   "core/tests/expenses/test_expense_category_search.py"
+  ],
+  "files_delete": [],
+  "files_rename": [],
+  "tests": [
+   "Add core/tests/expenses/test_expense_category_search.py covering: q filters by name (case-insensitive), type=expense returns all current categories (or filtered ones once a type field exists), unknown type returns 400, ownership (user A cannot see user B's categories via the filtered endpoint). Run:"
+  ],
+  "risks": [
+   "The task asks for Expense/Income type filtering, but ExpenseCategory has no type field and no IncomeCategory model exists in the codebase. Adding a type column requires a migration (task says avoid unless necessary) and changes the meaning of an existing shared endpoint used by budgets, expenses das"
+  ],
+  "needs_owner_approval": []
+ },
+ "plan_sha": "104b87118121fc2181134115032d91a95bcf9d481ac4b95e70e68ac28054f76d",
+ "approved_at": "",
+ "packages": [
+  {
+   "id": "P1",
+   "title": "Inspect remaining files (api.js, i18n files, existing tests) to confirm conventions",
+   "steps": [
+    "S1"
+   ],
+   "files": [
+    "core/tests",
+    "locale/en/LC_MESSAGES/en.json",
+    "static/js/expenses/api.js"
+   ],
+   "est_tokens": 8260,
+   "status": "pending",
+   "summary": "",
+   "oversize": false
+  }
+ ],
+ "files": {},
+ "approvals": [],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 94430,
+  "output_tokens": 1382
+ },
+ "events": [
+  {
+   "t": "2026-11-18T15:48:28",
+   "kind": "status",
+   "status": "awaiting_approval",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-18T15:50:28",
+   "kind": "status",
+   "status": "rejected",
+   "reason": "plan rejected by the owner"
+  }
+ ]
+}

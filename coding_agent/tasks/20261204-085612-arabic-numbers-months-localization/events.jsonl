@@ -1,0 +1,24 @@
+{"ts": "2026-12-04T08:56:12+02:00", "type": "user", "text": "Plan approved with decisions: inputs keep Western display but accept ١٢٣; fix ALL display .toFixed sites; IDs/account numbers display Arabic; Excel number format forces Arabic digits when ar; CSV numbers Western + Arabic month names; Arabic separators and ٪; cover unformatted numbers; investigate emails/notifications first."}
+{"ts": "2026-12-04T08:56:12+02:00", "type": "status", "text": "Task folder created; starting Phase A (frontend core)."}
+{"ts": "2026-12-04T11:20:00+02:00", "type": "user", "text": "Directive: NEVER run `python manage.py test --parallel auto` or `python scripts/run_full_e2e.py --headless` again (too slow). Close ALL AGENTS.md gaps; do anything not yet done; fix any issue within the project rules. Recheck AGENTS.md and report exactly what was done."}
+{"ts": "2026-12-04T11:20:00+02:00", "type": "tool_call", "text": "git fetch; git status -sb; git rev-list --left-right --count origin/main...HEAD"}
+{"ts": "2026-12-04T11:20:00+02:00", "type": "tool_result", "text": "Local main in sync with origin/main (0 ahead, 0 behind). Working tree clean; the task work is committed as dc6fbf69 (author Ehab AlQabbani)."}
+{"ts": "2026-12-04T11:20:00+02:00", "type": "tool_call", "text": "npm run validate (lint:js + lint:css + lint:html + lint:format)"}
+{"ts": "2026-12-04T11:20:00+02:00", "type": "tool_result", "text": "ESLint clean; Stylelint (CSS) clean; HTMLHint 19 files no errors; Prettier all files use code style. ALL CLEAN."}
+{"ts": "2026-12-04T11:20:00+02:00", "type": "tool_call", "text": "python -m pyright core/utils/number_format.py ai/.../answer_digits.py ai/.../response_finalizer.py"}
+{"ts": "2026-12-04T11:20:00+02:00", "type": "tool_result", "text": "0 errors, 0 warnings, 0 informations. (pyrightconfig.json present.)"}
+{"ts": "2026-12-04T11:20:00+02:00", "type": "tool_call", "text": "python -m pyflakes <10 changed .py files>"}
+{"ts": "2026-12-04T11:20:00+02:00", "type": "tool_result", "text": "No output = clean on all 10 changed files."}
+{"ts": "2026-12-04T11:20:00+02:00", "type": "tool_call", "text": "npm audit --omit=dev ; npm audit"}
+{"ts": "2026-12-04T11:20:00+02:00", "type": "tool_result", "text": "Production: 0 vulnerabilities. Dev-only: 9 (4 moderate, 4 high, 1 critical; source-map-js). Not fixed (would change dev deps; needs approval)."}
+{"ts": "2026-12-04T11:20:00+02:00", "type": "tool_call", "text": "black --check / isort --check on changed files; sample unrelated files"}
+{"ts": "2026-12-04T11:20:00+02:00", "type": "tool_result", "text": "Project has NO black/isort config and is not black-clean overall (unrelated files also 'would be reformatted'). Decision: do NOT reformat (would be an unrelated large diff). djLint not installed."}
+{"ts": "2026-12-04T11:20:00+02:00", "type": "tool_call", "text": "python ai/doc_engine/tests/verify_all_inventory_coverage.py"}
+{"ts": "2026-12-04T11:20:00+02:00", "type": "tool_result", "text": "COVERAGE AUDIT RESULT: PASSED - 100% Valid & Visible Screenshots! (180 PNGs, 181 pages in manifest)."}
+{"ts": "2026-12-04T11:20:00+02:00", "type": "step", "text": "Created tests/modules/arabic_digits.py (E2E: Arabic UI -> Arabic-Indic digits; English UI -> Western digits on Balance money KPIs). Registered in scripts/e2e_module_dispatch.py (import + MODULE_DISPATCH) and scripts/test_ui_human_full_e2e.py (--module choices + full-suite order)."}
+{"ts": "2026-12-04T11:20:00+02:00", "type": "tool_call", "text": "python scripts/run_full_e2e.py --mode=module --module=arabic_digits  (SINGLE module, NOT the full suite)"}
+{"ts": "2026-12-04T11:20:00+02:00", "type": "tool_result", "text": "Passed Steps: 3, Failed Steps: 0. SUCCESS: 100% CLEAN PASS. Steps: User Session Login PASS; Arabic UI: Balance money KPIs use Arabic-Indic digits PASS; English UI: Balance money KPIs use Western digits (unchanged) PASS. Verified production database is untouched."}
+{"ts": "2026-12-04T11:20:00+02:00", "type": "tool_call", "text": "git status --porcelain db.sqlite3"}
+{"ts": "2026-12-04T11:20:00+02:00", "type": "tool_result", "text": "Empty = production db.sqlite3 unmodified."}
+{"ts": "2026-12-04T11:20:00+02:00", "type": "files_changed", "text": "{\"tests/modules/arabic_digits.py\": \"a70478adc7c6434ffc1007658bdc42500aa945d7a0fc4dd09b03f87207ebc55c\", \"scripts/e2e_module_dispatch.py\": \"6e76fbbfab36b6ea54d17d88b29f3dfafe962f975b6ff3d509e1112fb746683c\", \"scripts/test_ui_human_full_e2e.py\": \"e78568dfe9949bcbf48864ecc948a5dc4e6954a2b109d6f09cc02f3f9262f3da\"}"}
+{"ts": "2026-12-04T11:20:00+02:00", "type": "status", "text": "Compliance close-out complete. E2E coverage added and verified (single-module run 3/3 PASS). All runnable validators clean. Production DB untouched. No commit/push."}

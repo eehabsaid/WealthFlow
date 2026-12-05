@@ -1,0 +1,30 @@
+{
+ "id": "20261116-125719-what-is-core-views-report-view",
+ "goal": "What is `core/views/report_views.py` for? List its main functions or classes with one line each. Answer only; do not plan or change anything.",
+ "created": "2026-11-16T12:57:19",
+ "updated": "2026-11-16T12:57:32",
+ "status": "answered",
+ "stop_reason": "",
+ "plan": null,
+ "plan_sha": "",
+ "approved_at": "",
+ "packages": [],
+ "files": {},
+ "approvals": [],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 5330,
+  "output_tokens": 222
+ },
+ "events": [
+  {
+   "t": "2026-11-16T12:57:32",
+   "kind": "status",
+   "status": "answered",
+   "reason": ""
+  }
+ ],
+ "answer": "core/views/report_views.py is a thin view layer that forwards report requests to generator classes in core/reports/report_generators.py. Main contents: ExportExcelWorkbookView (GET/POST → ExportExcelWorkbookGenerator); export_excel (login_required function view → same generator); GenerateReportView (POST → GenerateReportGenerator); SalaryReportView (GET/POST → core.reports SalaryReportView); BalanceReportView (GET → core.reports BalanceReportView); CertificateReportView (GET → core.reports CertificateReportView); FixedAssetPdfReportView (GET → FixedAssetPdfReportGenerator); FixedAssetExcelReportView (GET → FixedAssetExcelReportGenerator)."
+}

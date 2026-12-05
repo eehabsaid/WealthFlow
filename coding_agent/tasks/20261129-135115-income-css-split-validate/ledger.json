@@ -1,0 +1,94 @@
+{
+ "id": "20261129-135115-income-css-split-validate",
+ "agent": "hermes",
+ "goal": "Split income_report.css into 4 files (<=200 lines each), move _incomeChartsShell to charts.js, Prettier-format, get npm run validate fully green",
+ "created": "2026-11-29T13:51:15",
+ "updated": "2026-11-29T13:51:15",
+ "status": "completed",
+ "stop_reason": "npm run validate fully green (eslint/stylelint/htmlhint/prettier all clean); all files <=200 lines; 99/99 CSS rules preserved",
+ "plan": {
+  "summary": "Split static/css/features/income_report.css (220 lines, over the 200 limit) into 4 files by section, keep every rule, register them in main/index.css, move _incomeChartsShell from content.js (202 lines) into charts.js, Prettier-format, and get npm run validate fully green (was 66 errors).",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Split income_report.css into 4 section files",
+    "files": [
+     "static/css/features/income_report.css",
+     "static/css/features/income_report_cards.css",
+     "static/css/features/income_report_tables.css",
+     "static/css/features/income_report_drawer.css"
+    ]
+   },
+   {
+    "id": "S2",
+    "title": "Register the 4 files in static/css/main/index.css",
+    "files": [
+     "static/css/main/index.css"
+    ]
+   },
+   {
+    "id": "S3",
+    "title": "Move _incomeChartsShell() from content.js to charts.js (content.js 202 -> 179 lines)",
+    "files": [
+     "static/js/advanced_reports/income/content.js",
+     "static/js/advanced_reports/income/charts.js"
+    ]
+   },
+   {
+    "id": "S4",
+    "title": "Prettier --write the touched files",
+    "files": []
+   },
+   {
+    "id": "S5",
+    "title": "Run npm run validate (eslint + stylelint + htmlhint + prettier) -> all green",
+    "files": []
+   },
+   {
+    "id": "S6",
+    "title": "Update coding_agent task log + memory",
+    "files": [
+     "coding_agent/memory/tasks.jsonl",
+     "coding_agent/memory/lessons.md"
+    ]
+   }
+  ],
+  "files_add": [
+   "static/css/features/income_report_cards.css",
+   "static/css/features/income_report_tables.css",
+   "static/css/features/income_report_drawer.css",
+   "coding_agent/tasks/20261129-135115-income-css-split-validate/ledger.json",
+   "coding_agent/tasks/20261129-135115-income-css-split-validate/events.jsonl",
+   "coding_agent/tasks/20261129-135115-income-css-split-validate/report.md"
+  ],
+  "files_edit": [
+   "static/css/features/income_report.css",
+   "static/css/main/index.css",
+   "static/js/advanced_reports/income/content.js",
+   "static/js/advanced_reports/income/charts.js",
+   "coding_agent/memory/tasks.jsonl",
+   "coding_agent/memory/lessons.md"
+  ],
+  "files_delete": [],
+  "tests": [
+   "npm run validate: eslint 0 errors, stylelint 0 errors, htmlhint 19 files 0 errors, prettier 'All matched files use Prettier code style!'"
+  ],
+  "risks": [
+   "CSS split is a pure move: 99/99 selectors verified identical against a backup (0 missing, 0 extra)."
+  ]
+ },
+ "plan_sha": "af2903bbad13646009165bd1ac2ebc72978ac87edeb1f13253714fffda595f01",
+ "approved_at": "2026-11-29T13:51:15",
+ "packages": [],
+ "files": {
+  "static/css/features/income_report.css": "filters section only (179 lines)",
+  "static/css/features/income_report_cards.css": "KPI/source/chart cards (195 lines)",
+  "static/css/features/income_report_tables.css": "tables/rows/badges/empty state (140 lines)",
+  "static/css/features/income_report_drawer.css": "drawer + media queries (117 lines)",
+  "static/css/main/index.css": "imports all 4 income report files",
+  "static/js/advanced_reports/income/content.js": "removed _incomeChartsShell (179 lines)",
+  "static/js/advanced_reports/income/charts.js": "hosts _incomeChartsShell (180 lines)"
+ },
+ "usage": {},
+ "events": "events.jsonl"
+}

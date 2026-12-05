@@ -1,0 +1,30 @@
+{
+ "id": "20261112-090125-explain-what-happens-to-a-budg",
+ "goal": "Explain what happens to a budget when its linked expense category is deleted.",
+ "created": "2026-11-12T09:01:25",
+ "updated": "2026-11-12T09:01:46",
+ "status": "answered",
+ "stop_reason": "",
+ "plan": null,
+ "plan_sha": "",
+ "approved_at": "",
+ "packages": [],
+ "files": {},
+ "approvals": [],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 38306,
+  "output_tokens": 764
+ },
+ "events": [
+  {
+   "t": "2026-11-12T09:01:46",
+   "kind": "status",
+   "status": "answered",
+   "reason": ""
+  }
+ ],
+ "answer": "When an expense category is deleted, any Budget linked to it is deleted too. The Budget model (core/models/budget.py, lines 27-30) declares its category link as `models.ForeignKey(\"ExpenseCategory\", on_delete=models.CASCADE, null=True, ...)` — so Django's cascade delete removes all Budget rows pointing at that category the moment the category is deleted. The delete path is simple: `ExpenseCategoryListView.delete` in core/views/expense_category_views.py (lines 50-56) just calls `cat.delete()` after an ownership check, with no special handling to preserve or detach budgets. Note the contrast: `RecurringTransaction.category` in the same file uses `on_delete=models.SET_NULL`, so recurring transactions keep existing with a null category, but budgets do not — they are removed. Also, subcategories of the deleted category cascade via `ExpenseSubcategory.category` (core/models/expenses.py, line 41, CASCADE). I verified this by reading the model and view code; I did not run any tests."
+}

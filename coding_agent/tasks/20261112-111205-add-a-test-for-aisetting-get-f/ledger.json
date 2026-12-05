@@ -1,0 +1,30 @@
+{
+ "id": "20261112-111205-add-a-test-for-aisetting-get-f",
+ "goal": "Add a test for AISetting.get() falling back to the default when no owner-specific or global row exists.",
+ "created": "2026-11-12T11:12:05",
+ "updated": "2026-11-12T11:12:21",
+ "status": "answered",
+ "stop_reason": "",
+ "plan": null,
+ "plan_sha": "",
+ "approved_at": "",
+ "packages": [],
+ "files": {},
+ "approvals": [],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 28445,
+  "output_tokens": 505
+ },
+ "events": [
+  {
+   "t": "2026-11-12T11:12:21",
+   "kind": "status",
+   "status": "answered",
+   "reason": ""
+  }
+ ],
+ "answer": "A test for this behavior already exists: `ai/tests/test_ai_setting_model.py::AISettingModelTests::test_get_default_and_global` asserts `AISetting.get(\"ai_model\")` is `None` and `AISetting.get(\"ai_model\", \"d\")` is `\"d\"` when no owner-specific or global row exists (lines 14-15). No file changes needed; I did not run the test."
+}

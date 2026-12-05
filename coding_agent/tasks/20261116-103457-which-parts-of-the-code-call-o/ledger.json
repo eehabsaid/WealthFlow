@@ -1,0 +1,30 @@
+{
+ "id": "20261116-103457-which-parts-of-the-code-call-o",
+ "goal": "Which parts of the code call or import `account_delete` from `core/views/account_views.py`? Say briefly what each caller needs it for. Answer only; do not plan or change anything.",
+ "created": "2026-11-16T10:34:57",
+ "updated": "2026-11-16T10:35:15",
+ "status": "answered",
+ "stop_reason": "",
+ "plan": null,
+ "plan_sha": "",
+ "approved_at": "",
+ "packages": [],
+ "files": {},
+ "approvals": [],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 7591,
+  "output_tokens": 345
+ },
+ "events": [
+  {
+   "t": "2026-11-16T10:35:15",
+   "kind": "status",
+   "status": "answered",
+   "reason": ""
+  }
+ ],
+ "answer": "Only one direct code caller imports `account_delete` from `core/views/account_views.py`: `core/urls/account_urls.py:7`, which registers it at the route `api/account/delete/`. Everything else reaches it through that URL: (1) `static/js/billing/account_data.js:78` — the frontend account-data screen POSTs to `/api/account/delete/` to let the user permanently delete their account (it is exempt from the subscription lock); (2) `core/tests/account/test_account_data.py` (lines 74–105) — unit tests exercising the endpoint's responses (409 conflict, 200 success with confirm+password); (3) `tests/modules/billing_account.py:40` — a browser E2E test that POSTs a wrong password and checks the refusal. No other modules import the function."
+}

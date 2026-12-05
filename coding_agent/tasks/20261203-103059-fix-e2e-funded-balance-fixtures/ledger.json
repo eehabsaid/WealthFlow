@@ -1,0 +1,106 @@
+{
+  "id": "20261203-103059-fix-e2e-funded-balance-fixtures",
+  "agent": "hermes",
+  "goal": "Fix four balance and bank-certificate E2E CRUD failures by making the disposable test database provide and select matching funded fixtures.",
+  "created": "2026-12-03T10:30:59+02:00",
+  "updated": "2026-12-03T10:53:47+02:00",
+  "status": "completed",
+  "stop_reason": "completed",
+  "plan_sha": "919a4b3f01672452e6760b84af0f3de74c4e207a77191e1e31ce93bfe5a1bf71",
+  "approved_at": "2026-12-03T10:27:09+02:00",
+  "plan": {
+    "summary": "Make balance and certificate CRUD E2E cases use deterministic funded fixtures in the disposable database.",
+    "steps": [
+      {
+        "id": "S1",
+        "title": "Seed dedicated funded source/destination banks and matching cash entries for the E2E admin user",
+        "files": [
+          "scripts/e2e_seed.py"
+        ]
+      },
+      {
+        "id": "S2",
+        "title": "Resolve fixture IDs from the API and use the exact funded banks and currency in the four failing CRUD tests",
+        "files": [
+          "tests/modules/financial_fixtures.py",
+          "tests/modules/balance/transfers.py",
+          "tests/modules/balance/credit_card_payment.py",
+          "tests/modules/balance/card_renewal_fee.py",
+          "tests/modules/certificates.py"
+        ]
+      },
+      {
+        "id": "S3",
+        "title": "Run focused E2E scenarios and the full requested validation, then record final state",
+        "files": [
+          "coding_agent/tasks",
+          "coding_agent/memory"
+        ]
+      }
+    ]
+  },
+  "packages": [],
+  "files": {
+    "scripts/e2e_seed.py": {
+      "sha_before": "92fdef866c0233a8eb9e91c37481ee8e6a385014a808c89a072fee71e5ef68ad",
+      "sha_now": "84a1c8569dde6af315b5e4eaaf9f28fe03d6ebc94148b1fb29f7fdf77a3eeb9f"
+    },
+    "tests/modules/financial_fixtures.py": {
+      "sha_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha_now": "4c4d1167bf72b8fd651c7e956b938e3ee483efce3d6e6efe769ee5aac6f0a32b"
+    },
+    "tests/modules/balance/transfers.py": {
+      "sha_before": "25d0f88723d6a82e086d82426ae00b8f2a753812fd58d13fea115ad6114cdcf7",
+      "sha_now": "15ccc35677070bce97ba66361b8d31aa7a204b4967e1912b11b3a26279bd15f1"
+    },
+    "tests/modules/balance/credit_card_payment.py": {
+      "sha_before": "071280340fa2eb4046c865302f0a85f737c715a7636541beecce0411e6d598d2",
+      "sha_now": "3ef1a73b5d2a1d7dc5a5a027824319b89ba1288ff24b13b19740a7b31cb84df4"
+    },
+    "tests/modules/balance/card_renewal_fee.py": {
+      "sha_before": "20c258bc8414455250fcbd33bdc1e27b56484f873bbd26fee4a4d2d2113c2338",
+      "sha_now": "0d0d96bf59c79d562c7a01ca8e3528a50ffac5297d6244655009fdd942043d5c"
+    },
+    "tests/modules/certificates.py": {
+      "sha_before": "1c42f857e636f7cf4e541989f25a2d9849d3b62607d9d5b0e1979cbbe98806a3",
+      "sha_now": "4ba564f4cfc3c0254f3380d0fb9dea2c04bf2e2cd885096f6d0dd8b0991ffa36"
+    }
+  },
+  "files_add": [
+    "tests/modules/financial_fixtures.py"
+  ],
+  "files_edit": [
+    "scripts/e2e_seed.py",
+    "tests/modules/balance/transfers.py",
+    "tests/modules/balance/credit_card_payment.py",
+    "tests/modules/balance/card_renewal_fee.py",
+    "tests/modules/certificates.py"
+  ],
+  "tests": [
+    {
+      "command": "python scripts/run_full_e2e.py --headless",
+      "result": "329 passed, 0 failed, 0 skipped; 100% coverage. Production database SHA-256 remained unchanged."
+    },
+    {
+      "command": "Focused balance E2E",
+      "result": "10 passed, 0 failed; transfer, credit-card payment, and renewal-fee CRUD verified."
+    },
+    {
+      "command": "Focused certificate E2E",
+      "result": "4 passed, 0 failed."
+    },
+    {
+      "command": "manage.py check and manage.py test --parallel auto",
+      "result": "System check passed; 2,632 Django tests ran and the command exited 0."
+    },
+    {
+      "command": "npm run validate, npm run format, ESLint, Stylelint, HTMLHint, Prettier, i18n equality, changed-file Pyright/isort/pyflakes, and git diff --check",
+      "result": "Passed."
+    },
+    {
+      "command": "Repo-wide pyflakes, djLint, Black, and npm audit",
+      "result": "pyflakes and djLint reported existing issues outside changed files; Black was unavailable and not installed; npm audit reported 9 dependency advisories. No unrelated fixes or dependency changes were made."
+    }
+  ],
+  "events": 11
+}

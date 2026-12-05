@@ -1,0 +1,109 @@
+{
+ "id": "20261113-063036-explain-how-is-arabic-text-in-",
+ "goal": "Explain how is_arabic_text in ai/services/speech/tts.py decides a text is Arabic.",
+ "created": "2026-11-13T06:30:36",
+ "updated": "2026-11-13T06:30:50",
+ "status": "completed",
+ "stop_reason": "",
+ "plan": {
+  "summary": "Explain how is_arabic_text in ai/services/speech/tts.py decides a text is Arabic. Investigation-only task; read the function and report.",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Locate and read is_arabic_text in ai/services/speech/tts.py",
+    "files": [
+     "ai/services/speech/tts.py"
+    ]
+   }
+  ],
+  "files_add": [],
+  "files_edit": [],
+  "files_delete": [],
+  "files_rename": [],
+  "tests": [],
+  "risks": [],
+  "needs_owner_approval": []
+ },
+ "plan_sha": "46fea977c9576a6bf7dfddfd591dcd8d5475974ee05dff7b46d4285be069a83f",
+ "approved_at": "2026-11-13T06:30:41",
+ "packages": [
+  {
+   "id": "P1",
+   "title": "Locate and read is_arabic_text in ai/services/speech/tts.py",
+   "steps": [
+    "S1"
+   ],
+   "files": [
+    "ai/services/speech/tts.py"
+   ],
+   "est_tokens": 5252,
+   "status": "done",
+   "summary": "Read is_arabic_text in ai/services/speech/tts.py (lines 16-23). It is a structural check with no word lists: it collects the code points of every alphabetic character in the text (str(text or ''), c.isalpha()), counts how many fall inside the hardcoded _ARABIC_RANGES tuple ((0x0600,0x06FF) Arabic, (0x0750,0x077F) Arabic Supplement, (0x08A0,0x08FF) Arabic Extended-A, (0xFB50,0xFDFF) Arabic Presenta",
+   "oversize": false
+  }
+ ],
+ "files": {},
+ "approvals": [],
+ "verification": [
+  {
+   "t": "2026-11-13T06:30:50",
+   "label": "P1",
+   "results": [
+    {
+     "step": "checks",
+     "status": "SKIPPED",
+     "detail": "no files were written"
+    }
+   ]
+  },
+  {
+   "t": "2026-11-13T06:30:50",
+   "label": "final",
+   "results": [
+    {
+     "step": "checks",
+     "status": "SKIPPED",
+     "detail": "no files were written"
+    }
+   ]
+  }
+ ],
+ "proposals": [],
+ "agent_summaries": [
+  {
+   "package": "P1",
+   "text": "Read is_arabic_text in ai/services/speech/tts.py (lines 16-23). It is a structural check with no word lists: it collects the code points of every alphabetic character in the text (str(text or ''), c.isalpha()), counts how many fall inside the hardcoded _ARABIC_RANGES tuple ((0x0600,0x06FF) Arabic, (0x0750,0x077F) Arabic Supplement, (0x08A0,0x08FF) Arabic Extended-A, (0xFB50,0xFDFF) Arabic Presentation Forms-A, (0xFE70,0xFEFF) Presentation Forms-B), and returns True only when there is at least on"
+  }
+ ],
+ "usage": {
+  "input_tokens": 6528,
+  "output_tokens": 495
+ },
+ "events": [
+  {
+   "t": "2026-11-13T06:30:41",
+   "kind": "status",
+   "status": "awaiting_approval",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-13T06:30:43",
+   "kind": "status",
+   "status": "approved",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-13T06:30:43",
+   "kind": "status",
+   "status": "executing",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-13T06:30:50",
+   "kind": "status",
+   "status": "completed",
+   "reason": ""
+  }
+ ],
+ "result_diffs": {}
+}

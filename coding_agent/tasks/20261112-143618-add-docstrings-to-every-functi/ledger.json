@@ -1,0 +1,230 @@
+{
+ "id": "20261112-143618-add-docstrings-to-every-functi",
+ "goal": "Add docstrings to every function in core/services/fixed_assets/gold_sync_service/helpers.py.",
+ "created": "2026-11-12T14:36:18",
+ "updated": "2026-11-12T14:37:25",
+ "status": "completed",
+ "stop_reason": "",
+ "plan": {
+  "summary": "Add docstrings to all six functions in core/services/fixed_assets/gold_sync_service/helpers.py, without changing any behavior.",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Read the file and add a docstring under each function def",
+    "files": [
+     "core/services/fixed_assets/gold_sync_service/helpers.py"
+    ]
+   }
+  ],
+  "files_add": [],
+  "files_edit": [
+   "core/services/fixed_assets/gold_sync_service/helpers.py"
+  ],
+  "files_delete": [],
+  "files_rename": [],
+  "tests": [
+   "No new tests needed; optionally run existing gold sync tests in core/tests/fixed_assets/ if available. Not verified."
+  ],
+  "risks": [
+   "Docstring-only change; no behavioral risk. Verified by inspection only, tests not run."
+  ],
+  "needs_owner_approval": []
+ },
+ "plan_sha": "378e1d4762074df3960ede5442be157cc62b73d0421c16dc7bc27779a5bfc2c1",
+ "approved_at": "2026-11-12T14:36:27",
+ "packages": [
+  {
+   "id": "P1",
+   "title": "Read the file and add a docstring under each function def",
+   "steps": [
+    "S1"
+   ],
+   "files": [
+    "core/services/fixed_assets/gold_sync_service/helpers.py"
+   ],
+   "est_tokens": 4084,
+   "status": "done",
+   "summary": "Added a one-line docstring under each of the seven function defs in core/services/fixed_assets/gold_sync_service/helpers.py (_to_decimal, _gold_unit_factor, _gold_weight_in_grams, _normalize_gold_purity, _gold_sell_price_per_gram, _gold_cashback_per_gram, _latest_gold_price); no logic was changed. Did not run tests or verify behavior.",
+   "oversize": false
+  }
+ ],
+ "files": {
+  "core/services/fixed_assets/gold_sync_service/helpers.py": {
+   "state": "written",
+   "sha_before": "4cc0249ee5366b2f1fb7d75cfbc4b768a45e9a5b133a347f7535560e40611137",
+   "sha_now": "7fc094de2f62eca9254cefaeb8b8938bc5540373da8d1e5fbe49ee046c4ecf55",
+   "package": "P1",
+   "detail": ""
+  }
+ },
+ "approvals": [],
+ "verification": [
+  {
+   "t": "2026-11-12T14:37:02",
+   "label": "P1",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "t": "2026-11-12T14:37:25",
+   "label": "final",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  }
+ ],
+ "proposals": [],
+ "agent_summaries": [
+  {
+   "package": "P1",
+   "text": "Added a one-line docstring under each of the seven function defs in core/services/fixed_assets/gold_sync_service/helpers.py (_to_decimal, _gold_unit_factor, _gold_weight_in_grams, _normalize_gold_purity, _gold_sell_price_per_gram, _gold_cashback_per_gram, _latest_gold_price); no logic was changed. Did not run tests or verify behavior."
+  }
+ ],
+ "usage": {
+  "input_tokens": 11115,
+  "output_tokens": 854
+ },
+ "events": [
+  {
+   "t": "2026-11-12T14:36:27",
+   "kind": "status",
+   "status": "awaiting_approval",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-12T14:36:31",
+   "kind": "status",
+   "status": "approved",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-12T14:36:31",
+   "kind": "status",
+   "status": "executing",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-12T14:37:25",
+   "kind": "status",
+   "status": "completed",
+   "reason": ""
+  }
+ ],
+ "snapshots": {
+  "core/services/fixed_assets/gold_sync_service/helpers.py": {
+   "file": "c2cde88939121c1c.orig"
+  }
+ },
+ "result_diffs": {
+  "core/services/fixed_assets/gold_sync_service/helpers.py": "--- a/core/services/fixed_assets/gold_sync_service/helpers.py\n+++ b/core/services/fixed_assets/gold_sync_service/helpers.py\n@@ -11,6 +11,7 @@\n \n \n def _to_decimal(value, default=\"0\"):\n+    \"\"\"Convert value to a Decimal, falling back to default on failure.\"\"\"\n     try:\n         return Decimal(str(value))\n     except (InvalidOperation, TypeError, ValueError):\n@@ -18,15 +19,18 @@\n \n \n def _gold_unit_factor(unit_value):\n+    \"\"\"Return the grams-per-unit factor for a gold unit name.\"\"\"\n     normalized = str(unit_value or \"gram\").strip().lower()\n     return GOLD_UNIT_TO_GRAMS.get(normalized, Decimal(\"1\"))\n \n \n def _gold_weight_in_grams(weight_value, unit_value):\n+    \"\"\"Return a gold weight converted to grams.\"\"\"\n     return _to_decimal(weight_value) * _gold_unit_factor(unit_value)\n \n \n def _normalize_gold_purity(purity_value):\n+    \"\"\"Normalize a purity value to one of 24k/22k/21k/18k (default 24k).\"\"\"\n     text = str(purity_value or \"\").strip().lower()\n     if \"24\" in text or \"999\" in text:\n         return \"24k\"\n@@ -40,6 +44,7 @@\n \n \n def _gold_sell_price_per_gram(latest_gold_price, purity_key):\n+    \"\"\"Return the per-gram sell price for a purity key from a GoldPrice.\"\"\"\n     price_map = {\n         \"24k\": _to_decimal(latest_gold_price.carat_24k),\n         \"22k\": _to_decimal(latest_gold_price.carat_22k),\n@@ -50,6 +55,7 @@\n \n \n def _gold_cashback_per_gram(purity_value, owner=None):\n+    \"\"\"Return the active cashback per gram for a purity, or 0.\"\"\"\n     key = _normalize_gold_purity(purity_value)\n     setting = GoldPuritySetting.objects.filter(key=key, is_active=True, owner=owner).first()\n     if not setting:\n@@ -58,4 +64,5 @@\n \n \n def _latest_gold_price():\n+    \"\"\"Return the most recently fetched GoldPrice, or None.\"\"\"\n     return GoldPrice.objects.order_by(\"-fetched_at\", \"-id\").first()"
+ }
+}

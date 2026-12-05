@@ -1,0 +1,238 @@
+{
+ "id": "20261116-125427-add-a-one-line-module-docstrin",
+ "goal": "Add a one-line module docstring at the top of `core/views/fixed_assets/fixed_asset_acquisition_views.py` that says what the module is for (read the file first). Change nothing else.",
+ "created": "2026-11-16T12:54:27",
+ "updated": "2026-11-16T12:55:28",
+ "status": "completed",
+ "stop_reason": "",
+ "plan": {
+  "summary": "Add a one-line module docstring at the top of core/views/fixed_assets/fixed_asset_acquisition_views.py describing what the module is for.",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Read the target file",
+    "files": [
+     "core/views/fixed_assets/fixed_asset_acquisition_views.py"
+    ]
+   },
+   {
+    "id": "S2",
+    "title": "Insert a one-line module docstring as the first line of the file, changing nothing else",
+    "files": [
+     "core/views/fixed_assets/fixed_asset_acquisition_views.py"
+    ]
+   }
+  ],
+  "files_add": [],
+  "files_edit": [
+   "core/views/fixed_assets/fixed_asset_acquisition_views.py"
+  ],
+  "files_delete": [],
+  "files_rename": [],
+  "tests": [
+   "No logic change, so no new tests; run `python manage.py check` and `python -m pyflakes core/views/fixed_assets/fixed_asset_acquisition_views.py` to confirm the file still parses and the app check passes."
+  ],
+  "risks": [
+   "If the file already starts with a docstring or a comment, the edit must replace/augment it without disturbing other content — the edit will be confined to the very first lines of the file."
+  ],
+  "needs_owner_approval": []
+ },
+ "plan_sha": "ac598665d77c8cd81a3f53c3b04735c8f2ed7dab02f37b5c94f4bf3f7f64a0f2",
+ "approved_at": "2026-11-16T12:54:41",
+ "packages": [
+  {
+   "id": "P1",
+   "title": "Read the target file + 1 more",
+   "steps": [
+    "S1",
+    "S2"
+   ],
+   "files": [
+    "core/views/fixed_assets/fixed_asset_acquisition_views.py"
+   ],
+   "est_tokens": 12016,
+   "status": "done",
+   "summary": "Added a one-line module docstring as the first line of core/views/fixed_assets/fixed_asset_acquisition_views.py describing it as views for fixed-asset acquisition costs; nothing else changed. Did not run tests.",
+   "oversize": false
+  }
+ ],
+ "files": {
+  "core/views/fixed_assets/fixed_asset_acquisition_views.py": {
+   "state": "written",
+   "sha_before": "445d154b2661cb0d891d13e18ad3f5a38b856389e487901542306fe5d5e6b84e",
+   "sha_now": "5021e2f12e1e94a0f1c7e7818d53dd31bc6e7ccc254febfda84037b913c54999",
+   "package": "P1",
+   "detail": ""
+  }
+ },
+ "approvals": [],
+ "verification": [
+  {
+   "t": "2026-11-16T12:55:08",
+   "label": "P1",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "t": "2026-11-16T12:55:28",
+   "label": "final",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  }
+ ],
+ "proposals": [],
+ "agent_summaries": [
+  {
+   "package": "P1",
+   "text": "Added a one-line module docstring as the first line of core/views/fixed_assets/fixed_asset_acquisition_views.py describing it as views for fixed-asset acquisition costs; nothing else changed. Did not run tests."
+  }
+ ],
+ "usage": {
+  "input_tokens": 7168,
+  "output_tokens": 551
+ },
+ "events": [
+  {
+   "t": "2026-11-16T12:54:41",
+   "kind": "status",
+   "status": "awaiting_approval",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T12:54:41",
+   "kind": "status",
+   "status": "approved",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T12:54:41",
+   "kind": "status",
+   "status": "executing",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T12:55:28",
+   "kind": "status",
+   "status": "completed",
+   "reason": ""
+  }
+ ],
+ "snapshots": {
+  "core/views/fixed_assets/fixed_asset_acquisition_views.py": {
+   "file": "382c0391f4807ad0.orig"
+  }
+ },
+ "result_diffs": {
+  "core/views/fixed_assets/fixed_asset_acquisition_views.py": "--- a/core/views/fixed_assets/fixed_asset_acquisition_views.py\n+++ b/core/views/fixed_assets/fixed_asset_acquisition_views.py\n@@ -1,3 +1,5 @@\n+\"\"\"Views for listing, creating and removing fixed-asset acquisition costs (asset money-movement endpoints).\"\"\"\n+\n # pyright: reportMissingTypeStubs=false, reportPrivateUsage=false, reportUnknownParameterType=false, reportUnknownArgumentType=false, reportUnknownLambdaType=false, reportUnknownVariableType=false, reportUnknownMemberType=false, reportMissingParameterType=false, reportIncompatibleMethodOverride=false, reportOptionalMemberAccess=false\n \n from decimal import Decimal"
+ }
+}

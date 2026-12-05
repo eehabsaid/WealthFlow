@@ -1,0 +1,238 @@
+{
+ "id": "20261113-070118-add-docstrings-to-the-function",
+ "goal": "Add docstrings to the functions in ai/services/agent/settings.py that lack one.",
+ "created": "2026-11-13T07:01:18",
+ "updated": "2026-11-13T07:09:29",
+ "status": "completed",
+ "stop_reason": "",
+ "plan": {
+  "summary": "Add docstrings to the 11 functions in ai/services/agent/settings.py that lack one (all except document_max_tokens, validate_agent_settings, agent_active).",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Read the file and identify undocumented functions",
+    "files": [
+     "ai/services/agent/settings.py"
+    ]
+   },
+   {
+    "id": "S2",
+    "title": "Add a one-line docstring to each undocumented function: _global, agent_enabled, stored_instructions, stored_document_instructions, document_budget_s, clamp, limits, get_agent_settings, persist_agent_s",
+    "files": [
+     "ai/services/agent/settings.py"
+    ]
+   }
+  ],
+  "files_add": [],
+  "files_edit": [
+   "ai/services/agent/settings.py"
+  ],
+  "files_delete": [],
+  "files_rename": [],
+  "tests": [
+   "No new tests; docstrings only. Run python manage.py check to confirm the module still imports."
+  ],
+  "risks": [
+   "None significant: documentation-only change, no behavior or API change."
+  ],
+  "needs_owner_approval": []
+ },
+ "plan_sha": "22edae2a80533811b89b755c532e86805e339e8d484a939c51454c879c748329",
+ "approved_at": "2026-11-13T07:01:42",
+ "packages": [
+  {
+   "id": "P1",
+   "title": "Read the file and identify undocumented functions + 1 more",
+   "steps": [
+    "S1",
+    "S2"
+   ],
+   "files": [
+    "ai/services/agent/settings.py"
+   ],
+   "est_tokens": 11468,
+   "status": "done",
+   "summary": "Added one-line docstrings to the 10 undocumented functions in ai/services/agent/settings.py (_global, agent_enabled, stored_instructions, stored_document_instructions, document_budget_s, clamp, limits, get_agent_settings, persist_agent_settings; the plan listed 11 but the file has these 10 lacking docstrings). Did not run tests or check other files.",
+   "oversize": false
+  }
+ ],
+ "files": {
+  "ai/services/agent/settings.py": {
+   "state": "written",
+   "sha_before": "0f02bc767bfe22cf1b3d41d31e72ee4f38bfe4d56d25bce7ebc93713a6247d20",
+   "sha_now": "3002060d7809da094da79c9a86ce5573af851349135979ce1037618e945a3a68",
+   "package": "P1",
+   "detail": ""
+  }
+ },
+ "approvals": [],
+ "verification": [
+  {
+   "t": "2026-11-13T07:06:05",
+   "label": "P1",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "t": "2026-11-13T07:09:29",
+   "label": "final",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  }
+ ],
+ "proposals": [],
+ "agent_summaries": [
+  {
+   "package": "P1",
+   "text": "Added one-line docstrings to the 10 undocumented functions in ai/services/agent/settings.py (_global, agent_enabled, stored_instructions, stored_document_instructions, document_budget_s, clamp, limits, get_agent_settings, persist_agent_settings; the plan listed 11 but the file has these 10 lacking docstrings). Did not run tests or check other files."
+  }
+ ],
+ "usage": {
+  "input_tokens": 23702,
+  "output_tokens": 1834
+ },
+ "events": [
+  {
+   "t": "2026-11-13T07:01:42",
+   "kind": "status",
+   "status": "awaiting_approval",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-13T07:02:29",
+   "kind": "status",
+   "status": "approved",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-13T07:02:29",
+   "kind": "status",
+   "status": "executing",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-13T07:09:29",
+   "kind": "status",
+   "status": "completed",
+   "reason": ""
+  }
+ ],
+ "snapshots": {
+  "ai/services/agent/settings.py": {
+   "file": "ba57881a47d18941.orig"
+  }
+ },
+ "result_diffs": {
+  "ai/services/agent/settings.py": "--- a/ai/services/agent/settings.py\n+++ b/ai/services/agent/settings.py\n@@ -22,22 +22,27 @@\n \n \n def _global(key: str, default: str) -> str:\n+    \"\"\"Read a global (non-user) AISetting value as a string, falling back to default.\"\"\"\n     return str(AISetting.get(key, default, user=None) or default)\n \n \n def agent_enabled() -> bool:\n+    \"\"\"Whether Agent mode is switched on globally.\"\"\"\n     return _global(\"ai_agent_enabled\", \"true\").strip().lower() not in _FALSE\n \n \n def stored_instructions() -> str:\n+    \"\"\"The saved agent instructions (\"\" means the built-in default).\"\"\"\n     return str(AISetting.get(\"ai_agent_instructions\", \"\", user=None) or \"\").strip()\n \n \n def stored_document_instructions() -> str:\n+    \"\"\"The saved document-writing instructions (\"\" means the built-in default).\"\"\"\n     return str(AISetting.get(\"ai_document_instructions\", \"\", user=None) or \"\").strip()\n \n \n def document_budget_s() -> int:\n+    \"\"\"The time budget (seconds) for one document-writing run.\"\"\"\n     return limits()[\"ai_document_budget_s\"]\n \n \n@@ -54,6 +59,7 @@\n \n \n def clamp(key: str, raw: Any) -> int:\n+    \"\"\"Coerce a raw limit value to an int within the key's min/max, else the default.\"\"\"\n     low, high, default = LIMITS[key]\n     try:\n         return max(low, min(high, int(float(str(raw)))))\n@@ -62,10 +68,12 @@\n \n \n def limits() -> dict[str, int]:\n+    \"\"\"All agent/document limits as clamped ints.\"\"\"\n     return {key: clamp(key, _global(key, str(default))) for key, (_, _, default) in LIMITS.items()}\n \n \n def get_agent_settings() -> dict[str, Any]:\n+    \"\"\"The current agent settings for the admin form.\"\"\"\n     from ai.services.agent.instructions import DEFAULT_DOCUMENT_INSTRUCTIONS, DEFAULT_INSTRUCTIONS\n \n     return {\"ai_agent_enabled\": agent_enabled(), \"ai_agent_instructions\": stored_instructions(),\n@@ -99,6 +107,7 @@\n \n \n def persist_agent_settings(validated: dict) -> None:\n+    \"\"\"Save validated agent settings to the global AISettings.\"\"\"\n     AISetting.set(\"ai_agent_enabled\", \"true\" if validated[\"enabled\"] else \"false\", user=None)\n     AISetting.set(\"ai_agent_instructions\", validated[\"instructions\"], user=None)\n     AISetting.set(\"ai_document_instructions\", validated[\"document_instructions\"], user=None)"
+ }
+}

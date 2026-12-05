@@ -1,0 +1,230 @@
+{
+ "id": "20261116-124217-add-a-one-line-module-docstrin",
+ "goal": "Add a one-line module docstring at the top of `ai/models/ai_knowledge.py` that says what the module is for (read the file first). Change nothing else.",
+ "created": "2026-11-16T12:42:17",
+ "updated": "2026-11-16T12:47:50",
+ "status": "completed",
+ "stop_reason": "",
+ "plan": {
+  "summary": "Add a one-line module docstring at the top of ai/models/ai_knowledge.py describing the module, changing nothing else.",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Insert docstring before the first import",
+    "files": [
+     "ai/models/ai_knowledge.py"
+    ]
+   }
+  ],
+  "files_add": [],
+  "files_edit": [
+   "ai/models/ai_knowledge.py"
+  ],
+  "files_delete": [],
+  "files_rename": [],
+  "tests": [
+   "No tests needed; optionally run python manage.py check to confirm the file still imports."
+  ],
+  "risks": [
+   "None - docstring-only change at line 1, file stays well under the 200-line limit."
+  ],
+  "needs_owner_approval": []
+ },
+ "plan_sha": "ed7066f65e9a14c96a7ba62d44ace566055147b57048129b73b788f018fc19ed",
+ "approved_at": "2026-11-16T12:42:33",
+ "packages": [
+  {
+   "id": "P1",
+   "title": "Insert docstring before the first import",
+   "steps": [
+    "S1"
+   ],
+   "files": [
+    "ai/models/ai_knowledge.py"
+   ],
+   "est_tokens": 4000,
+   "status": "done",
+   "summary": "Added a one-line module docstring at the top of ai/models/ai_knowledge.py describing it as models for stored AI knowledge entries; nothing else changed. Did not run tests.",
+   "oversize": false
+  }
+ ],
+ "files": {
+  "ai/models/ai_knowledge.py": {
+   "state": "written",
+   "sha_before": "c671be68d1f2da389bc40e5d9dd907c13faac921051282d3b8e487f1345456b4",
+   "sha_now": "9537a67eaffada453b7525b3f72e7bb87d10d51171730f61feb63287fa989211",
+   "package": "P1",
+   "detail": ""
+  }
+ },
+ "approvals": [],
+ "verification": [
+  {
+   "t": "2026-11-16T12:45:14",
+   "label": "P1",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "t": "2026-11-16T12:47:50",
+   "label": "final",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  }
+ ],
+ "proposals": [],
+ "agent_summaries": [
+  {
+   "package": "P1",
+   "text": "Added a one-line module docstring at the top of ai/models/ai_knowledge.py describing it as models for stored AI knowledge entries; nothing else changed. Did not run tests."
+  }
+ ],
+ "usage": {
+  "input_tokens": 12796,
+  "output_tokens": 496
+ },
+ "events": [
+  {
+   "t": "2026-11-16T12:42:33",
+   "kind": "status",
+   "status": "awaiting_approval",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T12:42:33",
+   "kind": "status",
+   "status": "approved",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T12:42:33",
+   "kind": "status",
+   "status": "executing",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-16T12:47:50",
+   "kind": "status",
+   "status": "completed",
+   "reason": ""
+  }
+ ],
+ "snapshots": {
+  "ai/models/ai_knowledge.py": {
+   "file": "ac4fe7b385861464.orig"
+  }
+ },
+ "result_diffs": {
+  "ai/models/ai_knowledge.py": "--- a/ai/models/ai_knowledge.py\n+++ b/ai/models/ai_knowledge.py\n@@ -1,3 +1,4 @@\n+\"\"\"Models for stored AI knowledge entries (verified long-term domain knowledge).\"\"\"\n from django.db import models\n from datetime import date, datetime\n "
+ }
+}

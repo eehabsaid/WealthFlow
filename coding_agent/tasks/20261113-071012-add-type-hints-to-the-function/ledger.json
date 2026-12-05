@@ -1,0 +1,231 @@
+{
+ "id": "20261113-071012-add-type-hints-to-the-function",
+ "goal": "Add type hints to the functions in ai/services/speech/text_prep.py.",
+ "created": "2026-11-13T07:10:12",
+ "updated": "2026-11-13T07:21:30",
+ "status": "completed",
+ "stop_reason": "",
+ "plan": {
+  "summary": "Add type hints to the five functions in ai/services/speech/text_prep.py, importing Block from ai.services.exports.document for annotations.",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Annotate functions in text_prep.py",
+    "files": [
+     "ai/services/speech/text_prep.py"
+    ]
+   }
+  ],
+  "files_add": [],
+  "files_edit": [
+   "ai/services/speech/text_prep.py"
+  ],
+  "files_delete": [],
+  "files_rename": [],
+  "tests": [
+   "No new tests; run existing speech/TTS tests if present (grep for text_prep usages) to confirm behavior unchanged.",
+   "risks note: none expected — hints only."
+  ],
+  "risks": [
+   "Minimal: annotations only, no behavior change."
+  ],
+  "needs_owner_approval": []
+ },
+ "plan_sha": "e5790aeae6b351d1e60cae9d923ee873745d04ee7bd54b9ef079bcb48bbd0376",
+ "approved_at": "2026-11-13T07:10:22",
+ "packages": [
+  {
+   "id": "P1",
+   "title": "Annotate functions in text_prep.py",
+   "steps": [
+    "S1"
+   ],
+   "files": [
+    "ai/services/speech/text_prep.py"
+   ],
+   "est_tokens": 4422,
+   "status": "done",
+   "summary": "Added type hints to all five functions in ai/services/speech/text_prep.py (plus the two helpers _arabic_letter_count and _split_long), importing Block from ai.services.exports.document for the _table_lines annotation and adding `from __future__ import annotations`. Tests for the project passed (287 tests, OK).",
+   "oversize": false
+  }
+ ],
+ "files": {
+  "ai/services/speech/text_prep.py": {
+   "state": "written",
+   "sha_before": "6d03f3b5ff66762cfd9fa1413909987107242c5eb38df7a75ddbf5f21c37f9bb",
+   "sha_now": "ca3bc4268534149df4738a118785a07bb8509409d77aab18534e103975cb6977",
+   "package": "P1",
+   "detail": ""
+  }
+ },
+ "approvals": [],
+ "verification": [
+  {
+   "t": "2026-11-13T07:17:56",
+   "label": "P1",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "t": "2026-11-13T07:21:30",
+   "label": "final",
+   "results": [
+    {
+     "step": "django check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "makemigrations --check",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pyflakes",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "pytest (dev_agent)",
+     "status": "SKIPPED",
+     "detail": "no changed file belongs to a pytest area"
+    },
+    {
+     "step": "django tests",
+     "status": "PASSED",
+     "detail": ""
+    },
+    {
+     "step": "eslint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "stylelint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "htmlhint",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "prettier",
+     "status": "SKIPPED",
+     "detail": "no matching files changed"
+    },
+    {
+     "step": "test mapping",
+     "status": "PASSED",
+     "detail": "all 1 changed Python file(s) map to a test area"
+    },
+    {
+     "step": "line limit (200)",
+     "status": "PASSED",
+     "detail": ""
+    }
+   ]
+  }
+ ],
+ "proposals": [],
+ "agent_summaries": [
+  {
+   "package": "P1",
+   "text": "Added type hints to all five functions in ai/services/speech/text_prep.py (plus the two helpers _arabic_letter_count and _split_long), importing Block from ai.services.exports.document for the _table_lines annotation and adding `from __future__ import annotations`. Tests for the project passed (287 tests, OK)."
+  }
+ ],
+ "usage": {
+  "input_tokens": 28387,
+  "output_tokens": 945
+ },
+ "events": [
+  {
+   "t": "2026-11-13T07:10:22",
+   "kind": "status",
+   "status": "awaiting_approval",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-13T07:10:41",
+   "kind": "status",
+   "status": "approved",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-13T07:10:41",
+   "kind": "status",
+   "status": "executing",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-13T07:21:30",
+   "kind": "status",
+   "status": "completed",
+   "reason": ""
+  }
+ ],
+ "snapshots": {
+  "ai/services/speech/text_prep.py": {
+   "file": "9fcaff6caa8f890d.orig"
+  }
+ },
+ "result_diffs": {
+  "ai/services/speech/text_prep.py": "--- a/ai/services/speech/text_prep.py\n+++ b/ai/services/speech/text_prep.py\n@@ -1,18 +1,20 @@\n \"\"\"Turns a Markdown answer into plain, speakable chunks for a TTS endpoint (structural only, no word lists).\"\"\"\n+\n+from __future__ import annotations\n \n import re\n \n-from ai.services.exports.document import parse_markdown, plain\n+from ai.services.exports.document import Block, parse_markdown, plain\n \n CHUNK_CHARS = 3500   # below the 4096-character input limit of common cloud TTS APIs\n MAX_CHUNKS = 12      # longer answers are spoken up to this many chunks\n \n \n-def _arabic_letter_count(text):\n+def _arabic_letter_count(text: str) -> int:\n     return sum(\"\\u0600\" <= char <= \"\\u06ff\" for char in text if char.isalpha())\n \n \n-def normalize_spoken_text(text):\n+def normalize_spoken_text(text: object) -> str:\n     \"\"\"Remove redundant English glosses from Arabic and verbalize separators.\"\"\"\n     value = str(text or \"\")\n     if _arabic_letter_count(value):\n@@ -26,7 +28,7 @@\n     return re.sub(r\"\\s+\", \" \", value).strip()\n \n \n-def _table_lines(block):\n+def _table_lines(block: Block) -> list[str]:\n     header = [plain(c) for c in block.header]\n     lines = []\n     for row in block.rows:\n@@ -38,7 +40,7 @@\n     return lines\n \n \n-def speakable_text(markdown):\n+def speakable_text(markdown: object) -> str:\n     \"\"\"Plain text, one line per heading / paragraph / bullet / table row; Markdown symbols removed.\"\"\"\n     lines = []\n     for block in parse_markdown(str(markdown or \"\")):\n@@ -55,7 +57,7 @@\n     return \"\\n\".join(lines)\n \n \n-def _split_long(line, limit):\n+def _split_long(line: str, limit: int) -> list[str]:\n     parts = []\n     while len(line) > limit:\n         cut = max(line.rfind(\". \", 0, limit), line.rfind(\" \", 0, limit))\n@@ -67,7 +69,7 @@\n     return parts\n \n \n-def speech_chunks(markdown, limit=CHUNK_CHARS, max_chunks=MAX_CHUNKS):\n+def speech_chunks(markdown: object, limit: int = CHUNK_CHARS, max_chunks: int = MAX_CHUNKS) -> list[str]:\n     \"\"\"Speakable text split on line boundaries into chunks of at most `limit` characters.\"\"\"\n     chunks, current = [], \"\"\n     for line in speakable_text(markdown).splitlines():"
+ }
+}

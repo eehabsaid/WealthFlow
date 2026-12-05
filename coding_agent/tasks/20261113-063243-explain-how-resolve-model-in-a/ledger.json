@@ -1,0 +1,118 @@
+{
+ "id": "20261113-063243-explain-how-resolve-model-in-a",
+ "goal": "Explain how resolve_model in ai/services/investigation/scope.py finds a model from a name.",
+ "created": "2026-11-13T06:32:43",
+ "updated": "2026-11-13T06:33:07",
+ "status": "completed",
+ "stop_reason": "",
+ "plan": {
+  "summary": "Answer the question with no file changes; resolve_model normalizes the name and matches it against catalog entries.",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Explain resolve_model in ai/services/investigation/scope.py",
+    "files": [
+     "ai/services/investigation/scope.py"
+    ]
+   }
+  ],
+  "files_add": [],
+  "files_edit": [],
+  "files_delete": [],
+  "files_rename": [],
+  "tests": [],
+  "risks": [],
+  "needs_owner_approval": []
+ },
+ "plan_sha": "18bb64e409e0e1b4c5951b2f45937f62e4122e3167f2e213e5d8180474012e37",
+ "approved_at": "2026-11-13T06:32:57",
+ "packages": [
+  {
+   "id": "P1",
+   "title": "Explain resolve_model in ai/services/investigation/scope.py",
+   "steps": [
+    "S1"
+   ],
+   "files": [
+    "ai/services/investigation/scope.py"
+   ],
+   "est_tokens": 5368,
+   "status": "done",
+   "summary": "Explained resolve_model in ai/services/investigation/scope.py (no file changes): it normalizes the name by removing spaces/underscores/hyphens and lowercasing, then scans the lru_cached catalog() entries, matching against the model name, verbose_name, verbose_name_plural, or name+'s' (plus MODEL_ALIASES), returning the ModelInfo or None. Did not run tests or check callers.",
+   "oversize": false
+  }
+ ],
+ "files": {},
+ "approvals": [],
+ "verification": [
+  {
+   "t": "2026-11-13T06:33:07",
+   "label": "P1",
+   "results": [
+    {
+     "step": "checks",
+     "status": "SKIPPED",
+     "detail": "no files were written"
+    }
+   ]
+  },
+  {
+   "t": "2026-11-13T06:33:07",
+   "label": "final",
+   "results": [
+    {
+     "step": "checks",
+     "status": "SKIPPED",
+     "detail": "no files were written"
+    }
+   ]
+  }
+ ],
+ "proposals": [],
+ "agent_summaries": [
+  {
+   "package": "P1",
+   "text": "Explained resolve_model in ai/services/investigation/scope.py (no file changes): it normalizes the name by removing spaces/underscores/hyphens and lowercasing, then scans the lru_cached catalog() entries, matching against the model name, verbose_name, verbose_name_plural, or name+'s' (plus MODEL_ALIASES), returning the ModelInfo or None. Did not run tests or check callers."
+  }
+ ],
+ "usage": {
+  "input_tokens": 20666,
+  "output_tokens": 863
+ },
+ "events": [
+  {
+   "t": "2026-11-13T06:32:57",
+   "kind": "status",
+   "status": "awaiting_approval",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-13T06:33:00",
+   "kind": "status",
+   "status": "approved",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-13T06:33:00",
+   "kind": "status",
+   "status": "executing",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-13T06:33:07",
+   "kind": "status",
+   "status": "completed",
+   "reason": ""
+  }
+ ],
+ "memory_notes": [
+  {
+   "kind": "architecture",
+   "text": "resolve_model in ai/services/investigation/scope.py normalizes the input name (strips spaces/underscores/hyphens, lowercases) and returns the first catalog() entry whose model name, verbose_name, verbose_name_plural, or name+'s' matches, or a MODEL_ALIASES hit; returns None otherwise. catalog() is lru_cached.",
+   "evidence": [
+    "ai/services/investigation/scope.py"
+   ]
+  }
+ ],
+ "result_diffs": {}
+}

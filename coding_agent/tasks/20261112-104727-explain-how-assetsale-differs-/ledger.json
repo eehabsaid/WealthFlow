@@ -1,0 +1,139 @@
+{
+ "id": "20261112-104727-explain-how-assetsale-differs-",
+ "goal": "Explain how AssetSale differs from the other fixed_assets_history models in how it's related to FixedAsset.",
+ "created": "2026-11-12T10:47:27",
+ "updated": "2026-11-12T10:48:29",
+ "status": "completed",
+ "stop_reason": "",
+ "plan": {
+  "summary": "Explain how AssetSale relates to FixedAsset versus the other fixed_assets_history models (read-only investigation).",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Read AssetSale model",
+    "files": [
+     "core/models/fixed_assets_history/sale.py"
+    ]
+   },
+   {
+    "id": "S2",
+    "title": "Read other history models",
+    "files": [
+     "core/models/fixed_assets_history/acquisition_cost.py",
+     "core/models/fixed_assets_history/furniture.py",
+     "core/models/fixed_assets_history/purchase_payment.py",
+     "core/models/fixed_assets_history/renovation.py",
+     "core/models/fixed_assets_history/valuation_history.py"
+    ]
+   }
+  ],
+  "files_add": [],
+  "files_edit": [],
+  "files_delete": [],
+  "files_rename": [],
+  "tests": [],
+  "risks": [],
+  "needs_owner_approval": []
+ },
+ "plan_sha": "46fb607d063d89c1a3cbfaac956db8d92260e8ac07cd91bae0b68f30ae894d80",
+ "approved_at": "2026-11-12T10:47:33",
+ "packages": [
+  {
+   "id": "P1",
+   "title": "Read AssetSale model + 1 more",
+   "steps": [
+    "S1",
+    "S2"
+   ],
+   "files": [
+    "core/models/fixed_assets_history/acquisition_cost.py",
+    "core/models/fixed_assets_history/furniture.py",
+    "core/models/fixed_assets_history/purchase_payment.py",
+    "core/models/fixed_assets_history/renovation.py",
+    "core/models/fixed_assets_history/sale.py",
+    "core/models/fixed_assets_history/valuation_history.py"
+   ],
+   "est_tokens": 15160,
+   "status": "done",
+   "summary": "AssetSale relates to FixedAsset via OneToOneField (related_name='sale'), while all other fixed_assets_history models (AssetAcquisitionCost, AssetFurniture, AssetPurchasePayment, AssetRenovation, AssetValuationHistory) use ForeignKey. So a FixedAsset can have at most one AssetSale but unlimited records of each other type. I only read the six model files; I did not check migrations, API behavior, or",
+   "oversize": false
+  }
+ ],
+ "files": {},
+ "approvals": [],
+ "verification": [
+  {
+   "t": "2026-11-12T10:48:29",
+   "label": "P1",
+   "results": [
+    {
+     "step": "checks",
+     "status": "SKIPPED",
+     "detail": "no files were written"
+    }
+   ]
+  },
+  {
+   "t": "2026-11-12T10:48:29",
+   "label": "final",
+   "results": [
+    {
+     "step": "checks",
+     "status": "SKIPPED",
+     "detail": "no files were written"
+    }
+   ]
+  }
+ ],
+ "proposals": [],
+ "agent_summaries": [
+  {
+   "package": "P1",
+   "text": "AssetSale relates to FixedAsset via OneToOneField (related_name='sale'), while all other fixed_assets_history models (AssetAcquisitionCost, AssetFurniture, AssetPurchasePayment, AssetRenovation, AssetValuationHistory) use ForeignKey. So a FixedAsset can have at most one AssetSale but unlimited records of each other type. I only read the six model files; I did not check migrations, API behavior, or enforcement code."
+  }
+ ],
+ "usage": {
+  "input_tokens": 56459,
+  "output_tokens": 1277
+ },
+ "events": [
+  {
+   "t": "2026-11-12T10:47:33",
+   "kind": "status",
+   "status": "awaiting_approval",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-12T10:48:06",
+   "kind": "status",
+   "status": "approved",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-12T10:48:06",
+   "kind": "status",
+   "status": "executing",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-12T10:48:29",
+   "kind": "status",
+   "status": "completed",
+   "reason": ""
+  }
+ ],
+ "memory_notes": [
+  {
+   "kind": "architecture",
+   "text": "AssetSale relates to FixedAsset via OneToOneField (related_name='sale'), while all other fixed_assets_history models (AssetAcquisitionCost, AssetFurniture, AssetPurchasePayment, AssetRenovation, AssetValuationHistory) use ForeignKey. This means an asset can have at most one sale record but multiple records of every other type.",
+   "evidence": [
+    "core/models/fixed_assets_history/sale.py",
+    "core/models/fixed_assets_history/acquisition_cost.py",
+    "core/models/fixed_assets_history/furniture.py",
+    "core/models/fixed_assets_history/purchase_payment.py",
+    "core/models/fixed_assets_history/renovation.py"
+   ]
+  }
+ ],
+ "result_diffs": {}
+}

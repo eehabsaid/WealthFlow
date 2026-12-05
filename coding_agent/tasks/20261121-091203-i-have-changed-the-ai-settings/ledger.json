@@ -1,0 +1,99 @@
+{
+ "id": "20261121-091203-i-have-changed-the-ai-settings",
+ "goal": "i have changed the ai_settings page to be tabbed page, but when i run documentation > Screenshot Capture, it captured the page like the attached !!!!!\nplease pull and check and fix this issue without breaking anything else, also check the guide generation from documentation that it covers the new design, also check the guide that will be generated via ai agent",
+ "created": "2026-11-21T09:12:03",
+ "updated": "2026-11-21T09:30:15",
+ "status": "rejected",
+ "stop_reason": "plan rejected by the owner",
+ "plan": {
+  "summary": "Fix the Documentation > Screenshot Capture of the tabbed AI Advisor page: the capture mode stacks all sections, but the app CSS no longer has any spacing between sections (removed when the page became tabbed), so the captured page shows every section flush together. Add the section spacing to the capture-injected stylesheet only, and extend the existing live test for capture mode to assert it. Guide generation (documentation guide and AI-agent guide) already covers the new tabbed design via page_descriptions.json / inventory.json — verified, no change needed.",
+  "steps": [
+   {
+    "id": "S1",
+    "title": "Add section spacing to the screenshot-capture injected CSS",
+    "files": [
+     "ai/doc_engine/playwright_engine/capture_runner/capture.py"
+    ]
+   },
+   {
+    "id": "S2",
+    "title": "Extend the capture-mode live test to assert sections are visibly spaced",
+    "files": [
+     "ai/tests/test_ai_settings_layout_live.py"
+    ]
+   }
+  ],
+  "files_add": [],
+  "files_edit": [
+   "ai/doc_engine/playwright_engine/capture_runner/capture.py",
+   "ai/tests/test_ai_settings_layout_live.py"
+  ],
+  "files_delete": [],
+  "files_rename": [],
+  "tests": [
+   "ai.tests.test_ai_settings_layout_live.AISettingsLayoutLiveTests.test_the_documentation_capture_shows_every_section_stacked (real-browser, skipped when Chromium is not installed)"
+  ],
+  "risks": [
+   "The injected stylesheet applies to every captured page; the new rule is scoped to .aia-groups .aia-card / .aia-pane so no other screen is affected.",
+   "Live test requires Chromium on the test host; it is skipped otherwise, so the spacing change is only verified where the browser runs."
+  ],
+  "needs_owner_approval": []
+ },
+ "plan_sha": "4233d7e76099013554c7195016d5dd9c4e38f9e50d2fcf37e3830ffb0db2edd0",
+ "approved_at": "",
+ "packages": [
+  {
+   "id": "P1",
+   "title": "Add section spacing to the screenshot-capture injected CSS + 1 more",
+   "steps": [
+    "S1",
+    "S2"
+   ],
+   "files": [
+    "ai/doc_engine/playwright_engine/capture_runner/capture.py",
+    "ai/tests/test_ai_settings_layout_live.py"
+   ],
+   "est_tokens": 0,
+   "status": "pending",
+   "summary": "",
+   "oversize": false
+  }
+ ],
+ "files": {},
+ "approvals": [],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 1364938,
+  "output_tokens": 39458
+ },
+ "events": [
+  {
+   "t": "2026-11-21T09:28:09",
+   "kind": "status",
+   "status": "awaiting_approval",
+   "reason": ""
+  },
+  {
+   "t": "2026-11-21T09:30:15",
+   "kind": "status",
+   "status": "rejected",
+   "reason": "plan rejected by the owner"
+  }
+ ],
+ "chat_id": "20261121-091203-i-have-changed-the-ai-settings",
+ "chat_context": "",
+ "order": 1795245123488444400,
+ "attachments": [
+  {
+   "name": "Untitled.png",
+   "kind": "image",
+   "mime": "image/png",
+   "file": "1.png",
+   "chars": 379514,
+   "omitted": 0,
+   "path": ""
+  }
+ ]
+}

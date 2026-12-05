@@ -1,0 +1,30 @@
+{
+ "id": "20261116-100141-describe-the-inputs-and-the-re",
+ "goal": "Describe the inputs and the return value of `build_monthly_summary` in `core/ai_pack/providers/expenses_provider/aggregation.py`, and any case where it returns early or raises. Answer only; do not plan or change anything.",
+ "created": "2026-11-16T10:01:41",
+ "updated": "2026-11-16T10:02:04",
+ "status": "answered",
+ "stop_reason": "",
+ "plan": null,
+ "plan_sha": "",
+ "approved_at": "",
+ "packages": [],
+ "files": {},
+ "approvals": [],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 13877,
+  "output_tokens": 772
+ },
+ "events": [
+  {
+   "t": "2026-11-16T10:02:04",
+   "kind": "status",
+   "status": "answered",
+   "reason": ""
+  }
+ ],
+ "answer": "build_monthly_summary(by_month, format_currency) in core/ai_pack/providers/expenses_provider/aggregation.py (lines 25-38).\n\nInputs: by_month — a dict keyed by (year, month) tuples whose values are dicts containing at least \"total\" (numeric) and \"count\" (numeric); format_currency — a callable that formats the rounded total into a display string.\n\nReturn value: a list of dicts, one per (year, month), sorted by (year, month) descending (most recent first). Each dict has \"year\" (int), \"month\" (int), \"total_spending\" (bucket total rounded to 2 decimals), \"total_spending_formatted\" (that value through format_currency), and \"transactions_count\" (bucket count as int). Total only, no category split.\n\nEarly return / raises: there is no early return — an empty by_month yields an empty list. It raises no explicit exceptions, but will implicitly raise KeyError if a bucket dict lacks \"total\" or \"count\", TypeError if the values are non-numeric or a key isn't a 2-tuple, and propagates any exception raised by format_currency."
+}

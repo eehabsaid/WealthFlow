@@ -1,0 +1,30 @@
+{
+ "id": "20261112-085918-explain-how-a-currency-exchang",
+ "goal": "Explain how a currency exchange-rate history entry is created and how it's used in reports.",
+ "created": "2026-11-12T08:59:18",
+ "updated": "2026-11-12T08:59:49",
+ "status": "answered",
+ "stop_reason": "",
+ "plan": null,
+ "plan_sha": "",
+ "approved_at": "",
+ "packages": [],
+ "files": {},
+ "approvals": [],
+ "verification": [],
+ "proposals": [],
+ "agent_summaries": [],
+ "usage": {
+  "input_tokens": 69414,
+  "output_tokens": 1219
+ },
+ "events": [
+  {
+   "t": "2026-11-12T08:59:49",
+   "kind": "status",
+   "status": "answered",
+   "reason": ""
+  }
+ ],
+ "answer": "## How an exchange-rate history entry is created\n\n**Model** — `ExchangeRateHistory` (`core/models/exchange_rate_history.py`): one row per `(currency_code, snapshot_date)` (enforced by `unique_together`). It stores `buy_rate`/`sell_rate`/`mid_rate` as `Decimal(14,6)`, `source`, the original `fetched_at` (preserved from the live `ExchangeRate` row, never the archive-time clock), `archived_at` (auto_now_add), and `snapshot_date` (the date portion of `fetched_at`). The model docstring says it is analytical-only and all access must go through `ExchangeRateHistoryService`.\n\n**Creation path** — `ExchangeRateHistoryService` (`core/services/exchange_rate_history_service/`) is a mixin package:\n1. **Daily archive** (`archive_mixin.py`): when `ExchangeRateService.refresh_latest_rates()` (`core/services/shared/exchange_rate_service.py:58`) runs, it calls `archive_current_rates()` *before* deleting/rewriting `core_exchangerate`. It reads all current `ExchangeRate` rows, derives each `snapshot_date` from `fetched_at` (UTC), skips currencies that already have a snapshot for that date (checked via `values_list(\"currency_code\", \"snapshot_date\")`), and `bulk_create`s the rest with `ignore_conflicts=True` inside `transaction.atomic()`. Failures are caught and logged, never raised, so an archive error can't block a rate refresh.\n2. **Backfill** (`import_mixin.py`, invoked by the `backfill_exchange_rate_history` management command): pulls historical rates from the `historical_exchange_rate_provider` integration and bulk-inserts batches the same way.\n\n## How it's used in reports\n\nRead side is `query_mixin.py`:\n- `get_rate_on_date(code, date)` — canonical single-day lookup (returns the row or None).\n- `get_rate_range(code, start, end)` — lazy ordered QuerySet for a date range.\n- `get_rate_series_in_base(code, base, start, end)` — converts the archived series (stored against the platform rate pivot) into the viewer's own base currency: `rate = mid(currency)/mid(base)` for the *same* snapshot day; days where the base has no archived rate are skipped and counted rather than guessed. Returns `(list[RebasedRate], skipped_days)`.\n\n**Main consumer** is the financial-advisor performance report (`core/services/financial_advisor/performance_service.py:105`): for up to 3 candidate currencies over the last 90 days it calls `get_rate_series_in_base` with `get_user_base_code(owner)`, then builds a timeseries (`snapshot_date`, `mid_rate`, 7-day and 30-day rolling moving averages) and 7/30/90-day trend figures for the report. Tests: `core/tests/rates_and_automation/test_exchange_rate_archive.py`, `test_exchange_rate_queries.py`, and `core/tests/financial_advisor/test_performance_rebase.py`."
+}
