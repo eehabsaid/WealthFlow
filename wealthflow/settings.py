@@ -82,6 +82,11 @@ DATABASES = {
         "NAME": os.path.join(BASE_DIR, os.environ.get("WEALTHFLOW_DB_NAME", "db.sqlite3")),
         "OPTIONS": {
             "timeout": 20,
+            # Take the write lock up front (BEGIN IMMEDIATE). The default deferred
+            # transactions read first and then upgrade to a write lock, and two
+            # concurrent requests doing that deadlock at once: SQLite fails one of
+            # them with "database is locked" immediately, ignoring the timeout.
+            "transaction_mode": "IMMEDIATE",
         },
         # A file-based test database, not the default shared in-memory one: the live (real-browser)
         # tests boot the app with many parallel API calls, and threads sharing one in-memory SQLite
