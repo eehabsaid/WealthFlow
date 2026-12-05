@@ -70,6 +70,8 @@ class CashFlowForecastService(RatesMixin, RecurringMixin, EventsMixin, TimelineM
         return {
             "as_of": self.today.isoformat(),
             "is_empty": not has_risk_data(self.owner),
+            "cash_scope_note": ("every cash figure here is ALL currencies converted to the base currency; for base-currency cash only, "
+                                "use the custom projection with currency_scope=base_only (starting_balance)"),
             "checkpoints": month_based_checkpoints,
             "day_checkpoints": {
                 "days_30": round(checkpoints.get(30, current_cash), 2),

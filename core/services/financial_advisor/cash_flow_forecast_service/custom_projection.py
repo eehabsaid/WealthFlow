@@ -87,6 +87,8 @@ def compute_custom_cash_projection(
         "as_of": today.isoformat(),
         "target_date": target_date.isoformat(),
         "currency_scope": currency_scope,
+        "starting_balance_is": ("cash of ALL currencies converted to the base currency" if currency_scope == "total_liquid"
+                                else "base-currency cash only (other currencies are not included)"),
         "excluded_event_types": sorted(exclude_set),
         "starting_balance": round(starting_balance, 2),
         "projected_balance": round(running_total, 2),

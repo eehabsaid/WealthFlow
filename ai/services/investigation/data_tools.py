@@ -41,6 +41,17 @@ def models(user, params):
             "note": f"{MODEL_CATALOG_NOTE} Call app_data_models with model=<name> for field types and related fields."}
 
 
+def _add_shares(rows: list, qs, aggs: dict) -> dict:
+    """For each sum: the total over ALL matching rows and every group's percentage of it, so the model never calculates them."""
+    sums = {name: agg for name, agg in aggs.items() if name.startswith("sum_")}
+    totals = qs.aggregate(**sums) if sums else {}
+    for name, total in totals.items():
+        if total and total > 0:
+            for row in rows:
+                row[f"share_percent_{name}"] = round(float(row[name] or 0) * 100 / float(total), 2)
+    return {"all_matching_totals": totals} if totals else {}
+
+
 def query(user, params):
     try:
         info = _resolve(params)
@@ -57,8 +68,9 @@ def query(user, params):
                 if params.get("having"):
                     grouped = grouped.filter(**_having_filters(params["having"], aggs))
                 rows = list(grouped.order_by(*paths)[:MAX_GROUPS + 1])
+                totals = _add_shares(rows, qs, aggs)
                 out = {"model": info.name, "group_by": group, "groups": rows[:MAX_GROUPS],
-                       "group_count": min(len(rows), MAX_GROUPS)}
+                       "group_count": min(len(rows), MAX_GROUPS), **totals}
                 if len(rows) > MAX_GROUPS:
                     out["note"] = "more groups exist: narrow filters or add a having filter"
                 return out

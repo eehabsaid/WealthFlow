@@ -13,6 +13,7 @@ from django.test import SimpleTestCase, TestCase
 from ai.training.models import AgentTrace
 from ai.training.services import versions
 from ai.training.services.versions import runs, store, train
+from ai.training.services.versions.cleaning import figure_from_nowhere
 
 
 def example(text: str) -> dict:
@@ -67,10 +68,19 @@ class VersionTest(SimpleTestCase):
     def test_dataset_is_the_earlier_data_plus_only_new_approved_examples(self):
         self._save("old", "new")
         found = runs.finished_runs(self.settings)
-        target, new, older = train.write_dataset(found[-1], self.folder)
+        target, new, older, removed = train.write_dataset(found[-1], self.folder)
         with open(target, encoding="utf-8") as fh:
             lines = [json.loads(line) for line in fh]
-        self.assertEqual((new, older, lines), (1, 1, [example("old"), example("new")]))
+        self.assertEqual((new, older, removed, lines), (1, 1, 0, [example("old"), example("new")]))
+
+    def test_a_figure_stated_without_a_lookup_is_removed(self):
+        def said(question, answer, *between):
+            return {"messages": [{"role": "user", "content": question}, *between, {"role": "assistant", "content": answer}]}
+        self.assertTrue(figure_from_nowhere(said("What are my certificates worth?", "They are 2,400,000.00.")))
+        self.assertFalse(figure_from_nowhere(said("What are my certificates worth?", "They are 2,400,000.00.",
+                                                  {"role": "tool", "content": "2400000"})))
+        self.assertFalse(figure_from_nowhere(said("Is 1,000.00 a lot?", "1,000.00 is the amount you gave.")))
+        self.assertFalse(figure_from_nowhere(said("What does `rate.py` return?", "It returns 1.00.")))
 
     def test_too_few_new_examples_trains_nothing(self):
         self._save("one")

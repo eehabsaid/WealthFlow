@@ -7,6 +7,7 @@
     "ollama_models_dir": "D:\\ollama\\models",
     "wsl_distro": "",
     "min_traces": 40,
+    "eval_per_category": 16,
     "min_free_gb": 120,
     "wsl_memory_gb": 52,
     "max_seq_length": 8192,

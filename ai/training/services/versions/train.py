@@ -9,24 +9,29 @@ from typing import Callable
 from ai.training.services import evaluate, ollama_stage, pipeline, train_stage
 from ai.training.services.config import load as load_config
 from ai.training.services.versions import runs as runs_mod
+from ai.training.services.versions.cleaning import figure_from_nowhere
 from ai.training.services.versions.store import APPROVED, line_key, load_store
 
 
-def write_dataset(source, folder: str) -> tuple[str, int, int]:
-    """(file, new examples, older examples replayed so the new version does not forget them)."""
-    older, seen = [], set()
+def write_dataset(source, folder: str) -> tuple[str, int, int, int]:
+    """(file, new examples, older examples replayed so it does not forget them, removed as figures from nowhere).
+    The removed ones are listed in removed_figures.jsonl; the earlier training files are never changed."""
+    older, new, removed, seen = [], [], [], set()
     with open(source.train_file, encoding="utf-8") as fh:
         for line in fh:
             if line.strip():
-                older.append(line.rstrip("\n"))
-                seen.add(line_key(json.loads(line)))
-    new = [json.dumps(row["example"], ensure_ascii=False) for key, row in load_store(folder).items()
-           if row["decision"] == APPROVED and key not in seen]
+                example = json.loads(line)
+                seen.add(line_key(example))
+                (removed if figure_from_nowhere(example) else older).append(line.rstrip("\n"))
+    for key, row in load_store(folder).items():
+        if row["decision"] == APPROVED and key not in seen:
+            (removed if figure_from_nowhere(row["example"]) else new).append(json.dumps(row["example"], ensure_ascii=False))
     os.makedirs(folder, exist_ok=True)
     target = os.path.join(folder, "next_train.jsonl")
-    with open(target, "w", encoding="utf-8") as fh:
-        fh.write("".join(line + "\n" for line in [*older, *new]))
-    return target, len(new), len(older)
+    for path, lines in ((target, [*older, *new]), (os.path.join(folder, "removed_figures.jsonl"), removed)):
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write("".join(line + "\n" for line in lines))
+    return target, len(new), len(older), len(removed)
 
 
 def _register(cfg, source_model: str, log) -> str:
@@ -35,6 +40,7 @@ def _register(cfg, source_model: str, log) -> str:
         log("The model export is incomplete: nothing was registered.")
         return "export_incomplete"
     files = made["gguf_files"] or [made["gguf"]]
+    log("Registering in Ollama. Nothing is shown for a long time (up to 30 minutes): do not stop it.")
     if not ollama_stage.register(source_model, files, made["mmproj"], cfg.new_model, train_stage.run_dir(cfg), log):
         return "register_failed"
     with open(os.path.join(train_stage.run_dir(cfg), runs_mod.REGISTERED), "w", encoding="utf-8") as fh:
@@ -52,9 +58,10 @@ def train_next(settings: dict, *, dry_run: bool = False, fresh: bool = False, lo
         log(f"{left.model} is already trained but not in Ollama: registering it.")
         return {"status": "dry_run" if dry_run else _register(cfg, source.model, log), "model": left.model}
     cfg = runs_mod.new_config(settings, runs, source)
-    dataset, new, older = write_dataset(source, runs_mod.version_dir(settings))
+    dataset, new, older, removed = write_dataset(source, runs_mod.version_dir(settings))
     log(f"Next version: {cfg.new_model}, continuing from {source.model} ({os.path.basename(source.path)}). "
-        f"{new} new examples + {older} earlier ones.")
+        f"{new} new examples + {older} earlier ones. "
+        f"{removed} removed: they state a figure without looking it up (removed_figures.jsonl).")
     if new < cfg.min_traces:
         log(f"Not enough new examples: {new} of {cfg.min_traces}. Nothing was trained.")
         return {"status": "too_few", "model": cfg.new_model}
@@ -74,7 +81,8 @@ def evaluate_newest(settings: dict, user, *, log: Callable[[str], None] = print)
     if not runs or runs[-1].model == current:
         raise ValueError("There is no newer version to test.")
     cfg = load_config(runs_mod.SETTINGS_PATH, ollama_models_dir=settings["ollama_models_dir"])
-    result = evaluate.run(user, cfg, current, out_dir=os.path.join(runs_mod.version_dir(settings), "reports"), log=log,
-                          model_roles=[("Current", current), ("New", runs[-1].model)], benchmark_dir=pipeline.OUTPUT_DIR)
+    folder = runs_mod.version_dir(settings)   # its own, larger frozen test set; test questions are never training questions
+    result = evaluate.run(user, cfg, current, out_dir=os.path.join(folder, "reports"), log=log,
+                          model_roles=[("Current", current), ("New", runs[-1].model)], benchmark_dir=os.path.join(folder, "benchmark"))
     log(result.get("report") or f"Test check: {result}")
     return result

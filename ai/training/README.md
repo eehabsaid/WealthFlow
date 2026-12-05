@@ -263,4 +263,6 @@ python manage.py ai_next_version --stages evaluate    # test the new version aga
 - **train** continues from the model selected in Settings > AI Advisor, replays that version's `train.jsonl`, needs at least `min_traces`
   new approved examples, and registers `qwen3.8:27b-wealthflow-vN`. Nothing is overwritten and Settings is never switched.
 - Keep the `run-wealthflow...` folder of the version you use. Settings: `profiles/next.json`.
+- An example that states a figure without any lookup (and is not about code) is never trained; see `removed_figures.jsonl`.
+- `evaluate` uses its own larger frozen test set (`eval_per_category` in `profiles/next.json`), kept in `<work_dir>\wealthflow_versions\benchmark`.
 - AI memory notes are not training data: the app looks them up at question time.
