@@ -41,7 +41,8 @@ def find_markers(tok, enable_thinking: bool) -> tuple[str, str]:
     plain = _render(tok, ask, enable_thinking)
     generation = _render(tok, ask, enable_thinking, generation=True)[len(plain):]
     sample, turns = _sample(tok, enable_thinking)
-    assistant_marker = next((generation[:cut] for cut in range(len(generation), MIN_MARKER - 1, -1) if sample.count(generation[:cut]) == turns), "")
+    sample_ids = _ids(tok, sample)   # a marker is matched in token ids: "<think>\n" is not found in "<think>\n\n</think>" (the two line breaks are ONE token there)
+    assistant_marker = next((generation[:cut] for cut in range(len(generation), MIN_MARKER - 1, -1) if _count_ids(sample_ids, _ids(tok, generation[:cut])) == turns), "")
     two_turns = _render(tok, ask + [{"role": "assistant", "content": TAIL}, {"role": "user", "content": PROBE}], enable_thinking)
     between = two_turns.split(TAIL, 1)[1].split(PROBE, 1)[0] if TAIL in two_turns else ""
     closing = _render(tok, ask + [{"role": "assistant", "content": TAIL}], enable_thinking).split(TAIL, 1)[-1]   # what ends an assistant turn
@@ -49,6 +50,28 @@ def find_markers(tok, enable_thinking: bool) -> tuple[str, str]:
     if not user_marker or not assistant_marker or two_turns.count(user_marker) != 2:
         raise ValueError(f"cannot find the user/assistant markers in the chat template (user={user_marker!r}, assistant={assistant_marker!r})")
     return user_marker, assistant_marker
+
+
+def _ids(tok, text: str) -> list:
+    return list(tok(text, add_special_tokens=False)["input_ids"])
+
+
+def _count_ids(ids: list, pattern: list) -> int:
+    """How often `pattern` occurs as a run inside `ids` (how train_on_responses_only looks for a marker: in token ids, not in text)."""
+    found, i = 0, 0
+    while pattern and (i := _index(ids, pattern[0], i)) >= 0:
+        if ids[i:i + len(pattern)] == pattern:
+            found, i = found + 1, i + len(pattern)
+        else:
+            i += 1
+    return found
+
+
+def _index(ids: list, first, start: int) -> int:
+    try:
+        return ids.index(first, start)
+    except ValueError:
+        return -1
 
 
 def token_count(tok, text: str) -> int:
@@ -80,9 +103,10 @@ def render_file(path: str, tok, max_len: int, enable_thinking: bool) -> tuple[li
     return texts, stats
 
 
-def marker_coverage(texts: list[str], assistant_marker: str) -> int:
-    """How many rendered training texts contain the assistant marker (a text without it would be fully masked: nothing to learn from it)."""
-    return sum(1 for text in texts if assistant_marker in text)
+def marker_coverage(tok, texts: list[str], marker: str) -> int:
+    """How many rendered training texts contain the marker as token ids, the way the trainer looks for it (a text without the assistant marker would be fully masked)."""
+    pattern = _ids(tok, marker)
+    return sum(1 for text in texts if _count_ids(_ids(tok, text), pattern))
 
 
 def write_stats(stats: dict, directory: str) -> str:

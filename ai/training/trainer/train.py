@@ -128,7 +128,7 @@ def run(cfg: dict, deps=None, log=print) -> dict:
     if not texts:
         raise RuntimeError("no training example fits the length limit")
     user_marker, assistant_marker = render.find_markers(tok, cfg["enable_thinking"])
-    found = render.marker_coverage(texts, assistant_marker)
+    found = render.marker_coverage(tok, texts, assistant_marker)
     log(f"Answer marker {assistant_marker!r} found in {found} of {len(texts)} examples")
     if not found:
         raise RuntimeError("the answer marker is in none of the rendered examples: nothing could be learned (the chat template and the examples do not match)")

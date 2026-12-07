@@ -43,7 +43,15 @@ class MarkerTest(SimpleTestCase):
         tok = FakeTokenizer(probe_think=True)
         text = tok.apply_chat_template(messages(), tools=TOOLS, enable_thinking=True)
         _, assistant = render.find_markers(tok, True)
-        self.assertEqual(render.marker_coverage([text, "no marker here"], assistant), 1)
+        self.assertEqual(render.marker_coverage(tok, [text, "no marker here"], assistant), 1)
+
+    def test_the_marker_stops_before_a_line_break_that_merges_with_the_next_one_inside_the_think_block(self):
+        tok = FakeTokenizer(think_all=True)
+        user, assistant = render.find_markers(tok, True)
+        self.assertEqual(assistant, "<|im_start|>assistant\n<think>")   # not "...<think>\n": in a real line "\n\n" is one token
+        text = tok.apply_chat_template(messages(), tools=TOOLS, enable_thinking=True)
+        self.assertEqual(render.marker_coverage(tok, [text], assistant), 1)
+        self.assertEqual(render.marker_coverage(tok, [text], "<|im_start|>assistant\n<think>\n"), 0)
 
     def test_a_template_without_clear_markers_is_refused(self):
         with self.assertRaises(ValueError):

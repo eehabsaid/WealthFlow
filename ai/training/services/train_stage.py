@@ -32,10 +32,11 @@ def dry_stats(cfg: TrainConfig, train_file: str, log: Callable[[str], None]) -> 
 
         tok = AutoTokenizer.from_pretrained(cfg.base_model_dir)
         tok = getattr(tok, "tokenizer", tok)
-        _, assistant_marker = render.find_markers(tok, cfg.enable_thinking)
+        user_marker, assistant_marker = render.find_markers(tok, cfg.enable_thinking)
         texts, stats = render.render_file(train_file, tok, cfg.max_seq_length, cfg.enable_thinking)
-        found = render.marker_coverage(texts, assistant_marker)
-        log(f"Answer marker {assistant_marker!r} found in {found} of {len(texts)} examples." + ("" if found == len(texts) else "  !! STOP: do not train, send this line to Claude."))
+        found, asked = render.marker_coverage(tok, texts, assistant_marker), render.marker_coverage(tok, texts, user_marker)
+        log(f"Answer marker {assistant_marker!r} found in {found} of {len(texts)} examples, question marker {user_marker!r} in {asked}." +
+            ("" if found == len(texts) and asked == len(texts) else "  !! STOP: do not train, send this line to Claude."))
         log(f"Length check: {stats['kept']} of {stats['lines']} examples fit {cfg.max_seq_length} tokens (too long: {stats['too_long']}, longest {stats['max_tokens']}).")
     except Exception as exc:   # transformers missing, tokenizer not loadable, template surprise: say it, do not stop
         log(f"Length check skipped: {type(exc).__name__}: {str(exc)[:160]}")
