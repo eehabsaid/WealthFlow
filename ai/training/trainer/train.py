@@ -13,7 +13,7 @@ import sys
 import time
 from types import SimpleNamespace
 
-from ai.training.trainer import export_gguf, render
+from ai.training.trainer import export_gguf, render, resume
 
 
 def load_deps() -> SimpleNamespace:
@@ -90,13 +90,17 @@ def text_tokenizer(processor):
     return getattr(processor, "tokenizer", processor)
 
 
+def checkpoint_folder(cfg: dict, out_dir: str) -> str:
+    return cfg.get("checkpoint_dir") or os.path.join(out_dir, "checkpoints")
+
+
 def sft_config(deps, cfg: dict, out_dir: str):
     fields = getattr(deps.SFTConfig, "__dataclass_fields__", {})
     length_key = "max_length" if "max_length" in fields else "max_seq_length"   # renamed between trl versions
     return deps.SFTConfig(dataset_text_field="text", per_device_train_batch_size=cfg["batch_size"], gradient_accumulation_steps=cfg["grad_accum"],
                           warmup_steps=5, num_train_epochs=cfg["epochs"], learning_rate=cfg["learning_rate"], logging_steps=1, optim="adamw_8bit",
                           weight_decay=0.001, lr_scheduler_type="linear", seed=3407, report_to="none",
-                          output_dir=cfg.get("checkpoint_dir") or os.path.join(out_dir, "checkpoints"),
+                          output_dir=checkpoint_folder(cfg, out_dir), save_strategy="steps", save_steps=cfg.get("save_steps", 10), save_total_limit=2,
                           **{length_key: cfg["max_seq_length"]})
 
 
@@ -140,7 +144,15 @@ def run(cfg: dict, deps=None, log=print) -> dict:
                               **{trainer_key(deps): tok})
     trainer = deps.train_on_responses_only(trainer, instruction_part=user_marker, response_part=assistant_marker)
     started = time.time()
-    result = trainer.train()
+    saved = resume.latest_checkpoint(checkpoint_folder(cfg, out_dir), resume.fingerprint(cfg), log)
+    result = None
+    if saved:
+        log(f"Resuming this training from its last saved step: {saved}")
+        try:
+            result = trainer.train(resume_from_checkpoint=saved)
+        except Exception as exc:   # a saved step that cannot be read: train from the start rather than stop
+            log(f"The saved step could not be used ({type(exc).__name__}: {str(exc)[:200]}): training from the start.")
+    result = result or trainer.train()
     log(f"Training finished in {(time.time() - started) / 60:.0f} min, final loss {getattr(result, 'training_loss', 'n/a')}")
     files = export_gguf.save_all(model, processor, out_dir, cfg["gguf_quant"], cfg["base_model_dir"])
     summary = {**files, "examples": stats["kept"], "minutes": round((time.time() - started) / 60)}
