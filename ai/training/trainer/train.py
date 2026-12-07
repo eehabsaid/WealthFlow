@@ -128,6 +128,10 @@ def run(cfg: dict, deps=None, log=print) -> dict:
     if not texts:
         raise RuntimeError("no training example fits the length limit")
     user_marker, assistant_marker = render.find_markers(tok, cfg["enable_thinking"])
+    found = render.marker_coverage(texts, assistant_marker)
+    log(f"Answer marker {assistant_marker!r} found in {found} of {len(texts)} examples")
+    if not found:
+        raise RuntimeError("the answer marker is in none of the rendered examples: nothing could be learned (the chat template and the examples do not match)")
     if adapter_config is None:
         model = deps.FastModel.get_peft_model(model, finetune_vision_layers=False, finetune_language_layers=True, finetune_attention_modules=True,
                                               finetune_mlp_modules=True, r=cfg["lora_rank"], lora_alpha=cfg["lora_alpha"], lora_dropout=0, bias="none",

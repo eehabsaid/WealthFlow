@@ -11,8 +11,8 @@ from ai.training.models import AgentTrace
 class FakeTokenizer:
     """ChatML like Qwen: history assistant turns have no think block; the generation prompt adds one (empty when thinking is off)."""
 
-    def __init__(self, broken: bool = False, effort: bool = False):
-        self.broken, self.effort = broken, effort   # effort: with thinking on, a "Reasoning effort" system block opens every conversation (Qwen3.8)
+    def __init__(self, broken: bool = False, effort: bool = False, probe_think: bool = False):
+        self.broken, self.effort, self.probe_think = broken, effort, probe_think   # effort: with thinking on, a "Reasoning effort" system block opens every conversation (Qwen3.8)
 
     def apply_chat_template(self, messages, tools=None, tokenize=False, add_generation_prompt=False, enable_thinking=True):
         out = "<|im_start|>system\nReasoning effort is set to xhigh. Please think carefully.<|im_end|>\n" if self.effort and enable_thinking else ""
@@ -29,7 +29,8 @@ class FakeTokenizer:
                 body = f"<tool_response>{m['content']}</tool_response>"
             else:
                 body = m.get("content", "")
-            out += f"<|im_start|>{role}\n{body}<|im_end|>\n"
+            think = "<think>\n\n</think>\n\n" if self.probe_think and role == "assistant" and body.startswith("@@@") else ""   # a think block on some turns only
+            out += f"<|im_start|>{role}\n{think}{body}<|im_end|>\n"
         if add_generation_prompt:
             out += "<|im_start|>assistant\n" + ("<think>\n" if enable_thinking else "<think>\n\n</think>\n\n")
         return out

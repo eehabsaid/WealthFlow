@@ -9,6 +9,7 @@ import os
 
 PROBE = "@@@"
 TAIL = "@@END@@"
+MIN_MARKER = 8   # a marker shorter than this would match by accident
 
 
 def _render(tok, messages, enable_thinking, tools=None, generation=False):
@@ -22,21 +23,30 @@ def _common_prefix(a: str, b: str) -> str:
     return a[:n]
 
 
+def _sample(tok, enable_thinking):
+    """A conversation shaped like a real training line (system, question, a tool call, its result, the answer) rendered by the template, and its assistant turn count."""
+    call = {"id": "call_1", "type": "function", "function": {"name": "probe_tool", "arguments": {"x": 1}}}
+    chat = [{"role": "system", "content": "S"}, {"role": "user", "content": PROBE}, {"role": "assistant", "content": "", "tool_calls": [call]},
+            {"role": "tool", "tool_call_id": "call_1", "name": "probe_tool", "content": "R"}, {"role": "assistant", "content": TAIL}]
+    tools = [{"type": "function", "function": {"name": "probe_tool", "description": "d", "parameters": {"type": "object", "properties": {}}}}]
+    return _render(tok, chat, enable_thinking, tools), 2
+
+
 def find_markers(tok, enable_thinking: bool) -> tuple[str, str]:
     """(user_marker, assistant_marker) read from the chat template; raises ValueError if the template does not behave as expected.
     The user marker is what starts EVERY user turn, read from the second user turn of a probe: with thinking on, the template puts a "Reasoning effort ..." system
-    block in front of the first turn, which must not become part of the marker."""
+    block in front of the first turn, which must not become part of the marker. The assistant marker is the longest start of the generation prompt that opens EVERY
+    assistant turn of a real-shaped training line (a template may add a think block to some turns only, so the marker must not include it)."""
     ask = [{"role": "user", "content": PROBE}]
     plain = _render(tok, ask, enable_thinking)
     generation = _render(tok, ask, enable_thinking, generation=True)[len(plain):]
-    history = _render(tok, ask + [{"role": "assistant", "content": PROBE + PROBE}], enable_thinking)
-    in_history = history[len(plain):].split(PROBE + PROBE)[0]
-    assistant_marker = _common_prefix(generation, in_history)
+    sample, turns = _sample(tok, enable_thinking)
+    assistant_marker = next((generation[:cut] for cut in range(len(generation), MIN_MARKER - 1, -1) if sample.count(generation[:cut]) == turns), "")
     two_turns = _render(tok, ask + [{"role": "assistant", "content": TAIL}, {"role": "user", "content": PROBE}], enable_thinking)
     between = two_turns.split(TAIL, 1)[1].split(PROBE, 1)[0] if TAIL in two_turns else ""
     closing = _render(tok, ask + [{"role": "assistant", "content": TAIL}], enable_thinking).split(TAIL, 1)[-1]   # what ends an assistant turn
     user_marker = between[len(closing):] if closing and between.startswith(closing) else between
-    if not user_marker or not assistant_marker or two_turns.count(user_marker) != 2 or assistant_marker not in two_turns:
+    if not user_marker or not assistant_marker or two_turns.count(user_marker) != 2:
         raise ValueError(f"cannot find the user/assistant markers in the chat template (user={user_marker!r}, assistant={assistant_marker!r})")
     return user_marker, assistant_marker
 
@@ -68,6 +78,11 @@ def render_file(path: str, tok, max_len: int, enable_thinking: bool) -> tuple[li
             stats["kept"] += 1
     stats["max_tokens"] = longest
     return texts, stats
+
+
+def marker_coverage(texts: list[str], assistant_marker: str) -> int:
+    """How many rendered training texts contain the assistant marker (a text without it would be fully masked: nothing to learn from it)."""
+    return sum(1 for text in texts if assistant_marker in text)
 
 
 def write_stats(stats: dict, directory: str) -> str:

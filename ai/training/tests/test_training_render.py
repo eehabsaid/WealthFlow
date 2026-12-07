@@ -36,6 +36,15 @@ class MarkerTest(SimpleTestCase):
         self.assertIn("You have 6 goal records.", spans)
         self.assertNotIn("Reasoning effort", spans)
 
+    def test_the_assistant_marker_never_includes_a_think_block_that_only_some_turns_have(self):
+        self.assertEqual(render.find_markers(FakeTokenizer(probe_think=True), True), ("<|im_start|>user\n", "<|im_start|>assistant\n"))
+
+    def test_the_marker_is_found_in_real_rendered_examples(self):
+        tok = FakeTokenizer(probe_think=True)
+        text = tok.apply_chat_template(messages(), tools=TOOLS, enable_thinking=True)
+        _, assistant = render.find_markers(tok, True)
+        self.assertEqual(render.marker_coverage([text, "no marker here"], assistant), 1)
+
     def test_a_template_without_clear_markers_is_refused(self):
         with self.assertRaises(ValueError):
             render.find_markers(FakeTokenizer(broken=True), False)
