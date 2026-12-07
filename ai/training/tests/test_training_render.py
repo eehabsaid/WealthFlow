@@ -27,6 +27,15 @@ class MarkerTest(SimpleTestCase):
         for thinking in (True, False):
             self.assertEqual(render.find_markers(FakeTokenizer(), thinking), ("<|im_start|>user\n", "<|im_start|>assistant\n"))
 
+    def test_a_reasoning_effort_block_in_front_of_the_conversation_is_not_part_of_the_user_marker(self):
+        self.assertEqual(render.find_markers(FakeTokenizer(effort=True), True), ("<|im_start|>user\n", "<|im_start|>assistant\n"))
+        tok = FakeTokenizer(effort=True)
+        text = tok.apply_chat_template(messages(), tools=TOOLS, enable_thinking=True)
+        users, assistant = render.find_markers(tok, True)
+        spans = "".join(trained_spans(text, users, assistant))
+        self.assertIn("You have 6 goal records.", spans)
+        self.assertNotIn("Reasoning effort", spans)
+
     def test_a_template_without_clear_markers_is_refused(self):
         with self.assertRaises(ValueError):
             render.find_markers(FakeTokenizer(broken=True), False)
