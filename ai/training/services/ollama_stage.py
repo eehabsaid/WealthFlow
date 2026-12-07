@@ -10,6 +10,10 @@ import subprocess
 from typing import Callable, Sequence
 
 
+# Every layer stays on the GPU; what does not fit in VRAM goes to shared GPU memory (NVIDIA "Prefer Sysmem Fallback"), not to the CPU.
+NUM_GPU_LINE = "PARAMETER num_gpu 99"
+
+
 def base_name(current: str, cfg) -> str:
     """The model without any trained suffix ("m-agent2" / "m-agent" -> "m"): the ORIGINAL model new training starts from and registers beside."""
     if cfg.original_model:
@@ -35,6 +39,8 @@ def rewrite_modelfile(text: str, gguf_paths: Sequence[str] | str, mmproj_path: s
     layers = [f"FROM {path}" for path in (*gguf_paths, mmproj_path)]
     out, in_block, wrote = [], False, False
     for line in text.splitlines():
+        if not in_block and line.split()[:2] == ["PARAMETER", "num_gpu"]:
+            continue   # replaced by NUM_GPU_LINE below
         if not in_block and line.startswith("FROM "):
             if not wrote:
                 out.extend(layers)
@@ -45,6 +51,7 @@ def rewrite_modelfile(text: str, gguf_paths: Sequence[str] | str, mmproj_path: s
         out.append(line)
     if not wrote:
         out[0:0] = layers
+    out.append(NUM_GPU_LINE)
     return "\n".join(out) + "\n"
 
 

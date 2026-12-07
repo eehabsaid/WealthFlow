@@ -47,6 +47,11 @@ class OllamaStageTest(SimpleTestCase):
             ],
         )
 
+    def test_new_model_keeps_all_layers_on_gpu(self):
+        text = ollama_stage.rewrite_modelfile("FROM old\nPARAMETER num_gpu 20\n", ["m.gguf"], "p.gguf")
+        self.assertEqual(text.count("PARAMETER num_gpu"), 1)
+        self.assertIn(ollama_stage.NUM_GPU_LINE, text)
+
     def test_new_name_never_doubles_the_suffix(self):
         self.assertEqual(ollama_stage.new_name("qwen3.8:27b-150k", "-agent"), "qwen3.8:27b-150k-agent")
         self.assertEqual(ollama_stage.new_name("qwen3.8:27b-150k-agent", "-agent"), "qwen3.8:27b-150k-agent")
