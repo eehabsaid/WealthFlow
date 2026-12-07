@@ -21,6 +21,7 @@ from ai.services.coding.training import loop_eval, loop_score, loop_snapshot, tr
 
 DONE_NAME = "traj_done.json"
 DEFAULT_TIMEOUT_S = 2400
+BIG_TIMEOUT_S = 5400   # a big task spans several files and may run tests: it gets at least this long
 
 
 def load_done(work) -> dict:
@@ -72,6 +73,18 @@ def prepare(project, path, work, log: Callable[[str], None] = print) -> list[dic
         if task["id"] in stale and not is_done(done, task):
             log(f"Skipping {task['id']}: {stale[task['id']]}")
     return [t for t in tasks if t["id"] not in stale or is_done(done, t)]
+
+
+def with_big(project, tasks: list[dict], path, log: Callable[[str], None] = print) -> list[dict]:
+    """The list plus the hand-written big tasks of `path` (scripts/traj_tasks_big.json), so one command runs everything. A big task whose main file is gone is left out."""
+    path = Path(path)
+    big = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else []
+    known = {t["id"] for t in tasks}
+    big = [t for t in big if t["id"] not in known]
+    gone = traj_tasks.task_problems(project, big) if big else {}
+    for task_id, why in gone.items():
+        log(f"Skipping {task_id}: {why}")
+    return tasks + [t for t in big if t["id"] not in gone]
 
 
 def ollama_models(base_url: str) -> list[str] | None:
@@ -142,7 +155,7 @@ def run(tasks: list[dict], root, work_dir, model: str, runner: Callable = loop_e
     try:
         for number, task in enumerate(todo, 1):
             log(f"[{number}/{len(todo)}] {task['id']} ({task['kind']}) at {datetime.now():%H:%M}: {task['goal'][:110]}")
-            row = run_one(task, work / "snapshot", root, work, model, runner, timeout)
+            row = run_one(task, work / "snapshot", root, work, model, runner, max(timeout, BIG_TIMEOUT_S) if str(task.get("template", "")).startswith("big_") else timeout)
             rows.append(row)
             done[task["id"]] = {"goal": task["goal"], "folder": row["folder"], "status": row["status"], "success": row["success"], "why": row["why"], "seconds": row["seconds"],
                                 "finished": datetime.now().isoformat(timespec="seconds")}

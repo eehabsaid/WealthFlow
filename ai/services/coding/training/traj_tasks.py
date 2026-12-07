@@ -157,7 +157,11 @@ def task_problems(project, tasks: list[dict], files: list[str] | None = None, us
     found = {}
     for t in tasks:
         f = infos.get(t["file"])
-        if t["template"] not in KIND:
+        if str(t.get("template", "")).startswith("big_"):   # a big task (scripts/traj_tasks_big.json): hand-written, spans several files; only its main file must still exist
+            if t["file"] in files and not project.protected_reason(t["file"]):
+                continue
+            why = "its main file is gone or protected"
+        elif t["template"] not in KIND:
             why = "unknown kind of task"
         elif f is None:
             why = "not a tracked file that can be read"

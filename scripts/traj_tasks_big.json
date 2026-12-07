@@ -1,0 +1,302 @@
+[
+ {
+  "id": "B001",
+  "kind": "qa",
+  "template": "big_flow",
+  "goal": "Trace one chat question through the pipeline in `ai/views/ai_chat/chat_pipeline/` starting at `ai/views/ai_chat/chat_pipeline/runner.py`: list every stage in order, the file that does it, what it receives and what it hands to the next stage, and where a stage can stop the pipeline early. Answer only; do not plan or change anything.",
+  "file": "ai/views/ai_chat/chat_pipeline/runner.py",
+  "symbol": "",
+  "line": 1,
+  "why": "multi-file question"
+ },
+ {
+  "id": "B002",
+  "kind": "qa",
+  "template": "big_flow",
+  "goal": "How does the agent tool loop in `ai/services/investigation/loop.py` work? Follow it through `loop_helpers.py`, `nudges.py` and `refusal.py`: how a turn starts, how tool calls are run, how it decides to stop, retry or nudge the model, and what limits apply. Answer only; do not plan or change anything.",
+  "file": "ai/services/investigation/loop.py",
+  "symbol": "",
+  "line": 1,
+  "why": "multi-file question"
+ },
+ {
+  "id": "B003",
+  "kind": "patch",
+  "template": "big_tests",
+  "goal": "Add a new test module `ai/tests/investigation/test_refusal.py` for `is_refusal` in `ai/services/investigation/refusal.py`: cover English, Arabic, French and German capability refusals, the 'not found' phrases with and without `investigated`, the 400-character lead, the 700-character limit, empty text and `extra_markers`. Do not change the source file. Finish by running the new tests.",
+  "file": "ai/services/investigation/refusal.py",
+  "symbol": "",
+  "line": 1,
+  "why": "multi-file or multi-step change"
+ },
+ {
+  "id": "B004",
+  "kind": "qa",
+  "template": "big_flow",
+  "goal": "Explain how the code knowledge index is built and searched, across `ai/services/knowledge_index/scan.py`, `indexer.py`, `store.py`, `search.py`, `vectors.py` and `verify.py`: what is stored, when it is refreshed, how a search ranks results, and what happens when a file is renamed or deleted. (Main file: `ai/services/knowledge_index/indexer.py`.) Answer only; do not plan or change anything.",
+  "file": "ai/services/knowledge_index/indexer.py",
+  "symbol": "",
+  "line": 1,
+  "why": "multi-file question"
+ },
+ {
+  "id": "B005",
+  "kind": "patch",
+  "template": "big_tests",
+  "goal": "Add a new test module `ai/tests/test_schema_validation.py` for `ai/services/tools/schema_validation.py` (`as_bool`, `_coerce` and the public validation function): strings, numbers, booleans, None, bad types and missing required fields. Do not change the source file; if a test shows a real bug, report it instead of fixing it. Finish by running the new tests.",
+  "file": "ai/services/tools/schema_validation.py",
+  "symbol": "",
+  "line": 1,
+  "why": "multi-file or multi-step change"
+ },
+ {
+  "id": "B006",
+  "kind": "qa",
+  "template": "big_flow",
+  "goal": "Follow one tool call from the model to its result through `ai/services/tools/execution.py`, `schema_validation.py`, `permissions.py`, `result_budget.py` and `rejections.py`: the order of the checks, what is rejected and with which message, and how large results are cut. Answer only; do not plan or change anything.",
+  "file": "ai/services/tools/execution.py",
+  "symbol": "",
+  "line": 1,
+  "why": "multi-file question"
+ },
+ {
+  "id": "B007",
+  "kind": "qa",
+  "template": "big_flow",
+  "goal": "How does a file export (Excel, PDF or Word) get produced? Follow it from `ai/services/exports/intent.py` through `registry.py`, `build.py` and the folder `builders/`: how the format and the data are chosen, where the document language is decided, and where it can fail. (Main file: `ai/services/exports/build.py`.) Answer only; do not plan or change anything.",
+  "file": "ai/services/exports/build.py",
+  "symbol": "",
+  "line": 1,
+  "why": "multi-file question"
+ },
+ {
+  "id": "B008",
+  "kind": "patch",
+  "template": "big_tests",
+  "goal": "Add tests in `ai/tests/screen_data/test_shrink_policy.py` for `fit` in `ai/services/screen_data/shrink.py` and `allowed` in `ai/services/screen_data/policy.py`: small data, data over the limit, nested lists and dicts, empty input and refused endpoints. Do not change the source files. Finish by running the new tests.",
+  "file": "ai/services/screen_data/shrink.py",
+  "symbol": "",
+  "line": 1,
+  "why": "multi-file or multi-step change"
+ },
+ {
+  "id": "B009",
+  "kind": "qa",
+  "template": "big_flow",
+  "goal": "Explain the cross-chat memory in `ai/services/memory/` (`writer.py`, `reader.py`, `index.py`, `store.py`, `scheduler.py`): how a note is created, how notes are chosen for a new question, what limits apply and what the scheduler does. (Main file: `ai/services/memory/writer.py`.) Answer only; do not plan or change anything.",
+  "file": "ai/services/memory/writer.py",
+  "symbol": "",
+  "line": 1,
+  "why": "multi-file question"
+ },
+ {
+  "id": "B010",
+  "kind": "patch",
+  "template": "big_tests",
+  "goal": "Add a new test module `ai/tests/test_query_timespec.py` for `parse_time` in `ai/services/query_engine/timespec.py`: relative phrases, month names, years, ranges, Arabic wording and text with no date. Use a fixed 'today' if the function accepts one. Do not change the source file. Finish by running the new tests.",
+  "file": "ai/services/query_engine/timespec.py",
+  "symbol": "",
+  "line": 1,
+  "why": "multi-file or multi-step change"
+ },
+ {
+  "id": "B011",
+  "kind": "qa",
+  "template": "big_flow",
+  "goal": "Explain the versioned retraining pipeline in `ai/training/services/versions/` (`runs.py`, `store.py`, `train.py`, `cleaning.py`) and the command `ai/training/management/commands/ai_next_version.py`: each stage, what files it reads and writes, and how the next version finds the model it must start from. (Main file: `ai/training/services/versions/store.py`.) Answer only; do not plan or change anything.",
+  "file": "ai/training/services/versions/store.py",
+  "symbol": "",
+  "line": 1,
+  "why": "multi-file question"
+ },
+ {
+  "id": "B012",
+  "kind": "qa",
+  "template": "big_flow",
+  "goal": "How does `ai/training/services/judges.py` decide that a recorded agent run is kept or dropped? List every reason it can give, what each one checks, and which of them look at the figures in the answer. Answer only; do not plan or change anything.",
+  "file": "ai/training/services/judges.py",
+  "symbol": "",
+  "line": 1,
+  "why": "multi-file question"
+ },
+ {
+  "id": "B013",
+  "kind": "patch",
+  "template": "big_refactor",
+  "goal": "`validate_and_execute_tool` in `ai/services/tools/execution.py` is over 100 lines. Split it into small named helpers in the same file so each does one job, with exactly the same behaviour, messages and order of checks. Keep the file under 200 lines. Run the tests that cover it before and after. Change only what is needed, keep every existing test passing, and finish by running the tests of this area.",
+  "file": "ai/services/tools/execution.py",
+  "symbol": "",
+  "line": 1,
+  "why": "multi-file or multi-step change"
+ },
+ {
+  "id": "B014",
+  "kind": "qa",
+  "template": "big_flow",
+  "goal": "Find every place in the project that decides whether the model thinks (the `ai_think` setting, `resolve_think`, `apply_runtime_flags` and anything that calls them, including the training code). For each place say what it decides and in which situation thinking is on or off. (Main file: `ai/integrations/ai_provider/ollama_payload.py`.) Answer only; do not plan or change anything.",
+  "file": "ai/integrations/ai_provider/ollama_payload.py",
+  "symbol": "",
+  "line": 1,
+  "why": "multi-file question"
+ },
+ {
+  "id": "B015",
+  "kind": "patch",
+  "template": "big_refactor",
+  "goal": "`assemble_context` in `ai/services/orchestrator.py` is over 100 lines. Split it into small helper functions in the same file with exactly the same output for every input. Keep the file under 200 lines and run the related tests before and after. Change only what is needed, keep every existing test passing, and finish by running the tests of this area.",
+  "file": "ai/services/orchestrator.py",
+  "symbol": "",
+  "line": 1,
+  "why": "multi-file or multi-step change"
+ },
+ {
+  "id": "B016",
+  "kind": "qa",
+  "template": "big_flow",
+  "goal": "Explain how the query engine answers a data question without the model, across `ai/services/query_engine/engine.py`, `slots.py`, `slots_fill.py`, `timespec.py`, `executors/` and `render.py`: the steps in order, how a question is matched, and what happens when it cannot be matched. Answer only; do not plan or change anything.",
+  "file": "ai/services/query_engine/engine.py",
+  "symbol": "",
+  "line": 1,
+  "why": "multi-file question"
+ },
+ {
+  "id": "B017",
+  "kind": "qa",
+  "template": "big_review",
+  "goal": "Review `answer` in `ai/services/query_engine/engine.py` and the functions it calls for real risks: empty or odd input, a missing slot, a wrong date range, an exception that would escape. List at most five, each with the file and line, the exact input that triggers it and what goes wrong. Answer only; do not plan or change anything.",
+  "file": "ai/services/query_engine/engine.py",
+  "symbol": "",
+  "line": 1,
+  "why": "multi-file question"
+ },
+ {
+  "id": "B018",
+  "kind": "patch",
+  "template": "big_refactor",
+  "goal": "Split `build_options` in `ai/integrations/ai_provider/ollama_options.py` into small helpers with the same result for every input, then add tests for each helper in a new test module next to the existing Ollama tests in `ai/tests/`. Change only what is needed, keep every existing test passing, and finish by running the tests of this area.",
+  "file": "ai/integrations/ai_provider/ollama_options.py",
+  "symbol": "",
+  "line": 1,
+  "why": "multi-file or multi-step change"
+ },
+ {
+  "id": "B019",
+  "kind": "qa",
+  "template": "big_flow",
+  "goal": "Explain `extract_knowledge_from_conversation` in `ai/services/knowledge_engine/conversation_signals.py`: what it reads, which signals it extracts, where the result is stored and who calls it. Answer only; do not plan or change anything.",
+  "file": "ai/services/knowledge_engine/conversation_signals.py",
+  "symbol": "",
+  "line": 1,
+  "why": "multi-file question"
+ },
+ {
+  "id": "B020",
+  "kind": "patch",
+  "template": "big_refactor",
+  "goal": "`route` in `ai/services/query_engine/slots.py` is about 75 lines. Make it easier to read by moving independent steps into helpers in the same file, with identical behaviour. Add a test that locks the current behaviour for three different questions before you change anything. Change only what is needed, keep every existing test passing, and finish by running the tests of this area.",
+  "file": "ai/services/query_engine/slots.py",
+  "symbol": "",
+  "line": 1,
+  "why": "multi-file or multi-step change"
+ },
+ {
+  "id": "B021",
+  "kind": "qa",
+  "template": "big_flow",
+  "goal": "Compare how the provider classes under `ai/integrations/` (ollama, openai, claude, gemini, azure) share a common interface: which base class or functions they share, what each overrides, and how a provider is chosen at run time. (Main file: `ai/integrations/ai_provider/__init__.py`.) Answer only; do not plan or change anything.",
+  "file": "ai/integrations/ai_provider/__init__.py",
+  "symbol": "",
+  "line": 1,
+  "why": "multi-file question"
+ },
+ {
+  "id": "B022",
+  "kind": "qa",
+  "template": "big_review",
+  "goal": "Which behaviours of `ai/integrations/ai_provider/ollama_payload.py` are covered by `ai/tests/test_ollama_payload.py` and `ai/tests/test_ollama_reasoning_strip.py`, and which are not? List the untested cases you find, most important first. Answer only; do not plan or change anything.",
+  "file": "ai/integrations/ai_provider/ollama_payload.py",
+  "symbol": "",
+  "line": 1,
+  "why": "multi-file question"
+ },
+ {
+  "id": "B023",
+  "kind": "patch",
+  "template": "big_bugfix",
+  "goal": "Review `ai/services/memory/index.py` for edge cases: empty or missing notes, empty query, a token limit of zero or negative, notes with odd characters. Fix at most two real problems you can prove, and for each add a test that fails before the fix and passes after. If you find none, add the missing tests only and say so. Change only what is needed, keep every existing test passing, and finish by running the tests of this area.",
+  "file": "ai/services/memory/index.py",
+  "symbol": "",
+  "line": 1,
+  "why": "multi-file or multi-step change"
+ },
+ {
+  "id": "B024",
+  "kind": "qa",
+  "template": "big_flow",
+  "goal": "Explain how `recommend_config` in `ai/services/runtime_capabilities/presets.py` chooses settings: what it measures about the machine, which rules it applies in order, and what the result is used for. Answer only; do not plan or change anything.",
+  "file": "ai/services/runtime_capabilities/presets.py",
+  "symbol": "",
+  "line": 1,
+  "why": "multi-file question"
+ },
+ {
+  "id": "B025",
+  "kind": "patch",
+  "template": "big_bugfix",
+  "goal": "Review `search` in `ai/services/knowledge_index/search.py` for edge cases: empty query, a limit of zero, missing index, special characters. Fix at most two real problems you can prove, each with a test that fails before and passes after. If none, add tests only and say so. Change only what is needed, keep every existing test passing, and finish by running the tests of this area.",
+  "file": "ai/services/knowledge_index/search.py",
+  "symbol": "",
+  "line": 1,
+  "why": "multi-file or multi-step change"
+ },
+ {
+  "id": "B026",
+  "kind": "qa",
+  "template": "big_flow",
+  "goal": "How does the screen-data tool work from end to end? Follow `ai/services/screen_data/tool.py`, `catalog.py`, `policy.py`, `reader.py` and `shrink.py`: what the model can ask for, what is refused, how big data is cut down. Answer only; do not plan or change anything.",
+  "file": "ai/services/screen_data/tool.py",
+  "symbol": "",
+  "line": 1,
+  "why": "multi-file question"
+ },
+ {
+  "id": "B027",
+  "kind": "patch",
+  "template": "big_bugfix",
+  "goal": "Review `ai/services/exports/intent.py` for edge cases: empty text, mixed languages, an unknown format word, two formats named in one sentence. Fix at most two real problems you can prove, each with a test that fails before and passes after. If none, add tests only and say so. Change only what is needed, keep every existing test passing, and finish by running the tests of this area.",
+  "file": "ai/services/exports/intent.py",
+  "symbol": "",
+  "line": 1,
+  "why": "multi-file or multi-step change"
+ },
+ {
+  "id": "B028",
+  "kind": "patch",
+  "template": "big_bugfix",
+  "goal": "Review `moves_to_agent` in `ai/services/agent/redirect.py` for edge cases (empty text, very long text, a provider that errors). Fix at most two real problems you can prove, each with a test that fails before and passes after. If none, add tests only and say so. Change only what is needed, keep every existing test passing, and finish by running the tests of this area.",
+  "file": "ai/services/agent/redirect.py",
+  "symbol": "",
+  "line": 1,
+  "why": "multi-file or multi-step change"
+ },
+ {
+  "id": "B029",
+  "kind": "patch",
+  "template": "big_bugfix",
+  "goal": "Review `ai/services/app_knowledge/scoring.py` (`expand_query`, `lexical_rank`, `rank`) for edge cases: empty query, empty chunk list, a limit of zero, Arabic text. Fix at most two real problems you can prove, each with a test that fails before and passes after. If none, add tests only and say so. Change only what is needed, keep every existing test passing, and finish by running the tests of this area.",
+  "file": "ai/services/app_knowledge/scoring.py",
+  "symbol": "",
+  "line": 1,
+  "why": "multi-file or multi-step change"
+ },
+ {
+  "id": "B030",
+  "kind": "patch",
+  "template": "big_bugfix",
+  "goal": "Review `ai/services/retrieval/embeddings.py` (`_cosine`, `semantic_scores`) for edge cases: vectors of different length, zero vectors, no candidates, the embedding service failing. Fix at most two real problems you can prove, each with a test that fails before and passes after. If none, add tests only and say so. Change only what is needed, keep every existing test passing, and finish by running the tests of this area.",
+  "file": "ai/services/retrieval/embeddings.py",
+  "symbol": "",
+  "line": 1,
+  "why": "multi-file or multi-step change"
+ }
+]

@@ -1,4 +1,4 @@
-"""Run the real-task batch for agent-loop training: about 100 real tasks, one at a time, each in a throw-away copy of this repo (your files are never changed).
+"""Run the real-task batch for agent-loop training: about 100 real tasks plus 30 big ones (scripts/traj_tasks_big.json), one at a time, each in a throw-away copy of this repo (your files are never changed).
 
     python scripts/traj_run.py --dry-run          show what would run, change nothing
     python scripts/traj_run.py --count 5          only the next 5 tasks (a good first test)
@@ -27,6 +27,7 @@ ROOT = Path(agent_cli.ROOT)
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--tasks", default=str(ROOT / "scripts" / "traj_tasks.json"), help="the task list (default scripts/traj_tasks.json)")
+    ap.add_argument("--big", default=str(ROOT / "scripts" / "traj_tasks_big.json"), help="the big hand-written tasks, added to the list (default scripts/traj_tasks_big.json)")
     ap.add_argument("--work", default="", help="folder for the copies and the progress file (default: <work_dir of agent_loop_training.json>/traj_batch)")
     ap.add_argument("--model", default="", help="model to run the tasks with (default: the model of your Settings)")
     ap.add_argument("--count", type=int, default=0, help="run at most this many tasks now (0 = all)")
@@ -40,7 +41,7 @@ def main(argv=None) -> int:
     work = Path(args.work or os.path.join(loop_stage.train_config().work_dir, "traj_batch"))
     model = args.model or loop_stage.names(str(AISetting.get("ai_model", "", user=None) or ""))[0]
     try:
-        tasks = traj_batch.prepare(Project(ROOT), args.tasks, work, log)
+        tasks = traj_batch.with_big(Project(ROOT), traj_batch.prepare(Project(ROOT), args.tasks, work, log), args.big, log)
     except ValueError as exc:
         log(str(exc))
         return 1

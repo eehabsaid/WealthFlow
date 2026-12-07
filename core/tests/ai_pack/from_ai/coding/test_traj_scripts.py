@@ -66,7 +66,7 @@ class ScriptTests(TrajRepo):
         self.model = loop_stage.names(MODEL)[0]   # the model the loop evaluation compares against (agent_loop_training.json), not whatever Settings says
         self.work = tempfile.mkdtemp()
         for target, name, value in [(self.run_mod.AISetting, "get", lambda *a, **k: MODEL), (self.run_mod.traj_batch, "prepare", lambda *a, **k: [QA, PATCH]),
-                                    (self.run_mod.traj_batch, "preflight", lambda *a, **k: ""), (self.run_mod, "print", lambda *a, **k: self.out.append(" ".join(map(str, a))))]:
+                                    (self.run_mod.traj_batch, "with_big", lambda project, tasks, *a, **k: tasks), (self.run_mod.traj_batch, "preflight", lambda *a, **k: ""), (self.run_mod, "print", lambda *a, **k: self.out.append(" ".join(map(str, a))))]:
             patcher = patch.object(target, name, value, create=True)
             patcher.start()
             self.addCleanup(patcher.stop)
