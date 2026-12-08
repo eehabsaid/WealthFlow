@@ -1,3 +1,3 @@
-from ai.training.models.agent_trace import AgentTrace
+from ai.training.trace_store import AgentTrace
 
 __all__ = ["AgentTrace"]

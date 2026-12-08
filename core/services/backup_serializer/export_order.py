@@ -12,8 +12,6 @@ def get_model_export_order():
     from django.contrib.auth.models import Group, Permission, User
     from django.contrib.contenttypes.models import ContentType
 
-    from ai.training.models import AgentTrace
-
     from core.models import (
         AppSettings,
         AssetAcquisitionCost,
@@ -185,5 +183,4 @@ def get_model_export_order():
         ("78b", AIChatBlock,                 None),
         ("78c", AIAttachment,                None),
         ("78d", MonthlyIncomeAdjustment,     None),
-        ("79", AgentTrace,                   None),   # recorded Agent runs for AI training (ai_training app)
     ]

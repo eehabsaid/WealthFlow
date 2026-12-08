@@ -1,4 +1,4 @@
-"""The saved examples (approved.jsonl): they stay even if the AgentTrace table is emptied to save space.
+"""The saved examples (approved.jsonl): they stay even if the trace file is emptied to save space.
 
 Sources: Agent runs that passed the code judges (approved), real chats and dev-agent task logs (you approve each one)."""
 

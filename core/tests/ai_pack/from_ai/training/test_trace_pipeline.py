@@ -13,6 +13,7 @@ from openpyxl import load_workbook
 
 from ai.integrations.ai_provider.ollama_provider import OllamaProvider
 from ai.training.models import AgentTrace
+from ai.training.trace_store.testing import TraceStoreIsolation
 from ai.models import AISetting
 from ai.models.ai_conversation import AIConversation
 from ai.services.investigation import scope
@@ -26,8 +27,9 @@ VIEW = "ai.views.ai_chat.ai_chat_core_views"
 CTX = ([{"role": "system", "content": "SYS"}, {"role": "user", "content": "q"}], [])
 
 
-class TraceBase(TestCase):
+class TraceBase(TraceStoreIsolation, TestCase):
     def setUp(self):
+        super().setUp()
         self.user = make_user("trace_user")
         seed_tenant(self.user, "Q", expenses=3, amount="50.00")
         other = make_user("trace_other")

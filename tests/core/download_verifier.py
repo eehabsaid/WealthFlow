@@ -72,5 +72,8 @@ def verify_backup_archive(filepath, required_tables=REQUIRED_BACKUP_TABLES):
         for table in required_tables:
             payload = json.loads(zf.read(tables[table]).decode("utf-8"))
             assert payload["count"] == len(payload["rows"]), f"Row count mismatch in {tables[table]}"
-    print(f"  [BACKUP CONTENT VERIFIED] {len(tables)} tables, all {len(required_tables)} required present")
+        trace = "files/agent_trace_store.jsonl"   # recorded Agent runs are a file, not a table
+        assert trace in names, f"Backup '{filepath}' is missing the AI trace file {trace}"
+        assert manifest["row_counts"]["AgentTrace"] == len([ln for ln in zf.read(trace).decode("utf-8").splitlines() if ln.strip()]), "AgentTrace row count mismatch"
+    print(f"  [BACKUP CONTENT VERIFIED] {len(tables)} tables + AI trace file, all {len(required_tables)} required present")
     return len(tables)

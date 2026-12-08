@@ -1,5 +1,9 @@
 """Custom Django test runner fixing SQLite file-based DBs under --parallel on Windows."""
 
+import os
+import shutil
+import tempfile
+
 from django.db.backends.sqlite3.creation import DatabaseCreation
 from django.test.runner import DiscoverRunner, ParallelTestSuite
 
@@ -35,3 +39,16 @@ class WealthFlowTestRunner(DiscoverRunner):
     """DiscoverRunner using WealthFlowParallelTestSuite for --parallel runs."""
 
     parallel_test_suite = WealthFlowParallelTestSuite
+
+    def setup_test_environment(self, **kwargs):
+        """Tests never write the real AI trace file: it points at a temporary file (the env var is inherited by parallel workers)."""
+        super().setup_test_environment(**kwargs)
+        if not os.environ.get("WEALTHFLOW_TRACE_STORE"):
+            self._trace_dir = tempfile.mkdtemp(prefix="wf_trace_run_")
+            os.environ["WEALTHFLOW_TRACE_STORE"] = os.path.join(self._trace_dir, "agent_trace_store.jsonl")
+
+    def teardown_test_environment(self, **kwargs):
+        if getattr(self, "_trace_dir", None):
+            os.environ.pop("WEALTHFLOW_TRACE_STORE", None)
+            shutil.rmtree(self._trace_dir, ignore_errors=True)
+        super().teardown_test_environment(**kwargs)

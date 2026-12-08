@@ -51,6 +51,9 @@ def run_restore_loop(zf, table_files: list[str], ctx: RestoreRunContext) -> Rest
                 ctx.stdout.write(f"  SKIP  {model_name} (--skip-users)")
                 continue
 
+            if model_name == "agenttrace":   # recorded Agent runs are a file now: restore_trace_file merges them
+                continue
+
             if model_name not in prefix_to_meta:
                 ctx.stdout.write(ctx.style.WARNING(f"  [!] Unknown model in archive: {model_name} -- skipping"))
                 continue

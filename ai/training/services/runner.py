@@ -1,7 +1,7 @@
 """Asks generated questions through the REAL chat endpoint (Agent mode), twice each, records the runs and judges them.
 
 Runs from the command line, never inside the web server. The conversations it creates are deleted afterwards, so the
-user's chat history stays clean; the AgentTrace rows are what remains."""
+user's chat history stays clean; the AgentTrace runs (kept in the trace file) are what remains."""
 
 from __future__ import annotations
 
@@ -58,7 +58,7 @@ def run(user, cases, *, attempts: int = ATTEMPTS, log: Callable[[str], None] = p
         verdict = AgentTrace.DROPPED if drop else AgentTrace.KEPT
         for t in traces:
             t.verdict, t.drop_reasons = verdict, drop
-            t.save(update_fields=["verdict", "drop_reasons"])
+        AgentTrace.objects.bulk_update(traces, ["verdict", "drop_reasons"])
         summary[verdict] += 1
         reasons.update(r.split(":")[0] for r in drop)
         log(f"[{i}/{len(cases)}] {verdict.upper()} {case.key} {', '.join(r.split(':')[0] for r in drop)}")   # no figures in the log

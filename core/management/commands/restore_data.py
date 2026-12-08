@@ -47,7 +47,7 @@ import zipfile
 from django.core.management.base import BaseCommand, CommandError
 
 from core.services.backup_serializer import run_post_restore_sync
-from core.services.restore import RestoreRunContext, run_restore_loop, validate_manifest
+from core.services.restore import RestoreRunContext, restore_trace_file, run_restore_loop, validate_manifest
 
 
 class Command(BaseCommand):
@@ -124,6 +124,7 @@ class Command(BaseCommand):
             names = zf.namelist()
             manifest_info = validate_manifest(zf, names, ctx)
             totals = run_restore_loop(zf, manifest_info["table_files"], ctx)
+            restore_trace_file(zf, names, ctx)
 
             if not dry_run:
                 self.stdout.write("\n  Running post-restore balance sync ...")

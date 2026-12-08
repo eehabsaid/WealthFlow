@@ -1,8 +1,9 @@
 """Counts WHY coding task phases fail the replay check (read only, changes nothing). Run: python scripts\\why_no_replay.py"""
+import importlib
 import re
 from collections import Counter
 
-import agent_cli  # sets up Django
+importlib.import_module("agent_cli")  # sets up Django
 from ai.dev_agent.ledger.ledger import Ledger
 from ai.dev_agent.service import trajectory
 from ai.services.coding.training import ledger_examples as le

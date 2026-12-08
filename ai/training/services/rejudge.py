@@ -1,4 +1,4 @@
-"""Judges the runs already stored in the database again with the CURRENT judges. No model is asked, so it takes seconds, not hours.
+"""Judges the runs already stored in the trace file again with the CURRENT judges. No model is asked, so it takes seconds, not hours.
 Used after a judge was corrected: a question dropped only because the old judge was too strict becomes kept (and the reverse). Only questions
 whose runs are all stored (both attempts) are re-judged; test runs ("eval") are never touched."""
 
@@ -26,6 +26,6 @@ def run(user, log: Callable[[str], None] = print) -> dict:
             changed["now_kept" if verdict == AgentTrace.KEPT else "now_dropped"] += 1
         for t in traces:
             t.verdict, t.drop_reasons = verdict, drop
-            t.save(update_fields=["verdict", "drop_reasons"])
+        AgentTrace.objects.bulk_update(traces, ["verdict", "drop_reasons"])
     log(f"Judged {len(groups)} stored questions again (no model asked): {changed['now_kept']} are now kept, {changed['now_dropped']} are now dropped.")
     return {"questions": len(groups), **changed}

@@ -11,6 +11,7 @@ from django.core.management.base import CommandError
 from django.test import SimpleTestCase, TestCase
 
 from ai.training.models import AgentTrace
+from ai.training.trace_store.testing import TraceStoreIsolation
 from ai.training.services import versions
 from ai.training.services.versions import runs, store, train
 from ai.training.services.versions.cleaning import figure_from_nowhere
@@ -117,7 +118,7 @@ class VersionTest(SimpleTestCase):
             call_command("ai_next_version", "--stages", "publish")
 
 
-class CollectTest(TestCase):
+class CollectTest(TraceStoreIsolation, TestCase):
     def test_judged_runs_are_approved_chats_wait_and_survive_an_emptied_table(self):
         user = get_user_model().objects.create_user("owner", password="x")
         AgentTrace.objects.create(owner=user, source=AgentTrace.SOURCE_GENERATED, case_key="a", question="q1", answer="a1", verdict=AgentTrace.KEPT)

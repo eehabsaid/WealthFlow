@@ -14,6 +14,7 @@ from ai.training.services.config import load
 from core.tests.ai_pack.from_ai.training.eval_support import add_expenses
 from core.models import Budget, Expense, ExpenseCategory, ExpenseSubcategory, Goal
 from core.tests.ai_pack.investigation.support import make_user, seed_tenant
+from ai.training.trace_store.testing import TraceStoreIsolation
 
 
 class SeededData(TestCase):
@@ -122,10 +123,11 @@ class NamesAndReportTest(SimpleTestCase):
         self.assertEqual(evaluate.names("m:agent", cfg), ("m:150k", "m:agent", "m:agent2"))
 
 
-class RejudgeTest(TestCase):
+class RejudgeTest(TraceStoreIsolation, TestCase):
     """A calculated figure (what-if total, difference, percentage) is in no tool result; code computed it from the rows, so it must count."""
 
     def setUp(self):
+        super().setUp()
         self.user = make_user("rejudge_user")
         self.expected = make("whatif", "q", ["80.00", "20.00"], category="what_if", level="complex").expected
         self.steps = [{"tool": "app_data_query", "arguments": {"model": "Expense"}, "result": '{"rows": [{"total": 100.0}]}'}]

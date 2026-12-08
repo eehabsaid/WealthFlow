@@ -151,6 +151,16 @@ class Command(BaseCommand):
                 label = model_class.__name__.ljust(35)
                 self.stdout.write(f"  OK    {label} {len(rows):>7,} rows")
 
+            # ── recorded Agent runs: a file, not a table ────────────────
+            if "agenttrace" not in excluded:
+                from ai.training.trace_store import backup as trace_backup
+
+                trace_bytes, trace_count = trace_backup.export_bytes()
+                zf.writestr(trace_backup.ENTRY, trace_bytes)
+                checksum_map[trace_backup.ENTRY] = sha256_of_bytes(trace_bytes)
+                manifest_rows["AgentTrace"] = trace_count
+                self.stdout.write(f"  OK    {'AgentTrace (file)'.ljust(35)} {trace_count:>7,} rows")
+
             # ── schema_version.txt ──────────────────────────────────────
             last_migration = get_last_migration()
             zf.writestr("schema_version.txt", last_migration.encode("utf-8"))

@@ -6,7 +6,7 @@ Everything for teaching the local model how to investigate lives here (one folde
 
 ## Isolated Recovery profile
 
-The default profile remains `wealthflow` and continues to read the existing `config.json`, AgentTrace data, and `output/`.
+The default profile remains `wealthflow` and continues to read the existing `config.json`, the AgentTrace file, and `output/`.
 Recovery has its own prepared Q&A dataset, quality report, training run/checkpoints, export paths, and Ollama name:
 
 ```powershell
@@ -111,7 +111,7 @@ $body = @{
 Invoke-RestMethod -Uri "http://localhost:11434/api/chat" -Method Post -ContentType "application/json" -Body $body
 ```
 
-- `models/` AgentTrace (recorded runs)  `migrations/`  `management/commands/ai.training.py` (the one command)
+- `trace_store/` AgentTrace (recorded runs, kept in `output/agent_trace_store.jsonl`, one run per line; replaces the old `ai_training_agenttrace` table)  `models/` (re-export)  `migrations/`  `management/commands/ai.training.py` (the one command)
 - `services/` (Windows side) recorder, judges, generator, runner, export, inspect_file, preflight, train_stage, ollama_stage, wsl, pipeline, testset, evaluate, eval_report, ollama_ctl
 - `trainer/` (runs inside WSL2, no Django) render, train, export_gguf, setup_env.sh  `tests/`  `output/` (git-ignored)
 
@@ -258,7 +258,7 @@ python manage.py ai_next_version --stages evaluate    # test the new version aga
 ```
 
 - **collect** saves into `<work_dir>\wealthflow_versions\approved.jsonl`: Agent runs that passed the code judges (approved), real chats and
-  dev-agent task logs (waiting for you). Once collected, the AgentTrace table can be emptied.
+  dev-agent task logs (waiting for you). Once collected, the trace file can be emptied.
 - **review** shows each waiting example: `y` use, `n` never use, Enter later, `q` stop.
 - **train** continues from the model selected in Settings > AI Advisor, replays that version's `train.jsonl`, needs at least `min_traces`
   new approved examples, and registers `qwen3.8:27b-wealthflow-vN`. Nothing is overwritten and Settings is never switched.
@@ -266,3 +266,12 @@ python manage.py ai_next_version --stages evaluate    # test the new version aga
 - An example that states a figure without any lookup (and is not about code) is never trained; see `removed_figures.jsonl`.
 - `evaluate` uses its own larger frozen test set (`eval_per_category` in `profiles/next.json`), kept in `<work_dir>\wealthflow_versions\benchmark`.
 - AI memory notes are not training data: the app looks them up at question time.
+
+## Where the recorded runs live
+
+Every recorded Agent run (AgentTrace) is one line of `ai/training/output/agent_trace_store.jsonl`; there is no database table any more. New runs
+(the training questions, the model test, real chats when `ai_trace_recording` is on) are appended to the same file. `python manage.py migrate`
+copies the runs that were in the old table into the file first and only then drops the table. Set `WEALTHFLOW_TRACE_STORE` to use another path.
+The file is written under a lock file and rewritten through a temporary file, so a stop in the middle never corrupts it. A backup (`backup_data`)
+includes the file as `files/agent_trace_store.jsonl`; `restore_data` merges it back (and also reads the `79_agenttrace.json` table entry of older backups).
+Deleting a user also removes that user's runs from the file.

@@ -29,7 +29,10 @@ class AppLayoutTests(SimpleTestCase):
     def test_training_app_keeps_its_label(self):
         cfg = apps.get_app_config("ai_training")
         self.assertEqual(cfg.name, "ai.training")
-        self.assertEqual(apps.get_model("ai_training", "AgentTrace")._meta.db_table, "ai_training_agenttrace")
+        with self.assertRaises(LookupError):   # recorded runs are a file now, not a table
+            apps.get_model("ai_training", "AgentTrace")
+        from ai.training.models import AgentTrace
+        self.assertFalse(hasattr(AgentTrace, "_meta"))
 
     def test_old_import_paths_are_gone(self):
         for old in ("core.services.ai", "core.models.ai_message", "core.views.ai_chat", "ai_training"):

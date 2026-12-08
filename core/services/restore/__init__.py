@@ -30,16 +30,21 @@ Sibling files:
                            table files calling restore_table, reconnects
                            signals, returns RestoreTotals.
 
+  - trace_file_phase.py    restore_trace_file — merges the recorded Agent runs (a file,
+                           not a table) from the backup into the local trace file.
+
 Only the names actually imported by restore_data.py are re-exported below.
 """
 
 from core.services.restore.context import RestoreRunContext, RestoreTotals
 from core.services.restore.manifest_phase import validate_manifest
 from core.services.restore.restore_loop_phase import run_restore_loop
+from core.services.restore.trace_file_phase import restore_trace_file
 
 __all__ = [
     "RestoreRunContext",
     "RestoreTotals",
     "validate_manifest",
     "run_restore_loop",
+    "restore_trace_file",
 ]

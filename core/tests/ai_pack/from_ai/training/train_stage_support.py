@@ -11,14 +11,14 @@ from django.test import TestCase
 from ai.training.services import config, preflight, train_stage, wsl
 from ai.models import AISetting
 from core.tests.ai_pack.investigation.support import make_user
-
-
+from ai.training.trace_store.testing import TraceStoreIsolation
 
 MODEL = "qwen3.8:27b-150k"
 
 
-class StageBase(TestCase):
+class StageBase(TraceStoreIsolation, TestCase):
     def setUp(self):
+        super().setUp()
         self.user = make_user("train_user", sysadmin=True)
         folder = tempfile.mkdtemp()
         self.base = os.path.join(folder, "model")
