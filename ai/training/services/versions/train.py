@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import subprocess
 from typing import Callable
 
 from ai.training.services import evaluate, ollama_stage, pipeline, train_stage
@@ -47,6 +48,70 @@ def _register(cfg, source_model: str, log) -> str:
         fh.write(cfg.new_model + "\n")
     log(f"New model '{cfg.new_model}' is in Ollama. Your model in Settings is unchanged ('{source_model}').")
     return "registered"
+
+
+def _aside_path(path: str) -> str:
+    number, target = 1, path + "-previous"
+    while os.path.exists(target):
+        number, target = number + 1, f"{path}-previous{number + 1}"
+    return target
+
+
+def _set_model_aside(name: str, log) -> bool:
+    """The earlier model of this version is kept in Ollama as <name>-previous, which frees the name. True when the name is free."""
+    try:
+        listed = subprocess.run(["ollama", "list"], capture_output=True, timeout=120, check=True).stdout.decode("utf-8", "replace")
+        if name not in {line.split()[0] for line in listed.splitlines() if line.split()}:
+            return True
+        for command in (["ollama", "cp", name, f"{name}-previous"], ["ollama", "rm", name]):
+            subprocess.run(command, capture_output=True, timeout=1800, check=True)
+    except (OSError, subprocess.SubprocessError) as exc:
+        log(f"Could not rename the earlier '{name}' in Ollama ({type(exc).__name__}). Start Ollama and run the same command again.")
+        return False
+    log(f"The earlier '{name}' is kept in Ollama as '{name}-previous'.")
+    return True
+
+
+def _same_file(first: str, second: str) -> bool:
+    with open(first, "rb") as one, open(second, "rb") as two:
+        return one.read().replace(b"\r\n", b"\n") == two.read().replace(b"\r\n", b"\n")
+
+
+def train_again(settings: dict, version: int, *, dry_run: bool = False, fresh: bool = False, log: Callable[[str], None] = print) -> dict:
+    """Trains version N again with today's approved examples, from the model in Settings. The earlier run folder and model are kept as "-previous".
+    The same command continues after a crash."""
+    runs = runs_mod.finished_runs(settings)
+    name, current = f"{settings['name_prefix']}-v{version}", pipeline.current_model()
+    if version < 3 or any(run.number > version for run in runs):
+        raise ValueError("Only the newest version (3 or higher) can be trained again.")
+    if current == name:
+        raise ValueError(f"Settings uses '{name}', the model you want to replace. Select the one it was trained from and run again.")
+    source = runs_mod.source_run([run for run in runs if run.number < version], current)
+    cfg = runs_mod.new_config(settings, runs, source, version)
+    folder = runs_mod.version_dir(settings)
+    dataset, new, older, removed = write_dataset(source, folder)
+    log(f"{name} again, continuing from {source.model}. {new} new examples + {older} earlier ones, {removed} removed.")
+    if new < cfg.min_traces:
+        log(f"Not enough new examples: {new} of {cfg.min_traces}. Nothing was changed.")
+        return {"status": "too_few", "model": name}
+    done = next((run for run in runs if run.number == version), None)
+    if done and _same_file(done.train_file, dataset) and not fresh:
+        if os.path.isfile(os.path.join(done.path, runs_mod.REGISTERED)):
+            log(f"{name} is already trained on exactly these examples and is in Ollama.")
+            return {"status": "registered", "model": name}
+    elif done:
+        if dry_run:
+            log(f"Dry run: {os.path.basename(done.path)} would be kept as '-previous' and {name} trained again.")
+            return {"status": "dry_run", "model": name}
+        os.rename(done.path, _aside_path(done.path))
+    outcome = train_stage.run_prepared(cfg, dataset, new, source.model, dry_run=dry_run, fresh=fresh, log=log)
+    if reason := train_stage.explain(outcome):
+        log(reason)
+    status = outcome["status"]
+    if status in ("trained", "reused"):
+        replaced = os.path.exists(train_stage.run_dir(cfg) + "-previous")
+        status = _register(cfg, source.model, log) if not replaced or _set_model_aside(name, log) else "register_failed"
+    return {"status": status, "model": name}
 
 
 def train_next(settings: dict, *, dry_run: bool = False, fresh: bool = False, log: Callable[[str], None] = print) -> dict:

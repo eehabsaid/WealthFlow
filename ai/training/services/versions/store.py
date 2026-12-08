@@ -49,27 +49,33 @@ def save_store(folder: str, rows: dict[str, dict]) -> None:
 
 def _trace_candidates(user):
     for trace in export.kept_traces(user):
-        yield "judged", APPROVED, {"messages": export.to_messages(trace), "tools": trace.tools}
+        yield "judged", APPROVED, {"messages": export.to_messages(trace), "tools": trace.tools}, ""
     chats = AgentTrace.objects.filter(owner=user, source=AgentTrace.SOURCE_CHAT, verdict=AgentTrace.PENDING).order_by("id")
     for trace in chats:
         if trace.answer.strip():
-            yield "chat", PENDING, {"messages": export.to_messages(trace), "tools": trace.tools}
+            yield "chat", PENDING, {"messages": export.to_messages(trace), "tools": trace.tools}, ""
 
 
-def _task_candidates():
-    decided = ledger_review.load_rows("traj")
-    for example in ledger_traj.extract()["candidates"]:
+def _task_candidates(log: Callable[[str], None]):
+    decided, found = ledger_review.load_rows("traj"), ledger_traj.extract()
+    stats = found.get("stats") or {}
+    unused = ", ".join(f"{key.split(':', 1)[1]} x{count}" for key, count in sorted(stats.items()) if key.startswith("dropped:"))
+    log(f"Dev-agent tasks: {stats.get('tasks', 0)} found, {len(found['candidates'])} usable examples." + (f" Not used: {unused}." if unused else ""))
+    for example in found["candidates"]:
         old = decided.get(example["key"])
-        yield "task", old["decision"] if old else PENDING, {"messages": example["messages"]}
+        line = {"messages": example["messages"], **({"tools": example["tool_specs"]} if "tool_specs" in example else {})}
+        yield "task", old["decision"] if old else PENDING, line, example["task_kind"]
 
 
 def collect(user, folder: str, log: Callable[[str], None] = print) -> dict:
     rows, added = load_store(folder), Counter()
-    for source, decision, example in [*_trace_candidates(user), *_task_candidates()]:
+    for source, decision, example, kind in [*_trace_candidates(user), *_task_candidates(log)]:
         key = line_key(example)
         if key not in rows:
             rows[key] = {"key": key, "source": source, "decision": decision, "example": example}
             added[source] += 1
+        if kind:
+            rows[key]["task_kind"] = kind
     save_store(folder, rows)
     totals = Counter(row["decision"] for row in rows.values())
     log(f"New: {added['judged']} judged runs, {added['chat']} chats, {added['task']} task logs. "
@@ -77,12 +83,24 @@ def collect(user, folder: str, log: Callable[[str], None] = print) -> dict:
     return dict(totals)
 
 
+def approve_checked(folder: str, log: Callable[[str], None] = print) -> int:
+    """Approves the waiting dev-agent examples of code changes whose checks PASSED. Answers to questions have no such proof: they stay for `review`."""
+    rows = load_store(folder)
+    ready = [row for row in rows.values() if row["decision"] == PENDING and row.get("task_kind") == "patch"]
+    for row in ready:
+        row["decision"] = APPROVED
+    save_store(folder, rows)
+    left = sum(1 for row in rows.values() if row["decision"] == PENDING)
+    log(f"Approved {len(ready)} dev-agent examples whose checks passed. Still waiting for you: {left}.")
+    return len(ready)
+
+
 def _preview(row: dict) -> str:
     messages = row["example"]["messages"]
     question = next((m.get("content", "") for m in messages if m["role"] == "user"), "")
     tools = sum(1 for m in messages if m["role"] == "tool" or str(m.get("content", "")).startswith("TOOL RESULT"))
     return (f"\n--- {row['source']} ({tools} tool results)\nQUESTION: {question[:SHOWN_CHARS]}\n"
-            f"ANSWER: {str(messages[-1].get('content', ''))[:SHOWN_CHARS]}")
+            f"ANSWER: {str(messages[-1].get('content') or messages[-1].get('tool_calls', ''))[:SHOWN_CHARS]}")
 
 
 def review(folder: str, ask: Callable[[str], str] = input, log: Callable[[str], None] = print) -> None:

@@ -1,7 +1,5 @@
-"""Checks of a logged trajectory against the real repo as it is NOW and against the agent's own protocol: never a similarity score.
+"""Checks of a logged trajectory against the real repo as it is NOW (whether it replays: ledger_traj_replay): never a similarity score.
 
-  replay       every assistant message is parsed by the agent's real reply parser; every tool call names a real tool and is answered by the matching
-               "TOOL RESULT <name>:" message; the conversation ends with `final` (or `plan`). A trajectory that does not replay is not an example.
   repo_check   for every file the model read or changed, the file's sha the first time the model saw it is compared with the file today. The repo still
                matches when the file is exactly as the model saw it (same), or in a state this very task wrote (task_state: a finished patch task has its own
                edits in place). Anything else means the repo moved on, so the logged tool results describe code that is no longer there (changed / missing /
@@ -9,49 +7,29 @@
   plan_check   the accepted plan is run through the agent's own plan validator, its files must still exist (or still be absent for files to add) unless the
                task itself has since created, deleted or moved them, and it must not need owner approval (no protected file).
   protected    a trajectory that wrote to a protected file is never an example.
-  cited_paths  paths a final answer mentions that do not exist in the repo (a flag for the reviewer: library paths and removed files are false alarms)."""
+  cited_paths  paths a final answer mentions that are not in the repo (a flag for the reviewer: library paths and removed files are false alarms)."""
 
 from __future__ import annotations
 
 import re
 
 from ai.dev_agent.core import fsutil
-from ai.dev_agent.engine.protocol import parse_reply
 from ai.dev_agent.ledger import plan as planlib
-from ai.dev_agent.tools import REGISTRY   # importing the package registers every tool
 
 CITED = re.compile(r"(?<![\w/.:-])((?:[\w.-]+/)+[\w.-]+\.[A-Za-z0-9]{1,5})(?::\d+)?(?![\w/-])")
 
 
-def replay(messages: list[dict]) -> list[str]:
-    """Why the conversation does not replay through the real protocol (empty list = it does)."""
-    body = [m for m in messages if m["role"] != "system"]
-    problems = []
-    for i, message in enumerate(body):
-        if message["role"] != ("user", "assistant")[i % 2]:
-            problems.append(f"message {i}: roles do not alternate")
-            break
-        if message["role"] != "assistant":
-            continue
-        action = parse_reply(message["content"])
-        if action.kind == "invalid":
-            problems.append(f"message {i}: not valid protocol JSON")
-        elif action.kind == "tool":
-            name = action.payload[0]
-            if name not in REGISTRY:
-                problems.append(f"message {i}: unknown tool {name}")
-            following = body[i + 1]["content"] if i + 1 < len(body) else ""
-            if not following.startswith(f"TOOL RESULT {name}:\n"):
-                problems.append(f"message {i}: the next message is not the result of {name}")
-        elif i != len(body) - 1:
-            problems.append(f"message {i}: {action.kind} before the end")
-    if not body or body[-1]["role"] != "assistant" or parse_reply(body[-1]["content"]).kind not in ("final", "plan"):
-        problems.append("does not end with final or plan")
-    return problems
-
-
 def _result(row: dict) -> dict:
     return row["result"] if isinstance(row.get("result"), dict) else {}
+
+
+def _edits(name: str, result: dict) -> list[dict]:
+    """The file rows of one edit call; `edit_file` and `write_file` report a single file."""
+    if name == "edit_files":
+        return result.get("files") or []
+    if name in ("edit_file", "write_file") and result.get("path"):
+        return [{**result, "sha_now": result.get("sha")}]
+    return []
 
 
 def first_seen(results: list[dict]) -> dict[str, str | None]:
@@ -61,9 +39,9 @@ def first_seen(results: list[dict]) -> dict[str, str | None]:
         result, name = _result(row), row["tool"]
         if name == "read_file" and row["ok"] and result.get("path") and result.get("sha"):
             seen.setdefault(result["path"], result["sha"])
-        elif name == "edit_files":
-            for item in result.get("files") or []:
-                if item.get("path") and item.get("state") != "rejected":   # a rejected edit never looked at the file
+        elif name in ("edit_files", "edit_file", "write_file"):
+            for item in _edits(name, result):
+                if item.get("path") and item.get("state") != "rejected" and "sha_before" in item:   # a rejected edit never looked at the file
                     seen.setdefault(item["path"], item.get("sha_before"))
         elif name == "delete_file" and result.get("path"):
             seen.setdefault(result["path"], result.get("sha_before"))
@@ -78,8 +56,8 @@ def task_wrote(results: list[dict]) -> dict[str, set]:
     wrote: dict[str, set] = {}
     for row in results:
         result, name = _result(row), row["tool"]
-        if name == "edit_files":
-            for item in result.get("files") or []:
+        if name in ("edit_files", "edit_file", "write_file"):
+            for item in _edits(name, result):
                 if item.get("path") and item.get("state") != "rejected":
                     wrote.setdefault(item["path"], set()).add(item.get("sha_now"))
         elif name == "delete_file" and result.get("path"):

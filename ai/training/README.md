@@ -275,3 +275,10 @@ copies the runs that were in the old table into the file first and only then dro
 The file is written under a lock file and rewritten through a temporary file, so a stop in the middle never corrupts it. A backup (`backup_data`)
 includes the file as `files/agent_trace_store.jsonl`; `restore_data` merges it back (and also reads the `79_agenttrace.json` table entry of older backups).
 Deleting a user also removes that user's runs from the file.
+
+## Net worth, cash flow, dev-agent runs and training a version again
+
+- `python manage.py ai_training --stages collect --category overview,cash_flow,ambiguous` asks only those categories (it never trains).
+- `python manage.py ai_next_version --stages collect,approve-checked` reads the dev agent's logs (native tool calls or text protocol), then approves the
+  code changes whose checks passed. Answers to questions stay for `--stages review`.
+- `python manage.py ai_next_version --stages train --redo 3` trains version 3 again from the model in Settings; the earlier one is kept as `-previous`.

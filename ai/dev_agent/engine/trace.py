@@ -2,7 +2,7 @@
 
 A phase is one model conversation: system prompt + a first user message, then (assistant JSON reply, user "TOOL RESULT ..." message) pairs until the
 model answers `final` or `plan`. Per phase this records, all passed through the redactor (secrets, emails, phone numbers, currency amounts):
-  phase_start  the exact system prompt, the first message, and how the provider is called (format, num_ctx, num_predict)
+  phase_start  the exact system prompt, the first message, the native tool definitions offered, and how the provider is called (format, num_ctx, num_predict)
   model        the model's own reply text exactly as received, its token usage, finish reason and the provider's raw message
   tool_result  the tool, its arguments, the FULL result, and `message`: the exact text sent back to the model (the result after clipping)
   message      any other message the loop added (invalid-reply nudge, repeat warning)
@@ -43,11 +43,11 @@ class Trace:
     def _emit(self, kind: str, step: int = 0, **data) -> None:
         self.ctx.emit({"type": "trace", "kind": kind, "phase": self.label, "step": step, **data})
 
-    def start(self, system: str, first: dict) -> None:
+    def start(self, system: str, first: dict, tools: list | None = None) -> None:
         sys_text, h1, _ = _text(system)
         user, h2, cut = _text(first["content"])
         meta = getattr(self.provider, "request_meta", None)
-        self._emit("phase_start", system=sys_text, messages=[{"role": "user", "content": user}], images=len(first.get("images", ())),
+        self._emit("phase_start", tools=tools or [], system=sys_text, messages=[{"role": "user", "content": user}], images=len(first.get("images", ())),
                    request=meta() if callable(meta) else {}, redactions=h1 + h2, truncated=cut)
 
     def model(self, step: int, reply, estimate: int) -> None:

@@ -64,9 +64,12 @@ def export_files(user, out_dir: str) -> dict:
     return {"paths": paths, "kept": kept, "report": text}
 
 
-def collect(user, *, limit: int, seed, fresh: bool, attempts: int, log) -> dict:
+def collect(user, *, limit: int, seed, fresh: bool, attempts: int, log, categories: tuple = ()) -> dict:
     blocked = testset.train_blocked(os.path.join(OUTPUT_DIR, testset.FILE))
-    cases = generator.generate(user, limit=limit, seed=seed, blocked=blocked)
+    cases = generator.generate(user, limit=0 if categories else limit, seed=seed, blocked=blocked)
+    if categories:
+        cases = [c for c in cases if c.meta.get("category") in categories]
+        cases = cases[:limit] if limit else cases
     todo, skipped = split_done(user, cases, fresh)
     log(f"{len(cases)} questions from the live data: {len(todo)} to ask, {skipped} already proven.")
     summary = runner.run(user, todo, attempts=attempts, log=log) if todo else {"cases": 0, "kept": 0, "dropped": 0, "reasons": {}}
@@ -100,10 +103,10 @@ def train_and_register(user, *, dry_run: bool, fresh: bool, min_traces, log) -> 
 
 def run_all(user, *, limit: int = 0, seed: int | None = None, fresh: bool = False, attempts: int = runner.ATTEMPTS,
             out_dir: str = OUTPUT_DIR, log: Callable[[str], None] = print, stages: tuple = ("collect", "train"),
-            dry_run: bool = False, min_traces: int | None = None) -> dict:
+            dry_run: bool = False, min_traces: int | None = None, categories: tuple = ()) -> dict:
     result = {"asked": None, "skipped": 0}
     if "collect" in stages and not dry_run:
-        result.update(collect(user, limit=limit, seed=seed, fresh=fresh, attempts=attempts, log=log))
+        result.update(collect(user, limit=limit, seed=seed, fresh=fresh, attempts=attempts, log=log, categories=categories))
     if "rejudge" in stages:
         result["rejudged"] = rejudge.run(user, log)
     result.update(export_files(user, out_dir))

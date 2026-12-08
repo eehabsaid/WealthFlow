@@ -15,8 +15,11 @@ def _make(key, intent, rng, langs, prefix=""):
     return expand(key, intent, rng, langs, [], lambda l: {"x": "y"}, category="ambiguous", level="simple", judge="clarify", prefix=prefix)
 
 
+OPEN_INTENTS = ("amb_total", "amb_last", "amb_change", "amb_when")   # nothing in the sentence says what is meant, whatever the data
+
+
 def train(user, langs, rng) -> list:
-    out = []
+    out = [case for intent in OPEN_INTENTS for case in _make(intent, intent, rng, langs)]
     qs = rows(user, "Expense")
     if qs is not None and len({(d.year, d.month) for d in qs.dates("date", "month")}) >= 2:
         out += _make("amb_spend", "amb_spend", rng, langs)

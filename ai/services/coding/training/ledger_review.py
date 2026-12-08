@@ -96,7 +96,7 @@ def write_dataset(label: str, examples: list[dict], out_dir: str) -> dict:
     train_file = os.path.join(out_dir, f"{label}_train.jsonl")
     with open(train_file, "w", encoding="utf-8") as fh:
         for ex in train:
-            fh.write(json.dumps({"messages": ex["messages"]}, ensure_ascii=False) + "\n")
+            fh.write(json.dumps({"messages": ex["messages"], **({"tools": ex["tool_specs"]} if "tool_specs" in ex else {})}, ensure_ascii=False) + "\n")
     held_file = os.path.join(out_dir, f"{label}_heldout.json")
     with open(held_file, "w", encoding="utf-8") as fh:
         json.dump(held_out, fh, ensure_ascii=False, indent=1)

@@ -22,7 +22,7 @@ def run_phase(ctx, provider, system, first_user: str, accept: set[str], max_step
         except AttachmentError as exc:
             return PhaseResult("stopped", reason=str(exc))
     conv = _Conversation(ctx, provider, system, first, accept, max_steps, trace, label, history, veto)
-    trace.start(conv.system, first)
+    trace.start(conv.system, first, conv._tools())
     if history:
         trace.exact = False   # the logged first message is not the whole conversation any more
     result = conv.run()

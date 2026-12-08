@@ -1,5 +1,5 @@
 {
-  "max_seq_tokens": 8192,
+  "max_seq_tokens": 16384,
   "chars_per_token": 3.2,
   "min_tool_calls": 1,
   "max_tool_errors": 2,

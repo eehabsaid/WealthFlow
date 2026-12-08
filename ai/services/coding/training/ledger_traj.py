@@ -1,23 +1,25 @@
 """Multi-turn trajectory examples for the dev agent's REAL loop, built only from what a task actually logged (coding_agent/tasks/<id>/events.jsonl, written by
-the agent itself since the trace upgrade): the system prompt, the first user message, every assistant reply and every tool result, in the exact text format the
-agent sends to the Ollama provider. One example = one clean phase (planning, one work package, one fix attempt) of a task that ended `answered`, or `completed`
+the agent itself since the trace upgrade): the system prompt, the first user message, every assistant reply and every tool result, in the format the agent
+sends to the provider (native tool calls, or the text protocol). One example = one clean phase (planning, one work package, one fix attempt) of a task that ended `answered`, or `completed`
 and VERIFIED. Nothing is rewritten and nothing is invented: a phase that needed a nudge, had its history trimmed, was stopped, or whose first check failed is
 not an example. Each example is then checked against the repo (ledger_traj_check) and goes into coding_agent/traj_review.jsonl for you to approve or reject."""
 
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 from collections import Counter
 
 from ai.dev_agent.core import redact
 from ai.dev_agent.core.project import Project
 from ai.dev_agent.engine import verify
-from ai.dev_agent.engine.protocol import parse_reply
 from ai.dev_agent.ledger.ledger import Ledger
 from ai.dev_agent.service import trajectory
+from ai.dev_agent.tools import native_specs
 from ai.services.coding.training import ledger_examples as le
 from ai.services.coding.training import ledger_traj_check as check
+from ai.services.coding.training import ledger_traj_replay as replaying
 
 FIX = re.compile(r"fix (.+) #(\d+)$")
 
@@ -62,9 +64,16 @@ def _skip_reason(phase: dict, phases: list[dict], data: dict, kind: str, cfg: di
     return "too_many_tool_errors" if phase["tool_errors"] > cfg.get("max_tool_errors", 2) else ""
 
 
-def _final_text(messages: list[dict]) -> str:
-    action = parse_reply(messages[-1]["content"])
-    return str(action.payload.get("summary") or "") if action.kind == "plan" and isinstance(action.payload, dict) else str(action.payload or "")
+def _text_of(kind: str, payload) -> str:
+    if kind == "plan":
+        return str(payload.get("summary") or "") if isinstance(payload, dict) else ""
+    return str(payload or "")
+
+
+def _tools_of(phase: dict) -> list[dict]:
+    """The native tool definitions of the phase (older logs did not record them: the planning phase is the read-only one)."""
+    specs = phase["tool_specs"] or native_specs(phase["label"] == "plan")
+    return [{"type": "function", "function": spec} for spec in specs]
 
 
 def example_from(project: Project, ledger_data: dict, phase: dict, kind: str, cfg: dict, history: list[dict] | None = None) -> tuple[dict | None, str]:
@@ -72,29 +81,32 @@ def example_from(project: Project, ledger_data: dict, phase: dict, kind: str, cf
     of every phase of the task (a file a later package edited is still the task's own state)."""
     messages, hits = [], 0
     for message in trajectory.conversation(phase):
-        text, n = redact.redact(message["content"], pii=cfg.get("redact_patterns", True))
-        messages.append({"role": message["role"], "content": text})
+        clean, n = redact.redact_value({k: v for k, v in message.items() if k in ("content", "reasoning_content", "tool_calls", "name")}, pii=cfg.get("redact_patterns", True))
+        messages.append({**message, **clean})
         hits += n
-    problems = check.replay(messages)
+    problems = replaying.replay(messages)
     if problems:
         return None, "no_replay"
-    tokens = sum(len(m["content"]) for m in messages) / max(0.5, float(cfg.get("chars_per_token", 3.2)))
+    tools = _tools_of(phase) if phase["native"] else []
+    size = sum(len(m["content"]) + len(m.get("reasoning_content", "")) + (len(json.dumps(m["tool_calls"])) if m.get("tool_calls") else 0) for m in messages)
+    tokens = (size + (len(json.dumps(tools)) if tools else 0)) / max(0.5, float(cfg.get("chars_per_token", 3.2)))
     if tokens > cfg.get("max_seq_tokens", 8192):
         return None, "too_long_for_trainer"
     if check.protected_writes(project, phase["results"]):
         return None, "protected_file"
     repo = check.repo_check(project, phase["results"], history)
-    plan_problems = check.plan_check(project, parse_reply(messages[-1]["content"]).payload, ledger_data.get("files")) if phase["ended"] == "plan" else []
+    _, payload = replaying.ending(messages)
+    plan_problems = check.plan_check(project, payload, ledger_data.get("files")) if phase["ended"] == "plan" else []
     if plan_problems:
         return None, "plan_stale"
     if cfg.get("require_repo_match", True) and not check.repo_matches(repo):
         return None, "repo_changed"
-    answer = _final_text(messages)
+    answer = _text_of(phase["ended"], payload)
     checks = {"replay": "ok", "repo": repo, "cited_missing": check.cited_missing(project, answer) if kind == "qa" else [], "tool_errors": phase["tool_errors"],
               "plan": "still valid" if phase["ended"] == "plan" else "n/a"}
     example = {"task_id": ledger_data["id"], "key": f"{ledger_data['id']}#{phase['index']}", "kind": "traj", "task_kind": kind, "label": phase["label"],
                "goal": str(ledger_data.get("goal") or "").strip(), "steps": phase["steps"], "tools": phase["tools"], "answer": answer, "est_tokens": int(tokens),
-               "usage": phase["usage"], "checks": checks, "messages": messages, "redactions": hits + phase["redactions"]}
+               "usage": phase["usage"], "checks": checks, "messages": messages, "redactions": hits + phase["redactions"], **({"tool_specs": tools} if tools else {})}
     return example, ""
 
 
@@ -128,7 +140,9 @@ def extract(project_: Project | None = None) -> dict:
                 found.append(example)
     seen, kept = set(), []
     for example in sorted(found, key=lambda e: e["key"]):
-        fingerprint = hashlib.sha1(" ".join((example["goal"] + "\n" + example["messages"][-1]["content"]).split()).lower().encode("utf-8")).hexdigest()
+        last = example["messages"][-1]
+        ended = last["content"] + (json.dumps([c["function"] for c in last["tool_calls"]], sort_keys=True) if last.get("tool_calls") else "")
+        fingerprint = hashlib.sha1(" ".join((example["goal"] + "\n" + ended).split()).lower().encode("utf-8")).hexdigest()
         if fingerprint in seen:
             stats["dropped:duplicate"] += 1
             continue

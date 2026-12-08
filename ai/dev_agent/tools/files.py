@@ -17,7 +17,7 @@ def _one(ctx, item: dict) -> dict:
     res = edit.edit_files(ctx, {"edits": [item]})
     row = res["files"][0] if res["files"] else {}
     if row.get("state") in ("written", "unchanged"):
-        return {"ok": True, "path": row["path"], "state": row["state"], "sha": row.get("sha_now"), "detail": row.get("detail", "")}
+        return {"ok": True, "path": row["path"], "state": row["state"], "sha_before": row.get("sha_before"), "sha": row.get("sha_now"), "detail": row.get("detail", "")}
     raise ToolError(row.get("detail") or res.get("error") or "the edit was not applied")
 
 
