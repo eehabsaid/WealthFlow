@@ -48,10 +48,11 @@ def extract_wealth_growth_metrics(ctx: OverviewContext) -> None:
 def extract_goal_metrics(ctx: OverviewContext) -> None:
     """Phase 5: Extract metrics from Goal Planning."""
     ctx.goal_summary = ctx.goal_payload.get("summary", {})
-    ctx.goals_total = ctx.goal_summary.get("total_count", 0)
-    ctx.goals_completed = ctx.goal_summary.get("completed_count", 0)
-    ctx.goals_on_track = ctx.goal_summary.get("on_track_count", 0)
-    ctx.goals_delayed = ctx.goal_summary.get("at_risk_count", 0)
+    ctx.goals_total = ctx.goal_summary.get("total_goals", 0)
+    ctx.goals_completed = ctx.goal_summary.get("achieved_goals", 0)
+    ctx.goals_on_track = ctx.goal_summary.get("on_track_goals", 0)
+    ctx.goals_needs_attention = ctx.goal_summary.get("needs_attention_goals", 0)
+    ctx.goals_delayed = ctx.goal_summary.get("at_risk_goals", 0)
     ctx.goal_progress_pct = ctx.goal_summary.get("overall_progress_pct", 0)
 
 

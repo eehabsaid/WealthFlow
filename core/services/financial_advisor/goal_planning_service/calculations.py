@@ -32,17 +32,6 @@ class GoalCalculationMixin:
             months += 1
         return max(0, months)
 
-    def _status_for_goal(self, progress_pct: float, monthly_surplus: float, months_left: int, remaining: float) -> tuple[str, str]:
-        if remaining <= 0:
-            return "achieved", "goal_planning_status_achieved"
-        if months_left <= 0 and remaining > 0:
-            return "critical", "goal_planning_status_overdue"
-        if monthly_surplus >= 0 and progress_pct >= 65:
-            return "on_track", "goal_planning_status_on_track"
-        if monthly_surplus >= 0:
-            return "watch", "goal_planning_status_needs_attention"
-        return "at_risk", "goal_planning_status_at_risk"
-
     def _priority_weight(self, priority: str) -> int:
         if priority == "High":
             return 3
@@ -57,7 +46,7 @@ class GoalCalculationMixin:
         rate = self._base_rate(currency_code, rates)
 
         target_amount_base = _to_float(goal.target_amount) * rate
-        current_saved_base = _to_float(goal.current_saved_amount) * rate
+        current_saved_base = min(_to_float(goal.current_saved_amount) * rate, target_amount_base)
         remaining = max(0.0, target_amount_base - current_saved_base)
         progress_pct = 100.0 if target_amount_base <= 0 else min(100.0, (current_saved_base / target_amount_base) * 100.0)
 
@@ -66,8 +55,16 @@ class GoalCalculationMixin:
         if remaining > 0:
             monthly_required = remaining if months_left <= 0 else (remaining / months_left)
 
-        monthly_surplus = monthly_capacity_base - monthly_required
-        status, status_key = self._status_for_goal(progress_pct, monthly_surplus, months_left, remaining)
+        elapsed_pct = self._elapsed_pct(goal)
+        rate_missing = rate <= 0 and _to_float(goal.target_amount) > 0
+        if rate_missing:
+            status, status_key = "unknown", "goal_planning_status_unknown"
+        elif remaining <= 0:
+            status, status_key = "achieved", "goal_planning_status_achieved"
+        elif months_left <= 0:
+            status, status_key = "critical", "goal_planning_status_overdue"
+        else:
+            status, status_key = "on_track", "goal_planning_status_on_track"  # refined by the funding waterfall
 
         return GoalCalc(
             id=goal.id,
@@ -81,16 +78,37 @@ class GoalCalculationMixin:
             remaining_amount_base=round(remaining, 2),
             months_left=months_left,
             monthly_required_base=round(monthly_required, 2),
-            monthly_surplus_base=round(monthly_surplus, 2),
+            monthly_surplus_base=0.0,
             status=status,
             status_key=status_key,
             linked_asset_name=getattr(goal.linked_asset, "name", "") or "",
+            elapsed_pct=elapsed_pct,
+            rate_missing=rate_missing,
         )
 
+    def _elapsed_pct(self, goal: Goal) -> float | None:
+        if not goal.target_date or not goal.created_at:
+            return None
+        start = goal.created_at.date()
+        total_days = (goal.target_date - start).days
+        if total_days <= 0:
+            return 100.0
+        elapsed = (self.today - start).days
+        return round(min(100.0, max(0.0, elapsed / total_days * 100.0)), 2)
+
     def _monthly_capacity_base(self) -> float:
+        """Monthly income minus the shared expense baseline and the mortgage installment."""
         if self._capacity_override is not None:
             return self._capacity_override
+        from core.services.financial_advisor.cash_flow_forecast_service import CashFlowForecastService
+
         payload = self._net_worth_service.certificate_forecast_payload(today=self.today)
         total_income = _to_float(payload.get("total_monthly_income"))
-        monthly_expenses = _to_float(payload.get("monthly_expenses"))
-        return round(max(0.0, total_income - monthly_expenses), 2)
+        monthly_expenses = _to_float(payload.get("avg_monthly_expenses"))
+        installment = CashFlowForecastService(self.owner, self.today)._monthly_mortgage_installment_base()
+        self._capacity_parts = {
+            "monthly_income_base": round(total_income, 2),
+            "monthly_expenses_base": round(monthly_expenses, 2),
+            "monthly_mortgage_base": round(installment, 2),
+        }
+        return round(max(0.0, total_income - monthly_expenses - installment), 2)

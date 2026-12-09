@@ -546,6 +546,8 @@
   "goal_planning_status_achieved": "Atteint",
   "goal_planning_status_on_track": "Sur la bonne voie",
   "goal_planning_status_needs_attention": "Attention requise",
+  "goal_planning_status_unknown": "Inconnu",
+  "goal_planning_warning_missing_rate": "Aucun taux de change n'est disponible pour la devise de cet objectif, son statut ne peut donc pas être calculé.",
   "goal_planning_status_at_risk": "À risque",
   "goal_planning_status_overdue": "En retard",
   "goal_planning_severity_high": "Élevée",

@@ -17,19 +17,19 @@ function _renderGoalPlanning(payload) {
   const recommendations = payload?.recommendations || [];
   const totalTarget = Number(summary.total_target_base || 0);
   const totalSaved = Number(summary.total_saved_base || 0);
-  const completedCount = goals.filter((goal) => goal.status === "achieved").length;
-  const onTrackCount = goals.filter((goal) => goal.status === "on_track").length;
-  const atRiskCount = goals.filter(
-    (goal) => goal.status === "at_risk" || goal.status === "critical" || goal.status === "watch"
-  ).length;
-  const completedPct = goals.length ? (completedCount / goals.length) * 100 : 0;
-  const onTrackPct = goals.length ? (onTrackCount / goals.length) * 100 : 0;
-  const atRiskPct = goals.length ? (atRiskCount / goals.length) * 100 : 0;
+  const totalGoals = Number(summary.total_goals || 0);
+  const completedCount = Number(summary.achieved_goals || 0);
+  const onTrackCount = Number(summary.on_track_goals || 0);
+  const atRiskCount = Number(summary.at_risk_goals || 0);
+  const completedPct = totalGoals ? (completedCount / totalGoals) * 100 : 0;
+  const onTrackPct = totalGoals ? (onTrackCount / totalGoals) * 100 : 0;
+  const atRiskPct = totalGoals ? (atRiskCount / totalGoals) * 100 : 0;
   const savedTargetPct = totalTarget > 0 ? (totalSaved / totalTarget) * 100 : 0;
 
   pane.innerHTML = `
     <div class="goal-planning-wrap goal-planning-hero">
       ${_renderGoalPlanningHeader(payload)}
+      ${_renderGoalPlanningWarnings(payload?.warnings)}
       ${_renderGoalPlanningKPIs(summary, completedCount, onTrackCount, atRiskCount, totalTarget, totalSaved, completedPct, onTrackPct, atRiskPct, savedTargetPct)}
 
       <div class="row g-3 mb-3">

@@ -546,6 +546,8 @@
   "goal_planning_status_achieved": "محقق",
   "goal_planning_status_on_track": "على المسار",
   "goal_planning_status_needs_attention": "يحتاج انتباه",
+  "goal_planning_status_unknown": "غير معروف",
+  "goal_planning_warning_missing_rate": "لا يوجد سعر صرف لعملة هذا الهدف، لذلك لا يمكن حساب حالته.",
   "goal_planning_status_at_risk": "معرّض للخطر",
   "goal_planning_status_overdue": "متأخر",
   "goal_planning_severity_high": "عالٍ",

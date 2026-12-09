@@ -550,6 +550,8 @@
   "goal_planning_status_achieved": "Achieved",
   "goal_planning_status_on_track": "On Track",
   "goal_planning_status_needs_attention": "Needs Attention",
+  "goal_planning_status_unknown": "Unknown",
+  "goal_planning_warning_missing_rate": "No exchange rate is available for this goal's currency, so its status cannot be calculated.",
   "goal_planning_status_at_risk": "At Risk",
   "goal_planning_status_overdue": "Overdue",
   "goal_planning_severity_high": "High",

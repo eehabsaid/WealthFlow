@@ -29,3 +29,9 @@ class GoalCalc:
     status: str
     status_key: str
     linked_asset_name: str
+    funded_monthly_base: float = 0.0
+    coverage_pct: float = 0.0
+    funding_state: str = "none"  # full | partial | none | overdue | achieved | unknown
+    funding_order: int = 0       # 1-based position in the funding waterfall (0 = not funded)
+    elapsed_pct: float | None = None
+    rate_missing: bool = False

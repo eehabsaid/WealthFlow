@@ -45,6 +45,7 @@ class OverviewContext:
     goals_total: int = 0
     goals_completed: int = 0
     goals_on_track: int = 0
+    goals_needs_attention: int = 0
     goals_delayed: int = 0
     goal_progress_pct: float = 0.0
 

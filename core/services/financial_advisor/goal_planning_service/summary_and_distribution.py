@@ -11,22 +11,34 @@ class SummaryAndDistributionMixin:
     """Portfolio-level summary, distribution breakdowns, and milestone list."""
 
     def _summary(self, goals: List[GoalCalc], monthly_capacity_base: float) -> dict:
+        def _count(*statuses: str) -> int:
+            return len([g for g in goals if g.status in statuses])
+
         total_goals = len(goals)
-        achieved = len([g for g in goals if g.status == "achieved"])
-        at_risk = len([g for g in goals if g.status in ("at_risk", "critical")])
+        achieved = _count("achieved")
+        on_track = _count("on_track")
+        needs_attention = _count("watch")
+        at_risk = _count("at_risk", "critical")
+        unknown = _count("unknown")
 
         total_target = sum(g.target_amount_base for g in goals)
         total_saved = sum(g.current_saved_base for g in goals)
         total_remaining = max(0.0, total_target - total_saved)
         overall_progress = 100.0 if total_target <= 0 else min(100.0, (total_saved / total_target) * 100.0)
 
-        required_monthly = sum(g.monthly_required_base for g in goals if g.status != "achieved")
+        funded_goals = [g for g in goals if g.funding_order > 0]
+        required_monthly = sum(g.monthly_required_base for g in goals if g.status not in ("achieved", "unknown"))
+        funded_monthly = sum(g.funded_monthly_base for g in funded_goals)
         slack = monthly_capacity_base - required_monthly
+        coverage = 100.0 if required_monthly <= 0 else min(100.0, monthly_capacity_base / required_monthly * 100.0)
 
         return {
             "total_goals": total_goals,
             "achieved_goals": achieved,
+            "on_track_goals": on_track,
+            "needs_attention_goals": needs_attention,
             "at_risk_goals": at_risk,
+            "unknown_goals": unknown,
             "total_target_base": round(total_target, 2),
             "total_saved_base": round(total_saved, 2),
             "total_remaining_base": round(total_remaining, 2),
@@ -34,6 +46,9 @@ class SummaryAndDistributionMixin:
             "monthly_capacity_base": round(monthly_capacity_base, 2),
             "required_monthly_base": round(required_monthly, 2),
             "capacity_slack_base": round(slack, 2),
+            "funded_monthly_base": round(funded_monthly, 2),
+            "coverage_pct": round(coverage, 2),
+            **getattr(self, "_capacity_parts", {}),
         }
 
     def _distribution(self, goals: List[GoalCalc]) -> dict:

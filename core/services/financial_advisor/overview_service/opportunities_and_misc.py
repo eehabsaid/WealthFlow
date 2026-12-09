@@ -28,20 +28,24 @@ def build_opportunities(ctx: OverviewContext) -> None:
 
 def build_sparklines(ctx: OverviewContext) -> None:
     """Phase 10: Extract sparkline points."""
-    ctx.cash_sparkline = [{"month": p.get("month"), "balance": p.get("balance")} for p in ctx.timeline[:6]]
+    ctx.cash_sparkline = [{"month": p.get("month"), "balance": p.get("ending_cash")} for p in ctx.timeline[:6]]
     wealth_timeline = ctx.wealth_growth_payload.get("series", {}).get("expected", {}).get("points", [])
     ctx.wealth_sparkline = [{"month": p.get("month_end")[:7], "balance": p.get("net_worth")} for p in wealth_timeline[:6]]
 
 
 def determine_next_goal(ctx: OverviewContext) -> None:
     """Phase 11: Determine next goal due from all goals."""
-    active_goals = [g for g in ctx.goal_payload.get("goals", []) if g.get("status") != "Completed" and g.get("target_date")]
+    active_goals = [
+        g for g in ctx.goal_payload.get("goals", [])
+        if g.get("status") not in ("achieved", "unknown") and g.get("target_date")
+    ]
     ctx.next_goal = None
     if active_goals:
         active_goals_sorted = sorted(active_goals, key=lambda g: g.get("target_date"))
         ctx.next_goal = {
             "name": active_goals_sorted[0]["name"],
-            "target_date": active_goals_sorted[0]["target_date"]
+            "target_date": active_goals_sorted[0]["target_date"],
+            "overdue": active_goals_sorted[0]["target_date"] < ctx.goal_payload.get("as_of", ""),
         }
 
 

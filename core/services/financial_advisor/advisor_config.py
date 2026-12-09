@@ -22,6 +22,8 @@ _DEFAULTS: dict[str, object] = {
     ),
     # Emergency fund target in months of expenses (risk + portfolio advice).
     "EMERGENCY_FUND_TARGET_MONTHS": 6,
+    # A goal funded at least this share of what it needs each month is "needs attention", below it "at risk".
+    "GOAL_MIN_COVERAGE_NEEDS_ATTENTION": 0.5,
 }
 
 
@@ -46,3 +48,7 @@ def get_int(name: str) -> int:
 
 def get_tuple(name: str) -> tuple[str, ...]:
     return tuple(get(name))  # type: ignore[arg-type]
+
+
+def get_float(name: str) -> float:
+    return float(get(name))  # type: ignore[arg-type]

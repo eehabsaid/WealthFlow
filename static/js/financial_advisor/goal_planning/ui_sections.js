@@ -113,3 +113,14 @@ function _renderGoalPlanningError() {
   `;
   applyTranslations();
 }
+
+function _renderGoalPlanningWarnings(warnings) {
+  if (!warnings || !warnings.length) return "";
+  const rows = warnings
+    .map(
+      (item) =>
+        `<div class="small">${_escapeHtml(item.goal_name || "")}: ${_escapeHtml(t(item.key))}</div>`
+    )
+    .join("");
+  return `<div class="alert alert-warning mb-3" role="alert">${rows}</div>`;
+}

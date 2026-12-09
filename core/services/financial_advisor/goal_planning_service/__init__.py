@@ -3,7 +3,8 @@ Goal planning service: aggregates goal progress, capacity, and recommendations.
 
 Sibling modules:
 - context.py: GoalCalc dataclass carrier, _to_float helper
-- calculations.py: GoalCalculationMixin (rates, status, per-goal GoalCalc, monthly capacity)
+- calculations.py: GoalCalculationMixin (rates, per-goal GoalCalc, monthly capacity)
+- funding.py: priority-then-date funding waterfall that sets the final statuses
 - summary_and_distribution.py: SummaryAndDistributionMixin (summary, distribution, milestones)
 - insights_and_recommendations.py: InsightsAndRecommendationsMixin (insights, recommendations)
 """
@@ -16,6 +17,7 @@ from core.models import Goal
 from core.services.balance.net_worth_service import NetWorthService
 
 from .calculations import GoalCalculationMixin
+from .funding import apply_funding_waterfall
 from .summary_and_distribution import SummaryAndDistributionMixin
 from .insights_and_recommendations import InsightsAndRecommendationsMixin
 
@@ -48,6 +50,7 @@ class GoalPlanningService(
             Goal.objects.select_related("currency", "linked_asset").filter(owner=self.owner).order_by("target_date", "id")
         )
         goals = [self._goal_calc(goal, rates, monthly_capacity_base) for goal in goal_rows]
+        apply_funding_waterfall(goals, monthly_capacity_base)
         goals_sorted = sorted(
             goals,
             key=lambda g: (
@@ -81,12 +84,24 @@ class GoalPlanningService(
                 "status": g.status,
                 "status_key": g.status_key,
                 "linked_asset_name": g.linked_asset_name,
+                "funded_monthly_base": g.funded_monthly_base,
+                "coverage_pct": g.coverage_pct,
+                "funding_state": g.funding_state,
+                "funding_order": g.funding_order,
+                "elapsed_pct": g.elapsed_pct,
             }
             for g in goals_sorted
         ]
 
+        warnings = [
+            {"key": "goal_planning_warning_missing_rate", "goal_id": g.id, "goal_name": g.name}
+            for g in goals
+            if g.rate_missing
+        ]
+
         return {
             "as_of": self.today.isoformat(),
+            "warnings": warnings,
             "summary": summary,
             "distribution": distribution,
             "goals": goal_items,

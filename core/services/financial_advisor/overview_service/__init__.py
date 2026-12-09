@@ -116,6 +116,7 @@ class OverviewService:
                 "total": ctx.goals_total,
                 "completed": ctx.goals_completed,
                 "on_track": ctx.goals_on_track,
+                "needs_attention": ctx.goals_needs_attention,
                 "delayed": ctx.goals_delayed,
                 "progress_pct": ctx.goal_progress_pct,
                 "next_goal_due": ctx.next_goal,

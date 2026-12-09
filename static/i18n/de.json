@@ -546,6 +546,8 @@
   "goal_planning_status_achieved": "Erreicht",
   "goal_planning_status_on_track": "Auf Kurs",
   "goal_planning_status_needs_attention": "Benötigt Aufmerksamkeit",
+  "goal_planning_status_unknown": "Unbekannt",
+  "goal_planning_warning_missing_rate": "Für die Währung dieses Ziels ist kein Wechselkurs verfügbar, daher kann sein Status nicht berechnet werden.",
   "goal_planning_status_at_risk": "Gefährdet",
   "goal_planning_status_overdue": "Überfällig",
   "goal_planning_severity_high": "Hoch",

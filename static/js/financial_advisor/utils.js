@@ -99,7 +99,7 @@ function _goalPriorityRank(priority) {
 function _goalStatusClass(status) {
   if (status === "achieved") return "goal-status-achieved";
   if (status === "on_track") return "goal-status-on-track";
-  if (status === "watch") return "goal-status-watch";
+  if (status === "watch" || status === "unknown") return "goal-status-watch";
   if (status === "critical") return "goal-status-critical";
   return "goal-status-risk";
 }
