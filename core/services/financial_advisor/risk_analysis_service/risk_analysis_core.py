@@ -9,6 +9,7 @@ from __future__ import annotations
 from datetime import date
 
 from core.services.balance.net_worth_service import NetWorthService
+from core.services.financial_advisor import advisor_config
 from core.services.financial_advisor.portfolio_optimizer_service import PortfolioOptimizerService
 from core.services.financial_advisor.data_presence import has_risk_data
 from core.services.financial_advisor.goal_planning_service import GoalPlanningService
@@ -21,20 +22,9 @@ from core.services.financial_advisor.risk_analysis_service.risk_analysis_actions
 
 
 class RiskAnalysisService(RiskCalcMixin, RiskFindingsMixin, RiskWhatIfMixin, RiskActionsMixin):
-    # ── Configuration Constants ─────────────────────────────────────────────
-    EMERGENCY_FUND_TARGET_MONTHS = 6.0
-    BANK_CONCENTRATION_THRESHOLD = 0.33
-    ASSET_CONCENTRATION_THRESHOLD = 0.40
-    CURRENCY_CONCENTRATION_THRESHOLD = 0.50
-
-    WEIGHTS = {
-        "liquidity": 0.25,
-        "bank": 0.15,
-        "asset": 0.15,
-        "currency": 0.15,
-        "income": 0.15,
-        "goal": 0.15,
-    }
+    @property
+    def WEIGHTS(self) -> dict:
+        return advisor_config.get_dict("RISK_WEIGHTS")
 
     def __init__(self, owner, today: date | None = None, net_worth_service: NetWorthService | None = None,
                  salary_override: float | None = None,
@@ -53,9 +43,9 @@ class RiskAnalysisService(RiskCalcMixin, RiskFindingsMixin, RiskWhatIfMixin, Ris
         self._monthly_expenses_override = monthly_expenses_override
 
     def _determine_level(self, score: float):
-        if score <= 33.33:
+        if score <= advisor_config.get_float("RISK_LEVEL_LOW_MAX"):
             return "low", "risk_analysis_level_low"
-        if score <= 66.66:
+        if score <= advisor_config.get_float("RISK_LEVEL_MODERATE_MAX"):
             return "moderate", "risk_analysis_level_moderate"
         return "high", "risk_analysis_level_high"
 
@@ -74,6 +64,12 @@ class RiskAnalysisService(RiskCalcMixin, RiskFindingsMixin, RiskWhatIfMixin, Ris
         cert_interest = _to_float(comp.get("certificate_interest_total_base"))
         if cert_interest > 0:
             sources.append({"id": "certificate", "label_key": "risk_analysis_income_certificates", "value": cert_interest})
+
+        from core.services.balance.financial_sync_service import FinancialSyncService
+
+        rental = _to_float(FinancialSyncService().period_rental_income_total("month", self.owner))
+        if rental > 0:
+            sources.append({"id": "rental", "label_key": "risk_analysis_income_rental", "value": rental})
 
         total = sum(s["value"] for s in sources)
         for s in sources:

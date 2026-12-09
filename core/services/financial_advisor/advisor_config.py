@@ -5,6 +5,7 @@ environment (WEALTHFLOW_ADVISOR_<NAME>). Defaults are documented inline.
 """
 from __future__ import annotations
 
+import json
 import os
 
 from django.conf import settings
@@ -24,10 +25,50 @@ _DEFAULTS: dict[str, object] = {
     "EMERGENCY_FUND_TARGET_MONTHS": 6,
     # A goal funded at least this share of what it needs each month is "needs attention", below it "at risk".
     "GOAL_MIN_COVERAGE_NEEDS_ATTENTION": 0.5,
+    # ── Risk analysis ──────────────────────────────────────────────────────
+    # Weight of each category in the headline risk score (must add up to 1).
+    "RISK_WEIGHTS": {"liquidity": 0.25, "bank": 0.15, "asset": 0.15, "currency": 0.15, "income": 0.15, "goal": 0.15},
+    # Score (0-100, lower is safer) of a category that meets its target; also the what-if target state.
+    "RISK_GOOD_SCORES": {"liquidity": 5.0, "bank": 10.0, "asset": 10.0, "currency": 10.0, "income": 10.0, "goal": 5.0},
+    # Share of the largest bank / fixed asset / currency above which concentration risk starts rising.
+    "RISK_CONCENTRATION_THRESHOLDS": {"bank": 0.33, "asset": 0.40, "currency": 0.50},
+    # Share of the largest holding above which the reason text says "high" instead of "moderate".
+    "RISK_CONCENTRATION_HIGH_PCT": {"bank": 0.50, "asset": 0.60, "currency": 0.80},
+    # Liquidity risk as a piecewise-linear curve: (months of expenses, risk score).
+    "RISK_LIQUIDITY_POINTS": ((0.0, 100.0), (3.0, 60.0), (6.0, 5.0)),
+    # Months of expenses below which the liquidity reason reads "high" (moderate between this and the target).
+    "RISK_LIQUIDITY_HIGH_MONTHS": 3.0,
+    # Income-stability risk curve: (share of income not from salary in %, risk score).
+    "RISK_INCOME_POINTS": ((0.0, 60.0), (15.0, 10.0)),
+    # Score used when a category cannot be measured: no expense data / no income / nothing held.
+    "RISK_NO_EXPENSE_SCORE": 30.0,
+    "RISK_NO_INCOME_SCORE": 80.0,
+    "RISK_EMPTY_SCORE": 5.0,
+    # Goal risk = progress risk * this weight + at-risk-goal share * (1 - this weight).
+    "RISK_GOAL_PROGRESS_WEIGHT": 0.4,
+    # Headline levels: score <= LOW_MAX is low, <= MODERATE_MAX moderate, above that high.
+    "RISK_LEVEL_LOW_MAX": 33.33,
+    "RISK_LEVEL_MODERATE_MAX": 66.66,
+    # A priority action is suggested only when its category score is above this value.
+    # A risk finding is listed when its category score reaches this value (currency_good_max: good-news finding at or below).
+    "RISK_FINDING_SCORES": {"bank": 50.0, "asset": 50.0, "currency_good_max": 40.0},
+    # Stress tests: share of foreign-currency value lost/gained, gold and real-estate price drops, months of salary lost.
+    "RISK_STRESS_SHOCKS": {"usd_up": 0.20, "gold_down": -0.15, "real_estate_down": -0.10, "salary_loss_months": 6.0},
+    "RISK_ACTION_MIN_SCORES": {"bank": 40.0, "liquidity": 40.0, "goal": 50.0, "asset": 60.0, "income": 50.0},
 }
 
 
+def _freeze(value: object) -> object:
+    if isinstance(value, list):
+        return tuple(_freeze(v) for v in value)
+    return value
+
+
 def _coerce(default: object, raw: str) -> object:
+    if isinstance(default, dict):
+        return json.loads(raw)
+    if isinstance(default, tuple) and default and isinstance(default[0], tuple):
+        return _freeze(json.loads(raw))
     if isinstance(default, tuple):
         return tuple(p.strip() for p in raw.split(",") if p.strip())
     return type(default)(raw)
@@ -52,3 +93,11 @@ def get_tuple(name: str) -> tuple[str, ...]:
 
 def get_float(name: str) -> float:
     return float(get(name))  # type: ignore[arg-type]
+
+
+def get_dict(name: str) -> dict:
+    return dict(get(name))  # type: ignore[arg-type]
+
+
+def get_points(name: str) -> tuple[tuple[float, float], ...]:
+    return tuple((float(x), float(y)) for x, y in get(name))  # type: ignore[union-attr]

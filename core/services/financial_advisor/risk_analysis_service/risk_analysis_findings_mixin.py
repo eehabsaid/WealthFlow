@@ -9,14 +9,16 @@ from __future__ import annotations
 
 from typing import Dict, List
 
+from core.services.financial_advisor import advisor_config
 from core.services.financial_advisor.risk_analysis_service.metrics import RiskMetric, _to_float
 
 
 class RiskFindingsMixin:
     def _generate_findings(self, metrics: Dict[str, RiskMetric], comp: dict, income_sources: List[dict]) -> List[dict]:
         findings = []
+        limits = advisor_config.get_dict("RISK_FINDING_SCORES")
 
-        if metrics["bank"].score >= 50:
+        if metrics["bank"].score >= limits["bank"]:
             bank_exposure = self._optimizer_service._bank_exposure(comp)
             largest_bank = bank_exposure[0]["bank_name"] if bank_exposure else "one bank"
             findings.append({
@@ -37,7 +39,7 @@ class RiskFindingsMixin:
                 "title_key": "risk_analysis_finding_liquidity_no_data_title",
                 "desc_key": "risk_analysis_finding_liquidity_no_data_desc"
             })
-        elif months < self.EMERGENCY_FUND_TARGET_MONTHS:
+        elif months < advisor_config.get_int("EMERGENCY_FUND_TARGET_MONTHS"):
             findings.append({
                 "severity": "medium",
                 "severity_key": "risk_analysis_severity_medium",
@@ -54,7 +56,7 @@ class RiskFindingsMixin:
                 "desc_key": "risk_analysis_finding_liquidity_good_desc"
             })
 
-        if metrics["asset"].score >= 50:
+        if metrics["asset"].score >= limits["asset"]:
             alloc_vals = comp.get("allocation_values", {})
             assets = {
                 "Real Estate": _to_float(alloc_vals.get("type_real_estate")),
@@ -72,7 +74,7 @@ class RiskFindingsMixin:
                     "desc_key": "risk_analysis_finding_asset_conc_desc"
                 })
 
-        if metrics["currency"].score <= 40:
+        if metrics["currency"].score <= limits["currency_good_max"]:
             findings.append({
                 "severity": "low",
                 "severity_key": "risk_analysis_severity_low",
@@ -111,34 +113,35 @@ class RiskFindingsMixin:
             if str(code).upper() not in (base_code, "GOLD"):
                 foreign_val += _to_float(amount) * _to_float(rates.get(str(code).upper(), 1.0))
 
+        shocks = advisor_config.get_dict("RISK_STRESS_SHOCKS")
         scenarios = [
             {
                 "id": "usd_up",
                 "icon": "bi-currency-dollar",
                 "title_key": "risk_analysis_stress_usd_title",
                 "desc_key": "risk_analysis_stress_usd_desc",
-                "impact_amount": foreign_val * 0.20,
+                "impact_amount": foreign_val * shocks["usd_up"],
             },
             {
                 "id": "gold_down",
                 "icon": "bi-coin",
                 "title_key": "risk_analysis_stress_gold_title",
                 "desc_key": "risk_analysis_stress_gold_desc",
-                "impact_amount": gold_val * -0.15,
+                "impact_amount": gold_val * shocks["gold_down"],
             },
             {
                 "id": "real_estate_down",
                 "icon": "bi-house-door",
                 "title_key": "risk_analysis_stress_re_title",
                 "desc_key": "risk_analysis_stress_re_desc",
-                "impact_amount": real_estate_val * -0.10,
+                "impact_amount": real_estate_val * shocks["real_estate_down"],
             }
         ]
 
         from core.services.salary.salary_service import get_current_monthly_salary
         salary_val = get_current_monthly_salary(self.owner)
         if salary_val > 0:
-            salary_annual_impact = salary_val * 6 * -1.0  # 6 months loss
+            salary_annual_impact = -salary_val * shocks["salary_loss_months"]
             scenarios.append({
                 "id": "salary_down",
                 "icon": "bi-briefcase",

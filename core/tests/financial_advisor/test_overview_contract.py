@@ -48,3 +48,18 @@ class OverviewContractTests(TestCase):
     def test_goal_block_has_every_count_the_card_needs(self):
         for key in ("total", "completed", "on_track", "needs_attention", "delayed", "progress_pct"):
             self.assertIn(key, self.payload["goals"])
+
+    def test_what_if_uses_the_headline_engine_and_flags_met_targets(self):
+        risk_tab = self.client.get("/api/financial-advisor/risk-analysis/").json()
+        headline = risk_tab["risk_score"]["score"]
+        for item in risk_tab["sensitivities"]:
+            self.assertEqual(item["current_score"], headline)
+            self.assertLessEqual(item["projected_score"], headline)
+            self.assertEqual(item["change"], round(item["projected_score"] - headline, 1))
+            if item["already_met"]:
+                self.assertEqual(item["change"], 0)
+        gains = {a["title_key"]: a["improvement"] for a in risk_tab["priority_actions"]}
+        by_action = {s["title_key"]: s for s in risk_tab["sensitivities"]}
+        for improvement in gains.values():
+            self.assertGreaterEqual(improvement, 0)
+        self.assertTrue(by_action)

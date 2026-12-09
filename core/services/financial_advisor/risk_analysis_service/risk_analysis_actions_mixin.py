@@ -8,65 +8,39 @@ from __future__ import annotations
 
 from typing import Dict, List
 
+from core.services.financial_advisor import advisor_config
 from core.services.financial_advisor.risk_analysis_service.metrics import RiskMetric
+
+
+_ACTIONS = {
+    "bank": ("risk_analysis_action_diversify_certs", "High", "Easy"),
+    "liquidity": ("risk_analysis_action_emergency_fund", "High", "Medium"),
+    "goal": ("risk_analysis_action_goal_contributions", "Medium", "Easy"),
+    "asset": ("risk_analysis_action_rebalance_assets", "High", "Hard"),
+    "income": ("risk_analysis_action_income_sources", "Medium", "Hard"),
+}
 
 
 class RiskActionsMixin:
     def _generate_priority_actions(self, metrics: Dict[str, RiskMetric]) -> List[dict]:
+        min_scores = advisor_config.get_dict("RISK_ACTION_MIN_SCORES")
+        good_scores = advisor_config.get_dict("RISK_GOOD_SCORES")
         actions = []
-        sorted_metrics = sorted(metrics.values(), key=lambda m: m.score, reverse=True)
-
-        for metric in sorted_metrics:
-            if metric.id == "bank" and metric.score > 40:
-                actions.append({
-                    "title_key": "risk_analysis_action_diversify_certs",
-                    "desc_key": "risk_analysis_action_diversify_certs_desc",
-                    "impact": "High",
-                    "impact_key": "risk_analysis_impact_high",
-                    "difficulty": "Easy",
-                    "difficulty_key": "risk_analysis_diff_easy",
-                    "improvement": round(metric.score * self.WEIGHTS["bank"], 1)
-                })
-            elif metric.id == "liquidity" and metric.score > 40:
-                actions.append({
-                    "title_key": "risk_analysis_action_emergency_fund",
-                    "desc_key": "risk_analysis_action_emergency_fund_desc",
-                    "impact": "High",
-                    "impact_key": "risk_analysis_impact_high",
-                    "difficulty": "Medium",
-                    "difficulty_key": "risk_analysis_diff_medium",
-                    "improvement": round(metric.score * self.WEIGHTS["liquidity"], 1)
-                })
-            elif metric.id == "goal" and metric.score > 50:
-                actions.append({
-                    "title_key": "risk_analysis_action_goal_contributions",
-                    "desc_key": "risk_analysis_action_goal_contributions_desc",
-                    "impact": "Medium",
-                    "impact_key": "risk_analysis_impact_medium",
-                    "difficulty": "Easy",
-                    "difficulty_key": "risk_analysis_diff_easy",
-                    "improvement": round(metric.score * self.WEIGHTS["goal"], 1)
-                })
-            elif metric.id == "asset" and metric.score > 60:
-                actions.append({
-                    "title_key": "risk_analysis_action_rebalance_assets",
-                    "desc_key": "risk_analysis_action_rebalance_assets_desc",
-                    "impact": "High",
-                    "impact_key": "risk_analysis_impact_high",
-                    "difficulty": "Hard",
-                    "difficulty_key": "risk_analysis_diff_hard",
-                    "improvement": round((metric.score - 20) * self.WEIGHTS["asset"], 1)
-                })
-            elif metric.id == "income" and metric.score > 50:
-                actions.append({
-                    "title_key": "risk_analysis_action_income_sources",
-                    "desc_key": "risk_analysis_action_income_sources_desc",
-                    "impact": "Medium",
-                    "impact_key": "risk_analysis_impact_medium",
-                    "difficulty": "Hard",
-                    "difficulty_key": "risk_analysis_diff_hard",
-                    "improvement": round(metric.score * self.WEIGHTS["income"], 1)
-                })
+        for metric in metrics.values():
+            if metric.id not in _ACTIONS or metric.score <= min_scores[metric.id]:
+                continue
+            title_key, impact, difficulty = _ACTIONS[metric.id]
+            # Same engine as the headline and the what-if: points the headline drops when this category hits its target.
+            improvement = (metric.score - good_scores[metric.id]) * self.WEIGHTS[metric.id]
+            actions.append({
+                "title_key": title_key,
+                "desc_key": f"{title_key}_desc",
+                "impact": impact,
+                "impact_key": f"risk_analysis_impact_{impact.lower()}",
+                "difficulty": difficulty,
+                "difficulty_key": f"risk_analysis_diff_{difficulty.lower()}",
+                "improvement": round(improvement, 1),
+            })
 
         actions.sort(key=lambda a: a["improvement"], reverse=True)
         for i, action in enumerate(actions):

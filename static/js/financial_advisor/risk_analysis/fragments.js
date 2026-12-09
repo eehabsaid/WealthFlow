@@ -119,18 +119,7 @@ window.RA.buildRiskAnalysisFragments = function ({
           <span style="font-weight:bold; color:var(--text-primary);" data-i18n="${item.action_key}"></span>
         </div>
         <div class="mb-3" style="font-size:0.85em; color:var(--text-primary); flex-grow:1;" data-i18n="${item.title_key}"></div>
-        <div class="p-2 rounded" style="background:var(--bg-primary);">
-          <div class="mb-1" style="color:var(--text-primary); font-size:0.85em;" data-i18n="risk_analysis_score_label"></div>
-          <div class="d-flex align-items-end mb-1" dir="ltr">
-            <span class="fs-3 fw-bold me-2" style="color:${item.oldColor || "var(--text-primary)"};">${Math.round(item.current_score)}</span>
-            <i class="bi bi-arrow-right me-2 mb-1" style="color:var(--text-primary);"></i>
-            <span class="fs-3 fw-bold" style="color:${item.change > 0 ? "#ff6b6b" : "#34c759"};">${Math.round(item.projected_score)}</span>
-          </div>
-          <div class="d-flex justify-content-between" style="font-size:0.85em;" dir="ltr">
-            <span style="color:var(--text-primary);" data-i18n="risk_analysis_change_label"></span>
-            <span style="font-weight:bold; color:${item.change > 0 ? "#ff6b6b" : "#34c759"};">${item.change > 0 ? "+" : ""}${item.change} pts</span>
-          </div>
-        </div>
+        ${buildRiskWhatIfScoreHtml(item)}
       </div>
     </div>
   `
