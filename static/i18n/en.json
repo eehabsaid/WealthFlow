@@ -2470,6 +2470,7 @@
   "overview_risk_highest": "Highest Risk Category",
   "overview_risk_level": "Overall Risk Level",
   "overview_risk_score": "Risk Score",
+  "overview_risk_no_data": "Risk cannot be calculated yet. Add balances, assets or income to see your risk score.",
   "overview_risk_title": "Risk Profile",
   "overview_risk_view": "View Risk Analysis",
   "overview_wealth_growth_1y": "Projected 1-Year Net Worth",

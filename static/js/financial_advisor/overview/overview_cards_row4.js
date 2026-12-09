@@ -48,26 +48,7 @@ function buildOverviewRow4Html(params) {
                 <span data-i18n="overview_risk_title">Risk Profile</span>
               </span>
             </div>
-            <div class="overview-summary-body" style="min-height: auto;">
-              <div class="overview-summary-stats mb-2">
-                <div class="overview-stat-row">
-                  <div class="overview-stat-label" style="color: var(--text-secondary);" data-i18n="overview_risk_level">Overall Risk Level</div>
-                  <div class="overview-stat-value text-info fw-bold">${t(risk.overall_level_key || "overview_risk_level_moderate", "Moderate")}</div>
-                </div>
-                <div class="overview-stat-row">
-                  <div class="overview-stat-label" style="color: var(--text-secondary);" data-i18n="overview_risk_highest">Highest Risk Category</div>
-                  <div class="overview-stat-value text-warning fw-bold">${t(risk.highest_risk_category_key || "-", "-")}</div>
-                </div>
-                <div class="overview-stat-row">
-                  <div class="overview-stat-label" style="color: var(--text-secondary);" data-i18n="overview_risk_score">Risk Score</div>
-                  <div class="overview-stat-value fw-bold" style="color: var(--text-primary);">${risk.score ?? 50}/100</div>
-                </div>
-              </div>
-              <!-- Score Bar -->
-              <div style="background:rgba(123,147,201,0.12); height:6px; border-radius:3px; overflow:hidden; margin: 8px 0 12px 0;">
-                <div style="width:${risk.score ?? 50}%; height:100%; background:var(--accent-primary); border-radius:3px;"></div>
-              </div>
-            </div>
+            ${buildOverviewRiskBodyHtml(risk)}
           </div>
           <div class="overview-btn-footer">
             <button onclick="switchFinancialAdvisorTab('${risk.target_tab || "risk-analysis"}')">

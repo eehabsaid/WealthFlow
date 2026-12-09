@@ -49,6 +49,8 @@ class OverviewContext:
     goals_delayed: int = 0
     goal_progress_pct: float = 0.0
 
+    risk_payload: Dict[str, Any] = field(default_factory=dict)
+
     # Phase 6: Spending trend
     this_month_spending: float = 0.0
     timeline: List[Dict[str, Any]] = field(default_factory=list)

@@ -2466,6 +2466,7 @@
   "overview_risk_highest": "أعلى فئة مخاطر",
   "overview_risk_level": "مستوى المخاطر العام",
   "overview_risk_score": "درجة المخاطر",
+  "overview_risk_no_data": "لا يمكن حساب المخاطر بعد. أضف أرصدة أو أصولًا أو دخلًا لعرض درجة المخاطر.",
   "overview_risk_title": "ملف المخاطر",
   "overview_risk_view": "عرض تحليل المخاطر",
   "overview_wealth_growth_1y": "صافي الثروة المتوقع بعد سنة",

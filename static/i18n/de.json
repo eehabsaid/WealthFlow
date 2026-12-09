@@ -2466,6 +2466,7 @@
   "overview_risk_highest": "Kategorie mit dem höchsten Risiko",
   "overview_risk_level": "Gesamtrisikoniveau",
   "overview_risk_score": "Risikowert",
+  "overview_risk_no_data": "Das Risiko kann noch nicht berechnet werden. Fügen Sie Guthaben, Vermögenswerte oder Einkommen hinzu, um Ihren Risikowert zu sehen.",
   "overview_risk_title": "Risikoprofil",
   "overview_risk_view": "Risikoanalyse anzeigen",
   "overview_wealth_growth_1y": "Prognostiziertes Nettovermögen in 1 Jahr",

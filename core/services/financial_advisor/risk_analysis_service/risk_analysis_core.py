@@ -107,11 +107,8 @@ class RiskAnalysisService(RiskCalcMixin, RiskFindingsMixin, RiskWhatIfMixin, Ris
         # Calculate raw score from weighted categories
         raw_score = sum(m.score * self.WEIGHTS[k] for k, m in metrics_dict.items())
 
-        # Correlate with Portfolio Health to ensure consistency.
-        # If health is 89, inverse health is 11. Average them so they complement each other.
-        inverse_health = max(0.0, 100.0 - portfolio_health_val)
-        total_score = (raw_score * 0.4) + (inverse_health * 0.6)
-        total_score = round(total_score, 1)
+        # Single scoring authority: the headline is the weighted sum of the displayed breakdown.
+        total_score = round(raw_score, 1)
 
         score_level, score_level_key = self._determine_level(total_score)
 
@@ -142,6 +139,7 @@ class RiskAnalysisService(RiskCalcMixin, RiskFindingsMixin, RiskWhatIfMixin, Ris
             "breakdown": [
                 {
                     "id": m.id, "label_key": m.label_key, "score": round(m.score, 1),
+                    "weight": self.WEIGHTS[m.id],
                     "level": m.level, "level_key": m.level_key,
                     "reason_key": m.reason_key, "reason_params": m.reason_params
                 }

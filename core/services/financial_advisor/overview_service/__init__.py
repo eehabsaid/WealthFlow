@@ -22,6 +22,7 @@ from core.services.financial_advisor.cash_flow_forecast_service import CashFlowF
 from core.services.financial_advisor.wealth_growth_forecast_service import WealthGrowthForecastService
 from core.services.financial_advisor.portfolio_optimizer_service import PortfolioOptimizerService
 from core.services.financial_advisor.goal_planning_service import GoalPlanningService
+from core.services.financial_advisor.risk_analysis_service import RiskAnalysisService
 
 from core.services.financial_advisor.overview_service.context import OverviewContext
 from core.services.financial_advisor.overview_service.metrics_extraction import (
@@ -31,6 +32,8 @@ from core.services.financial_advisor.overview_service.metrics_extraction import 
     extract_wealth_growth_metrics,
     extract_goal_metrics,
     extract_spending_trend,
+    build_risk_block,
+    build_top_appreciating_asset,
 )
 from core.services.financial_advisor.overview_service.alerts import build_alerts
 from core.services.financial_advisor.overview_service.ai_summary import build_executive_summary
@@ -51,6 +54,7 @@ class OverviewService:
         self.wealth_growth_service = WealthGrowthForecastService(owner, today=self.today, net_worth_service=self.net_worth_service)
         self.portfolio_service = PortfolioOptimizerService(owner, today=self.today, net_worth_service=self.net_worth_service)
         self.goal_service = GoalPlanningService(owner, today=self.today, net_worth_service=self.net_worth_service)
+        self.risk_service = RiskAnalysisService(owner, today=self.today, net_worth_service=self.net_worth_service)
 
     def payload(self) -> dict:
         ctx = OverviewContext(service=self)
@@ -96,10 +100,11 @@ class OverviewService:
                 "current_net_worth": ctx.current_nw,
                 "expected_net_worth_1y": ctx.expected_net_worth_1y,
                 "expected_growth_pct": ctx.expected_growth_pct,
-                "cagr_3y": ctx.expected_growth_pct * 0.8,
+                "top_appreciating_asset": build_top_appreciating_asset(ctx),
                 "sparkline": ctx.wealth_sparkline,
                 "target_tab": "wealth-growth-forecast"
             },
+            "risk": build_risk_block(ctx),
             "opportunities": ctx.opportunities,
             "portfolio": {
                 "health_score": ctx.health_score,

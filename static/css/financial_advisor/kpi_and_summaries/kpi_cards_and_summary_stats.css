@@ -124,3 +124,12 @@
   border-color: var(--accent-primary);
   color: #fff;
 }
+
+.overview-empty-state {
+  width: 100%;
+  padding: 12px 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}

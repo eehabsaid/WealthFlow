@@ -2466,6 +2466,7 @@
   "overview_risk_highest": "Catégorie la plus risquée",
   "overview_risk_level": "Niveau de risque global",
   "overview_risk_score": "Score de risque",
+  "overview_risk_no_data": "Le risque ne peut pas encore être calculé. Ajoutez des soldes, des actifs ou des revenus pour voir votre score de risque.",
   "overview_risk_title": "Profil de risque",
   "overview_risk_view": "Voir l'analyse des risques",
   "overview_wealth_growth_1y": "Patrimoine net projeté à 1 an",

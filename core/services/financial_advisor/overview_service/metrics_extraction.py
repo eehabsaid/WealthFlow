@@ -11,6 +11,7 @@ def gather_subservice_payloads(ctx: OverviewContext) -> None:
     ctx.wealth_growth_payload = service.wealth_growth_service.payload()
     ctx.portfolio_payload = service.portfolio_service.payload()
     ctx.goal_payload = service.goal_service.payload()
+    ctx.risk_payload = service.risk_service.payload()
 
     ctx.current_nw = float(ctx.wealth_growth_payload.get("current_net_worth", 0.0))
 
@@ -54,6 +55,29 @@ def extract_goal_metrics(ctx: OverviewContext) -> None:
     ctx.goals_needs_attention = ctx.goal_summary.get("needs_attention_goals", 0)
     ctx.goals_delayed = ctx.goal_summary.get("at_risk_goals", 0)
     ctx.goal_progress_pct = ctx.goal_summary.get("overall_progress_pct", 0)
+
+
+def build_risk_block(ctx: OverviewContext) -> dict:
+    """Risk card data taken from the Risk tab payload (same score, same level)."""
+    payload = ctx.risk_payload
+    if payload.get("is_empty"):
+        return {"has_data": False, "target_tab": "risk-analysis"}
+    breakdown = payload.get("breakdown", [])
+    highest = max(breakdown, key=lambda row: row.get("score", 0.0), default=None)
+    return {
+        "has_data": True,
+        "score": payload.get("risk_score", {}).get("score"),
+        "level_key": payload.get("risk_score", {}).get("level_key"),
+        "highest_risk_category_key": highest["label_key"] if highest else None,
+        "target_tab": "risk-analysis",
+    }
+
+
+def build_top_appreciating_asset(ctx: OverviewContext) -> dict | None:
+    best = ctx.portfolio_payload.get("concentration", {}).get("highest_appreciating_asset", {})
+    if not best or best.get("asset") in (None, "", "-") or float(best.get("gain_pct") or 0) <= 0:
+        return None
+    return {"name": best["asset"], "growth_pct": best["gain_pct"]}
 
 
 def extract_spending_trend(ctx: OverviewContext) -> None:
