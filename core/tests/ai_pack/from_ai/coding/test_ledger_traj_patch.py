@@ -1,16 +1,10 @@
 """Trajectory examples from REAL patch runs (plan -> approve -> execute with the model scripted and only the verification commands faked): which phases become
-examples, which are dropped and why, and the review gate that decides what is ever trained on."""
+examples, which are dropped and why, and the earlier decisions that are still honoured."""
 
 import json
-import os
-import tempfile
-from unittest.mock import patch
 
 from ai.dev_agent.tests.fakes import edit, final, plan, tool
-from ai.services.coding.training import ledger_examples as le
-from ai.services.coding.training import ledger_review as review
 from ai.services.coding.training import ledger_traj as traj
-from ai.tests.coding.ledger_helper import REAL_AGENT_DIR
 from ai.tests.coding.traj_helper import FAIL, PASS, SUB, TrajRepo
 
 READ = tool("read_file", path="app/calc.py")
@@ -100,68 +94,8 @@ class PatchExamplesTests(TrajRepo):
         self.assertEqual((found["stats"]["dropped:plan_stale"], found["stats"]["dropped:protected_file"]), (1, 1))
 
 
-class ReviewGateTests(TrajRepo):
-    def setUp(self):
-        super().setUp()
-        self.patch_run("add a sub function", HAPPY)
-        self.ask("how does add work?", [READ, tool("grep", pattern="def add"), final("add returns a + b (app/calc.py)")])
-        self.out = tempfile.mkdtemp()
-
-    def decide(self, **by_label):
-        rows = review.load_rows("traj")
-        for row in rows.values():
-            row["decision"] = by_label.get(row["example"]["label"] + "|" + row["example"]["task_kind"], row["decision"])
-        review.write_rows("traj", rows)
-
-    def test_refresh_writes_one_pending_row_per_phase_and_keeps_decisions_on_rerun(self):
-        result = review.refresh("traj", log=lambda *_: None)
-        rows = review.load_rows("traj")
-        self.assertEqual(result["decisions"], {"pending": 3})
-        self.assertEqual(sorted(k.rsplit("#", 1)[1] for k in rows), ["0", "0", "1"])
-        self.assertTrue(all(k.startswith(r["task_id"] + "#") for k, r in rows.items()))
-        self.decide(**{"package P1|patch": "approved", "plan|qa": "rejected"})
-        review.refresh("traj", log=lambda *_: None)
-        self.assertEqual(sorted(r["decision"] for r in review.load_rows("traj").values()), ["approved", "pending", "rejected"])
-
-    def build_approved(self, held_out_task=None):
-        review.refresh("traj", log=lambda *_: None)
-        self.decide(**{"plan|patch": "approved", "package P1|patch": "approved", "plan|qa": "approved"})
-        with patch.object(le, "held_out", lambda task_id, cfg: task_id == held_out_task):
-            built = review.build_traj(self.out, log=lambda *_: None)
-        held = json.load(open(built["held_out_file"], encoding="utf-8")) if built["held_out"] else []
-        trained = [json.loads(line) for line in open(built["train_file"], encoding="utf-8")]
-        return built, held, trained
-
-    def patch_id(self):
-        return next(r["task_id"] for r in review.load_rows("traj").values() if r["example"]["task_kind"] == "patch")
-
-    def test_nothing_is_built_until_something_is_approved(self):
-        review.refresh("traj", log=lambda *_: None)
-        built = review.build_traj(self.out, log=lambda *_: None)
-        self.assertEqual((built["train"], built["held_out"], built["train_file"]), (0, 0, ""))
-
-    def test_only_approved_trajectories_reach_the_dataset_in_the_trainer_format(self):
-        review.refresh("traj", log=lambda *_: None)
-        self.decide(**{"package P1|patch": "approved", "plan|qa": "rejected"})
-        with patch.object(le, "held_out", lambda task_id, cfg: False):
-            built = review.build_traj(self.out, log=lambda *_: None)
-        trained = [json.loads(line) for line in open(built["train_file"], encoding="utf-8")]
-        self.assertEqual((built["train"], built["held_out"], len(trained)), (1, 0, 1))
-        self.assertEqual(set(trained[0]), {"messages"})
-        self.assertEqual([m["role"] for m in trained[0]["messages"]][:3], ["system", "user", "assistant"])
-        self.assertTrue(trained[0]["messages"][-1]["content"].startswith('{"final"'))
-        self.assertTrue(os.path.basename(built["train_file"]).startswith("coding_agent_loop_"))
-
-    def test_a_held_out_task_is_held_out_in_every_phase_and_never_trained_on(self):
-        review.refresh("traj", log=lambda *_: None)
-        patch_id = self.patch_id()
-        built, held, trained = self.build_approved(held_out_task=patch_id)
-        self.assertEqual((built["train"], built["held_out"]), (1, 2))
-        self.assertEqual({e["task_id"] for e in held}, {patch_id})
-        self.assertEqual(sorted(e["label"] for e in held), ["package P1", "plan"])
-        self.assertEqual(len(trained), 1)
-        self.assertNotIn("add a sub function", json.dumps(trained))
-
-    def test_the_approval_gate_of_the_training_stage_is_untouched(self):
-        cfg = json.loads((REAL_AGENT_DIR / "coding_agent_training.json").read_text(encoding="utf-8"))
-        self.assertEqual(cfg["min_traces"], 40)
+class EarlierDecisionTests(TrajRepo):
+    def test_a_decision_you_made_before_in_traj_review_is_read_back_by_its_key(self):
+        self.assertEqual(traj.reviewed_decisions(), {})
+        self.write("coding_agent/traj_review.jsonl", json.dumps({"key": "t1#0", "decision": "rejected"}) + "\n\n")
+        self.assertEqual(traj.reviewed_decisions(), {"t1#0": {"key": "t1#0", "decision": "rejected"}})

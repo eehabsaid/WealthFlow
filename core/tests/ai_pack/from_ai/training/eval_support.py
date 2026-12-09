@@ -9,10 +9,12 @@ from unittest.mock import patch
 from ai.training.models import AgentTrace
 from ai.training.services import eval_report, evaluate, ollama_ctl
 from ai.training.services.config import load
+from ai.training.services.versions.runs import SETTINGS_PATH
 from core.tests.ai_pack.from_ai.training.test_trace_pipeline import TraceBase
 from ai.models import AISetting
 
-OLD, BEST, NEW = "qwen3:27b", "qwen3:27b-agent", "qwen3:27b-agent2"
+OLD, NEW = "qwen3:27b", "qwen3:27b-v2"
+ROLES = [("Current", OLD), ("New", NEW)]
 
 
 def add_expenses(user, amounts):
@@ -53,4 +55,4 @@ class Base(TraceBase):
                 patch.object(ollama_ctl, "installed", return_value={OLD, NEW} if seen is None else seen), \
                 patch("ai.training.services.evaluate.train_stage.free_gpu") as unload:
             self.restart_mock, self.unload_mock = rs, unload
-            return evaluate.run(self.user, load(eval_per_category=99, original_model="", best_model="", new_model=""), OLD, out_dir=self.out, log=lambda line: None)
+            return evaluate.run(self.user, load(SETTINGS_PATH, eval_per_category=99), OLD, out_dir=self.out, model_roles=ROLES, log=lambda line: None)

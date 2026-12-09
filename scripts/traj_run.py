@@ -6,8 +6,8 @@
     python scripts/traj_run.py --only T012 T040 --redo     run those two again
 
 Every plan is approved automatically (the real command `python -m ai.dev_agent run --yes`), so you are never asked; a protected file or a command that needs approval is
-refused, because the agent then has no terminal to ask in. The model is the comparison model of agent_loop_training.json (recovery). The finished task folders land in coding_agent/tasks, where the trajectory extractor
-(python scripts/ledger_train.py --mode loop --stages extract) finds them. The list of tasks is scripts/traj_tasks.json (made by scripts/traj_make_tasks.py);
+refused, because the agent then has no terminal to ask in. The model is the one in your Settings. The finished task folders land in coding_agent/tasks, where
+`python manage.py ai_next_version` finds them. The list of tasks is scripts/traj_tasks.json (made by scripts/traj_make_tasks.py);
 if some of its files were used by your earlier tasks it is made again for your files before the first task runs."""
 
 import argparse
@@ -19,7 +19,8 @@ import agent_cli  # sets up Django
 from ai.dev_agent.core.project import Project
 from ai.dev_agent.settings.store import Settings
 from ai.models import AISetting
-from ai.services.coding.training import loop_stage, traj_batch
+from ai.services.coding.training import traj_batch
+from ai.training.services import versions
 
 ROOT = Path(agent_cli.ROOT)
 
@@ -28,7 +29,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--tasks", default=str(ROOT / "scripts" / "traj_tasks.json"), help="the task list (default scripts/traj_tasks.json)")
     ap.add_argument("--big", default=str(ROOT / "scripts" / "traj_tasks_big.json"), help="the big hand-written tasks, added to the list (default scripts/traj_tasks_big.json)")
-    ap.add_argument("--work", default="", help="folder for the copies and the progress file (default: <work_dir of agent_loop_training.json>/traj_batch)")
+    ap.add_argument("--work", default="", help="folder for the copies and the progress file (default: <work_dir of ai/training/profiles/next.json>/traj_batch)")
     ap.add_argument("--model", default="", help="model to run the tasks with (default: the model of your Settings)")
     ap.add_argument("--count", type=int, default=0, help="run at most this many tasks now (0 = all)")
     ap.add_argument("--start", type=int, default=1, help="start at this position of the list")
@@ -38,8 +39,8 @@ def main(argv=None) -> int:
     ap.add_argument("--dry-run", action="store_true", help="only list what would run")
     args = ap.parse_args(argv)
     log = lambda line: print(line, flush=True)  # noqa: E731
-    work = Path(args.work or os.path.join(loop_stage.train_config().work_dir, "traj_batch"))
-    model = args.model or loop_stage.names(str(AISetting.get("ai_model", "", user=None) or ""))[0]
+    work = Path(args.work or os.path.join(versions.load_settings()["work_dir"], "traj_batch"))
+    model = args.model or str(AISetting.get("ai_model", "", user=None) or "").strip()
     try:
         tasks = traj_batch.with_big(Project(ROOT), traj_batch.prepare(Project(ROOT), args.tasks, work, log), args.big, log)
     except ValueError as exc:

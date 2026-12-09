@@ -1,11 +1,11 @@
-"""Run folders, training inputs and finished-export checks."""
+"""Run folders and finished-export checks."""
 
 from __future__ import annotations
 
 import json
 import os
 
-from ai.training.services import export, wsl
+from ai.training.services import wsl
 from ai.training.services.config import TrainConfig
 
 
@@ -13,28 +13,11 @@ ESTIMATE = "Unmeasured estimate: several hours for a few hundred examples; the m
 
 
 def run_dir(cfg: TrainConfig) -> str:
-    return cfg.run_dir_override or os.path.join(cfg.work_dir, "run" + cfg.model_suffix)   # one folder per model name: an earlier model's files are never reused or overwritten
+    return cfg.run_dir_override or os.path.join(cfg.work_dir, "run")   # each version has its own folder (run_dir_override): an earlier model's files are never overwritten
 
 
 def model_out_dir(cfg: TrainConfig) -> str:
     return cfg.out_dir_override or os.path.join(run_dir(cfg), "out")
-
-
-def write_inputs(cfg: TrainConfig, user) -> tuple[str, int]:
-    os.makedirs(run_dir(cfg), exist_ok=True)
-    train_file = os.path.join(run_dir(cfg), "train.jsonl")
-    count = export.export_jsonl(train_file, user)
-    wsl_cfg = {**cfg.as_dict(), "base_model_dir": wsl.to_wsl_path(cfg.base_model_dir), "train_file": wsl.to_wsl_path(train_file),
-               "out_dir": wsl.to_wsl_path(model_out_dir(cfg))}
-    if cfg.checkpoint_dir_override:
-        wsl_cfg["checkpoint_dir"] = wsl.to_wsl_path(cfg.checkpoint_dir_override)
-    if cfg.initial_adapter_dir:
-        wsl_cfg["initial_adapter_dir"] = wsl.to_wsl_path(cfg.initial_adapter_dir)
-        wsl_cfg["initial_adapter_model"] = cfg.initial_adapter_model
-    path = os.path.join(run_dir(cfg), "run_config.json")
-    with open(path, "w", encoding="utf-8") as fh:
-        json.dump(wsl_cfg, fh, indent=4)
-    return path, count
 
 
 def finished_export(cfg: TrainConfig) -> dict:

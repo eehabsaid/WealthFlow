@@ -47,7 +47,7 @@ class TaskListTests(TaskRepo):
         files = pool.tracked(self.root)
         self.assertEqual(pool.used_files(self.project, files), {"app/calc.py", "app/views.py"})
         self.assertEqual(pool.used_files(self.project, files, ignore={old.id}), set())
-        self.write("coding_agent/patch_review.jsonl", json.dumps({"example": {"goal": "tidy app/flow.py", "answer": "", "files": ["app/flow.py"]}}) + "\n")
+        self.write("coding_agent/traj_review.jsonl", json.dumps({"example": {"goal": "tidy app/flow.py", "answer": "", "files": ["app/flow.py"]}}) + "\n")
         self.assertIn("app/flow.py", pool.used_files(self.project, files, ignore={old.id}))
         tasks = self.build({"qa": {"module": 20}, "patch": {"docstring": 9}})
         self.assertFalse({t["file"] for t in tasks} & {"app/calc.py", "app/views.py", "app/flow.py"})

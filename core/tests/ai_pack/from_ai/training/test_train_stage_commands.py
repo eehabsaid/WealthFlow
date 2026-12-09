@@ -6,46 +6,33 @@ import tempfile
 from io import StringIO
 from unittest.mock import patch
 
-from django.core.management import call_command
+from django.core.management import CommandError, call_command
 from django.test import SimpleTestCase
 
-from ai.training.services import config, pipeline, train_stage
+from ai.training.services import pipeline, train_stage
 from ai.models import AISetting
 
-from ai.training.tests.fakes import make_kept
 from .train_stage_support import MODEL, StageBase
 
 
 class CommandStagesTest(StageBase):
     def call(self, *args):
         out = StringIO()
-        a, b, c = self.patches()
-        with a, b, c, patch.object(pipeline, "load_config", side_effect=lambda **kw: config.load(original_model="", new_model="", base_model_dir=self.base, work_dir=self.cfg.work_dir,
-                                                                                               min_free_gb=0, **{k: v for k, v in kw.items() if v is not None})):
-            call_command("ai_training", "--user", "train_user", "--out", tempfile.mkdtemp(), *args, stdout=out)
+        call_command("ai_training", "--user", "train_user", "--out", tempfile.mkdtemp(), *args, stdout=out)
         return out.getvalue()
 
-    def test_dry_run_asks_no_questions_and_registers_nothing(self):
-        make_kept(self.user, 3)
-        with patch("ai.training.services.pipeline.ollama_stage.register") as register:
-            text = self.call("--dry-run", "--min-traces", "3")
-        register.assert_not_called()
-        self.assertNotIn("questions from the live data", text)
-        self.assertIn("Dry run: everything above is ready", text)
-
-    def test_the_trained_model_gets_a_new_name_and_the_current_one_is_never_switched(self):
-        make_kept(self.user, 3)
-        with patch("ai.training.services.pipeline.ollama_stage.register", return_value=True) as register:
-            text = self.call("--stages", "train", "--min-traces", "3")
-        self.assertEqual(register.call_args.args[3], MODEL + "-agent2")
-        self.assertEqual(register.call_args.args[2].endswith("mmproj-F16.gguf"), True)
+    def test_the_command_only_collects_and_never_trains_or_switches_the_model(self):
+        with patch.object(train_stage, "run_prepared") as train, patch.object(pipeline, "collect", return_value={}) as collect:
+            text = self.call()
+        collect.assert_called_once()
+        train.assert_not_called()
         self.assertEqual(AISetting.get("ai_model", "", user=None), MODEL)
-        self.assertIn(f"Your model in Settings ('{MODEL}') is unchanged", text)
+        self.assertIn("Files: ", text)
 
-    def test_no_model_name_in_settings_means_nothing_is_trained(self):
-        AISetting.set("ai_model", "", user=None)
-        make_kept(self.user, 3)
-        self.assertIn("No model name is set", self.call("--stages", "train"))
+    def test_the_old_stages_are_refused_and_point_to_the_next_version_command(self):
+        for stage in ("train", "evaluate"):
+            with self.assertRaisesRegex(CommandError, "ai_next_version"):
+                self.call("--stages", stage)
 
 
 class DryStatsTest(StageBase):

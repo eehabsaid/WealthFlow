@@ -2,7 +2,7 @@
 
 Stages, in order: questions from the live data -> ask the model (twice each) -> judge -> export files + report.
 It resumes by itself: a question already kept for the same data is skipped, a dropped or unfinished one is asked again.
-Later milestones (train, evaluate, switch) are added as further stages here, so the command stays one."""
+Training and testing a model is a separate command: `python manage.py ai_next_version`."""
 
 from __future__ import annotations
 
@@ -17,13 +17,10 @@ from ai.training.services import (
     export,
     generator,
     inspect_file,
-    ollama_stage,
     rejudge,
     runner,
     testset,
-    train_stage,
 )
-from ai.training.services.config import load as load_config
 
 OUTPUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "output")
 
@@ -82,34 +79,13 @@ def current_model() -> str:
     return str(AISetting.get("ai_model", "", user=None) or "").strip()
 
 
-def train_and_register(user, *, dry_run: bool, fresh: bool, min_traces, log) -> dict:
-    cfg = load_config(min_traces=min_traces)
-    model = current_model()
-    if not model:
-        log("No model name is set in Settings > AI Advisor: nothing to train from.")
-        return {"status": "no_model"}
-    base = ollama_stage.base_name(model, cfg)   # train from and register beside the ORIGINAL model, whichever one Settings holds now
-    outcome = train_stage.run(cfg, user, base, dry_run=dry_run, fresh=fresh, log=log)
-    if reason := train_stage.explain(outcome):
-        log(reason)
-    if outcome.get("gguf") and outcome.get("mmproj") and outcome.get("vision_assets"):
-        name = cfg.new_model or ollama_stage.new_name(base, cfg.model_suffix)
-        gguf_files = outcome.get("gguf_files") or [outcome["gguf"]]
-        ok = ollama_stage.register(base, gguf_files, outcome["mmproj"], name, train_stage.run_dir(cfg), log)
-        outcome.update({"new_model": name if ok else "", "status": "registered" if ok else "register_failed"})
-        log(f"New model '{name}' is in Ollama. Your model in Settings ('{model}') is unchanged and still the one in use." if ok else "Registering the model in Ollama failed.")
-    return outcome
-
-
 def run_all(user, *, limit: int = 0, seed: int | None = None, fresh: bool = False, attempts: int = runner.ATTEMPTS,
-            out_dir: str = OUTPUT_DIR, log: Callable[[str], None] = print, stages: tuple = ("collect", "train"),
-            dry_run: bool = False, min_traces: int | None = None, categories: tuple = ()) -> dict:
+            out_dir: str = OUTPUT_DIR, log: Callable[[str], None] = print, stages: tuple = ("collect",),
+            categories: tuple = ()) -> dict:
     result = {"asked": None, "skipped": 0}
-    if "collect" in stages and not dry_run:
+    if "collect" in stages:
         result.update(collect(user, limit=limit, seed=seed, fresh=fresh, attempts=attempts, log=log, categories=categories))
     if "rejudge" in stages:
         result["rejudged"] = rejudge.run(user, log)
     result.update(export_files(user, out_dir))
-    if "train" in stages:
-        result["training"] = train_and_register(user, dry_run=dry_run, fresh=fresh, min_traces=min_traces, log=log)
     return result

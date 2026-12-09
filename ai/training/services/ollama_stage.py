@@ -14,20 +14,6 @@ from typing import Callable, Sequence
 NUM_GPU_LINE = "PARAMETER num_gpu 99"
 
 
-def base_name(current: str, cfg) -> str:
-    """The model without any trained suffix ("m-agent2" / "m-agent" -> "m"): the ORIGINAL model new training starts from and registers beside."""
-    if cfg.original_model:
-        return cfg.original_model
-    for suffix in sorted((cfg.model_suffix, *cfg.previous_suffixes), key=len, reverse=True):
-        if suffix and current.endswith(suffix):
-            return current[: -len(suffix)]
-    return current
-
-
-def new_name(current: str, suffix: str) -> str:
-    return current if current.endswith(suffix) else current + suffix
-
-
 def rewrite_modelfile(text: str, gguf_paths: Sequence[str] | str, mmproj_path: str) -> str:
     """Replace inherited model layers with the exported GGUF shards and vision projector."""
     if isinstance(gguf_paths, str):
@@ -96,4 +82,20 @@ def register(
         fh.write(rewrite_modelfile(shown.stdout.decode("utf-8", "replace"), gguf_paths, mmproj_path))
     made = subprocess.run(["ollama", "create", name, "-f", path], capture_output=True, timeout=7200)
     log((made.stdout + made.stderr).decode("utf-8", "replace").strip()[-300:])
-    return made.returncode == 0
+    if made.returncode != 0:
+        return False
+    check_num_gpu(name, log)
+    return True
+
+
+def check_num_gpu(name: str, log: Callable[[str], None]) -> None:
+    """Says whether the new model really has the GPU setting, so a missing one is seen at once and not when answers are slow."""
+    try:
+        shown = subprocess.run(["ollama", "show", name, "--modelfile"], capture_output=True, timeout=120)
+        lines = shown.stdout.decode("utf-8", "replace").splitlines() if shown.returncode == 0 else []
+    except (OSError, subprocess.SubprocessError):
+        lines = []
+    if any(line.split() == NUM_GPU_LINE.split() for line in lines):
+        log(f"Checked: '{name}' has '{NUM_GPU_LINE}'.")
+    else:
+        log(f"WARNING: could not confirm '{NUM_GPU_LINE}' in '{name}'. Check with: ollama show {name} --modelfile")

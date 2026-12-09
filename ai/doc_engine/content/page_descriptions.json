@@ -1237,12 +1237,12 @@
     ]
   },
   "dev-agent::training": {
-    "purpose": "Training the local coding model on real tasks from this project, so it plans, edits and answers the way you approved. The trained model is named coding_agent and is compared with the previous model before you use it.",
+    "purpose": "Training the next version of your local model on real tasks and answers from this project. Each version continues from the model selected in Settings and is compared with it before you use it.",
     "steps": [
       "Run the real-task batch: python scripts/traj_run.py (stop with Ctrl+C and run again to continue).",
-      "Review the finished tasks and keep only the good ones in coding_agent/traj_review.jsonl.",
-      "Extract, build and train: python scripts/ledger_train.py --mode loop --stages extract, then build, then train (at least 40 approved traces are needed).",
-      "Evaluate on tasks the model never saw: python scripts/ledger_train.py --mode loop --stages evaluate, and read the report before switching the model in Settings."
+      "Collect the new examples: python manage.py ai_next_version --stages collect,approve-checked, then approve the rest with --stages review.",
+      "Train the next version: python manage.py ai_next_version --stages train. The model in Settings is never switched and no earlier model is replaced.",
+      "Compare it with the model you use: python manage.py ai_next_version --stages evaluate, and read the report before switching the model in Settings."
     ]
   },
   "settings::settings-aiadvisor::ai_grp_provider": {

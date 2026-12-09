@@ -89,6 +89,8 @@ class CashFlowCustomProjectionView(View):
 
 
 class WealthGrowthForecastView(View):
+    """Net worth today (current_net_worth), its parts (breakdown: liquid cash, fixed assets, gold, certificates) and the 12-month net worth forecast."""
+
     def get(self, request):
         auth_error = _api_auth_required(request)
         if auth_error:

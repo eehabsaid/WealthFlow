@@ -52,9 +52,16 @@ class OllamaStageTest(SimpleTestCase):
         self.assertEqual(text.count("PARAMETER num_gpu"), 1)
         self.assertIn(ollama_stage.NUM_GPU_LINE, text)
 
-    def test_new_name_never_doubles_the_suffix(self):
-        self.assertEqual(ollama_stage.new_name("qwen3.8:27b-150k", "-agent"), "qwen3.8:27b-150k-agent")
-        self.assertEqual(ollama_stage.new_name("qwen3.8:27b-150k-agent", "-agent"), "qwen3.8:27b-150k-agent")
+    def test_the_new_model_is_checked_for_the_gpu_setting(self):
+        for shown, word in ((b"FROM x\nPARAMETER num_gpu                        99\n", "Checked:"), (b"FROM x\nPARAMETER num_ctx 1\n", "WARNING:")):
+            lines = []
+            with patch("ai.training.services.ollama_stage.subprocess.run", return_value=SimpleNamespace(returncode=0, stdout=shown, stderr=b"")):
+                ollama_stage.check_num_gpu("m", lines.append)
+            self.assertTrue(lines[0].startswith(word), lines)
+        lines = []
+        with patch("ai.training.services.ollama_stage.subprocess.run", side_effect=OSError("no ollama")):
+            ollama_stage.check_num_gpu("m", lines.append)
+        self.assertTrue(lines[0].startswith("WARNING:"))
 
     def test_register_creates_the_model_from_the_rewritten_file(self):
         folder, calls = tempfile.mkdtemp(), []
@@ -71,10 +78,12 @@ class OllamaStageTest(SimpleTestCase):
 
         with patch("ai.training.services.ollama_stage.subprocess.run", side_effect=fake_run):
             self.assertTrue(ollama_stage.register("qwen3.8:27b-150k", [model], mmproj, "qwen3.8:27b-150k-agent", folder, lambda line: None))
-        self.assertEqual(calls[-1][:3], ["ollama", "create", "qwen3.8:27b-150k-agent"])
+        self.assertEqual(calls[-2][:3], ["ollama", "create", "qwen3.8:27b-150k-agent"])
+        self.assertEqual(calls[-1], ["ollama", "show", "qwen3.8:27b-150k-agent", "--modelfile"])
         text = open(os.path.join(folder, "Modelfile.new")).read()
         self.assertIn(f"FROM {model}", text)
         self.assertIn(f"FROM {mmproj}", text)
+        self.assertIn(ollama_stage.NUM_GPU_LINE, text)
 
     def test_registration_never_overwrites_an_existing_model_name(self):
         folder = tempfile.mkdtemp()

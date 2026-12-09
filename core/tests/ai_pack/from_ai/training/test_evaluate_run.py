@@ -4,22 +4,15 @@ from __future__ import annotations
 
 import json
 import os
-from io import StringIO
 from unittest.mock import patch
-
-from django.core.management import call_command
 
 from ai.training.models import AgentTrace
 from ai.training.services import eval_report, evaluate, export, inspect_file, ollama_ctl, runner
 from ai.training.services.config import load
-from core.tests.ai_pack.from_ai.training.eval_support import BEST, NEW, OLD, Base, add_expenses
+from ai.training.services.versions.runs import SETTINGS_PATH
+from core.tests.ai_pack.from_ai.training.eval_support import NEW, OLD, Base, add_expenses
 from core.tests.ai_pack.from_ai.training.test_trace_pipeline import CTX, VIEW
 from ai.models import AISetting
-
-
-def plain_cfg():
-    """The command reads config.json (your real model names); these tests use the generic test names instead."""
-    return patch("ai.training.services.evaluate.load_config", side_effect=lambda: load(original_model="", best_model="", new_model=""))
 
 
 class RunTest(Base):
@@ -98,11 +91,6 @@ class RunTest(Base):
         AISetting.set("ai_provider", "openai")
         self.assertEqual(self.run_eval()["status"], "not_ollama")
 
-    def test_names_follow_the_suffix(self):
-        self.assertEqual(evaluate.names(OLD, load(original_model="", best_model="", new_model="")), (OLD, BEST, NEW))
-        self.assertEqual(evaluate.names(NEW, load(original_model="", best_model="", new_model="")), (OLD, BEST, NEW))
-        self.assertEqual(evaluate.names(BEST, load(original_model="", best_model="", new_model="")), (OLD, BEST, NEW))
-
     def test_test_runs_never_reach_the_training_files(self):
         AgentTrace.objects.create(owner=self.user, source="eval", case_key="eval:x", question="q", verdict="kept", expected={"values": [1]})
         self.assertEqual(export.kept_traces(self.user), [])
@@ -114,9 +102,9 @@ class ExplicitComparisonTest(Base):
     def test_explicit_two_model_comparison_reuses_benchmark_but_writes_separate_reports(self):
         add_expenses(self.user, ["10.00", "20.00", "30.00", "40.00"])
         benchmark_dir = self.out
-        report_dir = os.path.join(self.out, "recovery-reports")
-        roles = [("WealthFlow", "qwen3:27b-agent2"), ("Recovery", "qwen3:27b-recovery")]
-        cfg = load(eval_per_category=99, original_model="", best_model="", new_model="")
+        report_dir = os.path.join(self.out, "second-reports")
+        roles = [("Current", "qwen3:27b-v2"), ("New", "qwen3:27b-v3")]
+        cfg = load(SETTINGS_PATH, eval_per_category=99)
         with patch("ai.training.services.runner.ask", side_effect=self.scripted(tuple(model for _, model in roles))), \
                 patch.object(eval_report, "MIN_QUESTIONS", 2), \
                 patch.object(ollama_ctl, "restart", return_value=True), \
@@ -138,25 +126,6 @@ class ExplicitComparisonTest(Base):
         self.assertFalse(os.path.exists(os.path.join(report_dir, "frozen_testset.json")))
         self.assertEqual(os.path.dirname(result["paths"]["report"]), report_dir)
         self.assertEqual(AISetting.get("ai_model", "", user=None), OLD)
-
-
-class CommandTest(Base):
-    def test_dry_run_checks_questions_and_models_without_asking(self):
-        out = StringIO()
-        with patch.object(ollama_ctl, "installed", return_value={OLD, NEW}), patch("ai.training.services.runner.ask") as ask, plain_cfg():
-            call_command("ai_training", "--user", "trace_user", "--stages", "evaluate", "--dry-run", "--out", self.out, stdout=out)
-        self.assertIn("Frozen test questions:", out.getvalue())
-        self.assertIn(f"[ok] Ollama has the original model '{OLD}'", out.getvalue())
-        ask.assert_not_called()
-
-    def test_the_command_prints_the_verdict(self):
-        add_expenses(self.user, ["10.00", "20.00", "30.00", "40.00"])
-        out = StringIO()
-        with patch("ai.training.services.runner.ask", side_effect=self.scripted((OLD, NEW))), patch.object(eval_report, "MIN_QUESTIONS", 2), \
-                patch.object(ollama_ctl, "restart", return_value=True), patch.object(ollama_ctl, "installed", return_value={OLD, NEW}), plain_cfg():
-            call_command("ai_training", "--user", "trace_user", "--stages", "evaluate", "--out", self.out, stdout=out)
-        self.assertIn("NO REAL DIFFERENCE", out.getvalue())
-        self.assertIn("eval_report.txt", out.getvalue())
 
 
 class AskPlumbingTest(Base):

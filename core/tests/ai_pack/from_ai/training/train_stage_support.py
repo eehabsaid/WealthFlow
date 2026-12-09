@@ -9,6 +9,7 @@ from unittest.mock import patch
 from django.test import TestCase
 
 from ai.training.services import config, preflight, train_stage, wsl
+from ai.training.services.versions.runs import SETTINGS_PATH
 from ai.models import AISetting
 from core.tests.ai_pack.investigation.support import make_user
 from ai.training.trace_store.testing import TraceStoreIsolation
@@ -25,7 +26,10 @@ class StageBase(TraceStoreIsolation, TestCase):
         os.makedirs(self.base)
         for name in ("config.json", "model-00001.safetensors"):
             open(os.path.join(self.base, name), "w").write("x")
-        self.cfg = config.load(base_model_dir=self.base, work_dir=os.path.join(folder, "work"), min_free_gb=0, min_traces=3)
+        self.cfg = config.load(SETTINGS_PATH, base_model_dir=self.base, work_dir=os.path.join(folder, "work"), min_free_gb=0, min_traces=3)
+        self.train_file = os.path.join(folder, "prepared.jsonl")
+        with open(self.train_file, "w", encoding="utf-8") as fh:
+            fh.write('{"messages": []}\n' * 3)
         self.streams = []
         AISetting.set("ai_model", MODEL, user=None)
 

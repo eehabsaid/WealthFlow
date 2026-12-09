@@ -18,7 +18,5 @@
     "batch_size": 1,
     "grad_accum": 8,
     "enable_thinking": true,
-    "gguf_quant": "q4_k_m",
-    "model_suffix": "-wealthflow",
-    "previous_suffixes": []
+    "gguf_quant": "q4_k_m"
 }

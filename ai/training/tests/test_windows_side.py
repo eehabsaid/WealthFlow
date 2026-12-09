@@ -9,10 +9,11 @@ from unittest.mock import patch
 from django.test import SimpleTestCase
 
 from ai.training.services import config, preflight, wsl
+from ai.training.services.versions.runs import SETTINGS_PATH
 
 
 def cfg(**over):
-    return config.load(**over)
+    return config.load(SETTINGS_PATH, **over)
 
 
 class WslHelpersTest(SimpleTestCase):
@@ -111,7 +112,7 @@ class PreflightTest(SimpleTestCase):
         c = cfg(base_model_dir=self.folder(False), work_dir=tempfile.mkdtemp(), min_free_gb=10 ** 9)
         with patch.object(preflight, "_ollama_has", return_value=False):
             bad = {x.name for x in preflight.failed(preflight.base_checks(c, 2, "m"))}
-        self.assertEqual(bad, {"proven traces", "base model files", "free disk", "Ollama model"})
+        self.assertEqual(bad, {"validated examples", "base model files", "free disk", "Ollama model"})
 
     def test_base_checks_pass_when_ready(self):
         c = cfg(base_model_dir=self.folder(), work_dir=tempfile.mkdtemp(), min_free_gb=0, min_traces=1)

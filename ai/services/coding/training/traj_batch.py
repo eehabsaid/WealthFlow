@@ -4,24 +4,43 @@ the copy. Your files are never changed (a patch task only edits its copy). What 
 tool results, report.md), copied into coding_agent/tasks exactly where a task you ran yourself would be, ready for the trajectory extractor.
 
 Progress is saved after every task (<work>/traj_done.json), so stopping with Ctrl+C and running again simply continues. The runner is a parameter, so the tests need
-no model; the default runner is the real command line (loop_eval.run_cli)."""
+no model; the default runner is the real command line (run_cli)."""
 
 from __future__ import annotations
 
 import json
 import os
 import shutil
+import subprocess
+import sys
 import time
 import urllib.request
 from datetime import datetime
 from pathlib import Path
 from typing import Callable
 
-from ai.services.coding.training import loop_eval, loop_score, loop_snapshot, traj_pool, traj_tasks
+from ai.services.coding import ROOT
+from ai.services.coding.training import loop_score, loop_snapshot, traj_pool, traj_tasks
 
 DONE_NAME = "traj_done.json"
 DEFAULT_TIMEOUT_S = 2400
 BIG_TIMEOUT_S = 5400   # a big task spans several files and may run tests: it gets at least this long
+TAIL = 20000
+
+
+def run_cli(root, goal: str, timeout: int) -> dict:
+    """The real command line, in `root`, with the plan approved automatically (--yes) and no terminal (stdin closed): a protected file or a command that needs
+    approval is refused instead of waiting for an answer, so a batch never stops to ask. Never raises: a crash or a timeout is a result."""
+    began, out = time.monotonic(), ""
+    try:
+        done = subprocess.run([sys.executable, "-m", "ai.dev_agent", "--root", str(root), "run", "--yes", goal], cwd=ROOT, stdin=subprocess.DEVNULL, capture_output=True,
+                              text=True, encoding="utf-8", errors="replace", timeout=timeout)
+        return {"returncode": done.returncode, "timed_out": False, "seconds": time.monotonic() - began, "tail": (done.stdout + done.stderr)[-TAIL:]}
+    except subprocess.TimeoutExpired as exc:
+        out = (exc.stdout.decode("utf-8", "replace") if isinstance(exc.stdout, bytes) else exc.stdout) or ""
+        return {"returncode": -1, "timed_out": True, "seconds": time.monotonic() - began, "tail": out[-TAIL:]}
+    except OSError as exc:
+        return {"returncode": -1, "timed_out": False, "seconds": time.monotonic() - began, "tail": f"could not start the agent: {exc}"}
 
 
 def load_done(work) -> dict:
@@ -137,17 +156,17 @@ def _summary(todo: list[dict], rows: list[dict], total_done: int, total: int, st
     lines = [("Stopped by you after " if stopped else "Finished ") + f"{len(rows)} of {len(todo)} task(s): {ok} DONE, {len(rows) - ok} FAIL ({kinds}).",
              f"All together {total_done} of {total} tasks of the list have run.",
              "The task folders are in coding_agent/tasks. " + ("Run the same command again to continue." if stopped or len(rows) < len(todo) else
-                                                              "Next: python scripts/ledger_train.py --mode loop --stages extract")]
+                                                              "Next: python manage.py ai_next_version")]
     return {"status": "stopped" if stopped else "done", "ran": len(rows), "done": ok, "failed": len(rows) - ok, "text": "\n".join(lines)}
 
 
-def run(tasks: list[dict], root, work_dir, model: str, runner: Callable = loop_eval.run_cli, log: Callable[[str], None] = print, timeout: int = DEFAULT_TIMEOUT_S,
+def run(tasks: list[dict], root, work_dir, model: str, runner: Callable = run_cli, log: Callable[[str], None] = print, timeout: int = DEFAULT_TIMEOUT_S,
         start: int = 1, count: int = 0, only=(), redo: bool = False) -> dict:
     """Runs the tasks `pick` chooses, one at a time, saving progress after each. Ctrl+C ends the batch cleanly (the task in progress is not counted)."""
     work, done = Path(work_dir), load_done(work_dir)
     todo = pick(tasks, done, start, count, only, redo)
     if not todo:
-        return {"status": "nothing_to_do", "ran": 0, "done": 0, "failed": 0, "text": "Nothing to run: every task of the list has run. Next: python scripts/ledger_train.py --mode loop --stages extract"}
+        return {"status": "nothing_to_do", "ran": 0, "done": 0, "failed": 0, "text": "Nothing to run: every task of the list has run. Next: python manage.py ai_next_version"}
     info = loop_snapshot.snapshot(root, work / "snapshot")
     log(f"Working copy of the repo: {info['files']} files" + ("" if info["git"] else " (this folder has no git history)"))
     log("Every plan is approved automatically: you are never asked (a protected file or a command that needs approval is refused).")

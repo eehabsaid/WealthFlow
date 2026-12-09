@@ -82,5 +82,5 @@ def new_config(settings: dict, runs: list[Run], source: Run, number: int | None 
         **{key: settings[key] for key in ("work_dir", "base_model_dir", "min_traces")},
         run_dir_override=run_path, out_dir_override=out, checkpoint_dir_override=os.path.join(out, "checkpoints"),
         initial_adapter_dir=source.adapter, initial_adapter_model=source.model,
-        best_model=source.model, new_model=f"{settings['name_prefix']}-v{number}",
+        new_model=f"{settings['name_prefix']}-v{number}",
     )

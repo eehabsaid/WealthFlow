@@ -2,7 +2,8 @@
 the agent itself since the trace upgrade): the system prompt, the first user message, every assistant reply and every tool result, in the format the agent
 sends to the provider (native tool calls, or the text protocol). One example = one clean phase (planning, one work package, one fix attempt) of a task that ended `answered`, or `completed`
 and VERIFIED. Nothing is rewritten and nothing is invented: a phase that needed a nudge, had its history trimmed, was stopped, or whose first check failed is
-not an example. Each example is then checked against the repo (ledger_traj_check) and goes into coding_agent/traj_review.jsonl for you to approve or reject."""
+not an example. Each example is then checked against the repo (ledger_traj_check); `python manage.py ai_next_version` saves it for you to approve or reject.
+Decisions you already made in coding_agent/traj_review.jsonl are still honoured."""
 
 from __future__ import annotations
 
@@ -17,11 +18,29 @@ from ai.dev_agent.engine import verify
 from ai.dev_agent.ledger.ledger import Ledger
 from ai.dev_agent.service import trajectory
 from ai.dev_agent.tools import native_specs
-from ai.services.coding.training import ledger_examples as le
+from ai.services.coding import AGENT_DIR, ROOT
 from ai.services.coding.training import ledger_traj_check as check
+from ai.services.coding.training import settings
 from ai.services.coding.training import ledger_traj_replay as replaying
 
 FIX = re.compile(r"fix (.+) #(\d+)$")
+
+
+def project() -> Project:
+    return Project(ROOT)
+
+
+def config() -> dict:
+    return settings("traj_training.json")
+
+
+def reviewed_decisions() -> dict[str, dict]:
+    """{example key: row} of coding_agent/traj_review.jsonl ({} when there is none)."""
+    path = AGENT_DIR / "traj_review.jsonl"
+    if not path.is_file():
+        return {}
+    rows = (json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip())
+    return {row["key"]: row for row in rows}
 
 
 def task_kind(data: dict) -> str:
@@ -111,8 +130,8 @@ def example_from(project: Project, ledger_data: dict, phase: dict, kind: str, cf
 
 
 def extract(project_: Project | None = None) -> dict:
-    """{"candidates": [...], "stats": Counter}, like ledger_examples.extract. Every finished task with a trace is looked at; nothing is written here."""
-    cfg, proj, stats, found = le.config("traj"), project_ or le.project(), Counter(), []
+    """{"candidates": [...], "stats": Counter}. Every finished task with a trace is looked at; nothing is written here."""
+    cfg, proj, stats, found = config(), project_ or project(), Counter(), []
     for task_id in Ledger.list_ids(proj):
         stats["tasks"] += 1
         try:

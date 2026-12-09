@@ -60,7 +60,7 @@ class TrajRepo(LedgerRepo):
 
 
 def scripted_runner(scripts: dict):
-    """A stand-in for loop_eval.run_cli that keeps everything real except the model: it reads the model the evaluation pinned in the copy's agent_settings.json,
+    """A stand-in for traj_batch.run_cli that keeps everything real except the model: it reads the model the batch pinned in the copy's agent_settings.json,
     answers from `scripts[model][goal]` (a list of replies) and drives the REAL Agent like `python -m ai.dev_agent run` does (plan; if a plan is waiting,
     approve and execute; a protected-file approval is refused as it is without a terminal). Verification commands pass."""
     def runner(root, goal, timeout):

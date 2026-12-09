@@ -1,4 +1,4 @@
-"""The training stage and the whole `ai_training` command with a fake WSL and a fake Ollama: order, blocking, dry run, resume, no auto-switch."""
+"""The training stage with a fake WSL and a fake Ollama: order, blocking, dry run, resume."""
 
 
 import json
@@ -8,8 +8,8 @@ from unittest.mock import patch
 
 
 from ai.training.services import config, preflight, train_stage, wsl
+from ai.training.services.versions.runs import SETTINGS_PATH
 
-from ai.training.tests.fakes import make_kept
 from .train_stage_support import MODEL, StageBase
 
 
@@ -18,24 +18,21 @@ class TrainStageTest(StageBase):
         a, b, c = self.patches(**kw)
         lines = []
         with a, b, c:
-            out = train_stage.run(self.cfg, self.user, MODEL, dry_run=kw.get("dry_run", False), fresh=kw.get("fresh", False), log=lines.append)
+            out = train_stage.run_prepared(self.cfg, self.train_file, kw.get("count", 3), MODEL, dry_run=kw.get("dry_run", False), fresh=kw.get("fresh", False), log=lines.append)
         return out, "\n".join(lines)
 
-    def test_too_few_traces_block_with_a_plain_reason_and_nothing_is_started(self):
-        make_kept(self.user, 2)
-        out, text = self.go()
+    def test_too_few_examples_block_with_a_plain_reason_and_nothing_is_started(self):
+        out, text = self.go(count=2)
         self.assertEqual(out["status"], "blocked")
-        self.assertIn("[FIX] proven traces: 2 (need 3)", text)
+        self.assertIn("[FIX] validated examples: 2 (need 3)", text)
         self.assertEqual(self.streams, [])
 
     def test_a_failed_wsl_check_blocks(self):
-        make_kept(self.user, 3)
         out, text = self.go(wsl=[preflight.Check("GPU inside WSL", False, "none", "update the driver")])
         self.assertEqual(out["status"], "blocked")
         self.assertIn("update the driver", text)
 
-    def test_dry_run_writes_the_data_file_but_starts_nothing(self):
-        make_kept(self.user, 3)
+    def test_dry_run_copies_the_data_file_but_starts_nothing(self):
         out, text = self.go(dry_run=True)
         self.assertEqual(out["status"], "dry_run")
         self.assertEqual(self.streams, [])
@@ -47,10 +44,11 @@ class TrainStageTest(StageBase):
         source = os.path.join(folder, "prepared.jsonl")
         with open(source, "w", encoding="utf-8") as fh:
             fh.write('{"messages": []}\n')
-        run_dir = os.path.join(folder, "run-recovery")
+        run_dir = os.path.join(folder, "run-next")
         out_dir = os.path.join(run_dir, "out")
         checkpoint_dir = os.path.join(out_dir, "checkpoints")
         cfg = config.load(
+            SETTINGS_PATH,
             base_model_dir=self.base,
             work_dir=os.path.join(folder, "work"),
             run_dir_override=run_dir,
@@ -86,8 +84,9 @@ class TrainStageTest(StageBase):
             json.dump({"new_model": "agent2", "base_model_dir": self.base}, fh)
         with open(os.path.join(source_out, "result.json"), "w", encoding="utf-8") as fh:
             json.dump({"adapter": adapter_dir}, fh)
-        run_dir = os.path.join(folder, "run-recovery")
+        run_dir = os.path.join(folder, "run-next")
         cfg = config.load(
+            SETTINGS_PATH,
             base_model_dir=self.base,
             work_dir=os.path.join(folder, "work"),
             run_dir_override=run_dir,
@@ -117,7 +116,6 @@ class TrainStageTest(StageBase):
         self.assertTrue(train_stage.finished_model(self.cfg).endswith("M.Q4_K_M.gguf"))
 
     def test_full_run_prepares_then_trains_with_wsl_paths_and_returns_the_model_file(self):
-        make_kept(self.user, 3)
         out, _ = self.go()
         self.assertEqual(out["status"], "trained")
         self.assertTrue(out["gguf"].endswith("m.gguf"))
@@ -128,36 +126,33 @@ class TrainStageTest(StageBase):
         wsl_cfg = json.load(open(os.path.join(train_stage.run_dir(self.cfg), "run_config.json")))
         self.assertEqual(wsl_cfg["base_model_dir"], wsl.to_wsl_path(self.base))
         self.assertTrue(wsl_cfg["train_file"].endswith("/train.jsonl"))
-        self.assertEqual(wsl_cfg["max_seq_length"], 8192)
+        self.assertEqual(wsl_cfg["max_seq_length"], 16384)
 
     def test_low_wsl_memory_is_fixed_by_the_real_run_and_only_by_it(self):
-        make_kept(self.user, 3)
         low = [preflight.Check("WSL memory", False, "32 GB", "x")]
         fixed = [preflight.Check("WSL memory", True, "52 GB")]
         answers = iter([low, fixed])
         a, b, c = self.patches()
         with a, patch.object(preflight, "wsl_checks", side_effect=lambda cfg: next(answers)), c, \
                 patch.object(preflight, "set_wsl_memory", return_value=True) as setter, patch.object(wsl, "shutdown") as shutdown:
-            out = train_stage.run(self.cfg, self.user, MODEL, log=lambda line: None)
+            out = train_stage.run_prepared(self.cfg, self.train_file, 3, MODEL, log=lambda line: None)
         setter.assert_called_once()
         shutdown.assert_called_once()
         self.assertEqual(out["status"], "trained")
         a, b, c = self.patches(wsl=low)
         with a, b, c, patch.object(preflight, "set_wsl_memory") as setter:
-            train_stage.run(self.cfg, self.user, MODEL, dry_run=True, log=lambda line: None)
+            train_stage.run_prepared(self.cfg, self.train_file, 3, MODEL, dry_run=True, log=lambda line: None)
         setter.assert_not_called()
 
     def test_the_model_is_unloaded_from_the_gpu_before_training_starts(self):
-        make_kept(self.user, 3)
         order = []
         a, b, c = self.patches()
         with a, b, c, patch("ai.training.services.train_stage.subprocess.run", side_effect=lambda cmd, **kw: order.append(cmd) or type("R", (), {"returncode": 0})()), \
                 patch.object(wsl, "stream", side_effect=lambda cfg, script, log: order.append("wsl") or 1):
-            train_stage.run(self.cfg, self.user, MODEL, log=lambda line: None)
+            train_stage.run_prepared(self.cfg, self.train_file, 3, MODEL, log=lambda line: None)
         self.assertEqual(order[:2], [["ollama", "stop", MODEL], "wsl"])
 
     def test_a_finished_run_is_reused_unless_fresh(self):
-        make_kept(self.user, 3)
         self.go()
         self.streams.clear()
         out, text = self.go()
@@ -165,7 +160,6 @@ class TrainStageTest(StageBase):
         self.assertEqual(self.go(fresh=True)[0]["status"], "trained")
 
     def test_each_failure_has_its_own_status(self):
-        make_kept(self.user, 3)
         self.assertEqual(self.go(fail_on="setup_env")[0]["status"], "setup_failed")
         self.assertEqual(self.go(fail_on="trainer.train")[0]["status"], "training_failed")
         self.assertEqual(self.go(make_result=False)[0]["status"], "no_model_file")

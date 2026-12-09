@@ -10,7 +10,7 @@ import os
 from collections import Counter
 from typing import Callable
 
-from ai.services.coding.training import ledger_review, ledger_traj
+from ai.services.coding.training import ledger_traj
 from ai.training.models import AgentTrace
 from ai.training.services import export
 
@@ -57,7 +57,7 @@ def _trace_candidates(user):
 
 
 def _task_candidates(log: Callable[[str], None]):
-    decided, found = ledger_review.load_rows("traj"), ledger_traj.extract()
+    decided, found = ledger_traj.reviewed_decisions(), ledger_traj.extract()
     stats = found.get("stats") or {}
     unused = ", ".join(f"{key.split(':', 1)[1]} x{count}" for key, count in sorted(stats.items()) if key.startswith("dropped:"))
     log(f"Dev-agent tasks: {stats.get('tasks', 0)} found, {len(found['candidates'])} usable examples." + (f" Not used: {unused}." if unused else ""))

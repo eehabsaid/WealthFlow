@@ -1,4 +1,4 @@
-"""Training and test settings: ai/training/config.json (edit that file; the training keys are required, the model-test keys are optional)."""
+"""Training and test settings: ai/training/profiles/next.json (edit that file; the training keys are required, the model-test keys are optional)."""
 
 from __future__ import annotations
 
@@ -6,7 +6,6 @@ import json
 import os
 from dataclasses import MISSING, asdict, dataclass, fields
 
-CONFIG_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "config.json")
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
 
@@ -27,13 +26,9 @@ class TrainConfig:
     grad_accum: int
     enable_thinking: bool
     gguf_quant: str
-    model_suffix: str         # new model name = the BASE model name + this suffix (a distinct name per training: never overwrites an earlier one)
-    # Model test settings: optional in config.json (these are the defaults)
+    # Optional (these are the defaults)
     ollama_models_dir: str = "D:\\ollama\\models"   # used only when the test restarts Ollama and OLLAMA_MODELS is not set
-    original_model: str = ""       # optional: the Ollama name of the untouched base model ("" = the model in Settings minus any trained suffix)
-    best_model: str = ""           # optional: the current best trained model to compare with ("" = base + first previous suffix)
-    new_model: str = ""            # optional: exact name for the newly trained model ("" = base + model_suffix)
-    previous_suffixes: tuple = ("-agent",)   # suffixes of earlier trained models: stripped to find the base model, and tested as "current best"
+    new_model: str = ""            # exact name for the newly trained model
     run_dir_override: str = ""     # optional profile-specific run directory
     out_dir_override: str = ""     # optional profile-specific trainer output directory
     checkpoint_dir_override: str = ""  # optional profile-specific trainer checkpoint directory
@@ -52,7 +47,7 @@ class TrainConfig:
         return values
 
 
-def load(path: str = CONFIG_PATH, **overrides) -> TrainConfig:
+def load(path: str, **overrides) -> TrainConfig:
     with open(path, encoding="utf-8") as fh:
         raw = json.load(fh)
     wanted = {f.name for f in fields(TrainConfig)}
@@ -62,6 +57,4 @@ def load(path: str = CONFIG_PATH, **overrides) -> TrainConfig:
         raise ValueError(f"{path} is missing: {', '.join(missing)}")
     raw = {k: v for k, v in raw.items() if k in wanted}
     raw.update({k: v for k, v in overrides.items() if v is not None})
-    if "previous_suffixes" in raw:
-        raw["previous_suffixes"] = tuple(raw["previous_suffixes"])
     return TrainConfig(**raw)

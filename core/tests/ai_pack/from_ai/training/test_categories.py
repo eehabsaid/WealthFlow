@@ -1,4 +1,4 @@
-"""The 16-category generator, the language check, the clarify judge and the model names of the second training."""
+"""The 16-category generator, the language check, the clarify judge and the report numbers."""
 
 from __future__ import annotations
 
@@ -8,9 +8,8 @@ from types import SimpleNamespace
 
 from django.test import SimpleTestCase, TestCase
 
-from ai.training.services import eval_report, generator, judges, langcheck, ollama_stage, phrasing, taxonomy
+from ai.training.services import eval_report, generator, judges, langcheck, phrasing, taxonomy
 from ai.training.services.case import make, norm_text
-from ai.training.services.config import load
 from core.tests.ai_pack.from_ai.training.eval_support import add_expenses
 from core.models import Budget, Expense, ExpenseCategory, ExpenseSubcategory, Goal
 from core.tests.ai_pack.investigation.support import make_user, seed_tenant
@@ -89,21 +88,7 @@ class LanguageAndJudgeTest(SimpleTestCase):
         self.assertEqual(judges.repeat_check(both, make("a", "q", [], category="ambiguous", judge="clarify").expected), [])
 
 
-class NamesAndReportTest(SimpleTestCase):
-    def test_second_model_gets_a_distinct_name_beside_the_first(self):
-        cfg = load(original_model="", best_model="", new_model="")
-        self.assertEqual((cfg.model_suffix, cfg.previous_suffixes), ("-agent2", ("-agent",)))
-        for current in ("m:27b", "m:27b-agent", "m:27b-agent2"):
-            self.assertEqual(ollama_stage.base_name(current, cfg), "m:27b")
-        self.assertEqual(ollama_stage.new_name("m:27b", cfg.model_suffix), "m:27b-agent2")
-
-    def test_config_preserves_the_original_previous_and_exact_new_model_names(self):
-        cfg = load()
-        self.assertEqual(
-            (cfg.original_model, cfg.best_model, cfg.new_model),
-            ("qwen3.8:27b-150k", "qwen3.8:27b-agent", "qwen3.8:27b-agent2"),
-        )
-
+class ReportTest(SimpleTestCase):
     def row(self, key, ok, reasons=(), cat="expenses"):
         return {"key": key, "passed": ok, "reasons": list(reasons), "seconds": 1.0, "category": cat, "lang": "en"}
 
@@ -115,12 +100,6 @@ class NamesAndReportTest(SimpleTestCase):
         self.assertEqual((s["hallucinated"], s["tool_correct"], s["language_ok"]), (1, 66.7, 66.7))
         self.assertEqual(s["by_category"]["expenses"]["passed"], 1)
         self.assertIn("expenses", taxonomy.TABLE_CATEGORY.values())
-
-    def test_explicit_model_names_from_config_win(self):
-        cfg = load(original_model="m:150k", best_model="m:agent", new_model="m:agent2")
-        self.assertEqual(ollama_stage.base_name("m:agent", cfg), "m:150k")
-        from ai.training.services import evaluate
-        self.assertEqual(evaluate.names("m:agent", cfg), ("m:150k", "m:agent", "m:agent2"))
 
 
 class RejudgeTest(TraceStoreIsolation, TestCase):

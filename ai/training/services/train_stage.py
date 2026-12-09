@@ -8,9 +8,9 @@ import shutil
 import subprocess
 from typing import Callable
 
-from ai.training.services import export, preflight, wsl
+from ai.training.services import preflight, wsl
 from ai.training.services.config import REPO_ROOT, TrainConfig
-from .train_stage_files import ESTIMATE, finished_export, finished_model, model_out_dir, run_dir, write_inputs, _vision_assets_ready
+from .train_stage_files import ESTIMATE, finished_export, finished_model, model_out_dir, run_dir, _vision_assets_ready
 
 
 def free_gpu(ollama_model: str, log: Callable[[str], None]) -> None:
@@ -54,16 +54,6 @@ def _training_checks(cfg: TrainConfig, count: int, ollama_model: str, *, dry_run
     return checks
 
 
-def run(cfg: TrainConfig, user, ollama_model: str, *, dry_run: bool = False, fresh: bool = False, log: Callable[[str], None] = print) -> dict:
-    traces = len(export.kept_traces(user))
-    checks = _training_checks(cfg, traces, ollama_model, dry_run=dry_run, count_name="proven traces", log=log)
-    if preflight.failed(checks):
-        return {"status": "blocked", "gguf": ""}
-    config_path, count = write_inputs(cfg, user)
-    train_file = os.path.join(run_dir(cfg), "train.jsonl")
-    return _run_training(cfg, config_path, train_file, count, ollama_model, dry_run=dry_run, fresh=fresh, log=log)
-
-
 def run_prepared(cfg: TrainConfig, train_file: str, count: int, ollama_model: str, *, dry_run: bool = False,
                  fresh: bool = False, log: Callable[[str], None] = print) -> dict:
     """Train a validated, pre-prepared JSONL dataset through the same QLoRA engine."""
@@ -94,7 +84,7 @@ def run_prepared(cfg: TrainConfig, train_file: str, count: int, ollama_model: st
 
 
 def _run_training(cfg: TrainConfig, config_path: str, train_file: str, count: int, ollama_model: str, *,
-                  dry_run: bool, fresh: bool, log: Callable[[str], None], count_name: str = "proven traces") -> dict:
+                  dry_run: bool, fresh: bool, log: Callable[[str], None], count_name: str = "validated examples") -> dict:
     if dry_run:
         dry_stats(cfg, train_file, log)
         log("Dry run: everything above is ready. " + ESTIMATE)
@@ -164,12 +154,10 @@ __all__ = [
     "finished_model",
     "model_out_dir",
     "run_dir",
-    "write_inputs",
     "_vision_assets_ready",
     "free_gpu",
     "dry_stats",
     "_training_checks",
-    "run",
     "run_prepared",
     "_run_training",
     "WHY",

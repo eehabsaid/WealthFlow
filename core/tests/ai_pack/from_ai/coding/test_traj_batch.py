@@ -38,7 +38,7 @@ class BatchRunTests(TrajRepo):
         before = (self.root / "app/calc.py").read_text(encoding="utf-8")
         outcome = self.run_batch()
         self.assertEqual((outcome["status"], outcome["ran"], outcome["done"], outcome["failed"]), ("done", 2, 2, 0), outcome["text"])
-        self.assertIn("Next: python scripts/ledger_train.py --mode loop --stages extract", outcome["text"])
+        self.assertIn("Next: python manage.py ai_next_version", outcome["text"])
         self.assertEqual((self.root / "app/calc.py").read_text(encoding="utf-8"), before, "the patch task edited only its own copy")
         folders = {Ledger.load(self.project, i).data["goal"]: i for i in Ledger.list_ids(self.project)}
         self.assertEqual(sorted(folders), sorted([QA_GOAL, PATCH_GOAL]))

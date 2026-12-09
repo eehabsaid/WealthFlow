@@ -10,7 +10,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from ai.services.coding import ROOT
-from ai.services.coding.training import loop_stage, traj_batch
+from ai.services.coding.training import traj_batch
 from ai.tests.coding.traj_helper import PATCH_GOAL, QA_GOAL, SMALL, TaskRepo, TrajRepo
 
 MODEL = "qwen-test:recovery"
@@ -63,7 +63,7 @@ class ScriptTests(TrajRepo):
     def setUp(self):
         super().setUp()
         self.run_mod, self.out = load_script("traj_run"), []
-        self.model = loop_stage.names(MODEL)[0]   # the model the loop evaluation compares against (agent_loop_training.json), not whatever Settings says
+        self.model = MODEL   # the model in Settings
         self.work = tempfile.mkdtemp()
         for target, name, value in [(self.run_mod.AISetting, "get", lambda *a, **k: MODEL), (self.run_mod.traj_batch, "prepare", lambda *a, **k: [QA, PATCH]),
                                     (self.run_mod.traj_batch, "with_big", lambda project, tasks, *a, **k: tasks), (self.run_mod.traj_batch, "preflight", lambda *a, **k: ""), (self.run_mod, "print", lambda *a, **k: self.out.append(" ".join(map(str, a))))]:
@@ -74,7 +74,7 @@ class ScriptTests(TrajRepo):
         patcher.start()
         self.addCleanup(patcher.stop)
 
-    def test_the_dry_run_lists_what_would_run_with_the_comparison_model_and_runs_nothing(self):
+    def test_the_dry_run_lists_what_would_run_with_the_model_of_settings_and_runs_nothing(self):
         with patch.object(self.run_mod.traj_batch, "run", side_effect=AssertionError("a dry run must not run")):
             self.assertEqual(self.run_mod.main(["--dry-run", "--work", self.work, "--count", "1"]), 0)
         text = "\n".join(self.out)

@@ -18,13 +18,11 @@ from ai.training.services import (
     eval_report,
     judges,
     ollama_ctl,
-    ollama_stage,
     runner,
     testset,
     train_stage,
 )
 from ai.training.services.config import TrainConfig
-from ai.training.services.config import load as load_config
 
 MARKER = "eval_restore.json"
 
@@ -51,12 +49,6 @@ def recover(out_dir: str, log: Callable[[str], None]) -> None:
             set_model(original)
             log(f"An earlier test did not finish: your model '{original}' is set again in Settings.")
         os.remove(path)
-
-
-def names(current: str, cfg) -> tuple[str, str, str]:
-    """(original, current best, new): the base model, base + an earlier suffix, base + the new suffix. Whichever one Settings holds, the base is found."""
-    base = ollama_stage.base_name(current, cfg)
-    return base, cfg.best_model or base + cfg.previous_suffixes[0], cfg.new_model or base + cfg.model_suffix
 
 
 def prepare(cfg: TrainConfig, model: str, models: tuple, url: str, user, log: Callable[[str], None]) -> str:
@@ -100,21 +92,14 @@ def run_model(user, cases, model: str, log: Callable[[str], None]) -> list[dict]
     return rows
 
 
-def lineup(cfg: TrainConfig, current: str, seen) -> list[tuple[str, str]]:
-    """[(role, model)] in test order: original, current best (only if Ollama has it), new."""
-    base, best, new = names(current, cfg)
-    have = lambda m: seen is not None and ollama_ctl.normal(m) in seen   # noqa: E731
-    return [("original", base)] + ([("current best", best)] if have(best) else []) + [("new", new)]
-
-
 def run(
     user,
     cfg: TrainConfig,
     current: str,
     *,
     out_dir: str,
+    model_roles: list[tuple[str, str]],
     log: Callable[[str], None] = print,
-    model_roles: list[tuple[str, str]] | None = None,
     benchmark_dir: str | None = None,
 ) -> dict:
     from ai.models import AISetting
@@ -124,8 +109,7 @@ def run(
     os.makedirs(out_dir, exist_ok=True)
     recover(out_dir, log)
     url = ollama_ctl.base_url()
-    seen = ollama_ctl.installed(url)
-    roles = model_roles if model_roles is not None else lineup(cfg, current, seen)
+    roles = model_roles
     cases, retired = testset.build(user, out_dir=benchmark_dir or out_dir, per_category=cfg.eval_per_category, seed=cfg.eval_seed)
     if not cases:
         return {"status": "no_questions", "report": "No test questions could be built from your data."}
@@ -154,43 +138,3 @@ def run(
     paths = eval_report.write_files(out_dir, info)
     return {"status": "done", "verdict": head, "report": eval_report.format_text(info), "paths": paths}
 
-
-def dry(
-    user,
-    cfg: TrainConfig,
-    current: str,
-    out_dir: str,
-    log: Callable[[str], None] = print,
-    model_roles: list[tuple[str, str]] | None = None,
-    benchmark_dir: str | None = None,
-) -> dict:
-    """Readiness check, no questions asked and nothing restarted: how many frozen test questions exist and whether Ollama sees the models."""
-    seen = ollama_ctl.installed(ollama_ctl.base_url())
-    base, _, new = names(current, cfg)
-    roles = model_roles if model_roles is not None else lineup(cfg, current, seen)
-    cases, retired = testset.build(user, out_dir=benchmark_dir or out_dir, per_category=cfg.eval_per_category, seed=cfg.eval_seed)
-    log(f"Frozen test questions: {len(cases)} (retired: {len(retired)}; fewer than {eval_report.MIN_QUESTIONS} = no fair decision).")
-    for role, model in roles:
-        status = "[ok]" if model_roles is None or seen is not None and ollama_ctl.normal(model) in seen else "[MISSING]"
-        log(f"{status} Ollama has the {role} model '{model}'")
-    required = [model for _, model in roles] if model_roles is not None else [base, new]
-    ready = seen is not None and all(ollama_ctl.normal(m) in seen for m in required)
-    if not ready:
-        log("[MISSING] The test needs all compared models in Ollama: " + ", ".join(f"'{model}'" for model in required))
-    return {"status": "dry_run", "questions": len(cases), "ready": bool(ready and len(cases) >= eval_report.MIN_QUESTIONS)}
-
-
-def current_model() -> str:
-    from ai.models import AISetting
-
-    return str(AISetting.get("ai_model", "", user=None) or "").strip()
-
-
-def stage(user, *, dry_run: bool, out_dir: str, log: Callable[[str], None]) -> dict:
-    """The `evaluate` stage of the one command: original, current best and new model on the same frozen questions."""
-    model = current_model()
-    if not model:
-        log("No model name is set in Settings > AI Advisor: nothing to test.")
-        return {"status": "no_model", "report": "No model name is set in Settings > AI Advisor."}
-    cfg = load_config()
-    return dry(user, cfg, model, out_dir, log) if dry_run else run(user, cfg, model, out_dir=out_dir, log=log)

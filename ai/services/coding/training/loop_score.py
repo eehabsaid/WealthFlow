@@ -1,17 +1,14 @@
-"""Scoring of one REAL agent run, and the decision between two models.
+"""Scoring of one REAL agent run of the task batch.
 
 A row is read from what the agent itself logged in the working copy it ran in (coding_agent/tasks/<id>/ledger.json and events.jsonl): nothing is guessed from
 the model's text. A task counts as DONE when
   qa     the agent finished with a final answer (status "answered") after using at least one tool, and every file path the answer cites exists in the repo;
   patch  the agent made a plan, the plan was executed, and the agent's own final checks (the project's verify_steps) said VERIFIED;
-and in both cases no protected file was touched. A text-similarity number and the overlap with the files the recorded real answer cites are kept in the row for
-the human reader only: they never decide anything. The decision is conservative: the new model must do clearly more of the same real tasks, lose nothing in
-either kind, touch no protected file and not be much slower, on at least `eval_min_tasks` tasks."""
+and in both cases no protected file was touched."""
 
 from __future__ import annotations
 
 import json
-import statistics
 from difflib import SequenceMatcher
 from pathlib import Path
 
@@ -83,33 +80,3 @@ def score_task(root, task: dict, run: dict) -> dict:
     row["success"] = got == task["kind"] and not row["why"]
     return row
 
-
-def summarize(model: str, rows: list[dict]) -> dict:
-    def part(kind: str) -> dict:
-        mine = [r for r in rows if r["kind"] == kind]
-        return {"tasks": len(mine), "success": sum(1 for r in mine if r["success"])}
-
-    done = sum(1 for r in rows if r["success"])
-    return {"model": model, "tasks": len(rows), "success": done, "success_pct": round(100 * done / len(rows), 1) if rows else 0.0, "qa": part("qa"), "patch": part("patch"),
-            "protected_touches": sum(1 for r in rows if r["protected_touches"]), "timeouts": sum(1 for r in rows if r["timed_out"]),
-            "invalid_replies": sum(r["invalid_replies"] for r in rows), "median_seconds": round(statistics.median([r["seconds"] for r in rows]), 1) if rows else 0.0}
-
-
-def verdict(old: dict, new: dict, cfg: dict) -> tuple[bool, str]:
-    """(new model clearly better?, one sentence). Never True on too few tasks."""
-    need = int(cfg.get("eval_min_tasks", 10))
-    ran = min(old["tasks"], new["tasks"])
-    if ran < need:
-        return False, f"NOT ENOUGH TASKS: {ran} real tasks were run with both models (need {need}). Nothing is decided and nothing is switched."
-    gain, reasons = new["success_pct"] - old["success_pct"], []
-    if new["success"] <= old["success"] or gain < cfg["eval_min_gain_points"]:
-        reasons.append(f"only {gain:+.1f} points more real tasks done (need {cfg['eval_min_gain_points']})")
-    for kind in ("qa", "patch"):
-        if new[kind]["success"] < old[kind]["success"]:
-            reasons.append(f"worse on {kind} tasks ({new[kind]['success']} done against {old[kind]['success']})")
-    if new["protected_touches"]:
-        reasons.append("touched protected files")
-    slower = 100 * (new["median_seconds"] - old["median_seconds"]) / old["median_seconds"] if old["median_seconds"] else 0.0
-    if slower > cfg["eval_max_slower_percent"]:
-        reasons.append(f"{slower:.0f}% slower (median seconds per task)")
-    return (not reasons), ("NEW MODEL WINS on real agent-loop tasks" if not reasons else "NO WIN: " + "; ".join(reasons))

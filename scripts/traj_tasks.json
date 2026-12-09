@@ -490,16 +490,6 @@
   "why": "7 methods"
  },
  {
-  "id": "T050",
-  "kind": "patch",
-  "template": "docstring",
-  "goal": "Add a short docstring to `report_text` in `ai/services/coding/training/loop_report.py` saying what it does, what it takes and what it returns. Change nothing else.",
-  "file": "ai/services/coding/training/loop_report.py",
-  "symbol": "report_text",
-  "line": 17,
-  "why": "no docstring, 14 lines"
- },
- {
   "id": "T051",
   "kind": "qa",
   "template": "what_does",
@@ -868,16 +858,6 @@
   "symbol": "_paintTrialBanner",
   "line": 51,
   "why": "15 lines"
- },
- {
-  "id": "T088",
-  "kind": "patch",
-  "template": "docstring",
-  "goal": "Add a short docstring to `export_dataset` in `ai/training/services/recovery_data.py` saying what it does, what it takes and what it returns. Change nothing else.",
-  "file": "ai/training/services/recovery_data.py",
-  "symbol": "export_dataset",
-  "line": 77,
-  "why": "no docstring, 21 lines"
  },
  {
   "id": "T089",

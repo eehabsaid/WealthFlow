@@ -1,7 +1,7 @@
 """Scoring of real agent runs (a real Agent with a scripted model writes the ledger and the trace) and the decision between two models."""
 
 from ai.dev_agent.tests.fakes import edit, final, plan, tool
-from ai.services.coding.training import loop_report, loop_score
+from ai.services.coding.training import loop_score
 from ai.tests.coding.traj_helper import FAIL, TrajRepo
 
 READ = tool("read_file", path="app/calc.py")
@@ -81,43 +81,3 @@ class ScoreRunTests(TrajRepo):
         self.assertIn("no model set", row["why"])
         self.ask(QA["goal"], [READ, final("add returns a + b (app/calc.py)")])
         self.assertEqual(self.score(timed_out=True, returncode=-1)["why"], "timed out", "a run cut off by the timeout is not done even if a ledger exists")
-
-
-def summary(model, qa=(4, 5), patch=(2, 5), **extra):
-    done = qa[0] + patch[0]
-    return {"model": model, "tasks": 10, "success": done, "success_pct": done * 10.0, "qa": {"success": qa[0], "tasks": qa[1]}, "patch": {"success": patch[0], "tasks": patch[1]},
-            "protected_touches": 0, "timeouts": 0, "invalid_replies": 0, "median_seconds": 100.0, **extra}
-
-
-class VerdictTests(TrajRepo):
-    def test_a_clear_win_needs_more_done_in_total_and_not_less_in_either_kind(self):
-        won, text = loop_score.verdict(summary("old"), summary("new", qa=(5, 5), patch=(4, 5)), CFG)
-        self.assertEqual((won, text), (True, "NEW MODEL WINS on real agent-loop tasks"))
-
-    def test_too_few_tasks_decide_nothing(self):
-        won, text = loop_score.verdict(summary("old", tasks=6), summary("new", qa=(5, 5), patch=(5, 5)), CFG)
-        self.assertEqual(won, False)
-        self.assertTrue(text.startswith("NOT ENOUGH TASKS: 6 real tasks"))
-
-    def test_each_way_to_lose_is_named(self):
-        cases = {
-            "only +0.0 points": summary("new"),
-            "only +5.0 points": summary("new", qa=(5, 5), patch=(2, 5)) | {"success_pct": 65.0},
-            "worse on qa tasks (3 done against 4)": summary("new", qa=(3, 5), patch=(5, 5)),
-            "worse on patch tasks (1 done against 2)": summary("new", qa=(5, 5), patch=(1, 5)),
-            "touched protected files": summary("new", qa=(5, 5), patch=(4, 5), protected_touches=1),
-            "30% slower": summary("new", qa=(5, 5), patch=(4, 5), median_seconds=130.0),
-        }
-        for expect, new in cases.items():
-            won, text = loop_score.verdict(summary("old"), new, CFG)
-            self.assertFalse(won, expect)
-            self.assertTrue(text.startswith("NO WIN: ") and expect in text, (expect, text))
-
-    def test_the_report_lists_every_task_for_both_models_and_says_nothing_was_switched(self):
-        row = {"task_id": "t1", "kind": "qa", "timed_out": False, "protected_touches": [], "invalid_replies": 0, "status": "answered"}
-        rows = {"old": [{**row, "success": True, "seconds": 5.0, "why": ""}],
-                "new": [{**row, "success": False, "seconds": 7.0, "why": "stopped: no valid reply", "status": "stopped"}]}
-        sums = [loop_score.summarize("old", rows["old"]), loop_score.summarize("new", rows["new"])]
-        text = loop_report.report_text(sums, rows, "NO WIN: x", "D:/out")
-        for part in ("t1 (qa)", "DONE 5s", "FAIL 7s: stopped: no valid reply", "NO WIN: x", "Nothing was switched in Settings", "D:/out"):
-            self.assertIn(part, text)

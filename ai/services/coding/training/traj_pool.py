@@ -55,7 +55,7 @@ def _read(root, rel: str) -> str:
 def used_files(project, files: list[str], ignore=()) -> set[str]:
     """Tracked files named by an earlier task (a mention may leave out the leading folder: 'dev_agent/guard/commands.py' is 'ai/dev_agent/guard/commands.py')."""
     texts = []
-    for name in ("qa_review.jsonl", "patch_review.jsonl"):
+    for name in ("traj_review.jsonl",):
         for line in _read(project.root, f"coding_agent/{name}").splitlines():
             try:
                 example = json.loads(line)["example"]

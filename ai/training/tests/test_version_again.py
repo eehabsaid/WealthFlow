@@ -58,7 +58,7 @@ class TaskCollectTest(SimpleTestCase):
         found = {"stats": {"tasks": 2, "dropped:too_long": 1}, "candidates": [
             {"key": "t#0", "task_kind": "patch", "tools": ["read_file"], "tool_specs": [{"type": "function"}], **example("native")}]}
         said = []
-        with patch.object(store.ledger_traj, "extract", return_value=found), patch.object(store.ledger_review, "load_rows", return_value={}):
+        with patch.object(store.ledger_traj, "extract", return_value=found), patch.object(store.ledger_traj, "reviewed_decisions", return_value={}):
             [(source, decision, line, kind)] = list(store._task_candidates(said.append))
         self.assertEqual((source, decision, kind, line["tools"]), ("task", "pending", "patch", [{"type": "function"}]))
         self.assertIn("too_long x1", said[0])
