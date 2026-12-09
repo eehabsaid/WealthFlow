@@ -1321,14 +1321,14 @@
     ]
   },
   "advanced-reports::income": {
-    "purpose": "Analyze every income source from your real records — salary, bonus, per diem, certificate interest, bank interest, rental income, manual income and asset sale proceeds — and compare periods.",
+    "purpose": "Analyze recorded income from salary, bonus, per diem, certificate and bank interest, rental income, manual income, and asset sale proceeds. Compare one year, two periods, or multiple years; optionally include expenses for context on net result and saving.",
     "steps": [
       "Navigate to Expenses Reports -> Advanced Reports.",
       "Select the Income tab.",
-      "Choose a compare mode: Off (one year), Year vs Year, or Month vs Month.",
-      "Filter by months and income sources with the chips, and switch the salary basis between Net and Gross.",
-      "Review the KPI cards, the per-source cards, and the charts.",
-      "Open the Detailed breakdown table, expand a source group, and click a row to see its underlying records in the drawer.",
+      "Choose a compare mode: Off (one year), Year vs Year, Month vs Month, or Multi-Year.",
+      "Filter by months and income sources with the chips; expenses can also be included in the charts. Switch the salary basis between Net (paid) and Gross.",
+      "Review the KPI cards, per-source cards, and charts. In Multi-Year mode, the yearly summary also shows expenses, net result, and total saving.",
+      "Open the Detailed breakdown table, expand a source group, and click a row to inspect its underlying records in the drawer.",
       "Download the Excel or PDF export (current filters, current language)."
     ]
   },
@@ -1339,6 +1339,17 @@
       "Pick Period A and Period B years; the hero card shows the change between them.",
       "Use the month and source chips to narrow both years at once.",
       "Read Change (B minus A) and % (against A) in the breakdown; click a row for its records."
+    ]
+  },
+  "advanced-reports::income::income_multi": {
+    "purpose": "Compare income, expenses, net result, and total saving across multiple years, with year-by-year charts and a detailed breakdown.",
+    "steps": [
+      "Open Advanced Reports -> Income and choose Multi-Year in the Compare control.",
+      "Select or deselect year chips; use All years or Last 3 to quickly choose the years to compare.",
+      "Use month chips to filter the same months across selected years, source chips to include or exclude income sources and expenses, and choose Net (paid) or Gross salary basis.",
+      "Review the summary cards, monthly trend by year (the latest six years when more are selected), income by source, and the yearly income, expense, and saving chart.",
+      "Expand a source group in Detailed breakdown to compare item amounts and yearly totals, net result, and total saving. Click an item to inspect its underlying records in the drawer.",
+      "Download the Excel or PDF export with the current filters and language."
     ]
   },
   "advanced-reports::income::income_mom": {

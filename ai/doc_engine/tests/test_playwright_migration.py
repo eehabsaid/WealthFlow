@@ -1,12 +1,19 @@
-import os
 import json
+import os
+import struct
 import unittest
 
-import struct
+from ai.doc_engine.config import (CONTENT_FILE, LATEST_SCREENSHOTS_DIR,
+                                  MANIFEST_FILE, RUNTIME_DIR, STATUS_FILE)
+from ai.doc_engine.models import DocumentationModel
+from ai.doc_engine.playwright_engine.capture_runner.income_modes import \
+    INCOME_MODES
+from ai.doc_engine.services.documentation_metadata_service import \
+    ManifestService
 from ai.doc_engine.services.inventory_provider import InventoryProvider
-from ai.doc_engine.services.navigation_planner import NavigationPlanner, sanitize_filename, safe_filename
-from ai.doc_engine.services.documentation_metadata_service import ManifestService
-from ai.doc_engine.config import LATEST_SCREENSHOTS_DIR, RUNTIME_DIR, MANIFEST_FILE, STATUS_FILE
+from ai.doc_engine.services.navigation_planner import (NavigationPlanner,
+                                                       safe_filename,
+                                                       sanitize_filename)
 
 
 def get_png_dimensions(file_path):
@@ -77,6 +84,33 @@ class TestPlaywrightMigrationComparison(unittest.TestCase):
             self.assertIn("schema_version", manifest_data)
             self.assertIn("pages", manifest_data)
             self.assertIsInstance(manifest_data["pages"], list)
+
+
+class TestIncomeDocumentationCoverage(unittest.TestCase):
+    def test_multi_year_mode_is_captured_and_described(self):
+        self.assertIn("multi", INCOME_MODES)
+
+        with open(CONTENT_FILE, "r", encoding="utf-8") as content_file:
+            descriptions = json.load(content_file)
+
+        description = descriptions.get("advanced-reports::income::income_multi", {})
+        self.assertTrue(description.get("purpose"))
+        self.assertTrue(description.get("steps"))
+
+        manifest = {
+            "pages": [
+                {
+                    "route": "advanced-reports",
+                    "tab_id": "income",
+                    "nested_tab_id": "income_multi",
+                    "page_title": "Multi-Year",
+                }
+            ]
+        }
+        model = DocumentationModel(manifest, descriptions)
+        node = model.nodes[0].children[0].children[0]
+        self.assertEqual(node.purpose, description["purpose"])
+        self.assertEqual(node.steps, description["steps"])
 
 
 if __name__ == "__main__":

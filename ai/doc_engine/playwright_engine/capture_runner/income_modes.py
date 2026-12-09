@@ -1,13 +1,14 @@
 """IncomeModesMixin: Advanced Reports > Income shows one compare mode at a time, so the documentation photographs
-Year vs Year and Month vs Month on their own, as nested views of the Income tab (Off is the tab's own screenshot).
+Year vs Year, Month vs Month, and Multi-Year on their own as nested views of the Income tab (Off is the tab's own screenshot).
 See this package's __init__.py for the sibling list and composition conventions."""
 from playwright.sync_api import Page
 
+from ai.doc_engine.playwright_engine.capture_runner.helpers import (
+    check_cancelled_and_exit, log)
 from ai.doc_engine.services.navigation_planner import sanitize_filename
-from ai.doc_engine.playwright_engine.capture_runner.helpers import log, check_cancelled_and_exit
 
 INCOME_TAB_ID = "income"
-INCOME_MODES = ("yoy", "mom")
+INCOME_MODES = ("yoy", "mom", "multi")
 
 
 class IncomeModesMixin:
