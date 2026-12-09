@@ -11,6 +11,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Dict, List
 
+from core.services.financial_advisor.shared import get_expense_baseline
+
 from .shared import _to_float
 
 
@@ -39,7 +41,8 @@ class PortfolioContext:
     largest_asset: dict = field(default_factory=dict)
     highest_appreciating_asset: dict = field(default_factory=dict)
     liquid_for_emergency: float = 0.0   # cash + certificates (gold excluded): the numerator of emergency_months
-    baseline_months: int = 0            # recorded months averaged into monthly_expenses
+    baseline_months: int = 0            # full calendar months averaged into monthly_expenses
+    baseline_basis: str = "none"        # full_months | prorated_current | none
 
 
 class PayloadMetricsMixin:
@@ -52,7 +55,7 @@ class PayloadMetricsMixin:
         monthly_expenses = self._monthly_expense_average()
         liquid_for_emergency = allocation_values["cash"] + allocation_values["certificates"]
         emergency_months = self._emergency_fund_months(liquid_for_emergency, monthly_expenses)
-        _, baseline_months = self._month_expense_baseline()
+        baseline = get_expense_baseline(self.owner, self.today)
 
         liquid_pct = _to_float(allocation_percentages.get("cash"))
 
@@ -152,5 +155,6 @@ class PayloadMetricsMixin:
             largest_asset=largest_asset,
             highest_appreciating_asset=highest_appreciating_asset,
             liquid_for_emergency=liquid_for_emergency,
-            baseline_months=baseline_months,
+            baseline_months=baseline.months_used,
+            baseline_basis=baseline.basis,
         )
