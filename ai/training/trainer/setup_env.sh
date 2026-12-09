@@ -11,6 +11,12 @@ export UV_HTTP_TIMEOUT=900 UV_HTTP_RETRIES=10   # big downloads on a slow line
 [ -x "$VENV/bin/python" ] || uv venv --python 3.12 "$VENV"
 . "$VENV/bin/activate"
 uv pip install torch torchvision --index-url "https://download.pytorch.org/whl/$CUDA"
-uv pip install unsloth unsloth_zoo "transformers>=5" trl datasets accelerate peft bitsandbytes flash-linear-attention
+# lock PyTorch: the next install must not swap it for another build from PyPI (that happened before and gave CUDA 13.0).
+# --override also lets this exact PyTorch pass Unsloth's own version cap (torch<2.15); check_env.py below proves it really works
+python -c "import importlib.metadata as m; print('torch==' + m.version('torch')); print('torchvision==' + m.version('torchvision'))" > "$VENV/lock.txt"
+uv pip install --override "$VENV/lock.txt" unsloth unsloth_zoo "transformers>=5" trl datasets accelerate peft bitsandbytes flash-linear-attention
+WANT="${CUDA#cu}"   # cu134 -> 134 -> 13.4
+python -c "import sys, torch; w = sys.argv[1]; got = torch.version.cuda.replace('.', ''); sys.exit(0 if got == w else 'PyTorch has CUDA ' + torch.version.cuda + ', not the wanted ' + w)" "$WANT"
+[ -n "$WF_REPO" ] && python "$WF_REPO/ai/training/trainer/check_env.py"   # the real test: nothing is marked ready if it fails
 echo "$CUDA" > "$VENV/.ready"
 echo "training environment ready"

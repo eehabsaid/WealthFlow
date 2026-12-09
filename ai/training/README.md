@@ -92,7 +92,7 @@ Invoke-RestMethod -Uri "http://localhost:11434/api/chat" -Method Post -ContentTy
 
 - `trace_store/` AgentTrace (recorded runs, kept in `output/agent_trace_store.jsonl`, one run per line; replaces the old `ai_training_agenttrace` table)  `models/` (re-export)  `migrations/`  `management/commands/` `ai_next_version` and `ai_training`
 - `services/` (Windows side) recorder, judges, generator, runner, export, inspect_file, preflight, train_stage, ollama_stage, wsl, pipeline, testset, evaluate, versions, eval_report, ollama_ctl
-- `trainer/` (runs inside WSL2, no Django) render, train, export_gguf, setup_env.sh  `tests/`  `output/` (git-ignored)
+- `trainer/` (runs inside WSL2, no Django) render, train, export_gguf, setup_env.sh (builds the CUDA 13.4 environment, then runs check_env.py), check_env.py  `tests/`  `output/` (git-ignored)
 
 Hook into the app: one call in `ai/views/ai_chat/chat_pipeline/agent_pipeline.py`. Real chats are recorded only if the
 sysadmin setting `ai_trace_recording` is true.
