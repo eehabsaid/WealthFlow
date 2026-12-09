@@ -10,12 +10,9 @@ lifted out.
 """
 from __future__ import annotations
 
-from datetime import date, timedelta
+from datetime import date
 
-from django.db.models import Sum
-
-from core.models import Expense
-
+from core.services.financial_advisor.shared import get_expense_baseline
 from core.services.balance.net_worth_service.certificate.certificate_forecast_context import ForecastContext
 from core.services.balance.net_worth_service.gold.certificate_forecast_gold_signal import compute_gold_signal
 from core.services.balance.net_worth_service.helpers import _to_float
@@ -85,11 +82,7 @@ def build_forecast_metrics(service, today: date | None = None) -> ForecastContex
     gold_ratio = (comp["gold_value_base"] / total_portfolio) * 100
     fixed_assets_ratio = (comp["fixed_assets_total_base"] / total_portfolio) * 100
 
-    last_90_days = today - timedelta(days=90)
-    expenses = Expense.objects.filter(owner=service.owner, date__gte=last_90_days)
-    total_expenses = _to_float(expenses.aggregate(total=Sum("amount_base"))["total"])
-    months_with_expenses = len(set(expenses.values_list("year", "month")))
-    avg_monthly_expenses = total_expenses / months_with_expenses if months_with_expenses > 0 else 0
+    avg_monthly_expenses = get_expense_baseline(service.owner, today).amount
     obligations_30 = avg_monthly_expenses
     obligations_90 = avg_monthly_expenses * 3
 
