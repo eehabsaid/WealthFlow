@@ -72,7 +72,7 @@ TABLE = {
     "ef_no_expenses": "Aucune dépense n'est enregistrée, la couverture du fonds d'urgence en mois ne peut donc pas être mesurée.",
     "ef_head": "Votre fonds d'urgence couvre {months} mois de dépenses.",
     "ef_liquid": "Liquidités (espèces et certificats, or exclu) : {amount}.",
-    "ef_avg": "Dépenses mensuelles moyennes : {amount} (moyenne des {n} mois avec dépenses sur les 180 derniers jours).",
+    "ef_avg": "Dépenses mensuelles moyennes : {amount} (moyenne des {n} derniers mois complets, hors coûts ponctuels d'actifs).",
     "ef_target": "Objectif de {target} mois = {amount} : {status}",
     "ef_met": "atteint ({ratio} fois l'objectif).", "ef_short": "non atteint, il manque {gap}.",
 }

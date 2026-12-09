@@ -72,7 +72,7 @@ TABLE = {
     "ef_no_expenses": "Es sind noch keine Ausgaben erfasst, daher lässt sich die Reichweite des Notfallfonds in Monaten nicht messen.",
     "ef_head": "Ihr Notfallfonds deckt {months} Monate Ausgaben ab.",
     "ef_liquid": "Liquide Mittel (Bargeld und Zertifikate, ohne Gold): {amount}.",
-    "ef_avg": "Durchschnittliche monatliche Ausgaben: {amount} (Durchschnitt der {n} Monate mit Ausgaben in den letzten 180 Tagen).",
+    "ef_avg": "Durchschnittliche monatliche Ausgaben: {amount} (Durchschnitt der letzten {n} vollen Monate, ohne einmalige Anlagekosten).",
     "ef_target": "Ziel von {target} Monaten = {amount}: {status}",
     "ef_met": "erreicht ({ratio}-faches des Ziels).", "ef_short": "nicht erreicht, es fehlen {gap}.",
 }

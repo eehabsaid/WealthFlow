@@ -1,8 +1,8 @@
 """Emergency-fund capability: how many months of expenses the user's liquid money covers.
 
 One definition, the same one the Financial Advisor screens show (portfolio optimizer `expense_baseline`):
-liquid = cash + certificates (gold excluded) / average monthly expenses of the months recorded in the last
-180 days. The answer states both inputs, so it can never be confused with another "average expenses" figure."""
+liquid = cash + certificates (gold excluded) / average monthly expenses (shared baseline: last full calendar months).
+The answer states both inputs, so it can never be confused with another "average expenses" figure."""
 
 from __future__ import annotations
 

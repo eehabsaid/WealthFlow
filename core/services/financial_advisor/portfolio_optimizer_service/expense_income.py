@@ -8,30 +8,22 @@ from __future__ import annotations
 from datetime import timedelta
 from typing import Tuple
 
-from django.db.models import Sum
+from core.models import BankCertificate, _is_certificate_active
 
-from core.models import BankCertificate, Expense, _is_certificate_active
+from core.services.financial_advisor.shared import get_expense_baseline
 
 from .shared import _to_float
 
 
 class ExpenseIncomeMixin:
     def _month_expense_baseline(self) -> Tuple[float, int]:
-        start_date = self.today - timedelta(days=180)
-        qs = Expense.objects.filter(owner=self.owner, date__gte=start_date)
-        total = _to_float(qs.aggregate(total=Sum("amount_base")).get("total"))
-        active_months = len(set(qs.values_list("year", "month")))
-        return total, active_months
+        baseline = get_expense_baseline(self.owner, self.today)
+        return baseline.amount, baseline.months_used
 
     def _monthly_expense_average(self) -> float:
         if hasattr(self, "_monthly_expenses_override") and self._monthly_expenses_override is not None:
             return max(0.0, self._monthly_expenses_override)
-        total, active_months = self._month_expense_baseline()
-        if active_months > 0:
-            return total / active_months
-        if total > 0:
-            return total / 6.0
-        return 0.0
+        return self._month_expense_baseline()[0]
 
     def _latest_monthly_income(self) -> float:
         from core.services.salary.salary_service import get_current_monthly_salary

@@ -45,7 +45,7 @@ _EN = {
     "ef_no_expenses": "No expenses are recorded yet, so months of emergency-fund coverage cannot be measured.",
     "ef_head": "Your emergency fund covers {months} months of expenses.",
     "ef_liquid": "Liquid money (cash and certificates, gold not included): {amount}.",
-    "ef_avg": "Average monthly expenses: {amount} (average of the {n} month(s) with expenses in the last 180 days).",
+    "ef_avg": "Average monthly expenses: {amount} (average of the last {n} full month(s), one-off asset costs excluded).",
     "ef_target": "Target of {target} months = {amount}: {status}",
     "ef_met": "met ({ratio} times the target).", "ef_short": "not met, short by {gap}.",
     "cert_none": "No active certificates are recorded.",

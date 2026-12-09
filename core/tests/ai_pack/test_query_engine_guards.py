@@ -3,7 +3,7 @@ the deterministic emergency-fund answer, the structure tool's real screens, and 
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from unittest.mock import patch
 
@@ -82,15 +82,16 @@ class EmergencyRoutingTests(SimpleTestCase):
 
 
 class EmergencyAnswerTests(TestCase):
-    """cash 1,000 + certificate 100,000 (fixture); expenses of 600 and 400 in two recent months -> average 500."""
+    """cash 1,000 + certificate 100,000 (fixture); expenses of 600 and 400 on the first day of the two previous full months -> average 500."""
 
     def setUp(self):
         fx.build(self)
         cat = ExpenseCategory.objects.filter(owner=self.user, name="Food").first()
-        Expense.objects.filter(owner=self.user).delete()   # fixture rows are dated 2026 and would fall inside the 180-day window
-        today = date.today()
-        prev = date(today.year - 1, 12, 15) if today.month == 1 else date(today.year, today.month - 1, 15)
-        for d, amt in ((today, "600.00"), (prev, "400.00")):
+        Expense.objects.filter(owner=self.user).delete()   # fixture rows would fall inside the baseline window
+        first = date.today().replace(day=1)
+        prev = (first - timedelta(days=1)).replace(day=1)
+        older = (prev - timedelta(days=1)).replace(day=1)
+        for d, amt in ((older, "600.00"), (prev, "400.00")):
             Expense.objects.create(owner=self.user, category=cat, date=d, year=d.year, month=d.month, amount=Decimal(amt),
                                    amount_base=Decimal(amt), description="recent")
 
@@ -101,7 +102,7 @@ class EmergencyAnswerTests(TestCase):
             gen.assert_not_called()
         self.assertIn("101,000.00 EGP", text)
         self.assertIn("Average monthly expenses: 500.00 EGP", text)
-        self.assertIn("2 month(s)", text)
+        self.assertIn("2 full month(s)", text)
         self.assertIn("covers 202.0 months", text)
         self.assertIn("Target of 6 months = 3,000.00 EGP", text)
         self.assertTrue(data["message"]["tool_calls"][0]["direct_answer"])
@@ -120,7 +121,7 @@ class EmergencyAnswerTests(TestCase):
         base = get_financial_advisor_payload("portfolio_optimizer", self.user)["expense_baseline"]
         for key in ("avg_monthly_expenses", "emergency_fund_months"):   # pre-existing keys keep their meaning
             self.assertIn(key, base)
-        self.assertEqual(base["baseline_window_days"], 180)
+        self.assertEqual(base["baseline_basis"], "full_months")
         self.assertEqual(base["baseline_months"], 2)
         self.assertAlmostEqual(base["liquid_for_emergency"] / base["avg_monthly_expenses"], base["emergency_fund_months"], places=1)
 

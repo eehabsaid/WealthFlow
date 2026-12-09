@@ -11,33 +11,17 @@ CashFlowForecastService in core.py.
 from __future__ import annotations
 
 import calendar
-from datetime import timedelta
 from typing import Dict
 
-from core.models import AssetMortgage, Expense, ReminderRule
+from core.models import AssetMortgage, ReminderRule
+from core.services.financial_advisor.shared import get_expense_baseline
 
 from .helpers import to_float
 
 
 class RecurringMixin:
     def _monthly_expense_base(self, rates: Dict[str, float]) -> float:
-        last_90 = self.today - timedelta(days=90)
-        expenses = list(
-            Expense.objects.select_related("currency")
-            .filter(owner=self.owner, date__gte=last_90)
-            .order_by("date")
-        )
-        if not expenses:
-            return 0.0
-
-        total = 0.0
-        active_months = set()
-        for expense in expenses:
-            total += to_float(expense.amount_base)
-            active_months.add((expense.year, expense.month))
-
-        month_count = len(active_months) or 1
-        return total / month_count
+        return get_expense_baseline(self.owner, self.today).amount
 
     def _monthly_salary_base(self, year: int = None, month: str = None) -> float:
         from core.services.salary.salary_service import get_current_monthly_salary
