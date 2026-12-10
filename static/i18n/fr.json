@@ -472,6 +472,7 @@
   "portfolio_optimizer_rec_vehicles_too_high": "La part des véhicules est au-dessus de la plage efficace.",
   "portfolio_optimizer_rec_certificates_too_high": "Les certificats dominent le portefeuille.",
   "portfolio_optimizer_rec_no_concentration_risk": "Aucun risque de concentration n'est détecté sur les allocations actuelles.",
+  "portfolio_optimizer_rec_concentration_risk": "Un actif, une banque, une devise ou une classe d'actifs est trop concentré. Répartissez votre argent sur davantage d'entre eux.",
   "portfolio_optimizer_rec_upcoming_maturities_boost_liquidity": "Les échéances de certificats à venir devraient renforcer la liquidité.",
   "portfolio_optimizer_rec_well_positioned": "Le portefeuille est bien positionné selon les indicateurs actuels.",
   "portfolio_optimizer_health_explain_strong": "Votre portefeuille est bien diversifié, avec une liquidité solide et une allocation long terme saine.",

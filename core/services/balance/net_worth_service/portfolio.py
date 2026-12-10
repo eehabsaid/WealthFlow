@@ -40,10 +40,21 @@ class NetWorthPortfolioMixin:
 
             cashback_map = self._gold_cashback_by_key()
 
+            liabilities_total = 0.0
+            virtual_rental_income = 0.0
+
             for item in entries:
                 code = str(item.get("currency_code") or "").upper()
                 amount = _to_float(item.get("amount"))
                 balance_type = str(item.get("balance_type") or "")
+                entry_id = str(item.get("id") or "")
+                # Projected (virtual) rows are not cash: a mortgage is a liability, rental income is a projection.
+                if entry_id.startswith("virtual-mortgage-liability"):
+                    liabilities_total += abs(self._converted_base(amount, code, rates))
+                    continue
+                if entry_id.startswith("virtual-rental-income"):
+                    virtual_rental_income += self._converted_base(amount, code, rates)
+                    continue
                 totals_by_currency[code] = totals_by_currency.get(code, 0.0) + amount
 
                 if balance_type == BalanceEntry.BalanceType.CERTIFICATE:
@@ -85,7 +96,8 @@ class NetWorthPortfolioMixin:
             fixed_breakdown = self._fixed_assets_breakdown()
             fixed_total = fixed_breakdown["real_estate"] + fixed_breakdown["vehicles"] + fixed_breakdown["other_assets"]
             liquid_total = cash_total + banks_total + cert_total_base + gold_value
-            net_worth = liquid_total + fixed_total
+            gross_assets = liquid_total + fixed_total
+            net_worth = gross_assets - liabilities_total
 
             allocation_values = {
                 "type_cash": cash_total + banks_total,
@@ -96,7 +108,7 @@ class NetWorthPortfolioMixin:
                 "type_other_assets": fixed_breakdown["other_assets"],
             }
             allocation_pct = {
-                key: round((value / net_worth) * 100, 2) if net_worth > 0 else 0.0
+                key: round((value / gross_assets) * 100, 2) if gross_assets > 0 else 0.0
                 for key, value in allocation_values.items()
             }
 
@@ -117,11 +129,32 @@ class NetWorthPortfolioMixin:
                 "fixed_assets_total_base": fixed_total,
                 "liquid_assets_total_base": liquid_total,
                 "net_worth_base": net_worth,
+                "gross_assets_base": gross_assets,
+                "liabilities_total_base": liabilities_total,
+                "liabilities": self._mortgage_liabilities(),
+                "virtual_rental_income_base": virtual_rental_income,
                 "allocation_values": allocation_values,
                 "allocation_percentages": allocation_pct,
             }
 
         return self._cached("portfolio_components", _build)
+
+    def _mortgage_liabilities(self) -> list:
+        """Mortgages as their own component: remaining balance, end date and monthly installment (assets are in base currency)."""
+        from core.models import AssetMortgage
+
+        rows = AssetMortgage.objects.select_related("asset").filter(
+            asset__owner=self.owner, asset__status="Owned", remaining_balance__gt=0
+        ).order_by("id")
+        return [
+            {
+                "asset_name": m.asset.name,
+                "remaining_balance": _to_float(m.remaining_balance),
+                "monthly_installment": _to_float(m.monthly_installment),
+                "end_date": m.end_date.isoformat() if m.end_date else None,
+            }
+            for m in rows
+        ]
 
     def balance_payload(self) -> dict:
         comp = self.portfolio_components()

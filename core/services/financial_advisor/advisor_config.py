@@ -99,6 +99,24 @@ _DEFAULTS: dict[str, object] = {
     "OVERVIEW_SPENDING_ALERT_PCT": 15.0,
     # Overview: a mortgage installment is an alert only when it is due within this many days.
     "OVERVIEW_MORTGAGE_DUE_DAYS": 7,
+    # ── Portfolio optimizer ──────────────────────────────────────────────
+    # Recommended share (%) of GROSS assets per class: (min, max). Advice and the displayed band use these same values.
+    "PORTFOLIO_BANDS": {
+        "cash": (20.0, 40.0), "certificates": (15.0, 35.0), "gold": (10.0, 20.0),
+        "real_estate": (30.0, 60.0), "vehicles": (0.0, 15.0), "other_assets": (0.0, 15.0),
+    },
+    # Largest single asset class (% of gross assets) above which concentration is flagged.
+    "PORTFOLIO_CLASS_CONCENTRATION_PCT": 50.0,
+    # A class outside its band by at most this many points is "warning", further away is "danger".
+    "PORTFOLIO_STATUS_WARNING_DISTANCE": 2.0,
+    # Health score weights (must add up to 1) and the cash / fixed-asset ranges (%) that score 100.
+    "PORTFOLIO_HEALTH_WEIGHTS": {"liquidity": 0.25, "fixed": 0.20, "gold": 0.15, "emergency": 0.20, "diversification": 0.20},
+    "PORTFOLIO_HEALTH_RANGES": {"liquidity": (15.0, 30.0), "fixed": (40.0, 70.0)},
+    # Health labels: score at or above each value gets that label (excellent, good, average).
+    "PORTFOLIO_HEALTH_LEVELS": (90.0, 75.0, 60.0),
+    # Bonus points (max) for a positive monthly surplus, and the liquidity score floor when cash is high but the emergency fund is met.
+    "PORTFOLIO_SURPLUS_BONUS_MAX": 4.0,
+    "PORTFOLIO_HIGH_LIQUIDITY_SCORE": (88.0, 0.65, 18.0),
     "RISK_ACTION_MIN_SCORES": {"bank": 40.0, "liquidity": 40.0, "goal": 50.0, "asset": 60.0, "income": 50.0},
 }
 

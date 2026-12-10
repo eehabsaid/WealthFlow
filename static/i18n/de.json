@@ -472,6 +472,7 @@
   "portfolio_optimizer_rec_vehicles_too_high": "Der Fahrzeuganteil liegt über dem effizienten Bereich.",
   "portfolio_optimizer_rec_certificates_too_high": "Zertifikate dominieren das Portfolio.",
   "portfolio_optimizer_rec_no_concentration_risk": "Über die aktuellen Allokationen besteht kein Konzentrationsrisiko.",
+  "portfolio_optimizer_rec_concentration_risk": "Eine Anlage, Bank, Währung oder Anlageklasse ist zu stark konzentriert. Verteilen Sie Ihr Geld auf mehr davon.",
   "portfolio_optimizer_rec_upcoming_maturities_boost_liquidity": "Kommende Zertifikatsfälligkeiten erhöhen voraussichtlich die Liquidität.",
   "portfolio_optimizer_rec_well_positioned": "Das Portfolio ist auf Basis der aktuellen Kennzahlen gut positioniert.",
   "portfolio_optimizer_health_explain_strong": "Ihr Portfolio ist gut diversifiziert, mit starker Liquidität und gesunder langfristiger Allokation.",

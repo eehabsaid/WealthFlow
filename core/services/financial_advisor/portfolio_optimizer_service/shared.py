@@ -9,6 +9,7 @@ __init__.py (which imports the mixins).
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Dict
 
 
 def _to_float(value) -> float:
@@ -22,3 +23,12 @@ def _to_float(value) -> float:
 class AllocationBand:
     min_pct: float
     max_pct: float
+
+
+class _BandsFromConfig:
+    """Class-level attribute that reads advisor_config.PORTFOLIO_BANDS on every access (works on class and instance)."""
+
+    def __get__(self, instance, owner) -> Dict[str, AllocationBand]:
+        from core.services.financial_advisor import advisor_config
+
+        return {key: AllocationBand(*band) for key, band in advisor_config.get_dict("PORTFOLIO_BANDS").items()}

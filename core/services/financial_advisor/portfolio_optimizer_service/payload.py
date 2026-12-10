@@ -16,7 +16,7 @@ class PayloadMixin:
     def payload(self) -> dict:
         ctx = self._build_portfolio_context()
 
-        recommendations = self._recommendations(ctx.allocation_percentages, ctx.emergency_months)
+        recommendations = self._recommendations(ctx.allocation_percentages, ctx.emergency_months, ctx.concentration)
         maturity_base_90 = self._upcoming_certificate_maturity_base(ctx.comp, days=90)
         if maturity_base_90 > 0:
             recommendations.append(
@@ -65,6 +65,10 @@ class PayloadMixin:
             },
             "allocation": {
                 "total": round(ctx.total_portfolio, 2),
+                "gross_assets": round(ctx.gross_assets, 2),
+                "liabilities_total": round(ctx.liabilities_total, 2),
+                "net_worth": round(ctx.net_worth, 2),
+                "liabilities": ctx.comp.get("liabilities", []),
                 "cards": ctx.allocation_cards,
                 "percentages": ctx.allocation_percentages,
             },
@@ -100,7 +104,9 @@ class PayloadMixin:
                 },
                 "highest_appreciating_asset": ctx.highest_appreciating_asset,
                 "largest_concentration_pct": round(ctx.largest_category_pct, 2),
-                "warning": ctx.largest_category_pct > 50.0,
+                "warning": bool(ctx.concentration["exceeded"]),
+                "measures": ctx.concentration["measures"],
+                "exceeded": ctx.concentration["exceeded"],
             },
             "opportunities": opportunities,
             "quality_checks": {
@@ -118,7 +124,7 @@ class PayloadMixin:
                 "baseline_basis": ctx.baseline_basis,
                 # Months-of-expenses is unmeasurable without recorded expenses.
                 "emergency_fund_months": (
-                    round(ctx.emergency_months, 2) if ctx.monthly_expenses > 0 else None
+                    round(ctx.emergency_months, 2) if ctx.emergency_months is not None else None
                 ),
             },
         }

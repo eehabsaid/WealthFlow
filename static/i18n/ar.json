@@ -472,6 +472,7 @@
   "portfolio_optimizer_rec_vehicles_too_high": "نسبة المركبات أعلى من النطاق الفعّال.",
   "portfolio_optimizer_rec_certificates_too_high": "الشهادات تهيمن على المحفظة.",
   "portfolio_optimizer_rec_no_concentration_risk": "لا توجد مخاطر تركّز ملحوظة في التوزيع الحالي.",
+  "portfolio_optimizer_rec_concentration_risk": "أحد الأصول أو البنوك أو العملات أو فئات الأصول مركّز أكثر من اللازم. وزّع أموالك على عدد أكبر منها.",
   "portfolio_optimizer_rec_upcoming_maturities_boost_liquidity": "استحقاقات الشهادات القادمة ستزيد السيولة المتاحة.",
   "portfolio_optimizer_rec_well_positioned": "المحفظة في وضع جيد وفق المؤشرات الحالية.",
   "portfolio_optimizer_health_explain_strong": "محفظتك متنوعة بشكل جيد مع سيولة قوية وتخصيص صحي للأصول طويلة الأجل.",

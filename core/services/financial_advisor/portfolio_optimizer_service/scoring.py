@@ -11,6 +11,8 @@ from __future__ import annotations
 
 from typing import Dict
 
+from core.services.financial_advisor import advisor_config
+
 
 class ScoringMixin:
     def _score_range_metric(self, value_pct: float, low: float, high: float) -> float:
@@ -30,11 +32,12 @@ class ScoringMixin:
         return score_diversification(percentages)
 
     def _health_label_key(self, score: float) -> str:
-        if score >= 90:
+        excellent, good, average = advisor_config.get("PORTFOLIO_HEALTH_LEVELS")
+        if score >= excellent:
             return "portfolio_optimizer_health_excellent"
-        if score >= 75:
+        if score >= good:
             return "portfolio_optimizer_health_good"
-        if score >= 60:
+        if score >= average:
             return "portfolio_optimizer_health_average"
         return "portfolio_optimizer_health_attention"
 
@@ -72,13 +75,16 @@ class ScoringMixin:
             return "portfolio_optimizer_diversification_moderate"
         return "portfolio_optimizer_diversification_weak"
 
-    def _health_explanation_key(self, *, score: float, emergency_months: float, largest_concentration_pct: float, asset_classes_owned: int, gold_pct: float) -> str:
-        if score >= 85 and emergency_months >= 6 and largest_concentration_pct <= 50 and asset_classes_owned >= 2:
+    def _health_explanation_key(self, *, score: float, emergency_months: float | None, largest_concentration_pct: float, asset_classes_owned: int, gold_pct: float) -> str:
+        target = advisor_config.get_int("EMERGENCY_FUND_TARGET_MONTHS")
+        limit = advisor_config.get_float("PORTFOLIO_CLASS_CONCENTRATION_PCT")
+        measured = emergency_months is not None
+        if score >= 85 and measured and emergency_months >= target and largest_concentration_pct <= limit and asset_classes_owned >= 2:
             return "portfolio_optimizer_health_explain_strong"
-        if emergency_months < 6:
+        if measured and emergency_months < target:
             return "portfolio_optimizer_health_explain_liquidity_gap"
         if gold_pct < self.RECOMMENDED_BANDS["gold"].min_pct:
             return "portfolio_optimizer_health_explain_gold_low"
-        if largest_concentration_pct > 50:
+        if largest_concentration_pct > limit:
             return "portfolio_optimizer_health_explain_concentration"
         return "portfolio_optimizer_health_explain_balanced"

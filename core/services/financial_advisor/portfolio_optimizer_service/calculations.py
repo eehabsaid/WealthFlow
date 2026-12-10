@@ -8,6 +8,8 @@ of splitting core/services/financial_advisor/portfolio_optimizer_service.py
 """
 from typing import Dict, List
 
+from core.services.financial_advisor import advisor_config
+
 def _to_float(value) -> float:
     if value is None:
         return 0.0
@@ -32,15 +34,19 @@ def score_range_metric(value_pct: float, low: float, high: float) -> float:
     penalty = min(100.0, (distance / spread) * 75.0)
     return max(0.0, 100.0 - penalty)
 
-def emergency_fund_months(liquid_value: float, monthly_expenses: float) -> float:
+def emergency_fund_months(liquid_value: float, monthly_expenses: float):
+    """Months of expenses the liquid money covers; None ("n/a") when there is no expense data to measure against."""
     if monthly_expenses <= 0:
-        return 12.0
+        return None
     return liquid_value / monthly_expenses
 
-def score_emergency_fund(months: float) -> float:
-    if months >= 6.0:
+def score_emergency_fund(months) -> float:
+    target = float(advisor_config.get_int("EMERGENCY_FUND_TARGET_MONTHS"))
+    if months is None:
+        return 0.0
+    if months >= target:
         return 100.0
-    return max(0.0, min(100.0, (months / 6.0) * 100.0))
+    return max(0.0, min(100.0, (months / target) * 100.0))
 
 def score_diversification(percentages: Dict[str, float]) -> float:
     keys = [key for key in percentages if percentages[key] > 0]

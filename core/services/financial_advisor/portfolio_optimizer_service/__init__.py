@@ -47,7 +47,7 @@ from .payload import PayloadMixin
 from .payload_metrics import PayloadMetricsMixin
 from .recommendations import RecommendationsMixin
 from .scoring import ScoringMixin
-from .shared import AllocationBand
+from .shared import AllocationBand, _BandsFromConfig
 from .top_assets import TopAssetsMixin
 
 __all__ = [
@@ -76,15 +76,8 @@ class PortfolioOptimizerService(
         "other_assets": "portfolio_optimizer_asset_other_assets",
     }
 
-    # Recommended ranges kept as constants by product requirement.
-    RECOMMENDED_BANDS: Dict[str, AllocationBand] = {
-        "cash": AllocationBand(20.0, 40.0),
-        "certificates": AllocationBand(15.0, 35.0),
-        "gold": AllocationBand(10.0, 20.0),
-        "real_estate": AllocationBand(30.0, 60.0),
-        "vehicles": AllocationBand(0.0, 15.0),
-        "other_assets": AllocationBand(0.0, 15.0),
-    }
+    # Recommended ranges (advisor_config.PORTFOLIO_BANDS): the same values drive the cards and the advice.
+    RECOMMENDED_BANDS = _BandsFromConfig()
 
     HOLDING_ORDER = [
         "cash",

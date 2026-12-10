@@ -476,6 +476,7 @@
   "portfolio_optimizer_rec_vehicles_too_high": "Vehicle allocation is above the efficient range.",
   "portfolio_optimizer_rec_certificates_too_high": "Certificates dominate the portfolio.",
   "portfolio_optimizer_rec_no_concentration_risk": "No concentration risk detected across current allocations.",
+  "portfolio_optimizer_rec_concentration_risk": "One holding, bank, currency or asset class is too concentrated. Spread your money across more of them.",
   "portfolio_optimizer_rec_upcoming_maturities_boost_liquidity": "Upcoming certificate maturities are expected to increase liquidity.",
   "portfolio_optimizer_rec_well_positioned": "Portfolio is well positioned based on current metrics.",
   "portfolio_optimizer_health_explain_strong": "Your portfolio is well diversified with strong liquidity and healthy long-term asset allocation.",

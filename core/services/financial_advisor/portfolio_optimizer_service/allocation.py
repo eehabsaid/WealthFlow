@@ -7,6 +7,8 @@ from __future__ import annotations
 
 from typing import Dict, List, Tuple
 
+from core.services.financial_advisor import advisor_config
+
 from .shared import AllocationBand, _to_float
 
 
@@ -39,7 +41,7 @@ class AllocationMixin:
             status_key = "portfolio_optimizer_status_above_range"
         else:
             status_key = "portfolio_optimizer_status_in_range"
-        if distance <= 2.0:
+        if distance <= advisor_config.get_float("PORTFOLIO_STATUS_WARNING_DISTANCE"):
             return "warning", status_key
         return "danger", status_key
 

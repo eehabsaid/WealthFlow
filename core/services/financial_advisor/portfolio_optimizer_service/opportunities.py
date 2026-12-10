@@ -8,6 +8,8 @@ from __future__ import annotations
 
 from typing import Dict, List
 
+from core.services.financial_advisor import advisor_config
+
 from .shared import _to_float
 
 
@@ -38,10 +40,12 @@ class OpportunitiesMixin:
 
         maturity_base_90 = self._upcoming_certificate_maturity_base(comp, days=90)
         concentration_pct = max((_to_float(value) for value in percentages.values()), default=0.0)
+        target_months = advisor_config.get_int("EMERGENCY_FUND_TARGET_MONTHS")
+        emergency_low = emergency_months is not None and emergency_months < target_months
 
         if "portfolio_optimizer_rec_cash_too_high" in recommendation_keys:
             add("portfolio_optimizer_opp_reduce_idle_cash", "portfolio_optimizer_opp_impact_idle_cash", "medium")
-        if "portfolio_optimizer_rec_certificates_too_high" in recommendation_keys and concentration_pct > 35.0:
+        if "portfolio_optimizer_rec_certificates_too_high" in recommendation_keys and concentration_pct > self.RECOMMENDED_BANDS["certificates"].max_pct:
             add("portfolio_optimizer_opp_diversify_certificates", "portfolio_optimizer_opp_impact_reduce_concentration", "low")
         if "portfolio_optimizer_rec_gold_too_low" in recommendation_keys:
             add("portfolio_optimizer_opp_increase_gold", "portfolio_optimizer_opp_impact_gold_balance", "medium")
@@ -51,7 +55,7 @@ class OpportunitiesMixin:
         if maturity_base_90 > 0:
             add("portfolio_optimizer_opp_reinvest_maturities", "portfolio_optimizer_opp_impact_reinvest_maturities", "low")
 
-        if emergency_months < 6.0 and cash_pct < 20.0:
+        if emergency_low and cash_pct < self.RECOMMENDED_BANDS["cash"].min_pct:
             add("portfolio_optimizer_opp_improve_liquidity", "portfolio_optimizer_opp_impact_cash_buffer", "low")
 
         if not opportunities and cash_pct > self.RECOMMENDED_BANDS["cash"].max_pct and gold_pct < self.RECOMMENDED_BANDS["gold"].min_pct:

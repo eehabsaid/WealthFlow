@@ -11,7 +11,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Dict, List
 
-from core.services.financial_advisor.shared import get_expense_baseline
+from core.services.financial_advisor import advisor_config
+from core.services.financial_advisor.shared import concentration_report, get_expense_baseline
 
 from .shared import _to_float
 
@@ -23,7 +24,7 @@ class PortfolioContext:
     allocation_values: Dict[str, float]
     allocation_percentages: Dict[str, float]
     monthly_expenses: float
-    emergency_months: float
+    emergency_months: float | None
     health_score: float
     metrics: Dict[str, float]
     allocation_cards: List[dict]
@@ -43,47 +44,58 @@ class PortfolioContext:
     liquid_for_emergency: float = 0.0   # cash + certificates (gold excluded): the numerator of emergency_months
     baseline_months: int = 0            # full calendar months averaged into monthly_expenses
     baseline_basis: str = "none"        # full_months | prorated_current | none
+    concentration: dict = field(default_factory=dict)  # shared concentration engine report
+    gross_assets: float = 0.0
+    liabilities_total: float = 0.0
+    net_worth: float = 0.0
 
 
 class PayloadMetricsMixin:
     def _build_portfolio_context(self) -> PortfolioContext:
         comp = self.net_worth.portfolio_components()
-        total_portfolio = _to_float(comp.get("net_worth_base"))
+        net_worth = _to_float(comp.get("net_worth_base"))
+        gross_assets = _to_float(comp.get("gross_assets_base")) or net_worth
+        liabilities_total = _to_float(comp.get("liabilities_total_base"))
         allocation_values = self._allocation_values(comp)
-        allocation_percentages = self._allocation_percentages(allocation_values, total_portfolio)
+        # Percentages use GROSS assets so they always add up to 100%; liabilities are shown separately.
+        allocation_percentages = self._allocation_percentages(allocation_values, gross_assets)
+        total_portfolio = gross_assets
 
         monthly_expenses = self._monthly_expense_average()
         liquid_for_emergency = allocation_values["cash"] + allocation_values["certificates"]
         emergency_months = self._emergency_fund_months(liquid_for_emergency, monthly_expenses)
         baseline = get_expense_baseline(self.owner, self.today)
+        target_months = advisor_config.get_int("EMERGENCY_FUND_TARGET_MONTHS")
 
         liquid_pct = _to_float(allocation_percentages.get("cash"))
+        ranges = advisor_config.get_dict("PORTFOLIO_HEALTH_RANGES")
+        gold_band = self.RECOMMENDED_BANDS["gold"]
 
-        liquidity_metric = self._score_range_metric(liquid_pct, 15.0, 30.0)
-        if liquid_pct > 30.0 and emergency_months >= 6.0:
-            liquidity_metric = max(liquidity_metric, 88.0 - min((liquid_pct - 30.0) * 0.65, 18.0))
+        liquidity_metric = self._score_range_metric(liquid_pct, *ranges["liquidity"])
+        liq_floor, liq_slope, liq_cap = advisor_config.get("PORTFOLIO_HIGH_LIQUIDITY_SCORE")
+        if liquid_pct > ranges["liquidity"][1] and emergency_months is not None and emergency_months >= target_months:
+            liquidity_metric = max(liquidity_metric, liq_floor - min((liquid_pct - ranges["liquidity"][1]) * liq_slope, liq_cap))
         fixed_metric = self._score_range_metric(
             _to_float(allocation_percentages.get("real_estate"))
             + _to_float(allocation_percentages.get("vehicles"))
             + _to_float(allocation_percentages.get("other_assets")),
-            40.0,
-            70.0,
+            *ranges["fixed"],
         )
-        gold_metric = self._score_range_metric(_to_float(allocation_percentages.get("gold")), 10.0, 20.0)
+        gold_metric = self._score_range_metric(_to_float(allocation_percentages.get("gold")), gold_band.min_pct, gold_band.max_pct)
         emergency_metric = self._score_emergency_fund(emergency_months)
         diversification_metric = self._score_diversification(allocation_percentages)
 
-        weighted_score = (
-            (liquidity_metric * 0.25)
-            + (fixed_metric * 0.20)
-            + (gold_metric * 0.15)
-            + (emergency_metric * 0.20)
-            + (diversification_metric * 0.20)
-        )
+        weights = dict(advisor_config.get_dict("PORTFOLIO_HEALTH_WEIGHTS"))
+        scores = {"liquidity": liquidity_metric, "fixed": fixed_metric, "gold": gold_metric,
+                  "emergency": emergency_metric, "diversification": diversification_metric}
+        if emergency_months is None:  # unmeasurable: leave it out and re-balance the remaining weights
+            weights.pop("emergency")
+        weighted_score = sum(scores[key] * weight for key, weight in weights.items()) / sum(weights.values())
         monthly_income = self._latest_monthly_income()
         monthly_cash_flow = monthly_income - monthly_expenses
         if monthly_cash_flow > 0:
-            weighted_score += min(4.0, (monthly_cash_flow / max(monthly_expenses, 1.0)) * 4.0)
+            bonus_max = advisor_config.get_float("PORTFOLIO_SURPLUS_BONUS_MAX")
+            weighted_score += min(bonus_max, (monthly_cash_flow / max(monthly_expenses, 1.0)) * bonus_max)
         health_score = round(max(0.0, min(100.0, weighted_score)), 1)
 
         allocation_cards = self._allocation_cards(allocation_values, allocation_percentages)
@@ -120,6 +132,12 @@ class PayloadMetricsMixin:
             diversification_metric=diversification_metric,
         )
 
+        concentration = concentration_report(
+            allocation_percentages,
+            {k: allocation_values[k] for k in ("real_estate", "gold", "vehicles", "other_assets")},
+            bank_exposure,
+            currency_exposure,
+        )
         largest_bank = bank_exposure[0] if bank_exposure else {"bank_name": "-", "value": 0.0}
         largest_currency = currency_exposure[0] if currency_exposure else {"code": "", "value": 0.0}
         largest_asset = top_assets[0] if top_assets else {"asset": "-", "value": 0.0}
@@ -157,4 +175,8 @@ class PayloadMetricsMixin:
             liquid_for_emergency=liquid_for_emergency,
             baseline_months=baseline.months_used,
             baseline_basis=baseline.basis,
+            concentration=concentration,
+            gross_assets=gross_assets,
+            liabilities_total=liabilities_total,
+            net_worth=net_worth,
         )

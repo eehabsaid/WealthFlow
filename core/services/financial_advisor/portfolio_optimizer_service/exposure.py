@@ -21,7 +21,8 @@ class ExposureMixin:
 
         entries = BalanceEntry.objects.select_related("currency", "bank").filter(owner=self.owner)
         for entry in entries:
-            if not entry.bank_id:
+            # Certificate-type balance rows mirror the BankCertificate records counted below: never twice.
+            if not entry.bank_id or entry.balance_type == BalanceEntry.BalanceType.CERTIFICATE:
                 continue
             bank_name = entry.bank.name if entry.bank else "-"
             code = str(entry.currency.code if entry.currency else "").upper() or get_user_base_code(self.owner)
@@ -50,20 +51,32 @@ class ExposureMixin:
         return result
 
     def _currency_exposure(self, comp: dict) -> List[dict]:
+        """Value by currency: cash/bank rows + active certificates (each counted once) + gold. No virtual rows, no liabilities."""
         from core.services.shared.base_currency import get_user_base_code
 
         rates = comp.get("rates", {})
-        totals = comp.get("totals_by_currency", {})
         base_code = get_user_base_code(self.owner)
-        rows: List[dict] = []
-        for code, amount in totals.items():
-            upper_code = str(code or "").upper() or base_code
-            value = _to_float(amount)
-            if upper_code == "GOLD":
-                value = _to_float(comp.get("gold_value_base"))
-            elif upper_code != base_code:
-                value = value * _to_float(rates.get(upper_code))
-            rows.append({"code": upper_code, "value": round(value, 2)})
+        totals: dict = {}
+
+        def add(code: str, amount: float) -> None:
+            rate = 1.0 if code == base_code else (_to_float(rates.get(code)) or 0.0)
+            totals[code] = totals.get(code, 0.0) + amount * rate
+
+        for item in comp.get("entries", []):
+            if str(item.get("id", "")).startswith("virtual-"):
+                continue
+            if item.get("balance_type") == BalanceEntry.BalanceType.CERTIFICATE:
+                continue
+            code = str(item.get("currency_code") or "").upper() or base_code
+            if code != "GOLD":
+                add(code, _to_float(item.get("amount")))
+        for cert in BankCertificate.objects.select_related("currency").filter(owner=self.owner):
+            if _is_certificate_active(cert):
+                add(str(cert.currency.code if cert.currency else "").upper() or base_code, _to_float(cert.amount))
+        gold_value = _to_float(comp.get("gold_value_base"))
+        if gold_value > 0:
+            totals["GOLD"] = gold_value
+        rows = [{"code": code, "value": round(value, 2)} for code, value in totals.items() if value > 0]
         rows.sort(key=lambda item: item["value"], reverse=True)
         return rows
 
