@@ -134,7 +134,7 @@ SECTIONS = [
         ],
         notes=[
             "The AI is strictly read-only: it never modifies your data.",
-            "Supported providers: Ollama (local), OpenAI, Claude, Gemini, Azure OpenAI. The active provider is set in Settings → AI Advisor (sysadmin) or My AI Settings (per-user).",
+            "Supported providers: Ollama (local), OpenAI, Claude, Gemini, Azure OpenAI, Local model (PyTorch, runs on your own PC). The active provider is set in Settings → AI Advisor (sysadmin) or My AI Settings (per-user).",
             "Instant Data Answers (direct answers) bypass the LLM for simple data lookups, saving tokens.",
             "Multi-agent orchestration lets specialised agents collaborate on complex questions.",
         ],
@@ -672,11 +672,11 @@ SECTIONS = [
     _sec(
         "37", "AI Advisor", 1,
         "Sysadmin-only. Configure the app-wide AI provider, model, and pipeline settings. Supports "
-        "Ollama (local), OpenAI, Claude, Gemini, and Azure OpenAI. Manages models, datasets, benchmarks, "
+        "Ollama (local), OpenAI, Claude, Gemini, Azure OpenAI, and Local model (PyTorch). Manages models, datasets, benchmarks, "
         "autonomous learning, permission tiers, and answer validation.",
         steps=[
             "Go to Settings → AI Advisor (visible only to sysadmins).",
-            "Select the AI provider: Ollama, OpenAI, Claude, Gemini, or Azure OpenAI.",
+            "Select the AI provider: Ollama, OpenAI, Claude, Gemini, Azure OpenAI, or Local model (PyTorch: set its server URL and model name; the key is optional).",
             "Enter the provider-specific settings: model name, API key, base URL, context size, timeout.",
             "Configure sampling parameters: temperature, top-p, top-k, repeat penalty, seed, max tokens.",
             "Set the permission tier: Read Only, Read + Execute, or Read + Execute + Modify.",
@@ -760,7 +760,7 @@ SECTIONS = [
             "Recurring Transaction: A budget item that auto-posts on a schedule (monthly, weekly, etc.).",
             "Sysadmin: A user with the is_sysadmin flag, granting access to all five sysadmin-only tabs.",
             "Token: A unit of text used by LLMs; monthly token limits cap AI usage per user.",
-            "Provider: The AI backend (Ollama, OpenAI, Claude, Gemini, Azure OpenAI).",
+            "Provider: The AI backend (Ollama, OpenAI, Claude, Gemini, Azure OpenAI, Local model).",
             "Permission Key: A string identifier (e.g. 'settings_billing') that grants access to a page or tab.",
         ],
     ),

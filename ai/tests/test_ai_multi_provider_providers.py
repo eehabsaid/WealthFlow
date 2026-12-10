@@ -37,7 +37,7 @@ class AIProviderClassesTests(TestCase):
     def test_available_providers_registry(self):
         self.assertCountEqual(
             list(AVAILABLE_AI_PROVIDERS.keys()),
-            ["ollama", "openai", "claude", "gemini", "azure"]
+            ["ollama", "openai", "claude", "gemini", "azure", "local"]
         )
 
     def test_get_active_ai_provider_factory(self):

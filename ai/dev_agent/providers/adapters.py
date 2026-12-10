@@ -100,6 +100,15 @@ class OpenAI(_Base):
             raise ProviderError("unexpected OpenAI reply shape") from exc
 
 
+class Local(OpenAI):
+    """Own PyTorch model server (ai/local_server) or any OpenAI-compatible local server; the key is optional."""
+
+    name = "local"
+
+    def _post(self, url: str, headers: dict, body: dict) -> dict:
+        return super()._post(url, headers if self.api_key else {}, body)
+
+
 class Gemini(_Base):
     name = "gemini"
     native_tools = True
@@ -135,5 +144,6 @@ __all__ = [
     "Ollama",
     "Anthropic",
     "OpenAI",
+    "Local",
     "Gemini",
 ]

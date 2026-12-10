@@ -1,7 +1,7 @@
 import { ApiError, type AgentClient, type Subscription } from "./client";
 import { readAttachment, type Chip, type Item, type Kind } from "./attach";
 
-export const PROVIDERS = ["ollama", "anthropic", "openai", "gemini"];
+export const PROVIDERS = ["ollama", "anthropic", "openai", "local", "gemini"];
 // The context values the "Context & limits" page may write (coding_agent/agent_settings.json); the server validates and clamps them again.
 export const CONTEXT_KEYS = ["context_window", "reserve_tokens", "max_output_tokens", "max_tool_result_chars", "max_steps_per_package", "max_fix_rounds", "timeout_s", "command_timeout_s"];
 

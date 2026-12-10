@@ -157,6 +157,10 @@ def persist_ai_settings(data, validated, user=None):
         AISetting.set("ai_openai_model", str(data["ai_openai_model"] or "").strip(), user=user)
     if "ai_openai_base_url" in data:
         AISetting.set("ai_openai_base_url", str(data["ai_openai_base_url"] or "").strip(), user=user)
+    if "ai_local_model" in data:
+        AISetting.set("ai_local_model", str(data["ai_local_model"] or "").strip(), user=user)
+    if "ai_local_url" in data:
+        AISetting.set("ai_local_url", str(data["ai_local_url"] or "").strip(), user=user)
     if "ai_claude_model" in data:
         AISetting.set("ai_claude_model", str(data["ai_claude_model"] or "").strip(), user=user)
     if "ai_gemini_model" in data:
@@ -169,7 +173,7 @@ def persist_ai_settings(data, validated, user=None):
         AISetting.set("ai_azure_api_version", str(data["ai_azure_api_version"] or "").strip(), user=user)
 
     # Save secrets with Fernet encryption; masked submissions preserve ciphertext.
-    secret_keys = ("ai_openai_api_key", "ai_claude_api_key", "ai_gemini_api_key", "ai_azure_api_key")
+    secret_keys = ("ai_openai_api_key", "ai_claude_api_key", "ai_gemini_api_key", "ai_azure_api_key", "ai_local_api_key")
     for sk in secret_keys:
         if sk in data:
             val = str(data[sk] or "").strip()

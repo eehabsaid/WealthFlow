@@ -78,3 +78,40 @@ class DevAgentChapterTests(SimpleTestCase):
             text = open(out, encoding="utf-8").read()
         for expected in ("Agent de codage", "Paramètres de l'agent", "Entraînement de l'agent", "python -m ai.dev_agent settings"):
             self.assertIn(expected, text)
+
+
+class LocalModelChapterTests(SimpleTestCase):
+    """The local model server has its own chapter next to the coding agent: admin and technical guides only, real commands, titles in four languages."""
+
+    def setUp(self):
+        self.model = DocumentationModel({"pages": []}, content())
+
+    def test_the_chapter_exists_with_real_text_and_no_warnings(self):
+        (top,) = [n for n in self.model.nodes if n.id == "local-model"]
+        text = json.dumps([top.purpose, top.steps])
+        for real in ("start.ps1", "server.example.json", "/health", "Local model (PyTorch)", "idle_unload_s"):
+            self.assertIn(real, text)
+        self.assertEqual(self.model.validation_warnings, [])
+
+    def test_guides_and_titles(self):
+        ids = lambda gen: [n.id for n in gen(self.model).filter_model()]   # noqa: E731
+        self.assertIn("local-model", ids(AdminGuideGenerator))
+        self.assertIn("local-model", ids(TechnicalGuideGenerator))
+        self.assertNotIn("local-model", ids(UserGuideGenerator))
+        titles = {lang: Translator(lang)._t_title("docgen_sec_local_model") for lang in ("en", "ar", "fr", "de")}
+        self.assertEqual(titles["en"], "Local Model Server")
+        self.assertEqual(len(set(titles.values())), 4)
+
+    def test_the_markdown_guide_carries_the_chapter(self):
+        flat = NamingMixin()._flatten_tree(AdminGuideGenerator(self.model).filter_model())
+        tr = Translator("de")
+        for node in flat:
+            node.title, node.navigation = tr._t_title(node.title), [tr._t_title(x) for x in node.navigation]
+        context = {**fixed_labels(tr.translations), "app_name": "WealthFlow", "guide_type": "Admin", "title": "T", "date": "2026-12-10", "language": "DE", "theme": "Dark",
+                   "device": "Desktop", "version": "1.0", "page_title": "T", "is_technical": False}
+        with tempfile.TemporaryDirectory() as folder:
+            out = os.path.join(folder, "g.md")
+            MarkdownRenderer().render(flat, out, context)
+            text = open(out, encoding="utf-8").read()
+        for expected in ("Lokaler Modellserver", "start.ps1"):
+            self.assertIn(expected, text)

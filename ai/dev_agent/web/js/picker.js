@@ -1,6 +1,6 @@
 import { clear, el } from "./dom.js";
 
-const PROVIDERS = ["ollama", "anthropic", "openai", "gemini"];
+const PROVIDERS = ["ollama", "anthropic", "openai", "local", "gemini"];
 
 // Click the model name: choose provider and model. By default the choice is saved in the shared settings (CLI, Web UI and VS Code all use it);
 // "only for the next task" keeps the shared settings untouched.

@@ -7,6 +7,7 @@ from typing import Any, Optional, Type
 from ai.integrations.azure_openai_provider import AzureOpenAIProvider
 from ai.integrations.claude_provider import ClaudeProvider
 from ai.integrations.gemini_provider import GeminiProvider
+from ai.integrations.local_provider import LocalProvider
 from ai.integrations.openai_provider import OpenAIProvider
 
 from ai.integrations.ai_provider.base import BaseAIProvider
@@ -18,6 +19,7 @@ AVAILABLE_AI_PROVIDERS: dict[str, Type[BaseAIProvider]] = {
     "claude": ClaudeProvider,
     "gemini": GeminiProvider,
     "azure": AzureOpenAIProvider,
+    "local": LocalProvider,
 }
 
 

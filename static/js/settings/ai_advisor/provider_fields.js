@@ -9,6 +9,7 @@ window.AIA.getProviderModelValue = function (providerKey) {
   if (providerKey === "openai") return window.AIA.state.currentAISettings.ai_openai_model || "";
   if (providerKey === "claude") return window.AIA.state.currentAISettings.ai_claude_model || "";
   if (providerKey === "gemini") return window.AIA.state.currentAISettings.ai_gemini_model || "";
+  if (providerKey === "local") return window.AIA.state.currentAISettings.ai_local_model || "";
   if (providerKey === "azure") return window.AIA.state.currentAISettings.ai_azure_deployment || "";
   return window.AIA.state.currentAISettings.ai_model || "";
 };
@@ -39,7 +40,8 @@ window.AIA.renderProviderFields = function (providerKey) {
         f.name === "ai_openai_model" ||
         f.name === "ai_claude_model" ||
         f.name === "ai_gemini_model" ||
-        f.name === "ai_azure_deployment"
+        f.name === "ai_azure_deployment" ||
+        f.name === "ai_local_model"
       ) {
         return ""; // Model is rendered in main top control
       }

@@ -12,6 +12,7 @@ from ai.services.ai_defaults import DEFAULT_OLLAMA_MODEL
 from ai.services.credential_encryption import decrypt_credential, mask_credential, using_default_key
 from ai.services.tools.permissions import resolve_granted_tier
 from ai.integrations.ai_provider import AVAILABLE_AI_PROVIDERS
+from ai.integrations.local_provider.config import DEFAULT_LOCAL_URL
 from ai.views.settings.ai_pipeline_settings import get_pipeline_settings
 from ai.views.settings.ai_image_settings_helpers import build_image_settings_payload
 from ai.views.settings.ai_speech_settings_helpers import build_speech_settings_payload
@@ -96,6 +97,7 @@ def build_ai_settings_get_payload(user=None):
     claude_key_dec = decrypt_credential(get("ai_claude_api_key", "").strip())
     gemini_key_dec = decrypt_credential(get("ai_gemini_api_key", "").strip())
     azure_key_dec = decrypt_credential(get("ai_azure_api_key", "").strip())
+    local_key_dec = decrypt_credential(get("ai_local_api_key", "").strip())
 
     providers_schema = [
         cls.get_config_schema() for cls in AVAILABLE_AI_PROVIDERS.values()
@@ -133,6 +135,10 @@ def build_ai_settings_get_payload(user=None):
         "ai_gemini_api_key": mask_credential(gemini_key_dec),
         "ai_gemini_is_configured": bool(gemini_key_dec),
         "ai_gemini_model": get("ai_gemini_model", "").strip(),
+        "ai_local_api_key": mask_credential(local_key_dec),
+        "ai_local_is_configured": bool(get("ai_local_model", "").strip()),
+        "ai_local_model": get("ai_local_model", "").strip(),
+        "ai_local_url": get("ai_local_url", DEFAULT_LOCAL_URL).strip(),
         "ai_azure_api_key": mask_credential(azure_key_dec),
         "ai_azure_is_configured": bool(azure_key_dec),
         "ai_azure_endpoint": get("ai_azure_endpoint", "").strip(),

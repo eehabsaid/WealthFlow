@@ -12,11 +12,13 @@ from ai.utils.json_body import parse_json_body
 from ai.views.mixins import AdminRequiredMixin
 from ai.models import AISetting
 from ai.services.credential_encryption import decrypt_credential, is_masked
+from ai.integrations.local_provider.config import DEFAULT_LOCAL_URL
 from ai.integrations.ai_provider import (
     AVAILABLE_AI_PROVIDERS,
     AzureOpenAIProvider,
     ClaudeProvider,
     GeminiProvider,
+    LocalProvider,
     OllamaProvider,
     OpenAIProvider,
 )
@@ -77,6 +79,12 @@ class AIConnectionTestView(AdminRequiredMixin, View):
             api_version = str(data.get("api_version") or data.get("ai_azure_api_version") or AISetting.get("ai_azure_api_version", "2024-06-01")).strip()
             provider_inst = AzureOpenAIProvider(api_key=key_val, endpoint=endpoint, deployment=deployment, api_version=api_version, timeout=timeout)
             model = deployment
+        elif provider_key == "local":
+            key_raw = str(data.get("api_key") or data.get("ai_local_api_key") or "").strip()
+            key_val = decrypt_credential(AISetting.get("ai_local_api_key", "").strip()) if is_masked(key_raw) or not key_raw else key_raw
+            model = str(data.get("model") or data.get("ai_local_model") or AISetting.get("ai_local_model", "")).strip()
+            base_url = str(data.get("base_url") or data.get("ai_local_url") or AISetting.get("ai_local_url", DEFAULT_LOCAL_URL)).strip()
+            provider_inst = LocalProvider(api_key=key_val, model=model, base_url=base_url, timeout=timeout)
         else:
             provider_inst = cls.from_settings()
             model = str(data.get("model") or "").strip()

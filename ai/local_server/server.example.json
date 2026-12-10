@@ -1,0 +1,13 @@
+{
+  "model_dir": "/mnt/d/AI-Models/training/qwen3-8b",
+  "adapter_dir": "",
+  "served_name": "wealthflow-local",
+  "host": "127.0.0.1",
+  "port": 8000,
+  "load_in_4bit": true,
+  "enable_thinking": false,
+  "max_context": 32768,
+  "default_max_tokens": 2048,
+  "idle_unload_s": 900,
+  "api_key": ""
+}

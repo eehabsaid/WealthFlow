@@ -1,6 +1,6 @@
 import { clear, el } from "./dom.js";
 
-const PROVIDERS = ["ollama", "anthropic", "openai", "gemini"];
+const PROVIDERS = ["ollama", "anthropic", "openai", "local", "gemini"];
 
 // Web UI only: provider, model and API keys. A key goes from this page straight to the local server and into the OS keyring; it is never shown
 // again. (The VS Code view never has a key field: the extension asks for keys with its own native input box.)

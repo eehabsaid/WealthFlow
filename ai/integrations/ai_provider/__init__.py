@@ -7,6 +7,7 @@ Supports pluggable AI providers behind BaseAIProvider interface:
 - ClaudeProvider (Anthropic Messages API)
 - GeminiProvider (Google Generative AI REST API)
 - AzureOpenAIProvider (Azure OpenAI Deployment API)
+- LocalProvider (own PyTorch model server, OpenAI-compatible, see ai/local_server)
 
 Standard urllib.request is used for all outbound calls — zero external dependencies.
 
@@ -27,6 +28,7 @@ from ai.integrations.ai_provider.factory import (
     AzureOpenAIProvider,
     ClaudeProvider,
     GeminiProvider,
+    LocalProvider,
     OpenAIProvider,
 )
 
@@ -39,5 +41,6 @@ __all__ = [
     "AzureOpenAIProvider",
     "ClaudeProvider",
     "GeminiProvider",
+    "LocalProvider",
     "OpenAIProvider",
 ]

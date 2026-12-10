@@ -82,6 +82,7 @@ window.AIA.saveAISettingsFromGui = async function () {
   if (provider === "openai") payload.ai_openai_model = model;
   if (provider === "claude") payload.ai_claude_model = model;
   if (provider === "gemini") payload.ai_gemini_model = model;
+  if (provider === "local") payload.ai_local_model = model;
   if (provider === "azure") payload.ai_azure_deployment = model;
 
   // Collect all provider specific inputs

@@ -1360,5 +1360,17 @@
       "Review the grouped bars by source and the green/red Change chart.",
       "Read Change (B minus A) and % (against A) in the breakdown; click a row for its records."
     ]
+  },
+  "local-model": {
+    "purpose": "The local model server runs your own trained model with PyTorch inside WSL and answers on an OpenAI-compatible address, so WealthFlow AI and the coding agent can use it without Ollama. It is one more provider in the provider list: you set its URL and model name like any other provider and can switch back at any time.",
+    "steps": [
+      "Copy ai/local_server/server.example.json to a place of your choice (for example D:\\AI-Models\\server.json) and set model_dir to the model folder as WSL sees it (/mnt/d/...). Set adapter_dir if you want a trained add-on loaded on top.",
+      "Start it from the project folder in PowerShell: .\\ai\\local_server\\start.ps1 -Config D:\\AI-Models\\server.json (add -Python with the training environment's Python inside WSL if python3 is not that one). Leave the window open.",
+      "Check http://127.0.0.1:8000/health in the browser: it answers status ok. The model itself loads on the first question and is freed from the graphics card after the idle time (idle_unload_s).",
+      "WealthFlow AI: open Settings > AI Advisor, choose Local model (PyTorch) as the provider, enter the server URL (http://127.0.0.1:8000/v1) and the model name (served_name from the settings file), press Test connection, then Save. The key is optional.",
+      "Coding agent: choose the provider local in the web workspace or the VS Code extension (or run python -m ai.dev_agent settings set provider local) and set the model name to served_name.",
+      "To go back, choose Ollama (or any other provider) in the same list and save; nothing else changes.",
+      "Limits: answers arrive whole (no streaming), one question at a time, and 4-bit PyTorch uses more graphics memory and is slower than Ollama's compressed models. Set api_key in the settings file before opening the server to other computers."
+    ]
   }
 }

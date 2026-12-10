@@ -30,6 +30,9 @@ tools, actions, training families, URLs and extension hooks (`ai/packs/__init__.
 No host models, templates, static files or settings are required. `AISetting` stores the AI settings in `ai_aisetting`.
 Optional libraries (openpyxl, reportlab, python-docx, pypdf, Pillow, playwright) enable exports/browser tools; missing ones are reported by `ai_setup`.
 
+## Local model server (optional)
+`ai/local_server/` runs a PyTorch model (base folder plus optional trained add-on) behind an OpenAI-compatible address; the **Local model (PyTorch)** provider and the coding agent's `local` provider talk to it. Nothing outside `ai/` is needed. See `ai/local_server/README.md`.
+
 ## Temperature policy
 Nothing to configure. Every model call asks `ai/utils/temperature_policy.py` for its temperature by purpose; edit the table there to change values.
 

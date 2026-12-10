@@ -15,6 +15,7 @@ DEFAULTS = {
         "ollama": {"base_url": "http://127.0.0.1:11434"},
         "anthropic": {"base_url": "https://api.anthropic.com"},
         "openai": {"base_url": "https://api.openai.com/v1"},
+        "local": {"base_url": "http://127.0.0.1:8000/v1"},
         "gemini": {"base_url": "https://generativelanguage.googleapis.com"},
     },
     "context_window": 150000,

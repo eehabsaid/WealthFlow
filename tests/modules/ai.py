@@ -23,6 +23,7 @@ Tests:
 19. Workspace tools: chat rename/search, file attachments, insights, action cards, charts, voice sample (tests/modules/ai_workspace_tools.py).
 20. Code knowledge index: sysadmin status/refresh endpoint, incremental refresh, tool step labels in 4 languages (tests/modules/ai_code_index.py).
 21. Arabic guide request: language read from the request, line-by-line translation fallback, RTL Word file (tests/modules/ai_guide_language.py).
+22. Local model (PyTorch) provider: fields, save, reload, switching providers, connection test (tests/modules/ai_local_provider.py).
 """
 
 from tests.modules.ai_budgets import test_ai_budgets
@@ -44,6 +45,7 @@ from tests.modules.ai_mode_follow import test_ai_mode_follow
 from tests.modules.ai_screen_data import test_ai_screen_data
 from tests.modules.ai_workspace_tools import test_ai_workspace_tools
 from tests.modules.ai_code_index import test_ai_code_index
+from tests.modules.ai_local_provider import test_ai_local_provider
 
 
 def test_ai_module(context, reporter, screenshot_logger):
@@ -65,6 +67,7 @@ def test_ai_module(context, reporter, screenshot_logger):
     test_ai_wealth(context, reporter, screenshot_logger)
     test_ai_agent(context, reporter, screenshot_logger)
     test_ai_think_setting(context, reporter, screenshot_logger)
+    test_ai_local_provider(context, reporter, screenshot_logger)
     test_ai_image_generation(context, reporter, screenshot_logger)
     test_ai_progress_resume(context, reporter, screenshot_logger)
     test_ai_guide_html(context, reporter, screenshot_logger)

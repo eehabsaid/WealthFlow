@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from ai.dev_agent.providers.adapters import Anthropic, Gemini, Ollama, OpenAI
+from ai.dev_agent.providers.adapters import Anthropic, Gemini, Local, Ollama, OpenAI
 from ai.dev_agent.providers.base import Provider, ProviderError
 
-PROVIDERS = {"ollama": Ollama, "anthropic": Anthropic, "openai": OpenAI, "gemini": Gemini}
-KEY_OPTIONAL = {"ollama"}
+PROVIDERS = {"ollama": Ollama, "anthropic": Anthropic, "openai": OpenAI, "local": Local, "gemini": Gemini}
+KEY_OPTIONAL = {"ollama", "local"}
 
 
 def build_provider(settings: dict, secrets) -> Provider:
