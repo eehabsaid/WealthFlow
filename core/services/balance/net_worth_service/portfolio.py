@@ -160,11 +160,10 @@ class NetWorthPortfolioMixin:
         usd_value = usd_amount * usd_rate
         eur_value = eur_amount * eur_rate
         sar_value = sar_amount * sar_rate
-        # Balance-only grand total: every currency held, converted into the
-        # user's default currency (rates.get is 0 for gold, whose value is added
-        # separately), plus the gold value, plus this month's projected rental income
-        # (shown as a row on the Balance page; it is NOT cash/liquid, so it stays out of those components).
-        balance_only_grand_total = _to_float(comp["gold_value_base"]) + _to_float(comp["virtual_rental_income_base"]) + sum(
+        # Balance-only grand total: every currency held (including the projected rent row, which the Balance
+        # page shows), converted into the user's default currency, plus the gold value. The advisor never uses
+        # this total: it reads advisor_components(), where projected rows are not cash.
+        balance_only_grand_total = _to_float(comp["gold_value_base"]) + sum(
             _to_float(amount) * _to_float(rates.get(code))
             for code, amount in totals_by_currency.items()
         )
