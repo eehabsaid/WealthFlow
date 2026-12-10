@@ -42,7 +42,7 @@ def test_backup_and_docs(context, reporter, screenshot_logger):
 
         with open(CONTENT_FILE, encoding="utf-8") as handle:
             nodes = extra_nodes(json.load(handle))
-        ok = len(nodes) == 1 and len(nodes[0].children) == 3
+        ok = any(n.id == "dev-agent" and len(n.children) == 3 for n in nodes)   # other chapters (e.g. local-model) may sit beside it
         reporter.add_step("Documentation Content: Coding Agent chapter", "Settings", "PASS" if ok else "FAIL", "Admin/technical guides carry the Coding Agent chapter with 3 parts." if ok else "Coding Agent chapter missing in the documentation content.")
     except Exception as ex:
         reporter.add_step("Documentation Content: Coding Agent chapter", "Settings", "FAIL", f"Exception: {ex}")
