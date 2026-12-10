@@ -52,7 +52,7 @@ class PortfolioContext:
 
 class PayloadMetricsMixin:
     def _build_portfolio_context(self) -> PortfolioContext:
-        comp = self.net_worth.portfolio_components()
+        comp = self.net_worth.advisor_components()
         net_worth = _to_float(comp.get("net_worth_base"))
         gross_assets = _to_float(comp.get("gross_assets_base")) or net_worth
         liabilities_total = _to_float(comp.get("liabilities_total_base"))

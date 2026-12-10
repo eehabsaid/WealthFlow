@@ -13,7 +13,7 @@ class ComputationMixin:
     def _current_values(self) -> Dict[str, Any]:
         """Fetch real current portfolio values.  Called once per payload() call."""
         cert_forecast = self._net_worth_service.certificate_forecast_payload(today=self.today)
-        comp = self._net_worth_service.portfolio_components()
+        comp = self._net_worth_service.advisor_components()
 
         monthly_salary = _to_float(cert_forecast.get("monthly_salary"))
         avg_monthly_expenses = _to_float(cert_forecast.get("avg_monthly_expenses"))

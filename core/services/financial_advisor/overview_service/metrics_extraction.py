@@ -12,7 +12,7 @@ from core.services.financial_advisor.overview_service.context import OverviewCon
 def gather_subservice_payloads(ctx: OverviewContext) -> None:
     """Phase 1: Gather all sub-service payloads."""
     service = ctx.service
-    ctx.portfolio_comp = service.net_worth_service.portfolio_components()
+    ctx.portfolio_comp = service.net_worth_service.advisor_components()
     ctx.cash_flow_payload = service.cash_flow_service.payload()
     ctx.wealth_growth_payload = service.wealth_growth_service.payload()
     ctx.portfolio_payload = service.portfolio_service.payload()

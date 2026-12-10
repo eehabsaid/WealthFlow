@@ -9,6 +9,7 @@ domain subfolder:
 
 - helpers.py: stateless constants + _to_float/_to_decimal/_normalize_gold_purity
 - data_access.py + balance_entries.py: NetWorthDataAccessMixin - cached DB loaders
+- advisor_view.py: NetWorthAdvisorViewMixin - advisor_components (clean numbers, liabilities)
 - portfolio.py: NetWorthPortfolioMixin - portfolio_components, balance_payload,
   fixed_assets_snapshot (cross-domain aggregator, stays at package root)
 - assets/fixed_assets_snapshot.py: fixed_assets_snapshot builder (fixed-asset domain)
@@ -42,12 +43,13 @@ from core.services.balance.net_worth_service.certificate.certificate_forecast_ac
 from core.services.balance.net_worth_service.certificate.certificate_forecast_metrics import build_forecast_metrics
 from core.services.balance.net_worth_service.certificate.certificate_forecast_recommendations import append_forecast_recommendations
 from core.services.balance.net_worth_service.data_access import NetWorthDataAccessMixin
+from core.services.balance.net_worth_service.advisor_view import NetWorthAdvisorViewMixin
 from core.services.balance.net_worth_service.portfolio import NetWorthPortfolioMixin
 
 T = TypeVar("T")
 
 
-class NetWorthService(NetWorthDataAccessMixin, NetWorthPortfolioMixin):
+class NetWorthService(NetWorthDataAccessMixin, NetWorthAdvisorViewMixin, NetWorthPortfolioMixin):
     _shared_cache: Dict[str, Any] = {}
     _shared_cache_time: float = 0.0
 

@@ -28,7 +28,7 @@ class ExpenseIncomeMixin:
     def _latest_monthly_income(self) -> float:
         from core.services.salary.salary_service import get_current_monthly_salary
         salary_value = get_current_monthly_salary(self.owner)
-        certificate_income = _to_float(self.net_worth.portfolio_components().get("certificate_interest_total_base"))
+        certificate_income = _to_float(self.net_worth.advisor_components().get("certificate_interest_total_base"))
         return salary_value + certificate_income
 
     def _upcoming_certificate_maturity_base(self, comp: dict, days: int = 90) -> float:

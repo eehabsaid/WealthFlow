@@ -60,7 +60,7 @@ class RiskAnalysisService(RiskCalcMixin, RiskFindingsMixin, RiskWhatIfMixin, Ris
         if salary_value > 0:
             sources.append({"id": "salary", "label_key": "risk_analysis_income_salary", "value": salary_value})
 
-        comp = self._net_worth_service.portfolio_components()
+        comp = self._net_worth_service.advisor_components()
         cert_interest = _to_float(comp.get("certificate_interest_total_base"))
         if cert_interest > 0:
             sources.append({"id": "certificate", "label_key": "risk_analysis_income_certificates", "value": cert_interest})
@@ -78,7 +78,7 @@ class RiskAnalysisService(RiskCalcMixin, RiskFindingsMixin, RiskWhatIfMixin, Ris
         return sorted(sources, key=lambda x: x["value"], reverse=True)
 
     def payload(self) -> dict:
-        comp = self._net_worth_service.portfolio_components()
+        comp = self._net_worth_service.advisor_components()
         optimizer_payload = self._optimizer_service.payload()
         portfolio_health_val = optimizer_payload.get("health", {}).get("score", 100)
 

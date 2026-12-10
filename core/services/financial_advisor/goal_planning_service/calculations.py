@@ -14,7 +14,7 @@ class GoalCalculationMixin:
     """Rate lookups, status classification, and single-goal calculation."""
 
     def _rates(self) -> Dict[str, float]:
-        comp = self._net_worth_service.portfolio_components()
+        comp = self._net_worth_service.advisor_components()
         rates = comp.get("rates", {})
         return {str(code or "").upper(): _to_float(value) for code, value in rates.items()}
 

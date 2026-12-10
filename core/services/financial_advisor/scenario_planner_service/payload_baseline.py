@@ -39,7 +39,7 @@ def build_baseline(service) -> tuple[Dict[str, Any], BaselineContext]:
     pattern).
     """
     cert_forecast = service._net_worth_service.certificate_forecast_payload(today=service.today)
-    comp = service._net_worth_service.portfolio_components()
+    comp = service._net_worth_service.advisor_components()
 
     monthly_salary = _to_float(cert_forecast.get("monthly_salary"))
     monthly_cert_income = _to_float(cert_forecast.get("monthly_certificate_income"))
