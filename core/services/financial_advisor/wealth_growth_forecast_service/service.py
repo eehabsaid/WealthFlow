@@ -1,14 +1,15 @@
 from __future__ import annotations
 
-import calendar
 from datetime import date
-from typing import List
 
 from core.services.financial_advisor.cash_flow_forecast_service import CashFlowForecastService
 from core.services.balance.net_worth_service import NetWorthService
 from core.services.financial_advisor.data_presence import has_risk_data
 
+from core.services.financial_advisor import advisor_config
+
 from .breakdown_summary import BreakdownSummaryMixin
+from .certificates import CertificateForecastMixin
 from .gold_growth import GoldGrowthMixin
 from .overrides import OverridesMixin
 from .portfolio_data import PortfolioDataMixin
@@ -17,6 +18,7 @@ from .series_builder import SeriesBuilderMixin
 
 class WealthGrowthForecastService(
     PortfolioDataMixin,
+    CertificateForecastMixin,
     GoldGrowthMixin,
     SeriesBuilderMixin,
     BreakdownSummaryMixin,
@@ -29,22 +31,6 @@ class WealthGrowthForecastService(
         self.today = today or date.today()
         self._net_worth_service = net_worth_service or NetWorthService(owner)
         self._cash_flow_service = CashFlowForecastService(owner, today=self.today, net_worth_service=self._net_worth_service)
-
-    def _add_months(self, base_date: date, months: int) -> date:
-        month_index = base_date.month - 1 + months
-        year = base_date.year + month_index // 12
-        month = month_index % 12 + 1
-        day = min(base_date.day, calendar.monthrange(year, month)[1])
-        return date(year, month, day)
-
-    def _month_end_dates(self) -> List[date]:
-        current_month_start = date(self.today.year, self.today.month, 1)
-        out: List[date] = []
-        for offset in range(1, self.MONTHS_AHEAD + 1):
-            month_start = self._add_months(current_month_start, offset)
-            last_day = calendar.monthrange(month_start.year, month_start.month)[1]
-            out.append(date(month_start.year, month_start.month, last_day))
-        return out
 
     def payload(self) -> dict:
         portfolio = self._portfolio()
@@ -67,6 +53,7 @@ class WealthGrowthForecastService(
             "current_net_worth": round(current_net_worth, 2),
             "month_labels": month_labels,
             "series": series,
+            "assumptions": self._assumptions(portfolio, series),
             "checkpoints": {
                 "current": round(current_net_worth, 2),
                 "next_month": round(expected_points[1]["net_worth"], 2),
@@ -101,4 +88,19 @@ class WealthGrowthForecastService(
                 "expected": "expected",
                 "optimistic": "optimistic",
             },
+        }
+
+    def _assumptions(self, portfolio: dict, series: dict) -> dict:
+        """The numbers behind each scenario, shown in the Assumptions panel (values come from advisor_config)."""
+        configured = advisor_config.get_dict("WEALTH_SCENARIO_ASSUMPTIONS")
+        return {
+            name: {
+                "gold_monthly_pct": series[name]["gold_monthly_rate"],
+                "gold_damping": advisor_config.get_float("WEALTH_GOLD_DAMPING"),
+                "fixed_asset_annual_pct": configured[name]["fixed_asset_annual_pct"],
+                "expense_growth_annual_pct": configured[name]["expense_growth_annual_pct"],
+                "certificate_rate_factor": configured[name]["certificate_rate_factor"],
+                "certificate_mode": self._certificate_mode(portfolio),
+            }
+            for name in series
         }

@@ -1,9 +1,8 @@
 from __future__ import annotations
 
-from datetime import date
 from typing import Any, Dict
 
-from core.models import BankCertificate, _is_certificate_active
+from core.models import BankCertificate, FixedAsset
 
 from .utils import _to_float
 
@@ -34,25 +33,23 @@ class PortfolioDataMixin:
             "monthly_certificate_income": _to_float(forecast["monthly_certificate_income"]),
             "total_monthly_income": _to_float(forecast["total_monthly_income"]),
             "monthly_expenses": _to_float(forecast.get("avg_monthly_expenses", 0.0)),
+            "certificate_rows": self._certificate_rows(),
+            "asset_sales": self._planned_asset_sales(),
         }
+
+    def _planned_asset_sales(self) -> list:
+        """Planned sales inside the horizon: the asset leaves the portfolio on the sale date (the proceeds are cash)."""
+        sales = self._cash_flow_service._asset_sale_events()
+        values = {
+            asset.id: _to_float(asset.current_market_value)
+            for asset in FixedAsset.objects.filter(owner=self.owner, id__in=[e.meta["asset_id"] for e in sales])
+        }
+        return [{"date": e.event_date, "value": values.get(e.meta["asset_id"], 0.0)} for e in sales]
 
     def _get_active_certs(self):
         if not hasattr(self, "_cached_certs"):
             self._cached_certs = list(BankCertificate.objects.select_related("currency").filter(owner=self.owner))
         return self._cached_certs
-
-    def _active_certificate_principal_by_month(self, month_end: date) -> float:
-        total = 0.0
-        certs = self._get_active_certs()
-        for cert in certs:
-            if not _is_certificate_active(cert):
-                continue
-            if not cert.expiry_date:
-                continue
-            if cert.expiry_date <= month_end:
-                continue
-            total += _to_float(cert.amount) * self._convert_rate(cert.currency.code if cert.currency else "")
-        return total
 
     def _convert_rate(self, currency_code: str) -> float:
         from core.services.shared.base_currency import get_user_base_code

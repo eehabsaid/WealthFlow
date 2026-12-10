@@ -49,6 +49,7 @@ function _renderWealthGrowthForecast(payload) {
     _buildWealthGrowthFragments(payload);
 
   pane.innerHTML = `
+    ${_buildWealthGrowthWarningsHtml(payload)}
     <div class="card border-0 mb-4" style="background:var(--bg-secondary); border:1px solid var(--border-color);">
       <div class="card-body" style="padding:16px; height:360px;">
         <div style="color:var(--text-primary); font-weight:700; margin-bottom:12px;" data-i18n="wealth_growth_chart_title"></div>
@@ -118,6 +119,8 @@ function _renderWealthGrowthForecast(payload) {
         </div>
       </div>
     </div>
+
+    ${_buildWealthGrowthAssumptionsHtml(payload)}
 
     <div class="alert alert-info" style="background:var(--bg-secondary); border-color:var(--border-color); color:var(--text-primary);">
       <span data-i18n="${insightKey}"></span>

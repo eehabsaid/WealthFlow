@@ -54,6 +54,27 @@ _DEFAULTS: dict[str, object] = {
     "RISK_FINDING_SCORES": {"bank": 50.0, "asset": 50.0, "currency_good_max": 40.0},
     # Stress tests: share of foreign-currency value lost/gained, gold and real-estate price drops, months of salary lost.
     "RISK_STRESS_SHOCKS": {"usd_up": 0.20, "gold_down": -0.15, "real_estate_down": -0.10, "salary_loss_months": 6.0},
+    # ── Wealth growth forecast ────────────────────────────────────────────
+    # What happens to a certificate's principal at maturity when nothing else is chosen:
+    # "reinvest" = rolled into a new certificate at the same rate, "cashout" = stays as cash.
+    "WEALTH_CERTIFICATE_DEFAULT_MODE": "reinvest",
+    # Per-scenario assumptions. gold_rate_scale multiplies the gold monthly trend; gold_monthly_min/max_pct bound it;
+    # fixed_asset_annual_pct is yearly appreciation of owned fixed assets; expense_growth_annual_pct is yearly inflation
+    # of spending; certificate_rate_factor scales the rate earned on rolled-over certificates.
+    "WEALTH_SCENARIO_ASSUMPTIONS": {
+        "conservative": {"gold_rate_scale": 0.5, "gold_monthly_min_pct": -1.0, "gold_monthly_max_pct": 0.5,
+                         "fixed_asset_annual_pct": 0.0, "expense_growth_annual_pct": 12.0, "certificate_rate_factor": 0.8},
+        "expected": {"gold_rate_scale": 1.0, "gold_monthly_min_pct": -1.0, "gold_monthly_max_pct": 1.0,
+                     "fixed_asset_annual_pct": 3.0, "expense_growth_annual_pct": 8.0, "certificate_rate_factor": 1.0},
+        "optimistic": {"gold_rate_scale": 1.5, "gold_monthly_min_pct": -1.0, "gold_monthly_max_pct": 1.5,
+                       "fixed_asset_annual_pct": 6.0, "expense_growth_annual_pct": 5.0, "certificate_rate_factor": 1.1},
+    },
+    # Gold trend weights: (30-day trend, 90-day trend per month, moving-average gap).
+    "WEALTH_GOLD_TREND_WEIGHTS": (0.55, 0.30, 0.15),
+    # Share of the moving-average gap assumed to close each month.
+    "WEALTH_GOLD_MA_GAP_MONTHLY_SHARE": 0.5,
+    # Each later month keeps this share of the previous month's gold rate (trends fade, they are not extrapolated).
+    "WEALTH_GOLD_DAMPING": 0.85,
     "RISK_ACTION_MIN_SCORES": {"bank": 40.0, "liquidity": 40.0, "goal": 50.0, "asset": 60.0, "income": 50.0},
 }
 

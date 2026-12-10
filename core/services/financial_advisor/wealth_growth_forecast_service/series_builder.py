@@ -1,49 +1,57 @@
 from __future__ import annotations
 
-from typing import Any, Dict, List
+from typing import Any, Dict
 
-from .utils import _to_float
+from core.services.financial_advisor import advisor_config
+
+from .grid import cash_at_month, month_end_for_index
 
 
 class SeriesBuilderMixin:
-    """Builds the month-by-month forecast series for a given scenario."""
+    """Builds the month-by-month forecast series for a given scenario on the 0..N month grid."""
 
-    def _month_end_cash(self, cash_timeline: List[dict], month_index: int) -> float:
-        if month_index <= 0:
-            return _to_float(cash_timeline[0].get("ending_cash") if cash_timeline else 0)
-        if not cash_timeline:
-            return 0.0
-        index = min(month_index, len(cash_timeline) - 1)
-        return _to_float(cash_timeline[index].get("ending_cash"))
+    def _fixed_assets_at(self, portfolio: Dict[str, Any], month_end, month_index: int, annual_pct: float) -> float:
+        sold = sum(s["value"] for s in portfolio["asset_sales"] if s["date"] <= month_end)
+        owned = max(0.0, portfolio["fixed_assets"] - sold)
+        return owned * ((1.0 + annual_pct / 100.0) ** (month_index / 12.0))
+
+    def _expense_inflation_cost(self, portfolio: Dict[str, Any], month_index: int, annual_pct: float) -> float:
+        """Extra spending versus today's level, accumulated over the months so far."""
+        base = portfolio["monthly_expenses"]
+        return sum(base * (((1.0 + annual_pct / 100.0) ** (step / 12.0)) - 1.0) for step in range(1, month_index + 1))
 
     def _component_forecast(self, portfolio: Dict[str, Any], month_index: int, scenario: str, gold_rate: float) -> Dict[str, Any]:
-        month_end_dates = self._month_end_dates()
-        month_end = month_end_dates[min(max(month_index - 1, 0), len(month_end_dates) - 1)] if month_index > 0 else self.today
-        cash_timeline = portfolio["cash_timeline"]
-        cash_value = portfolio["current_cash"] if month_index <= 0 else self._month_end_cash(cash_timeline, month_index)
-        liquid_cash = cash_value + portfolio["bank_balances"]
-        fixed_assets = portfolio["fixed_assets"]
+        a = advisor_config.get_dict("WEALTH_SCENARIO_ASSUMPTIONS")[scenario]
+        month_end = month_end_for_index(self.today, month_index)
+        cash = cash_at_month(portfolio["cash_timeline"], self.today, month_index, portfolio["current_cash"])
+        cash += portfolio.get("cash_adjustments", [0.0] * (self.MONTHS_AHEAD + 1))[month_index]
+        cash -= self._expense_inflation_cost(portfolio, month_index, a["expense_growth_annual_pct"])
+        certificates, cert_cash = self._certificate_state(
+            portfolio, month_end, self._certificate_mode(portfolio), a["certificate_rate_factor"]
+        )
+        liquid_cash = cash + cert_cash + portfolio["bank_balances"]
+        fixed_assets = self._fixed_assets_at(portfolio, month_end, month_index, a["fixed_asset_annual_pct"])
         gold_value = self._project_gold(portfolio["gold_value"], month_index, gold_rate)
-        certificate_value = self._active_certificate_principal_by_month(month_end)
-        net_worth = liquid_cash + fixed_assets + gold_value + certificate_value
+        net_worth = liquid_cash + fixed_assets + gold_value + certificates
         return {
             "month_index": month_index,
             "month_end": month_end.isoformat(),
             "liquid_cash": round(liquid_cash, 2),
             "fixed_assets": round(fixed_assets, 2),
             "gold": round(gold_value, 2),
-            "certificates": round(certificate_value, 2),
+            "certificates": round(certificates, 2),
             "net_worth": round(net_worth, 2),
         }
 
     def _build_series(self, portfolio: Dict[str, Any], scenario: str) -> Dict[str, Any]:
         gold_base_rate = self._gold_monthly_growth_rate(portfolio)
         gold_rate = self._scenario_gold_rate(gold_base_rate, scenario, portfolio)
-        points = [self._component_forecast(portfolio, month_index, scenario, gold_rate) for month_index in range(0, self.MONTHS_AHEAD + 1)]
+        points = [self._component_forecast(portfolio, m, scenario, gold_rate) for m in range(0, self.MONTHS_AHEAD + 1)]
         return {
             "scenario": scenario,
             "gold_monthly_rate": round(gold_rate * 100.0, 4),
             "points": points,
+            "warnings": list(portfolio.get("warnings", [])),
             "final_net_worth": points[-1]["net_worth"],
             "net_worth_increase": round(points[-1]["net_worth"] - portfolio["current_net_worth"], 2),
         }
