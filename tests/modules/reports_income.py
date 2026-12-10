@@ -9,7 +9,7 @@ Tests:
  6. Download the Excel and PDF exports and verify the files.
 """
 
-from tests.core.download_verifier import verify_downloaded_file
+from tests.core.download_verifier import verify_downloaded_file, download_path
 
 
 def test_reports_income(context, reporter, screenshot_logger):
@@ -122,7 +122,7 @@ def test_reports_income(context, reporter, screenshot_logger):
         with context.page.expect_download(timeout=4000) as dl_info:
             context.page.click("#incomeBtnXlsx")
         download = dl_info.value
-        save_path = f"test_downloads/{download.suggested_filename}"
+        save_path = download_path(download.suggested_filename)
         download.save_as(save_path)
         verify_downloaded_file(save_path, expected_extension=".xlsx")
         reporter.add_step("Income Excel export", "Advanced Reports", "PASS", f"Verified xlsx file: {save_path}")
@@ -134,7 +134,7 @@ def test_reports_income(context, reporter, screenshot_logger):
         with context.page.expect_download(timeout=4000) as dl_info:
             context.page.click("#incomeBtnPdf")
         download = dl_info.value
-        save_path = f"test_downloads/{download.suggested_filename}"
+        save_path = download_path(download.suggested_filename)
         download.save_as(save_path)
         verify_downloaded_file(save_path, expected_extension=".pdf")
         reporter.add_step("Income PDF export", "Advanced Reports", "PASS", f"Verified pdf file: {save_path}")

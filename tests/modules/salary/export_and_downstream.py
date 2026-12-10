@@ -6,7 +6,7 @@ Phase 5: Downstream verification.
 Split out of the former monolithic tests/modules/salary.py (200-line rule).
 """
 
-from tests.core.download_verifier import verify_downloaded_file
+from tests.core.download_verifier import verify_downloaded_file, download_path
 from tests.core.assertions import verify_downstream_impact
 
 
@@ -19,7 +19,7 @@ def test_export_and_downstream(context, reporter, screenshot_logger):
         with context.page.expect_download(timeout=4000) as download_info:
             context.page.evaluate("window.location.href='/api/export/excel/'")
         download = download_info.value
-        save_path = f"test_downloads/{download.suggested_filename}"
+        save_path = download_path(download.suggested_filename)
         download.save_as(save_path)
 
         verify_downloaded_file(save_path, expected_extension=".xlsx")

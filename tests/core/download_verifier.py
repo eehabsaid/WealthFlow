@@ -9,6 +9,14 @@ Verifies exported files (Excel .xlsx, Word .docx, PDF .pdf, CSV .csv, Backup .wf
 
 import os
 
+
+def download_path(filename):
+    """Where a test saves a download. The parallel runner gives every job its own folder
+    (WEALTHFLOW_E2E_DOWNLOADS) so two jobs exporting a file with the same name never overwrite each other."""
+    folder = os.environ.get("WEALTHFLOW_E2E_DOWNLOADS", "test_downloads")
+    os.makedirs(folder, exist_ok=True)
+    return os.path.join(folder, filename)
+
 def verify_downloaded_file(filepath, expected_extension=None, min_bytes=10):
     """
     Strict Download File Verification:

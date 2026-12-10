@@ -21,11 +21,13 @@ Split into flat siblings (200-line rule):
   - test_ui_human_full_e2e.py (this file) : argparse + suite orchestration
 """
 
+import os
 import sys
 import argparse
 import time
 
 from e2e_backup_utils import setup_django, create_pre_test_backup, restore_pre_test_backup
+from e2e_modules import FULL_RUN_ORDER
 
 from playwright.sync_api import sync_playwright
 from tests.core.test_context import TestContext
@@ -35,22 +37,26 @@ from tests.core.screenshot_logger import ScreenshotLogger
 def main():
     parser = argparse.ArgumentParser(description="WealthFlow Human QA End-to-End Regression Suite")
     parser.add_argument("--mode", default="full", choices=["full", "smoke", "module", "page", "crud", "lang", "theme", "device"])
-    parser.add_argument("--module", default="all", choices=["all", "auth", "dashboard", "ai", "balance", "salary", "expenses", "budgets", "import_data", "certificates", "fixed_assets", "reports", "reminders", "financial_advisor", "settings", "translations", "billing", "pwa", "gulf_market", "gold_feed", "legal", "account_deletion", "recurring_auto_post", "owner_setup", "design_system", "arabic_digits", "commitments_calendar", "human"])
+    parser.add_argument("--module", default="all", choices=["all", *FULL_RUN_ORDER])
     parser.add_argument("--page", default=None)
     parser.add_argument("--lang", default="en", choices=["en", "ar", "fr", "de"])
     parser.add_argument("--theme", default="dark", choices=["dark", "light"])
     parser.add_argument("--device", default="desktop", choices=["desktop", "tablet", "mobile"])
     parser.add_argument("--headed", action="store_true", default=False, help="Run browser in visual headed mode (for local debugging on a machine with a display)")
     parser.add_argument("--headless", action="store_true", default=False, help="Run browser in headless mode (default)")
-    parser.add_argument("--slowmo", type=int, default=150, help="Slow mo delay in milliseconds")
+    parser.add_argument("--slowmo", type=int, default=None,
+                        help="Slow mo delay in milliseconds (default: 150 when --headed so a person can follow, 0 headless)")
     parser.add_argument("--screenshots", default="all", choices=["all", "failures_only", "off"])
 
     args = parser.parse_args()
 
     headed = args.headed and not args.headless
+    slow_mo = args.slowmo if args.slowmo is not None else (150 if headed else 0)
 
     setup_django()
-    from e2e_module_dispatch import run_module
+    from e2e_module_dispatch import MODULE_DISPATCH, run_module
+    unregistered = set(FULL_RUN_ORDER) ^ set(MODULE_DISPATCH)
+    assert not unregistered, f"scripts/e2e_modules.py and e2e_module_dispatch.MODULE_DISPATCH disagree on: {sorted(unregistered)}"
 
     print("\n==================================================================")
     print("  WEALTHFLOW HUMAN QA END-TO-END REGRESSION TEST SUITE            ")
@@ -60,14 +66,18 @@ def main():
     print(f"  Target Device  : {args.device} ({'Visual Headed' if headed else 'Headless'})")
     print("==================================================================")
 
+    # run_full_e2e.py always runs on a disposable database copy that is deleted afterwards, so the
+    # backup/restore round trip (and its shared backup file name) is skipped for those runs.
     backup_filepath = None
-    try:
-        backup_filepath = create_pre_test_backup()
-    except Exception as ex:
-        print(f"[BACKUP WARN] Could not create pre-test backup: {ex}")
+    if not os.environ.get("WEALTHFLOW_E2E_DISPOSABLE"):
+        try:
+            backup_filepath = create_pre_test_backup()
+        except Exception as ex:
+            print(f"[BACKUP WARN] Could not create pre-test backup: {ex}")
 
-    reporter = QAReporter(output_dir="test_reports")
-    screenshot_logger = ScreenshotLogger(output_dir="test_reports/screenshots", mode=args.screenshots)
+    report_dir = os.environ.get("WEALTHFLOW_E2E_REPORT_DIR", "test_reports")
+    reporter = QAReporter(output_dir=report_dir)
+    screenshot_logger = ScreenshotLogger(output_dir=os.path.join(report_dir, "screenshots"), mode=args.screenshots)
 
     aborted_for_timeout = False
     # The human journey walks every page in every language, theme and screen size by hand.
@@ -75,7 +85,7 @@ def main():
 
     try:
         with sync_playwright() as p:
-            ctx = TestContext(p, headed=headed, slow_mo=args.slowmo, device=args.device, theme=args.theme)
+            ctx = TestContext(p, headed=headed, slow_mo=slow_mo, device=args.device, theme=args.theme)
 
             # Step 1: Login
             print("\n[STEP 1] Authenticating user session...")
@@ -93,11 +103,7 @@ def main():
             if args.module != "all":
                 modules_to_run = [args.module]
             else:
-                modules_to_run = [
-                    "auth", "dashboard", "ai", "balance", "salary", "certificates",
-                    "fixed_assets", "expenses", "budgets", "import_data", "reports", "reminders",
-                    "financial_advisor", "settings", "translations", "billing", "pwa", "gulf_market", "gold_feed", "legal", "account_deletion", "recurring_auto_post", "owner_setup", "design_system", "arabic_digits", "commitments_calendar", "human"
-                ]
+                modules_to_run = list(FULL_RUN_ORDER)
 
             # Suite-level watchdog: a hard wall-clock ceiling on the whole run.
             # Checked between modules (not via a hard process kill) so the

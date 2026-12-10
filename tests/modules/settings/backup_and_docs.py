@@ -1,6 +1,6 @@
 """Settings module phase 6: Portable Backup Archive download & Documentation Engine generation trigger. Split out of tests/modules/settings.py."""
 
-from tests.core.download_verifier import verify_backup_archive, verify_downloaded_file
+from tests.core.download_verifier import verify_backup_archive, verify_downloaded_file, download_path
 from tests.modules.settings.common import open_settings_tab, close_global_modal
 
 
@@ -12,7 +12,7 @@ def test_backup_and_docs(context, reporter, screenshot_logger):
         with context.page.expect_download(timeout=5000) as download_info:
             context.page.evaluate("if (typeof triggerDownloadBackup === 'function') triggerDownloadBackup();")
         download = download_info.value
-        save_path = f"test_downloads/{download.suggested_filename}"
+        save_path = download_path(download.suggested_filename)
         download.save_as(save_path)
 
         verify_downloaded_file(save_path, expected_extension=".wfbackup")

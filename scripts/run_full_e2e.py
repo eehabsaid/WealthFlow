@@ -3,6 +3,20 @@
 run_full_e2e.py — the ONE command to run WealthFlow's full human-QA E2E
 suite safely, end to end, on any OS (Windows/macOS/Linux — no bash needed).
 
+SPEED (parallel lanes)
+----------------------
+The run is split into independent JOBS: one per module, and the human journey is split into its
+deep-walk/CRUD part plus one job per screen size. Every job gets its OWN copy of the disposable
+database, its OWN Django server (own port) and its OWN browser, so jobs cannot affect each other
+and no test, check or expectation is skipped or changed. Jobs are handed out longest-first to
+--lanes parallel lanes (default: about one lane per 2 CPU cores, max 10; 1 when --headed).
+The time of every job is remembered in test_reports/e2e_job_timings.json so the next run schedules
+from real numbers, and a brand-new module or test is picked up automatically (scheduled early until timed).
+
+    python scripts/run_full_e2e.py --headless                # fastest: auto lanes
+    python scripts/run_full_e2e.py --headless --lanes=12     # choose the number of lanes yourself
+    python scripts/run_full_e2e.py --headless --lanes=1      # one job at a time
+
 WHAT THIS FIXES vs. the previous setup
 ---------------------------------------
 1. scripts/test_ui_human_full_e2e.py (the suite that actually covers every
@@ -56,10 +70,12 @@ SAFETY GUARANTEE
 
 from __future__ import annotations
 
+import argparse
 import os
 import shutil
 import subprocess
 import sys
+import time
 from datetime import datetime
 
 from e2e_process_utils import (
@@ -67,116 +83,105 @@ from e2e_process_utils import (
     err,
     choose_port,
     files_identical,
-    wait_for_server,
     install_signal_handlers,
 )
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT_DIR)
+
+from e2e_merge import merge_reports, print_summary  # noqa: E402
+from e2e_parallel import build_jobs, default_lanes, run_jobs, save_history  # noqa: E402
+
 PROD_DB = os.path.join(ROOT_DIR, "db.sqlite3")
 SERVER_HOST = os.environ.get("WEALTHFLOW_E2E_HOST", "127.0.0.1")
 SERVER_PORT = os.environ.get("WEALTHFLOW_E2E_PORT", "8000")
-READY_URL = f"http://{SERVER_HOST}:{SERVER_PORT}/accounts/login/"
-READY_TIMEOUT_SECONDS = 30
+
+_REFRESH_INDEX = (
+    "from ai.services.knowledge_index import indexer; indexer.refresh()"
+)
+
+
+def _prepare_base_database(base_db: str, has_prod_db: bool, env: dict) -> int:
+    """Copy production once, migrate and seed that ONE copy; every job then starts from a copy of it."""
+    if has_prod_db:
+        shutil.copy2(PROD_DB, base_db)
+    log("Applying any pending migrations to the TEST database only (production is never migrated)")
+    if subprocess.run([sys.executable, "manage.py", "migrate", "--noinput"], cwd=ROOT_DIR, env=env).returncode != 0:
+        err("Migration against the disposable copy failed - aborting before starting any server.")
+        return 1
+    if subprocess.run([sys.executable, os.path.join("scripts", "e2e_seed.py")], cwd=ROOT_DIR, env=env).returncode != 0:
+        err("E2E seeding failed - aborting before starting any server.")
+        return 1
+    # Refresh the source-code index once up front: otherwise every server would try to refresh the shared file at boot.
+    subprocess.run([sys.executable, "manage.py", "shell", "-c", _REFRESH_INDEX], cwd=ROOT_DIR, env=env,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    return 0
 
 
 def main() -> int:
-    global SERVER_PORT, READY_URL
     install_signal_handlers()
+    parser = argparse.ArgumentParser(add_help=False)
+    parser.add_argument("--lanes", type=int, default=None)
+    parser.add_argument("--module", default="all")
+    own, suite_args = parser.parse_known_args()
+    suite_args = list(suite_args)
+
+    if "--headed" not in suite_args and "--headless" not in suite_args:
+        suite_args.append("--headed")
+        log("No --headed/--headless flag given - defaulting to --headed so the browser is visible.")
+    headed = "--headed" in suite_args and "--headless" not in suite_args
+    lanes = own.lanes or int(os.environ.get("WEALTHFLOW_E2E_LANES", 0)) or (1 if headed else default_lanes())
+
     try:
-        SERVER_PORT = str(choose_port(SERVER_HOST, SERVER_PORT, "WEALTHFLOW_E2E_PORT" in os.environ))
+        first_port = choose_port(SERVER_HOST, SERVER_PORT, "WEALTHFLOW_E2E_PORT" in os.environ)
     except OSError as ex:
         err(f"Requested E2E port {SERVER_PORT} is unavailable: {ex}")
         return 2
-    READY_URL = f"http://{SERVER_HOST}:{SERVER_PORT}/accounts/login/"
-    log(f"Using isolated E2E server port {SERVER_PORT}")
 
     has_prod_db = os.path.exists(PROD_DB)
     if not has_prod_db:
-        log("No local db.sqlite3 (it is untracked) — the disposable DB starts empty and is seeded by scripts/e2e_seed.py")
+        log("No local db.sqlite3 (it is untracked) - the disposable DB starts empty and is seeded by scripts/e2e_seed.py")
 
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    backup_db = os.path.join(ROOT_DIR, f"db.sqlite3.bak.{timestamp}")
-    test_db = os.path.join(ROOT_DIR, f"db_e2e_test_{timestamp}.sqlite3")
-
+    stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    backup_db = os.path.join(ROOT_DIR, f"db.sqlite3.bak.{stamp}")
+    base_db = os.path.join(ROOT_DIR, f"db_e2e_test_{stamp}.sqlite3")
     if has_prod_db:
         log(f"Backing up production database -> {os.path.basename(backup_db)}")
         shutil.copy2(PROD_DB, backup_db)
-        log(f"Creating disposable test database (copy of production data) -> {os.path.basename(test_db)}")
-        shutil.copy2(PROD_DB, test_db)
 
     env = os.environ.copy()
-    env["WEALTHFLOW_DB_NAME"] = os.path.basename(test_db)
+    env["WEALTHFLOW_DB_NAME"] = os.path.basename(base_db)
     env["DJANGO_SETTINGS_MODULE"] = "wealthflow.settings"
     env["WEALTHFLOW_E2E_HOST"] = SERVER_HOST
-    env["WEALTHFLOW_E2E_PORT"] = SERVER_PORT
     existing_pythonpath = env.get("PYTHONPATH", "")
     env["PYTHONPATH"] = ROOT_DIR + (os.pathsep + existing_pythonpath if existing_pythonpath else "")
 
-    server_proc = None
+    started_at = time.time()
     suite_exit_code = 1
-
     try:
-        log("Applying any pending migrations to the TEST database only (production is never migrated)")
-        migrate_result = subprocess.run(
-            [sys.executable, "manage.py", "migrate", "--noinput"],
-            cwd=ROOT_DIR, env=env,
-        )
-        if migrate_result.returncode != 0:
-            err("Migration against the disposable copy failed — aborting before starting the server.")
-            return migrate_result.returncode
-
-        seed_result = subprocess.run([sys.executable, os.path.join("scripts", "e2e_seed.py")], cwd=ROOT_DIR, env=env)
-        if seed_result.returncode != 0:
-            err("E2E seeding failed — aborting before starting the server.")
-            return seed_result.returncode
-
-        log(f"Starting Django dev server against the TEST database on {SERVER_HOST}:{SERVER_PORT}")
-        server_log_path = os.path.join(ROOT_DIR, f"e2e_server_{timestamp}.log")
-        server_log = open(server_log_path, "w")
-        server_proc = subprocess.Popen(
-            [sys.executable, "manage.py", "runserver", f"{SERVER_HOST}:{SERVER_PORT}", "--noreload"],
-            cwd=ROOT_DIR, env=env, stdout=server_log, stderr=subprocess.STDOUT,
-        )
-
-        log("Waiting for the server to become ready...")
-        if not wait_for_server(READY_URL, READY_TIMEOUT_SECONDS):
-            err(f"Server did not become ready within {READY_TIMEOUT_SECONDS}s. See {server_log_path}")
-            return 1
-        if server_proc.poll() is not None:
-            err(f"E2E server exited before becoming ready. See {server_log_path}")
-            return 1
-        log("Server is up.")
-
-        log("Running the full human-QA E2E suite against the TEST database...")
-        suite_args = list(sys.argv[1:])
-        if "--headed" not in suite_args and "--headless" not in suite_args:
-            suite_args.append("--headed")
-            log("No --headed/--headless flag given — defaulting to --headed so the browser is visible.")
-        suite_result = subprocess.run(
-            [sys.executable, os.path.join("scripts", "test_ui_human_full_e2e.py"), *suite_args],
-            cwd=ROOT_DIR, env=env,
-        )
-        suite_exit_code = suite_result.returncode
-
+        code = _prepare_base_database(base_db, has_prod_db, env)
+        if code:
+            return code
+        jobs = build_jobs(own.module)
+        for job in jobs:
+            job.suite_args = job.suite_args + suite_args
+        log(f"Running the full human-QA E2E suite against disposable TEST databases ({lanes} lane(s))...")
+        run_jobs(jobs, lanes, base_db, env, SERVER_HOST, first_port, stamp)
+        reporter = merge_reports(jobs, "test_reports", started_at)
+        print_summary(reporter, jobs, time.time() - started_at)
+        save_history(jobs)
+        clean = reporter.failed_count == 0 and all(j.exit_code == 0 for j in jobs)
+        suite_exit_code = 0 if clean else 1
     finally:
-        if server_proc is not None and server_proc.poll() is None:
-            log(f"Stopping test server (pid {server_proc.pid})")
-            server_proc.terminate()
-            try:
-                server_proc.wait(timeout=10)
-            except subprocess.TimeoutExpired:
-                server_proc.kill()
-                server_proc.wait()
-
         for suffix in ("", "-wal", "-shm"):
-            path = test_db + suffix
+            path = base_db + suffix
             if os.path.exists(path):
                 os.remove(path)
-        log(f"Removed disposable test database ({os.path.basename(test_db)})")
+        log(f"Removed disposable test database ({os.path.basename(base_db)})")
 
         if os.path.exists(PROD_DB) and os.path.exists(backup_db):
             if not files_identical(PROD_DB, backup_db):
-                err("Production database changed during the test run — restoring from backup automatically.")
+                err("Production database changed during the test run - restoring from backup automatically.")
                 shutil.copy2(backup_db, PROD_DB)
             else:
                 log("Verified production database is untouched.")

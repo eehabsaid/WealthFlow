@@ -8,7 +8,7 @@ Tests:
 """
 
 from tests.core.data_generator import get_unique_fixed_asset_data
-from tests.core.download_verifier import verify_downloaded_file
+from tests.core.download_verifier import verify_downloaded_file, download_path
 from tests.core.assertions import verify_downstream_impact
 from tests.core.crud_verifier import CrudVerifier
 from tests.modules.rent_receipts import check_rent_received, fund_asset_purchases, unfund_asset_purchases
@@ -134,7 +134,7 @@ def test_fixed_assets_module(context, reporter, screenshot_logger):
             const buf = await res.arrayBuffer();
             return Array.from(new Uint8Array(buf));
         }""")
-        save_path_pdf = "test_downloads/fixed_assets_report.pdf"
+        save_path_pdf = download_path("fixed_assets_report.pdf")
         with open(save_path_pdf, "wb") as f:
             f.write(bytes(pdf_bytes))
 
@@ -153,7 +153,7 @@ def test_fixed_assets_module(context, reporter, screenshot_logger):
             const buf = await res.arrayBuffer();
             return Array.from(new Uint8Array(buf));
         }""")
-        save_path_excel = "test_downloads/fixed_assets_report.xlsx"
+        save_path_excel = download_path("fixed_assets_report.xlsx")
         with open(save_path_excel, "wb") as f:
             f.write(bytes(excel_bytes))
 

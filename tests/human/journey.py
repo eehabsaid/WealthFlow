@@ -87,11 +87,8 @@ def _run_workers(ctx, reporter, screenshot_logger, credentials, viewports):
         _report_worker_results(reporter, shard, out_path, proc.wait())
 
 
-def test_human_journey(ctx, reporter, screenshot_logger):
-    credentials = create_tester()
-    base = e2e_base_url()
-
-    first = Session(ctx.browser, base, credentials, reporter, screenshot_logger, VIEWPORTS["desktop"][:2])
+def _deep_walk_and_crud(ctx, reporter, screenshot_logger, credentials):
+    first = Session(ctx.browser, e2e_base_url(), credentials, reporter, screenshot_logger, VIEWPORTS["desktop"][:2])
     first.human.language("en")
     first.human.theme("dark")
     check(first, "signed in, first screen")
@@ -99,4 +96,13 @@ def test_human_journey(ctx, reporter, screenshot_logger):
     run_all_crud(first)
     first.close()
 
-    _run_workers(ctx, reporter, screenshot_logger, credentials, _viewports())
+
+def test_human_journey(ctx, reporter, screenshot_logger):
+    """WEALTHFLOW_HUMAN_PART splits the journey for the parallel runner (scripts/e2e_parallel.py):
+    "main" = deep walk + CRUD only, "viewports" = the screen-size sweeps only, unset = everything, in order."""
+    part = os.environ.get("WEALTHFLOW_HUMAN_PART", "all")
+    credentials = create_tester()
+    if part in ("all", "main"):
+        _deep_walk_and_crud(ctx, reporter, screenshot_logger, credentials)
+    if part in ("all", "viewports"):
+        _run_workers(ctx, reporter, screenshot_logger, credentials, _viewports())

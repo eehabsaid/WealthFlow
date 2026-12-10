@@ -6,7 +6,7 @@ Tests:
  3. Yearly PDF Report generation (generatePDF('yearly') -> report_YYYY.pdf).
 """
 
-from tests.core.download_verifier import verify_downloaded_file
+from tests.core.download_verifier import verify_downloaded_file, download_path
 from tests.modules.reports_income import test_reports_income
 from tests.modules.reports_monthly_income import test_reports_monthly_income
 
@@ -26,7 +26,7 @@ def test_reports_module(context, reporter, screenshot_logger):
         with context.page.expect_download(timeout=4000) as download_info:
             context.page.evaluate("if (typeof generatePDF === 'function') generatePDF('monthly');")
         download = download_info.value
-        save_path = f"test_downloads/{download.suggested_filename}"
+        save_path = download_path(download.suggested_filename)
         download.save_as(save_path)
 
         verify_downloaded_file(save_path, expected_extension=".pdf")
@@ -41,7 +41,7 @@ def test_reports_module(context, reporter, screenshot_logger):
         with context.page.expect_download(timeout=4000) as download_info:
             context.page.evaluate("if (typeof generatePDF === 'function') generatePDF('yearly');")
         download = download_info.value
-        save_path = f"test_downloads/{download.suggested_filename}"
+        save_path = download_path(download.suggested_filename)
         download.save_as(save_path)
 
         verify_downloaded_file(save_path, expected_extension=".pdf")

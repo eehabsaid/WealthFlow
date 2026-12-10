@@ -8,7 +8,7 @@ and another user's / unknown message ids must answer 404. Everything it created 
 
 import re
 
-from tests.core.download_verifier import verify_downloaded_file
+from tests.core.download_verifier import verify_downloaded_file, download_path
 from tests.modules.e2e_settings import AI_ENGINE_PINS, django_exec, pinned, rows
 
 _FETCH = """async ([url, method, body]) => {
@@ -33,7 +33,7 @@ def _download(page, link_locator, extension):
     with page.expect_download(timeout=10000) as info:
         link_locator.click()
     download = info.value
-    path = f"test_downloads/{download.suggested_filename}"
+    path = download_path(download.suggested_filename)
     download.save_as(path)
     verify_downloaded_file(path, expected_extension=f".{extension}")
     return path
@@ -141,7 +141,7 @@ def _full_data_steps(page, reporter, screenshot_logger):
         if found:
             with page.expect_download(timeout=15000) as info:
                 page.evaluate(f"window.location.href = '/api/financial-advisor/ai/messages/{found[0][0]}/export/xlsx/'")
-            path = f"test_downloads/{info.value.suggested_filename}"
+            path = download_path(info.value.suggested_filename)
             info.value.save_as(path)
         got = sum(1 for r in load_workbook(path).active.iter_rows(values_only=True) if r and any(str(c).startswith("E2E bulk ") for c in r if c)) if path else -1
         _step(reporter, screenshot_logger, page, f"Excel holds all {want} expense rows, not just the chat table's first 300", got == want == BULK,
@@ -168,7 +168,7 @@ def _direct_answers_off_step(page, reporter, screenshot_logger):
                 page.evaluate(f"window.location.href = '/api/financial-advisor/ai/messages/{found[0][0]}/export/xlsx/'")
             from openpyxl import load_workbook
 
-            path = f"test_downloads/{info.value.suggested_filename}"
+            path = download_path(info.value.suggested_filename)
             info.value.save_as(path)
             cells = [c for r in load_workbook(path).active.iter_rows(values_only=True) for c in r if isinstance(c, (int, float))]
             db = [float(p) for (p,) in rows("SELECT s.paid FROM core_salaryentry s JOIN core_company c ON c.id = s.company_id WHERE c.name = ? AND s.year = ?", (COMPANY, YEAR))]

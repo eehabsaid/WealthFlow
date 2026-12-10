@@ -33,3 +33,15 @@ class HumanJourneyShardingTests(SimpleTestCase):
                 self.assertEqual(_workers(7), 2)
             with mock.patch("os.cpu_count", return_value=1):
                 self.assertEqual(_workers(7), 2)
+
+    def test_journey_part_selects_what_runs(self):
+        from tests.human import journey
+        calls = []
+        with mock.patch.object(journey, "create_tester", return_value=("u", "p")), \
+                mock.patch.object(journey, "_deep_walk_and_crud", side_effect=lambda *a: calls.append("main")), \
+                mock.patch.object(journey, "_run_workers", side_effect=lambda *a: calls.append("viewports")):
+            for part, expected in (("main", ["main"]), ("viewports", ["viewports"]), ("all", ["main", "viewports"])):
+                calls.clear()
+                with mock.patch.dict(os.environ, {"WEALTHFLOW_HUMAN_PART": part}):
+                    journey.test_human_journey(None, None, None)
+                self.assertEqual(calls, expected)
