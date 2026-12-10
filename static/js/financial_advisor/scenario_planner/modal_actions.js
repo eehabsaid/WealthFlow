@@ -101,7 +101,7 @@ window.SP.createNewScenarioPrompt = async function () {
   if (bsModal) {
     bsModal.show();
   } else {
-    const name = prompt("Enter scenario name:", "New Scenario");
+    const name = prompt(t("scenario_planner_prompt_name"), t("scenario_planner_default_name"));
     if (name) {
       inputName.value = name;
       form.dispatchEvent(new Event("submit"));

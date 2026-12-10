@@ -40,8 +40,8 @@ window.SP.buildBuilderPaneHtml = function () {
   return `
       <div class="card border-0 p-4" style="background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:12px;">
         <div class="d-flex align-items-center justify-content-between mb-3">
-          <h5 class="fw-bold m-0" style="color:var(--text-primary);">${wfEsc(activeScenario.name)} — Life Event Builder</h5>
-          <span class="badge bg-primary">${configuredEvents.length} Event(s) Configured</span>
+          <h5 class="fw-bold m-0" style="color:var(--text-primary);">${wfEsc(window.SP.name(activeScenario))} — <span data-i18n="scenario_planner_builder_title_suffix"></span></h5>
+          <span class="badge bg-primary">${wfEsc(window.SP.fmt("scenario_planner_events_configured", { n: configuredEvents.length }))}</span>
         </div>
 
         <!-- Requirement 7: Redesigned Larger Visual Event Template Tiles -->

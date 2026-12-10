@@ -17,8 +17,8 @@ window.SP.buildComparePaneHtml = function () {
             <thead>
               <tr class="border-bottom border-secondary">
                 <th style="color:var(--text-muted); font-size:12px;" data-i18n="scenario_planner_metric_header">Metric</th>
-                <th style="color:var(--text-muted); font-size:12px;">Baseline</th>
-                ${scenarios.map((sc) => `<th style="color:var(--accent-primary); font-size:12px;">${wfEsc(sc.name)}</th>`).join("")}
+                <th style="color:var(--text-muted); font-size:12px;" data-i18n="scenario_planner_baseline_name"></th>
+                ${scenarios.map((sc) => `<th style="color:var(--accent-primary); font-size:12px;">${wfEsc(window.SP.name(sc))}</th>`).join("")}
               </tr>
             </thead>
             <tbody>
@@ -78,7 +78,7 @@ window.SP.buildInsightsPaneHtml = function () {
             const insights = sc.insights || [];
             return `
             <div class="card border-0 p-4" style="background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:12px;">
-              <h6 class="fw-bold mb-3" style="color:var(--text-primary);">${wfEsc(sc.name)} — Actionable Financial Insights</h6>
+              <h6 class="fw-bold mb-3" style="color:var(--text-primary);">${wfEsc(window.SP.name(sc))} — <span data-i18n="scenario_planner_insights_title_suffix"></span></h6>
               <div class="d-flex flex-column gap-3">
                 ${insights
                   .map(

@@ -16,6 +16,7 @@ from core.services.financial_advisor.goal_planning_service import GoalPlanningSe
 from core.services.financial_advisor.risk_analysis_service import RiskAnalysisService
 
 from .config import _to_float
+from .overrides import HORIZON_MONTHS
 from .payload_baseline import BaselineContext
 
 
@@ -51,20 +52,17 @@ def build_scenarios(
         sc_pts = sc_series_data.get("points", [])
         sc_nw_12m = sc_pts[-1]["net_worth"] if sc_pts else ctx.baseline_nw_12m
 
-        # Salary / Expense deltas for risk and cash flow
-        sal_scale = float(overrides.get("monthly_salary_scale", 1.0))
-        sal_delta = float(overrides.get("monthly_salary_delta", 0.0))
-        exp_scale = float(overrides.get("monthly_expense_scale", 1.0))
-        exp_delta = float(overrides.get("monthly_expense_delta", 0.0))
+        # Steady-state monthly effects at the end of the horizon, from the dated recurring effects.
+        def _active(kind: str) -> float:
+            return sum(
+                _to_float(e["monthly_delta"]) for e in overrides.get("recurring_effects", [])
+                if e.get("kind") in kind.split("|") and (e.get("end_month") is None or e["end_month"] >= HORIZON_MONTHS)
+            )
 
-        adj_salary = max(0.0, (ctx.monthly_salary * sal_scale) + sal_delta)
-        adj_income = max(0.0, (ctx.total_monthly_income - ctx.monthly_salary) + adj_salary)
-        adj_expenses = max(0.0, (ctx.avg_monthly_expenses * exp_scale) + exp_delta)
-
-        # Net lump sum monthly impact over 12m projection
-        total_lump_out = sum(_to_float(item.get("amount")) for item in overrides.get("lump_sum_outflows", []))
-        total_lump_in = sum(_to_float(item.get("amount")) for item in overrides.get("lump_sum_inflows", []))
-        lump_monthly_net = (total_lump_out - total_lump_in) / 12.0
+        adj_salary = max(0.0, ctx.monthly_salary + _active("salary"))
+        adj_income = max(0.0, ctx.total_monthly_income - ctx.monthly_salary + adj_salary + _active("income"))
+        adj_expenses = max(0.0, ctx.avg_monthly_expenses - _active("expense"))
+        lump_monthly_net = 0.0  # one-off amounts are already inside the forecast series
 
         sc_risk_svc = RiskAnalysisService(
             service.user,
@@ -80,9 +78,9 @@ def build_scenarios(
 
         # Retirement readiness presentation metric
         target_age_to_use = sc_target_age if sc_target_age is not None else service.config["DEFAULT_RETIREMENT_AGE"]
-        sc_retire = service._compute_retirement_readiness(
-            sc_nw_12m, adj_expenses, target_age_to_use
-        )
+        last = sc_pts[-1] if sc_pts else {}
+        investable = sum(_to_float(last.get(k)) for k in ("liquid_cash", "gold", "certificates"))
+        sc_retire = service._compute_retirement_readiness(investable, adj_expenses, target_age_to_use)
 
         # Per-scenario capacity-sensitive goal achievement (% of goals with sufficient monthly capacity)
         sc_monthly_capacity = max(0.0, (adj_income - adj_expenses) - lump_monthly_net)
@@ -122,6 +120,7 @@ def build_scenarios(
                 for pt in sc_pts
             ],
             "events": [ev.to_dict() for ev in events],
+            "notices": overrides.get("notices", []),
         }
         sc_dict["insights"] = service.generate_insights(baseline_dict, sc_dict)
         scenarios_out.append(sc_dict)

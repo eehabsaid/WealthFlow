@@ -33,7 +33,7 @@ window.SP.buildDashboardPaneHtml = function () {
 
   function _renderKpiBadge(delta, isInverse = false) {
     if (delta === 0 || isNaN(delta)) {
-      return `<span class="badge bg-secondary extra-small"><i class="bi bi-dash"></i> Baseline</span>`;
+      return `<span class="badge bg-secondary extra-small"><i class="bi bi-dash"></i> <span data-i18n="scenario_planner_baseline_name"></span></span>`;
     }
     const isGood = isInverse ? delta < 0 : delta > 0;
     const colorClass = isGood ? "bg-success text-white" : "bg-danger text-white";
@@ -56,6 +56,7 @@ window.SP.buildDashboardPaneHtml = function () {
 
   return `
       <div class="d-flex flex-column gap-4">
+        ${window.SP.noticesHtml(activeSc.notices)}
         <!-- Requirement 4: Enhanced KPI Cards with Visual Change Indicators -->
         <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xxl-5 g-3">
           <div class="col">

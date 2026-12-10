@@ -76,14 +76,15 @@ def build_baseline(service) -> tuple[Dict[str, Any], BaselineContext]:
 
     baseline_coverage = round(cash_balance / avg_monthly_expenses, 1) if avg_monthly_expenses > 0 else None
 
-    baseline_retire = service._compute_retirement_readiness(
-        baseline_nw_12m, avg_monthly_expenses, service.config["DEFAULT_RETIREMENT_AGE"]
-    )
+    last_point = baseline_pts[-1] if baseline_pts else {}
+    baseline_investable = sum(_to_float(last_point.get(k)) for k in ("liquid_cash", "gold", "certificates"))
+    baseline_retire = service._compute_retirement_readiness(baseline_investable, avg_monthly_expenses)
 
     baseline_dict = {
         "id": 0,
         "name": "Baseline",
-        "description": "Current active financial trajectory",
+        "name_key": "scenario_planner_baseline_name",
+        "description_key": "scenario_planner_baseline_description",
         "is_baseline_pinned": True,
         "net_worth_12m": round(baseline_nw_12m, 2),
         "monthly_salary": round(monthly_salary, 2),

@@ -19,6 +19,8 @@ class OverridesMixin:
         (positive = more cash). Month 1 is the first future month.
     lump_sum_outflows / lump_sum_inflows : [{"month_index", "amount"}]; month m is visible from month m on.
     gold_value : target gold value. Zero-sum: the difference is paid from / added to cash, with a shortfall warning.
+    asset_additions : [{"month_index", "value"}] assets that appear (house, car, business capital).
+    liabilities : [{"origin_month", "start_month", "principal", "monthly_payment", "annual_rate_pct"}] loans that amortize.
     certificate_reinvest : "reinvest" (matured principal is rolled over and keeps earning) or
         "cashout" (matured principal and interest stay as cash, no reinvestment).
     """
@@ -67,6 +69,8 @@ class OverridesMixin:
 
         recurring = self._scale_delta_effects(portfolio, overrides) + list(overrides.get("recurring_effects", []))
         portfolio["cash_adjustments"] = cumulative_cash_deltas(self.MONTHS_AHEAD, recurring, lumps)
+        portfolio["asset_additions"] = list(overrides.get("asset_additions", []))
+        portfolio["liabilities"] = list(overrides.get("liabilities", []))
         if overrides.get("certificate_reinvest") in ("reinvest", "cashout"):
             portfolio["certificate_mode"] = overrides["certificate_reinvest"]
         portfolio["warnings"] = warnings

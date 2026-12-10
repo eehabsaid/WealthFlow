@@ -69,7 +69,7 @@ window.SP.attachEventListeners = function (pane) {
     btn.addEventListener("click", async (e) => {
       e.stopPropagation();
       const id = Number(btn.getAttribute("data-id"));
-      if (id && confirm("Delete this scenario?")) {
+      if (id && confirm(t("scenario_planner_confirm_delete"))) {
         await window.SP.deleteScenario(id);
       }
     });
