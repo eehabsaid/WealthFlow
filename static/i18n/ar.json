@@ -453,6 +453,8 @@
   "portfolio_optimizer_severity_medium": "متوسط",
   "portfolio_optimizer_severity_low": "منخفض",
   "portfolio_optimizer_severity_info": "معلومات",
+  "portfolio_optimizer_severity_danger": "خطر",
+  "portfolio_optimizer_severity_warning": "تحذير",
   "portfolio_optimizer_gain_amount": "الربح الحالي",
   "portfolio_optimizer_appreciation_pct": "نسبة النمو الحالي",
   "portfolio_optimizer_asset_cash": "النقد",

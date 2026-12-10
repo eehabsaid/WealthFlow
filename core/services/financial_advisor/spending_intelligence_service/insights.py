@@ -1,21 +1,26 @@
+from core.services.financial_advisor import advisor_config
+
+
 class InsightsMixin:
     """AI insight and recommendation generation from category and monthly data."""
 
     def _build_insights(self, months, categories):
         insights = []
 
+        months = self._full_months(months)
+        change_limit = advisor_config.get_float("SPENDING_CHANGE_INSIGHT_PCT")
         if len(months) >= 2:
             last_month = months[-1]
             prev_month = months[-2]
             if prev_month["total_base"] > 0:
                 diff_pct = ((last_month["total_base"] - prev_month["total_base"]) / prev_month["total_base"]) * 100.0
 
-                if diff_pct > 15:
+                if diff_pct > change_limit:
                     insights.append({
                         "key": "spending_intelligence_insight_increased",
                         "params": {"pct": str(round(diff_pct, 1))}
                     })
-                elif diff_pct < -15:
+                elif diff_pct < -change_limit:
                     insights.append({
                         "key": "spending_intelligence_insight_decreased",
                         "params": {"pct": str(round(abs(diff_pct), 1))}
@@ -23,7 +28,7 @@ class InsightsMixin:
 
         if len(categories) > 0:
             top_cat = categories[0]
-            if top_cat["percentage"] > 40:
+            if top_cat["percentage"] > advisor_config.get_float("SPENDING_DOMINANT_CATEGORY_PCT"):
                 insights.append({
                     "key": "spending_intelligence_insight_dominates",
                     "params": {"category": top_cat["name"], "pct": str(round(top_cat["percentage"], 1))}
@@ -31,8 +36,14 @@ class InsightsMixin:
 
         return insights
 
+    def _full_months(self, months):
+        """Completed calendar months only: the running month is partial and would look like a drop."""
+        current = (self.today.year, self.today.month)
+        return [m for m in months if (m["year"], m["month"]) < current]
+
     def _build_recommendations(self, months, categories):
         recommendations = []
+        months = self._full_months(months)
 
         if len(categories) > 0:
             top_cat = categories[0]
@@ -41,7 +52,7 @@ class InsightsMixin:
             recommendations.append({
                 "key": "spending_intelligence_rec_food_pct",
                 "params": {"pct": str(round(top_cat["percentage"], 1)), "category": top_cat["name"]},
-                "priority": "High" if top_cat["percentage"] > 30 else "Medium"
+                "priority": "High" if top_cat["percentage"] > advisor_config.get_float("SPENDING_HIGH_PRIORITY_PCT") else "Medium"
             })
 
             if len(categories) > 1:
@@ -60,10 +71,10 @@ class InsightsMixin:
                 recommendations.append({
                     "key": "spending_intelligence_rec_transport_increased",
                     "params": {"pct": str(round(diff_pct, 1))},
-                    "priority": "High" if diff_pct > 15 else "Medium"
+                    "priority": "High" if diff_pct > advisor_config.get_float("SPENDING_CHANGE_INSIGHT_PCT") else "Medium"
                 })
 
-        if len(categories) >= 3 and categories[0]["percentage"] < 30:
+        if len(categories) >= 3 and categories[0]["percentage"] < advisor_config.get_float("SPENDING_BALANCED_PCT"):
             recommendations.append({
                 "key": "spending_intelligence_rec_balanced",
                 "params": {},

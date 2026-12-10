@@ -453,6 +453,8 @@
   "portfolio_optimizer_severity_medium": "Moyenne",
   "portfolio_optimizer_severity_low": "Faible",
   "portfolio_optimizer_severity_info": "Info",
+  "portfolio_optimizer_severity_danger": "DANGER",
+  "portfolio_optimizer_severity_warning": "ATTENTION",
   "portfolio_optimizer_gain_amount": "Gain Actuel",
   "portfolio_optimizer_appreciation_pct": "Appréciation Actuelle",
   "portfolio_optimizer_asset_cash": "Trésorerie",

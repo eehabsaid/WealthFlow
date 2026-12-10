@@ -3,15 +3,13 @@ from decimal import Decimal
 from django.db.models import Count, Sum
 from django.db.models.functions import Coalesce
 
-from core.models import Expense
-
 
 class MonthlyComparisonMixin:
     """Monthly totals overall and broken down by category."""
 
     def _monthly_comparison(self):
         months = []
-        monthly_qs = Expense.objects.filter(owner=self.owner).values('year', 'month').annotate(
+        monthly_qs = self._living_expenses().values('year', 'month').annotate(
             total_base=Coalesce(Sum('amount_base'), Decimal('0.0')),
             count=Count('id')
         ).order_by('year', 'month')
@@ -25,7 +23,7 @@ class MonthlyComparisonMixin:
             })
 
         by_category = {}
-        monthly_cat_qs = Expense.objects.filter(owner=self.owner).values('year', 'month', 'category_id').annotate(
+        monthly_cat_qs = self._living_expenses().values('year', 'month', 'category_id').annotate(
             total_base=Coalesce(Sum('amount_base'), Decimal('0.0')),
             count=Count('id')
         ).order_by('year', 'month')

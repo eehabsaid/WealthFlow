@@ -9,7 +9,7 @@ function buildOverviewAlertsHtml(payload) {
     (payload.alerts || []).length > 0
       ? (payload.alerts || [])
           .map((alert) => {
-            let desc = t(alert.desc_key, alert.desc_fallback);
+            let desc = t(alert.desc_key);
             if (alert.params) {
               for (const [k, v] of Object.entries(alert.params)) {
                 if (k === "amount") desc = desc.replace(`{${k}}`, _money(v));
@@ -23,7 +23,7 @@ function buildOverviewAlertsHtml(payload) {
             </div>
             <div class="overview-alert-details">
               <div class="d-flex align-items-center justify-content-between mb-1">
-                <div class="overview-alert-title" style="color: var(--text-primary);">${t(alert.title_key, alert.title_fallback)}</div>
+                <div class="overview-alert-title" style="color: var(--text-primary);">${t(alert.title_key)}</div>
                 <div style="margin-left: 16px; flex-shrink: 0;">${_alertBadge(alert.severity)}</div>
               </div>
               <div class="overview-alert-desc" style="color: var(--text-secondary);">${desc}</div>

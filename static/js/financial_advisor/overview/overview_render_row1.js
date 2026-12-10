@@ -92,7 +92,7 @@ function buildOverviewRow1Html(ctx) {
                 <div class="d-flex align-items-center justify-content-between mb-2 pb-1" style="font-size:13px;">
                   <span style="color: var(--text-secondary); flex-shrink:0; white-space:nowrap;" data-i18n="overview_kpi_portfolio_health">Portfolio Health</span>
                   <span style="flex:1; border-bottom:1px dotted var(--border-color); margin:0 8px; align-self:flex-end; opacity:0.4; min-width:12px;"></span>
-                  <span class="fw-bold text-end" style="color:${healthColor}; flex-shrink:0; white-space:nowrap;">${t(payload.executive_summary.health_status_key, payload.executive_summary.health_status_fallback)}</span>
+                  <span class="fw-bold text-end" style="color:${healthColor}; flex-shrink:0; white-space:nowrap;">${t(payload.executive_summary.health_status_key)}</span>
                 </div>
 
                 <!-- Row 2: Net Worth -->
@@ -111,7 +111,7 @@ function buildOverviewRow1Html(ctx) {
                   <span style="flex:1; border-bottom:1px dotted var(--border-color); margin:0 8px; align-self:flex-end; opacity:0.4; min-width:12px;"></span>
                   <span class="fw-bold text-end" style="color:var(--text-primary); flex-shrink:0; white-space:nowrap;">
                     ${payload.executive_summary.emergency_months == null ? "" : `${fmt(payload.executive_summary.emergency_months)} <span data-i18n="portfolio_optimizer_months_short">mo</span>`} 
-                    <span style="color: var(--text-secondary); font-size:11px; font-weight:normal;">(${t(payload.executive_summary.liquidity_status_key, payload.executive_summary.liquidity_status_fallback)})</span>
+                    <span style="color: var(--text-secondary); font-size:11px; font-weight:normal;">(${t(payload.executive_summary.liquidity_status_key)})</span>
                   </span>
                 </div>
 
@@ -119,7 +119,7 @@ function buildOverviewRow1Html(ctx) {
                 <div class="d-flex align-items-center justify-content-between mb-2 pb-1" style="font-size:13px;">
                   <span style="color: var(--text-secondary); flex-shrink:0; white-space:nowrap;" data-i18n="diversification">Diversification</span>
                   <span style="flex:1; border-bottom:1px dotted var(--border-color); margin:0 8px; align-self:flex-end; opacity:0.4; min-width:12px;"></span>
-                  <span class="fw-bold text-end" style="color:var(--text-primary); flex-shrink:0; white-space:nowrap;">${t(payload.executive_summary.diversification_status_key, payload.executive_summary.diversification_status_fallback)}</span>
+                  <span class="fw-bold text-end" style="color:var(--text-primary); flex-shrink:0; white-space:nowrap;">${t(payload.executive_summary.diversification_status_key)}</span>
                 </div>
 
                 <!-- Row 5: Goals -->

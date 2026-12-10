@@ -1,5 +1,11 @@
 from __future__ import annotations
 
+import calendar
+
+from django.db.models import Sum
+
+from core.models import Expense
+from core.services.financial_advisor import advisor_config
 from core.services.financial_advisor.overview_service.context import OverviewContext
 
 
@@ -82,14 +88,18 @@ def build_top_appreciating_asset(ctx: OverviewContext) -> dict | None:
 
 def extract_spending_trend(ctx: OverviewContext) -> None:
     """Phase 6: Extract spending trend from Cash Flow Timeline first month."""
-    ctx.this_month_spending = 0.0
     ctx.timeline = ctx.cash_flow_payload.get("timeline", [])
-    if ctx.timeline:
-        for event in ctx.timeline[0].get("events", []):
-            if event.get("type") == "expenses":
-                ctx.this_month_spending = abs(float(event.get("amount", 0.0)))
-                break
+    service = ctx.service
+    today = service.today
+    excluded = advisor_config.get_tuple("EXPENSE_BASELINE_EXCLUDED_SOURCES")
+    spent = Expense.objects.filter(
+        owner=service.owner, date__gte=today.replace(day=1), date__lte=today
+    ).exclude(source_type__in=excluded).aggregate(total=Sum("amount_base"))["total"]
+    ctx.this_month_spending = float(spent or 0.0)
 
+    # Month to date versus the baseline for the same elapsed share of the month (not a projection).
+    days_in_month = calendar.monthrange(today.year, today.month)[1]
+    expected_so_far = ctx.avg_monthly_expenses * today.day / days_in_month
     ctx.spending_increase = 0.0
-    if ctx.avg_monthly_expenses > 0:
-        ctx.spending_increase = ((ctx.this_month_spending - ctx.avg_monthly_expenses) / ctx.avg_monthly_expenses) * 100.0
+    if expected_so_far > 0:
+        ctx.spending_increase = ((ctx.this_month_spending - expected_so_far) / expected_so_far) * 100.0

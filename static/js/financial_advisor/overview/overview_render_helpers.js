@@ -52,7 +52,7 @@ function _formatOverviewAiSummary(execSummary) {
   // Render list of paragraphs with spacing
   return execSummary.recommendation_paragraphs
     .map((p) => {
-      let text = t(p.key, p.fallback);
+      let text = t(p.key);
       if (p.params) {
         for (const [k, v] of Object.entries(p.params)) {
           if (k === "asset_class_key") {
@@ -82,8 +82,7 @@ function _alertBadge(severity) {
     success: "bg-success text-white",
   };
   const labelKey = `portfolio_optimizer_severity_${severity}`;
-  const fallback = severity.toUpperCase();
-  return `<span class="badge ${badgeClasses[severity] || "bg-secondary"} ms-2" style="font-size:8px; padding: 4px 6px; letter-spacing: 0.5px; vertical-align: middle; flex-shrink: 0;">${t(labelKey, fallback)}</span>`;
+  return `<span class="badge ${badgeClasses[severity] || "bg-secondary"} ms-2" style="font-size:8px; padding: 4px 6px; letter-spacing: 0.5px; vertical-align: middle; flex-shrink: 0;">${t(labelKey)}</span>`;
 }
 
 window._renderOverviewLoading = _renderOverviewLoading;

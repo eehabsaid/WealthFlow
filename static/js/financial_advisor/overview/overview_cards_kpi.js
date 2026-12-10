@@ -12,16 +12,15 @@ function buildOverviewNwTrend(kpis) {
     return {
       isUp: null,
       cls: "neutral",
-      text: t("overview_kpi_trend_no_history", "Not enough history yet"),
+      text: t("overview_kpi_trend_no_history"),
     };
   }
   const isUp = Number(g) >= 0;
   const key = isUp ? "overview_kpi_yoy_trend_up" : "overview_kpi_yoy_trend_down";
-  const fallback = isUp ? "↑ {pct}% projected next 12 months" : "↓ {pct}% projected next 12 months";
   return {
     isUp,
     cls: isUp ? "up" : "down",
-    text: t(key, fallback).replace("{pct}", fmt(Math.abs(g))),
+    text: t(key).replace("{pct}", fmt(Math.abs(g))),
   };
 }
 

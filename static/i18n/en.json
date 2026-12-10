@@ -457,6 +457,8 @@
   "portfolio_optimizer_severity_medium": "Medium",
   "portfolio_optimizer_severity_low": "Low",
   "portfolio_optimizer_severity_info": "Info",
+  "portfolio_optimizer_severity_danger": "DANGER",
+  "portfolio_optimizer_severity_warning": "WARNING",
   "portfolio_optimizer_gain_amount": "Current Gain",
   "portfolio_optimizer_appreciation_pct": "Current Appreciation",
   "portfolio_optimizer_asset_cash": "Cash",

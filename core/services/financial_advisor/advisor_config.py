@@ -86,6 +86,19 @@ _DEFAULTS: dict[str, object] = {
     "CASHFLOW_MATURITY_SOON_DAYS": 45,
     # How many one-off events the "Largest one-off events" list shows.
     "CASHFLOW_LARGEST_EVENTS_COUNT": 5,
+    # ── Spending intelligence ────────────────────────────────────────────
+    # A full month versus the previous full month: change above this % is reported as an increase or decrease.
+    "SPENDING_CHANGE_INSIGHT_PCT": 15.0,
+    # One category above this share of living costs is reported as dominating.
+    "SPENDING_DOMINANT_CATEGORY_PCT": 40.0,
+    # Top category share above this is a High priority recommendation (below it Medium).
+    "SPENDING_HIGH_PRIORITY_PCT": 30.0,
+    # Top category share below this (with 3+ categories) is called balanced.
+    "SPENDING_BALANCED_PCT": 30.0,
+    # Overview alert: spending this month so far versus the baseline for the same elapsed days.
+    "OVERVIEW_SPENDING_ALERT_PCT": 15.0,
+    # Overview: a mortgage installment is an alert only when it is due within this many days.
+    "OVERVIEW_MORTGAGE_DUE_DAYS": 7,
     "RISK_ACTION_MIN_SCORES": {"bank": 40.0, "liquidity": 40.0, "goal": 50.0, "asset": 60.0, "income": 50.0},
 }
 
