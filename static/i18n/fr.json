@@ -304,6 +304,8 @@
   "cash_flow_warning_large_expense": "Une dépense importante approche bientôt.",
   "cash_flow_warning_maturity_soon": "Une échéance de certificat arrive bientôt.",
   "cash_flow_warning_healthy": "La trésorerie reste saine sur tout l'horizon de prévision.",
+  "cash_flow_warning_negative_balance": "Votre solde de trésorerie devrait passer sous zéro.",
+  "cash_flow_warning_missing_rate": "Aucun taux de change n'est disponible pour cette devise, certains montants manquent donc dans la prévision.",
   "cash_flow_event_certificate_maturity": "Échéance du certificat",
   "cash_flow_event_salary": "Salaire",
   "cash_flow_event_rental_income": "Revenu locatif",

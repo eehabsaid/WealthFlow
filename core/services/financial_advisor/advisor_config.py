@@ -75,6 +75,17 @@ _DEFAULTS: dict[str, object] = {
     "WEALTH_GOLD_MA_GAP_MONTHLY_SHARE": 0.5,
     # Each later month keeps this share of the previous month's gold rate (trends fade, they are not extrapolated).
     "WEALTH_GOLD_DAMPING": 0.85,
+    # ── Cash flow forecast ───────────────────────────────────────────────
+    # Warning window in days: a big expense is only a warning when it falls inside it.
+    "CASHFLOW_WARNING_WINDOW_DAYS": 60,
+    # A single expense above this share of current cash triggers the "large expense" warning.
+    "CASHFLOW_LARGE_EXPENSE_SHARE": 0.20,
+    # Cash ending the year below this share of today's cash triggers the "decrease" warning.
+    "CASHFLOW_DECREASE_FLOOR_SHARE": 0.85,
+    # A certificate maturing within this many days is flagged.
+    "CASHFLOW_MATURITY_SOON_DAYS": 45,
+    # How many one-off events the "Largest one-off events" list shows.
+    "CASHFLOW_LARGEST_EVENTS_COUNT": 5,
     "RISK_ACTION_MIN_SCORES": {"bank": 40.0, "liquidity": 40.0, "goal": 50.0, "asset": 60.0, "income": 50.0},
 }
 

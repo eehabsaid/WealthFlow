@@ -62,13 +62,30 @@ class RecurringMixin:
     def _monthly_rental_base(self) -> float:
         return to_float(self._financial_sync_service.period_rental_income_total("month", self.owner))
 
-    def _monthly_mortgage_installment_base(self) -> float:
-        mortgages = (
+    def _active_mortgages(self):
+        return list(
             AssetMortgage.objects.select_related("asset")
             .filter(asset__owner=self.owner, asset__status="Owned", remaining_balance__gt=0)
             .order_by("id")
         )
+
+    def _monthly_mortgage_installment_base(self) -> float:
+        """Installments still running today (assets are valued in the base currency)."""
+        return sum(
+            to_float(m.monthly_installment)
+            for m in self._active_mortgages()
+            if not m.end_date or m.end_date >= self.today
+        )
+
+    def _mortgage_payment_for_month(self, month_end, remaining: dict, fraction: float) -> float:
+        """Installment due in a month: stops at the end date and never exceeds the remaining balance."""
         total = 0.0
-        for mortgage in mortgages:
-            total += to_float(mortgage.monthly_installment)
+        for mortgage in self._active_mortgages():
+            end = mortgage.end_date
+            if end and (month_end.year, month_end.month) > (end.year, end.month):
+                continue
+            left = remaining.setdefault(mortgage.id, to_float(mortgage.remaining_balance))
+            payment = min(to_float(mortgage.monthly_installment) * fraction, left)
+            remaining[mortgage.id] = left - payment
+            total += max(0.0, payment)
         return total

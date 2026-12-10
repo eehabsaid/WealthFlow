@@ -304,6 +304,8 @@
   "cash_flow_warning_large_expense": "Eine große Ausgabe steht bald an.",
   "cash_flow_warning_maturity_soon": "Eine Zertifikatsfälligkeit steht bald an.",
   "cash_flow_warning_healthy": "Der Kassenbestand bleibt über den gesamten Prognosehorizont stabil.",
+  "cash_flow_warning_negative_balance": "Ihr Kassenbestand wird voraussichtlich unter null fallen.",
+  "cash_flow_warning_missing_rate": "Für diese Währung ist kein Wechselkurs verfügbar, daher fehlen einige Beträge in der Prognose.",
   "cash_flow_event_certificate_maturity": "Zertifikatsfälligkeit",
   "cash_flow_event_salary": "Gehalt",
   "cash_flow_event_rental_income": "Mieteinnahmen",

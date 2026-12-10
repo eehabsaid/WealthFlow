@@ -304,6 +304,8 @@
   "cash_flow_warning_large_expense": "يوجد مصروف كبير قادم قريبًا.",
   "cash_flow_warning_maturity_soon": "يوجد استحقاق شهادة قريبًا.",
   "cash_flow_warning_healthy": "يبقى النقد في وضع صحي طوال أفق التوقع.",
+  "cash_flow_warning_negative_balance": "من المتوقع أن ينخفض رصيدك النقدي إلى أقل من الصفر.",
+  "cash_flow_warning_missing_rate": "لا يوجد سعر صرف لهذه العملة، لذلك بعض المبالغ غير مدرجة في التوقعات.",
   "cash_flow_event_certificate_maturity": "استحقاق الشهادة",
   "cash_flow_event_salary": "الراتب",
   "cash_flow_event_rental_income": "دخل الإيجار",

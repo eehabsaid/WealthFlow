@@ -23,4 +23,7 @@ class RatesMixin:
         from core.services.shared.base_currency import get_user_base_code
 
         code = str(currency_code or "").upper() or get_user_base_code(self.owner)
-        return amount * (to_float(rates.get(code)) or 0.0)
+        rate = to_float(rates.get(code)) or 0.0
+        if rate <= 0 and amount:
+            self._missing_rates.add(code)
+        return amount * rate

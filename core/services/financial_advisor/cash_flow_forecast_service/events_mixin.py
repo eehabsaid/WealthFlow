@@ -35,8 +35,7 @@ class EventsMixin:
         while current <= self.timeline_end_date:
             last_day = calendar.monthrange(current.year, current.month)[1]
             month_end = date(current.year, current.month, last_day)
-            if month_end > self.today:
-                out.append(month_end)
+            out.append(month_end)
             current = self._add_months(current, 1)
         return out
 
@@ -81,6 +80,7 @@ class EventsMixin:
         monthly_mortgage = self._monthly_mortgage_installment_base()
 
         events: List[ForecastEvent] = []
+        mortgage_left: Dict[int, float] = {}
         for month_end in self._month_end_dates():
             month_name = MONTH_ORDER[month_end.month - 1]
             m_salary = self._monthly_salary_base(year=month_end.year, month=month_name)
@@ -88,12 +88,18 @@ class EventsMixin:
             salary_date = date(month_end.year, month_end.month, salary_day)
             if m_salary > 0 and self.today < salary_date <= self.timeline_end_date:
                 events.append(ForecastEvent(salary_date, "salary", m_salary, {}))
+            # The current month only carries the part that is still ahead (salary already does the same).
+            in_current_month = (month_end.year, month_end.month) == (self.today.year, self.today.month)
+            fraction = (month_end.day - self.today.day) / month_end.day if in_current_month else 1.0
+            if fraction <= 0:
+                continue
             if monthly_rental > 0:
-                events.append(ForecastEvent(month_end, "rental_income", monthly_rental, {}))
+                events.append(ForecastEvent(month_end, "rental_income", monthly_rental * fraction, {}))
             if monthly_expense > 0:
-                events.append(ForecastEvent(month_end, "expenses", -monthly_expense, {}))
-            if monthly_mortgage > 0:
-                events.append(ForecastEvent(month_end, "mortgage_payment", -monthly_mortgage, {}))
+                events.append(ForecastEvent(month_end, "expenses", -monthly_expense * fraction, {}))
+            mortgage_due = self._mortgage_payment_for_month(month_end, mortgage_left, fraction)
+            if mortgage_due > 0:
+                events.append(ForecastEvent(month_end, "mortgage_payment", -mortgage_due, {}))
 
         events.extend(self._certificate_events(rates))
         events.extend(self._asset_sale_events())

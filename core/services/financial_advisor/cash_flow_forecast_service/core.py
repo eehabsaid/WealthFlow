@@ -27,6 +27,7 @@ from .summary_phase import (
     build_warnings,
     largest_expense_event,
     largest_positive_event,
+    lowest_balance,
     nearest_maturity_event,
 )
 from .timeline_mixin import TimelineMixin
@@ -48,6 +49,7 @@ class CashFlowForecastService(RatesMixin, RecurringMixin, EventsMixin, TimelineM
         self._financial_sync_service = FinancialSyncService()
         self._interest_service = CertificateInterestService()
         self._salary_rule = None
+        self._missing_rates: set[str] = set()
 
     def payload(self) -> dict:
         baseline = self._net_worth_service.certificate_forecast_payload(today=self.today)
@@ -62,10 +64,16 @@ class CashFlowForecastService(RatesMixin, RecurringMixin, EventsMixin, TimelineM
         positive_event = largest_positive_event(timeline_events)
         expense_event = largest_expense_event(timeline_events)
         maturity_event = nearest_maturity_event(timeline_events)
+        lowest = lowest_balance(timeline, current_cash, self.today)
 
         cash_365 = checkpoints.get(365, current_cash)
-        summary = build_summary(timeline_events, positive_event, expense_event, maturity_event, self.today)
-        warnings = build_warnings(current_cash, cash_365, expense_event, maturity_event, self.today)
+        summary = build_summary(
+            timeline_events, positive_event, expense_event, maturity_event, self.today,
+            monthly_spending=recurring.get("monthly_expense", 0.0), lowest=lowest,
+        )
+        warnings = build_warnings(
+            current_cash, cash_365, timeline_events, maturity_event, self.today, lowest, sorted(self._missing_rates)
+        )
 
         return {
             "as_of": self.today.isoformat(),

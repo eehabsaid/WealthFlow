@@ -72,8 +72,9 @@ def build_certificate_schedule(
         principal = _to_float(cert.amount)
         interest = _to_float(cert.interest_value)
         interest_base = convert(interest, code)
-        if interest_base <= 0:
-            continue
+        principal_base = convert(principal, code)
+        if principal_base <= 0:
+            continue  # no exchange rate: left out (the forecast warns about the missing rate)
 
         maturity_interest = 0.0
         maturity_interest_base = 0.0
@@ -86,18 +87,22 @@ def build_certificate_schedule(
             due = interest_service._scheduled_due_date(cert.issue_date, interval, index)
             while due <= cert.expiry_date and due <= until:
                 if due > today and (effective_last is None or due > effective_last):
-                    if due < cert.expiry_date:
+                    if due < cert.expiry_date and interest_base > 0:
                         items.append(CertificateScheduleItem(due, "certificate_interest", cert, code, interest, interest_base))
-                    else:
+                    elif due >= cert.expiry_date:
                         maturity_interest += interest
                         maturity_interest_base += interest_base
                 index += 1
                 due = interest_service._scheduled_due_date(cert.issue_date, interval, index)
 
+        else:
+            # "At maturity" frequency: the interest is paid once, together with the principal.
+            maturity_interest, maturity_interest_base = interest, interest_base
+
         if cert.expiry_date <= until:
             items.append(CertificateScheduleItem(
                 cert.expiry_date, "certificate_maturity", cert, code,
-                principal + maturity_interest, convert(principal, code) + maturity_interest_base,
+                principal + maturity_interest, principal_base + maturity_interest_base,
                 principal=principal, interest=maturity_interest,
             ))
     return items

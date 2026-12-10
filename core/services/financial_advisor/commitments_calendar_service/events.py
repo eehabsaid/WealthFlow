@@ -92,13 +92,13 @@ class CommitmentsEventsBuilder(CertificateEventsMixin, RenewalEventsMixin):
         rental_series = self._series_events("rental_income")
         if not rental_series or rental_series[0]["amount"] <= 0:
             return []
-        amount = rental_series[0]["amount"]
+        amount = max(e["amount"] for e in rental_series)  # a full month (the current month can be partial)
         rentals = list(AssetRental.objects.select_related("asset", "bank").filter(asset__owner=self.owner))
         covered = set()
         out = []
         for e in rental_series:
             if _in_range(self.start, self.end, e["date"]):
-                out.append(self._rental_event(e["date"], amount, rentals))
+                out.append(self._rental_event(e["date"], e["amount"], rentals))
                 covered.add((e["date"].year, e["date"].month))
         for month in self._month_cursor():
             if (month.year, month.month) in covered:
@@ -122,22 +122,24 @@ class CommitmentsEventsBuilder(CertificateEventsMixin, RenewalEventsMixin):
         mortgage_series = self._series_events("mortgage_payment")
         if not mortgage_series:
             return []
-        amount = abs(mortgage_series[0]["amount"])
-        if amount <= 0:
-            return []
         mortgages = list(AssetMortgage.objects.select_related("asset").filter(
             asset__owner=self.owner, remaining_balance__gt=0))
         covered = set()
         out = []
         for e in mortgage_series:
             if _in_range(self.start, self.end, e["date"]):
-                out.append(self._mortgage_event(e["date"], amount, mortgages))
+                out.append(self._mortgage_event(e["date"], abs(e["amount"]), mortgages))
                 covered.add((e["date"].year, e["date"].month))
         for month in self._month_cursor():
             if (month.year, month.month) in covered:
                 continue
             d = date(month.year, month.month, calendar.monthrange(month.year, month.month)[1])
-            if _in_range(self.start, self.end, d):
+            # Beyond the forecast horizon: a full installment until the latest mortgage end date.
+            running = not mortgages or any(
+                not m.end_date or (month.year, month.month) <= (m.end_date.year, m.end_date.month) for m in mortgages
+            )
+            amount = max(abs(e["amount"]) for e in mortgage_series) if running else 0.0
+            if amount > 0 and _in_range(self.start, self.end, d):
                 out.append(self._mortgage_event(d, amount, mortgages))
         return out
 

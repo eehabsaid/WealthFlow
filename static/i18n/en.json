@@ -308,6 +308,8 @@
   "cash_flow_warning_large_expense": "A large expense is approaching soon.",
   "cash_flow_warning_maturity_soon": "A certificate maturity is coming soon.",
   "cash_flow_warning_healthy": "Cash remains healthy throughout the forecast horizon.",
+  "cash_flow_warning_negative_balance": "Your cash balance is projected to go below zero.",
+  "cash_flow_warning_missing_rate": "No exchange rate is available for this currency, so some amounts are missing from the forecast.",
   "cash_flow_event_certificate_maturity": "Certificate Maturity",
   "cash_flow_event_salary": "Salary",
   "cash_flow_event_rental_income": "Rental Income",
