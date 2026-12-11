@@ -7,9 +7,12 @@ without coupling consumer components (e.g., ContextBuilder) directly to concrete
 
 from __future__ import annotations
 
+import copy
 import datetime
 import logging
-from typing import Any, Callable
+from contextlib import contextmanager
+from contextvars import ContextVar
+from typing import Any, Callable, Iterator
 
 logger = logging.getLogger(__name__)
 
@@ -28,8 +31,35 @@ from core.services.financial_advisor.wealth_growth_forecast_service import Wealt
 from core.services.financial_advisor.what_if_simulator_service import WhatIfSimulatorService
 
 
+# Per-request memoization: while one AI answer is being built, the same advisor payload is computed once and the
+# same NetWorthService is shared by every advisor service. Outside this block nothing is cached (always fresh).
+_request_cache: ContextVar[dict | None] = ContextVar("advisor_request_cache", default=None)
+
+
+@contextmanager
+def advisor_request_cache() -> Iterator[None]:
+    token = _request_cache.set({})
+    try:
+        yield
+    finally:
+        _request_cache.reset(token)
+
+
+def _shared_net_worth_service(cache: dict, owner):
+    from core.services.balance.net_worth_service import NetWorthService
+
+    return cache.setdefault(("net_worth_service", owner.pk), NetWorthService(owner))
+
+
+def _shared(owner) -> dict:
+    cache = _request_cache.get()
+    if cache is None or owner is None:
+        return {}
+    return {"net_worth_service": _shared_net_worth_service(cache, owner)}
+
+
 def _fetch_overview_payload(owner, today: datetime.date | None = None) -> dict[str, Any]:
-    return OverviewService(owner, today=today).payload()
+    return OverviewService(owner, today=today, **_shared(owner)).payload()
 
 
 def _fetch_cash_flow_payload(owner, today: datetime.date | None = None) -> dict[str, Any]:
@@ -41,15 +71,15 @@ def _fetch_wealth_growth_payload(owner, today: datetime.date | None = None) -> d
 
 
 def _fetch_portfolio_optimizer_payload(owner, today: datetime.date | None = None) -> dict[str, Any]:
-    return PortfolioOptimizerService(owner, today=today).payload()
+    return PortfolioOptimizerService(owner, today=today, **_shared(owner)).payload()
 
 
 def _fetch_goal_planning_payload(owner, today: datetime.date | None = None) -> dict[str, Any]:
-    return GoalPlanningService(owner, today=today).payload()
+    return GoalPlanningService(owner, today=today, **_shared(owner)).payload()
 
 
 def _fetch_risk_analysis_payload(owner, today: datetime.date | None = None) -> dict[str, Any]:
-    return RiskAnalysisService(owner, today=today).payload()
+    return RiskAnalysisService(owner, today=today, **_shared(owner)).payload()
 
 
 def _fetch_spending_intelligence_payload(owner, today: datetime.date | None = None) -> dict[str, Any]:
@@ -57,11 +87,11 @@ def _fetch_spending_intelligence_payload(owner, today: datetime.date | None = No
 
 
 def _fetch_opportunity_detection_payload(owner, today: datetime.date | None = None) -> dict[str, Any]:
-    return OpportunityDetectionService(owner, today=today).payload()
+    return OpportunityDetectionService(owner, today=today, **_shared(owner)).payload()
 
 
 def _fetch_performance_payload(owner, today: datetime.date | None = None) -> dict[str, Any]:
-    return PerformanceService(owner, today=today).payload()
+    return PerformanceService(owner, today=today, **_shared(owner)).payload()
 
 
 def _fetch_what_if_simulator_payload(owner, today: datetime.date | None = None) -> dict[str, Any]:
@@ -103,8 +133,15 @@ def get_financial_advisor_payload(service_key: str, owner, today: datetime.date 
     provider = ADVISOR_SERVICE_PROVIDERS.get(key)
     if not provider:
         return {}
+    cache = _request_cache.get()
+    cache_key = (key, getattr(owner, "pk", None), today)
+    if cache is not None and cache_key in cache:
+        return copy.deepcopy(cache[cache_key])
     try:
-        return provider(owner, today)
+        payload = provider(owner, today)
+        if cache is not None:
+            cache[cache_key] = copy.deepcopy(payload)
+        return payload
     except Exception as exc:
         logger.warning(
             "Failed to retrieve payload for financial advisor service '%s': %s",

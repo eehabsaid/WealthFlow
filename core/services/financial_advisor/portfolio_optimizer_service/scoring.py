@@ -42,38 +42,14 @@ class ScoringMixin:
         return "portfolio_optimizer_health_attention"
 
     def _diversification_rating(self, *, asset_classes_owned: int, largest_concentration_pct: float, liquid_pct: float, diversification_metric: float) -> str:
-        score = 0
-        if asset_classes_owned >= 4:
-            score += 3
-        elif asset_classes_owned == 3:
-            score += 2
-        elif asset_classes_owned == 2:
-            score += 1
+        from .calculations import diversification_rating
 
-        if largest_concentration_pct <= 35:
-            score += 3
-        elif largest_concentration_pct <= 50:
-            score += 2
-        elif largest_concentration_pct <= 65:
-            score += 1
-
-        if 15 <= liquid_pct <= 35:
-            score += 2
-        elif 10 <= liquid_pct <= 45:
-            score += 1
-
-        if diversification_metric >= 75:
-            score += 2
-        elif diversification_metric >= 55:
-            score += 1
-
-        if score >= 8:
-            return "portfolio_optimizer_diversification_excellent"
-        if score >= 6:
-            return "portfolio_optimizer_diversification_good"
-        if score >= 4:
-            return "portfolio_optimizer_diversification_moderate"
-        return "portfolio_optimizer_diversification_weak"
+        return diversification_rating(
+            asset_classes_owned=asset_classes_owned,
+            largest_concentration_pct=largest_concentration_pct,
+            liquid_pct=liquid_pct,
+            diversification_metric=diversification_metric,
+        )
 
     def _health_explanation_key(self, *, score: float, emergency_months: float | None, largest_concentration_pct: float, asset_classes_owned: int, gold_pct: float) -> str:
         target = advisor_config.get_int("EMERGENCY_FUND_TARGET_MONTHS")

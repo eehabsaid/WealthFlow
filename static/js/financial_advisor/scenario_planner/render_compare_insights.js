@@ -91,9 +91,9 @@ window.SP.buildInsightsPaneHtml = function () {
 
                       <!-- Structured Impact, Action, and Alternative -->
                       <div class="p-2 rounded bg-dark bg-opacity-50 border border-secondary border-opacity-25 d-flex flex-column gap-1">
-                        ${ins.impact_text ? `<div class="extra-small text-info"><strong><i class="bi bi-pie-chart-fill me-1"></i>Financial Impact:</strong> ${ins.impact_text}</div>` : ""}
-                        ${ins.action_text ? `<div class="extra-small text-primary"><strong><i class="bi bi-lightning-charge-fill me-1"></i>Recommended Action:</strong> ${ins.action_text}</div>` : ""}
-                        ${ins.alternative_text ? `<div class="extra-small text-warning"><strong><i class="bi bi-arrow-repeat me-1"></i>Alternative Option:</strong> ${ins.alternative_text}</div>` : ""}
+                        ${ins.impact_key ? `<div class="extra-small text-info"><strong><i class="bi bi-pie-chart-fill me-1"></i><span data-i18n="scenario_planner_insight_label_impact"></span>:</strong> ${wfEsc(window.SP.fmt(ins.impact_key, ins.params || {}))}</div>` : ""}
+                        ${ins.action_key ? `<div class="extra-small text-primary"><strong><i class="bi bi-lightning-charge-fill me-1"></i><span data-i18n="scenario_planner_insight_label_action"></span>:</strong> ${wfEsc(window.SP.fmt(ins.action_key, ins.params || {}))}</div>` : ""}
+                        ${ins.alternative_key ? `<div class="extra-small text-warning"><strong><i class="bi bi-arrow-repeat me-1"></i><span data-i18n="scenario_planner_insight_label_alternative"></span>:</strong> ${wfEsc(window.SP.fmt(ins.alternative_key, ins.params || {}))}</div>` : ""}
                       </div>
                     </div>
                   </div>

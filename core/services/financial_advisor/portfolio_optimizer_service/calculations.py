@@ -83,35 +83,22 @@ def diversification_rating(
     liquid_pct: float,
     diversification_metric: float,
 ) -> str:
-    score = 0
-    if asset_classes_owned >= 4:
-        score += 3
-    elif asset_classes_owned == 3:
+    cfg = advisor_config.get_dict("PORTFOLIO_DIVERSIFICATION")
+    score = min(cfg["classes_max_points"], max(0, asset_classes_owned - 1))
+    score += sum(1 for step in cfg["concentration_steps_pct"] if largest_concentration_pct <= step)
+    ideal_low, ideal_high = cfg["cash_ideal_pct"]
+    ok_low, ok_high = cfg["cash_ok_pct"]
+    if ideal_low <= liquid_pct <= ideal_high:
         score += 2
-    elif asset_classes_owned == 2:
+    elif ok_low <= liquid_pct <= ok_high:
         score += 1
+    score += sum(1 for step in cfg["metric_steps"] if diversification_metric >= step)
 
-    if largest_concentration_pct <= 35:
-        score += 3
-    elif largest_concentration_pct <= 50:
-        score += 2
-    elif largest_concentration_pct <= 65:
-        score += 1
-
-    if 15 <= liquid_pct <= 35:
-        score += 2
-    elif 10 <= liquid_pct <= 45:
-        score += 1
-
-    if diversification_metric >= 75:
-        score += 2
-    elif diversification_metric >= 55:
-        score += 1
-
-    if score >= 8:
+    excellent, good, moderate = cfg["rating_steps"]
+    if score >= excellent:
         return "portfolio_optimizer_diversification_excellent"
-    if score >= 6:
+    if score >= good:
         return "portfolio_optimizer_diversification_good"
-    if score >= 4:
+    if score >= moderate:
         return "portfolio_optimizer_diversification_moderate"
     return "portfolio_optimizer_diversification_weak"

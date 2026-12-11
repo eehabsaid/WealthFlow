@@ -79,3 +79,17 @@ class ScenarioPlannerEngineTests(TestCase):
         self.assertEqual(result["readiness_pct"], 50.0)
         self.assertEqual(result["years_to_retirement"], 11)  # turns 50 tomorrow
         self.assertEqual(result["assumption"]["multiplier"], 25.0)
+
+    def test_insights_carry_translation_keys_not_english_sentences(self):
+        baseline = {"cash_coverage_months": 8.0, "goal_achievement_pct": 60.0, "total_debt": 0.0, "net_worth_12m": 1000.0}
+        scenario = {"cash_coverage_months": 2.0, "goal_achievement_pct": 40.0, "total_debt": 500000.0,
+                    "net_worth_12m": 900.0, "gold_allocation_pct": 5.0}
+        insights = self.service.generate_insights(baseline, scenario)
+        self.assertGreaterEqual(len(insights), 3)
+        for item in insights:
+            self.assertNotIn("impact_text", item)
+            self.assertNotIn("action_text", item)
+            for key in ("impact_key", "action_key", "alternative_key"):
+                self.assertTrue(item[key].startswith("scenario_planner_insight_"), item)
+        low = next(i for i in insights if i["title_key"].endswith("emer_fund_low_title"))
+        self.assertEqual(low["params"]["months"], "2.0")
