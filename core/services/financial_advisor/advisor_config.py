@@ -117,6 +117,8 @@ _DEFAULTS: dict[str, object] = {
     # Bonus points (max) for a positive monthly surplus, and the liquidity score floor when cash is high but the emergency fund is met.
     "PORTFOLIO_SURPLUS_BONUS_MAX": 4.0,
     "PORTFOLIO_HIGH_LIQUIDITY_SCORE": (88.0, 0.65, 18.0),
+    # AI chat: how many days ahead the commitments (bills, renewals, due dates) context covers.
+    "AI_COMMITMENTS_WINDOW_DAYS": 90,
     "RISK_ACTION_MIN_SCORES": {"bank": 40.0, "liquidity": 40.0, "goal": 50.0, "asset": 60.0, "income": 50.0},
 }
 

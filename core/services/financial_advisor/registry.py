@@ -13,7 +13,9 @@ from typing import Any, Callable
 
 logger = logging.getLogger(__name__)
 
+from core.services.financial_advisor import advisor_config
 from core.services.financial_advisor.cash_flow_forecast_service import CashFlowForecastService
+from core.services.financial_advisor.commitments_calendar_service import CommitmentsCalendarService
 from core.services.financial_advisor.goal_planning_service import GoalPlanningService
 from core.services.financial_advisor.opportunity_detection_service import OpportunityDetectionService
 from core.services.financial_advisor.overview_service import OverviewService
@@ -70,6 +72,12 @@ def _fetch_scenario_planner_payload(owner, today: datetime.date | None = None) -
     return ScenarioPlannerService(owner, today=today).payload()
 
 
+def _fetch_commitments_calendar_payload(owner, today: datetime.date | None = None) -> dict[str, Any]:
+    today = today or datetime.date.today()
+    window = advisor_config.get_int("AI_COMMITMENTS_WINDOW_DAYS")
+    return CommitmentsCalendarService(owner, today=today).payload(today, today + datetime.timedelta(days=window))
+
+
 ADVISOR_SERVICE_PROVIDERS: dict[str, Callable[..., dict[str, Any]]] = {
     "overview": _fetch_overview_payload,
     "cash_flow": _fetch_cash_flow_payload,
@@ -82,6 +90,7 @@ ADVISOR_SERVICE_PROVIDERS: dict[str, Callable[..., dict[str, Any]]] = {
     "performance": _fetch_performance_payload,
     "what_if_simulator": _fetch_what_if_simulator_payload,
     "scenario_planner": _fetch_scenario_planner_payload,
+    "commitments_calendar": _fetch_commitments_calendar_payload,
 }
 
 
