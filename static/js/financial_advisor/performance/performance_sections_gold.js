@@ -45,7 +45,7 @@ function buildGoldOverviewSection(ctx) {
                   <div class="small mb-2" style="color:var(--text-secondary);" data-i18n="performance_trend_7d">7-Day Trend</div>
                   <div class="d-flex align-items-center justify-content-between">
                     <span class="badge px-3 py-2 fs-6 fw-bold" style="background:${goldTrend7BadgeBg}; color:${goldTrend7BadgeColor};">
-                      <i class="bi ${goldTrend7Icon} me-1"></i>${goldTrend7 >= 0 ? "+" : ""}${fmtPct(goldTrend7, 2)}
+                      <i class="bi ${goldTrend7Icon} me-1"></i>${_perfSignedPct(goldTrend7)}
                     </span>
                     <i class="bi bi-graph-up-arrow fs-3 opacity-50" style="color:${goldTrend7BadgeColor};"></i>
                   </div>
@@ -57,7 +57,7 @@ function buildGoldOverviewSection(ctx) {
                   <div class="small mb-2" style="color:var(--text-secondary);" data-i18n="performance_trend_30d">30-Day Trend</div>
                   <div class="d-flex align-items-center justify-content-between">
                     <span class="badge px-3 py-2 fs-6 fw-bold" style="background:${goldTrend30BadgeBg}; color:${goldTrend30BadgeColor};">
-                      <i class="bi ${goldTrend30Icon} me-1"></i>${goldTrend30 >= 0 ? "+" : ""}${fmtPct(goldTrend30, 2)}
+                      <i class="bi ${goldTrend30Icon} me-1"></i>${_perfSignedPct(goldTrend30)}
                     </span>
                     <i class="bi bi-graph-down-arrow fs-3 opacity-50" style="color:${goldTrend30BadgeColor};"></i>
                   </div>
@@ -129,11 +129,11 @@ function buildGoldChartExposureRow(ctx) {
                 <div class="p-3 mb-3 rounded" style="background:var(--bg-tertiary); border:1px solid var(--border-color);">
                   <div class="small" style="color:var(--text-secondary);" data-i18n="performance_impact_7d">7-Day Impact</div>
                   <div class="d-flex justify-content-between align-items-center mt-1">
-                    <div class="fs-5 fw-bold ${impact7d >= 0 ? "text-success" : "text-danger"}">
-                      ${formatImpactBase(impact7d)}
+                    <div class="fs-5 fw-bold ${(impact7d ?? 0) >= 0 ? "text-success" : "text-danger"}">
+                      ${impact7d === null ? _perfNa() : formatImpactBase(impact7d)}
                     </div>
-                    <div class="rounded p-2" style="background:${impact7d >= 0 ? "rgba(34, 197, 94, 0.15)" : "rgba(239, 68, 68, 0.15)"};">
-                      <i class="bi ${impact7d >= 0 ? "bi-arrow-up-right text-success" : "bi-arrow-down-right text-danger"} fs-5"></i>
+                    <div class="rounded p-2" style="background:${(impact7d ?? 0) >= 0 ? "rgba(34, 197, 94, 0.15)" : "rgba(239, 68, 68, 0.15)"};">
+                      <i class="bi ${(impact7d ?? 0) >= 0 ? "bi-arrow-up-right text-success" : "bi-arrow-down-right text-danger"} fs-5"></i>
                     </div>
                   </div>
                 </div>
@@ -142,11 +142,11 @@ function buildGoldChartExposureRow(ctx) {
                 <div class="p-3 mb-3 rounded" style="background:var(--bg-tertiary); border:1px solid var(--border-color);">
                   <div class="small" style="color:var(--text-secondary);" data-i18n="performance_impact_30d">30-Day Impact</div>
                   <div class="d-flex justify-content-between align-items-center mt-1">
-                    <div class="fs-5 fw-bold ${impact30d >= 0 ? "text-success" : "text-danger"}">
-                      ${formatImpactBase(impact30d)}
+                    <div class="fs-5 fw-bold ${(impact30d ?? 0) >= 0 ? "text-success" : "text-danger"}">
+                      ${impact30d === null ? _perfNa() : formatImpactBase(impact30d)}
                     </div>
-                    <div class="rounded p-2" style="background:${impact30d >= 0 ? "rgba(34, 197, 94, 0.15)" : "rgba(239, 68, 68, 0.15)"};">
-                      <i class="bi ${impact30d >= 0 ? "bi-arrow-up-right text-success" : "bi-arrow-down-right text-danger"} fs-5"></i>
+                    <div class="rounded p-2" style="background:${(impact30d ?? 0) >= 0 ? "rgba(34, 197, 94, 0.15)" : "rgba(239, 68, 68, 0.15)"};">
+                      <i class="bi ${(impact30d ?? 0) >= 0 ? "bi-arrow-up-right text-success" : "bi-arrow-down-right text-danger"} fs-5"></i>
                     </div>
                   </div>
                 </div>

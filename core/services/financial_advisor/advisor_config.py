@@ -119,6 +119,17 @@ _DEFAULTS: dict[str, object] = {
     "PORTFOLIO_HIGH_LIQUIDITY_SCORE": (88.0, 0.65, 18.0),
     # AI chat: how many days ahead the commitments (bills, renewals, due dates) context covers.
     "AI_COMMITMENTS_WINDOW_DAYS": 90,
+    # ── Performance analytics ────────────────────────────────────────────
+    # History window (days) loaded for gold and currency series; moving averages use calendar days inside it.
+    "PERFORMANCE_HISTORY_DAYS": 365,
+    "PERFORMANCE_MA_SHORT_DAYS": 7,
+    "PERFORMANCE_MA_LONG_DAYS": 30,
+    # Trend periods (days) reported; a period with no snapshot that old is "n/a", never 0.
+    "PERFORMANCE_TREND_DAYS": (7, 30, 90),
+    # How many currency tabs Currency Analysis offers (the user's own active currencies, base excluded).
+    "PERFORMANCE_CURRENCY_COUNT": 3,
+    # Display order preference among the user's active currencies (others follow alphabetically).
+    "PERFORMANCE_CURRENCY_PRIORITY": ("USD", "EUR", "SAR", "AED", "GBP", "EGP"),
     "RISK_ACTION_MIN_SCORES": {"bank": 40.0, "liquidity": 40.0, "goal": 50.0, "asset": 60.0, "income": 50.0},
 }
 

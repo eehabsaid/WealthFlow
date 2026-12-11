@@ -324,6 +324,7 @@
   "cash_flow_largest_cash_event": "Größtes Cash-Ereignis",
   "cash_flow_nearest_maturity": "Nächste Zertifikatsfälligkeit",
   "cash_flow_lowest_balance": "Niedrigster Kontostand",
+  "performance_not_available": "k. A.",
   "cash_flow_partial_month": "verbleibende {days} von {total} Tagen in diesem Monat",
   "cash_flow_estimated_monthly_spending": "Geschätzte monatliche Ausgaben",
   "cash_flow_largest_one_off_events": "Größte einmalige Ereignisse",
