@@ -30,6 +30,7 @@ function _renderGoalPlanning(payload) {
     <div class="goal-planning-wrap goal-planning-hero">
       ${_renderGoalPlanningHeader(payload)}
       ${_renderGoalPlanningWarnings(payload?.warnings)}
+      ${_renderGoalAffordPlanSection(summary, goals)}
       ${_renderGoalPlanningKPIs(summary, completedCount, onTrackCount, atRiskCount, totalTarget, totalSaved, completedPct, onTrackPct, atRiskPct, savedTargetPct)}
 
       <div class="row g-3 mb-3">
