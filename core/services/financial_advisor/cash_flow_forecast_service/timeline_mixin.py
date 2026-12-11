@@ -71,6 +71,9 @@ class TimelineMixin:
                 "type": event.event_type,
                 "amount": round(event.amount_base, 2),
             }
+            if event.meta.get("days_in_month"):
+                event_payload["days_counted"] = event.meta["days_counted"]
+                event_payload["days_in_month"] = event.meta["days_in_month"]
             item["events"].append(event_payload)
 
         for month_key, amount in monthly_interest_sum.items():

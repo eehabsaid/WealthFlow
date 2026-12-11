@@ -324,6 +324,7 @@
   "cash_flow_largest_cash_event": "أكبر حدث نقدي",
   "cash_flow_nearest_maturity": "أقرب استحقاق شهادة",
   "cash_flow_lowest_balance": "أقل رصيد",
+  "cash_flow_partial_month": "المتبقي {days} من {total} يومًا هذا الشهر",
   "cash_flow_estimated_monthly_spending": "المصروفات الشهرية المقدّرة",
   "cash_flow_largest_one_off_events": "أكبر الأحداث لمرة واحدة",
   "cash_flow_no_one_off_events": "لا توجد أحداث لمرة واحدة في فترة التوقع.",

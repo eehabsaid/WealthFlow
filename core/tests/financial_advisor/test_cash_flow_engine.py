@@ -35,6 +35,15 @@ class CashFlowEngineTests(TestCase):
         self.assertEqual(events[0], ("2026-12-31", -round(3000 * 21 / 31, 2)))
         self.assertEqual(events[1], ("2027-01-31", -3000.0))
 
+    def test_partial_month_events_say_how_many_days_they_cover(self):
+        today = date(2026, 12, 10)
+        self._baseline_3000(today)
+        december = CashFlowForecastService(self.user, today=today).payload()["timeline"][0]
+        expense = next(ev for ev in december["events"] if ev["type"] == "expenses")
+        self.assertEqual((expense["days_counted"], expense["days_in_month"]), (21, 31))
+        january = CashFlowForecastService(self.user, today=today).payload()["timeline"][1]
+        self.assertNotIn("days_counted", next(ev for ev in january["events"] if ev["type"] == "expenses"))
+
     def test_timeline_always_includes_the_current_month_even_on_the_last_day(self):
         today = date(2026, 12, 31)
         self._baseline_3000(today)

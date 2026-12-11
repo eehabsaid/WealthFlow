@@ -328,6 +328,7 @@
   "cash_flow_largest_cash_event": "Largest Cash Event",
   "cash_flow_nearest_maturity": "Nearest Certificate Maturity",
   "cash_flow_lowest_balance": "Lowest balance",
+  "cash_flow_partial_month": "remaining {days} of {total} days this month",
   "cash_flow_estimated_monthly_spending": "Estimated monthly spending",
   "cash_flow_largest_one_off_events": "Largest one-off events",
   "cash_flow_no_one_off_events": "No one-off events in the forecast period.",

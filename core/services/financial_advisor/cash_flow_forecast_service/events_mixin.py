@@ -93,13 +93,15 @@ class EventsMixin:
             fraction = (month_end.day - self.today.day) / month_end.day if in_current_month else 1.0
             if fraction <= 0:
                 continue
+            # A partial month says so: the screen shows "20 of 31 days" next to the amount.
+            part = {"days_counted": month_end.day - self.today.day, "days_in_month": month_end.day} if in_current_month else {}
             if monthly_rental > 0:
-                events.append(ForecastEvent(month_end, "rental_income", monthly_rental * fraction, {}))
+                events.append(ForecastEvent(month_end, "rental_income", monthly_rental * fraction, part))
             if monthly_expense > 0:
-                events.append(ForecastEvent(month_end, "expenses", -monthly_expense * fraction, {}))
+                events.append(ForecastEvent(month_end, "expenses", -monthly_expense * fraction, part))
             mortgage_due = self._mortgage_payment_for_month(month_end, mortgage_left, fraction)
             if mortgage_due > 0:
-                events.append(ForecastEvent(month_end, "mortgage_payment", -mortgage_due, {}))
+                events.append(ForecastEvent(month_end, "mortgage_payment", -mortgage_due, part))
 
         events.extend(self._certificate_events(rates))
         events.extend(self._asset_sale_events())
