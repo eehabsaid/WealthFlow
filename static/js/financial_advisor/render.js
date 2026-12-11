@@ -57,6 +57,7 @@ function renderFinancialAdvisor() {
             ${tabsNav}
           </div>
         </div>
+        <div class="fa-data-basis" id="faDataBasis" aria-live="polite"></div>
         <div class="tab-content" id="financialAdvisorTabsContent">
           ${tabsContent}
         </div>
@@ -65,6 +66,7 @@ function renderFinancialAdvisor() {
   `;
 
   applyTranslations();
+  loadFinancialAdvisorDataBasis();
 
   if (typeof window.initTabsWithMoreMenu === "function") {
     window.initTabsWithMoreMenu({
@@ -93,6 +95,7 @@ function renderFinancialAdvisor() {
             titleEl.textContent = t(activeKey);
           }
         }
+        loadFinancialAdvisorDataBasis();
         if (targetSelector === "#fa-pane-overview") {
           loadOverview();
         } else if (targetSelector === `#${_cashFlowPaneId()}`) {

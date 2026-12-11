@@ -49,3 +49,6 @@ class WhatIfContext:
     coverage_favorable: bool = False
 
     month_labels: List[str] = field(default_factory=list)
+    notices: List[dict] = field(default_factory=list)
+    no_difference: bool = False
+    baseline_goal_capacity: float = 0.0

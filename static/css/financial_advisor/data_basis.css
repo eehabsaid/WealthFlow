@@ -1,0 +1,44 @@
+/* Shared "Data basis" strip above every advisor tab: wraps and stacks on small screens, RTL-safe. */
+.fa-data-basis {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 12px 24px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md, 12px);
+}
+
+.fa-data-basis:empty {
+  display: none;
+}
+
+.fa-data-basis-item {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.fa-data-basis-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.fa-data-basis-value {
+  font-size: clamp(1rem, 1.2vw + 0.8rem, 1.35rem);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.fa-data-basis-note,
+.fa-data-basis-shared {
+  font-size: 11px;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.fa-data-basis-shared {
+  flex: 1 1 100%;
+}

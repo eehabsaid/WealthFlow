@@ -12,6 +12,7 @@ function _renderWhatIfView(pane) {
   const expValStr = Number(curr.monthly_expenses || 0).toLocaleString(getNumberLocale());
   const goldPctStr = fmtPct(Number(curr.gold_allocation_pct || 0), 1);
   const goldMaxSlider = Number(curr.gold_allocation_max_slider || 40);
+  const salaryEnabled = curr.salary_slider_enabled !== false;
 
   const _pctSym = isArabicUI() ? "٪" : "%";
   const salaryPctFormatted =
@@ -65,9 +66,7 @@ function _renderWhatIfView(pane) {
             <div class="card border-0 p-3 p-sm-4 h-100" style="background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:12px;">
               <div class="d-flex align-items-center justify-content-between mb-4">
                 <h5 class="m-0 fw-bold" style="color:var(--text-primary);" data-i18n="whatif_controls_title">Adjust Your Plan</h5>
-                <div id="whatif-spinner" class="spinner-border spinner-border-sm text-primary d-none" role="status">
-                  <span class="visually-hidden">Calculating...</span>
-                </div>
+                <div id="whatif-spinner-slot"></div>
               </div>
 
               <!-- Salary Change Slider -->
@@ -76,10 +75,11 @@ function _renderWhatIfView(pane) {
                   <label class="form-label small fw-semibold m-0" style="color:var(--text-primary);" data-i18n="whatif_salary_label">Salary Change</label>
                   <span id="whatif-salary-val-badge" class="badge bg-primary px-2 py-1">${salaryPctFormatted}</span>
                 </div>
-                <input type="range" class="form-range" id="whatif-salary-slider" min="-100" max="100" step="5" value="${_salaryChangePct}">
-                <div class="d-flex justify-content-between extra-small" style="color:var(--text-muted);">
-                  <span>${localizeDigits("-100")}${_pctSym} (Resign)</span>
-                  <span>Current: ${salaryValStr} ${baseCurrencyCode()}/mo</span>
+                <input type="range" class="form-range" id="whatif-salary-slider" min="-100" max="100" step="5" value="${_salaryChangePct}" ${salaryEnabled ? "" : "disabled"}>
+                ${salaryEnabled ? "" : `<div class="small mb-1" style="color:var(--text-muted);"><span data-i18n="whatif_salary_disabled_message"></span> <a href="#employment" data-i18n="whatif_salary_disabled_link"></a></div>`}
+                <div class="d-flex justify-content-between flex-wrap gap-1 extra-small" style="color:var(--text-muted);">
+                  <span>${localizeDigits("-100")}${_pctSym} <span data-i18n="whatif_resign_label"></span></span>
+                  <span><span data-i18n="whatif_current_prefix"></span>: <bdi class="wf-money">${salaryValStr} ${baseCurrencyCode()}</bdi><span data-i18n="whatif_per_month"></span></span>
                   <span>+${localizeDigits("100")}${_pctSym}</span>
                 </div>
               </div>
@@ -93,7 +93,7 @@ function _renderWhatIfView(pane) {
                 <input type="range" class="form-range" id="whatif-expenses-slider" min="-50" max="100" step="5" value="${_expensesChangePct}">
                 <div class="d-flex justify-content-between extra-small" style="color:var(--text-muted);">
                   <span>${localizeDigits("-50")}${_pctSym}</span>
-                  <span>Current: ${expValStr} ${baseCurrencyCode()}/mo</span>
+                  <span><span data-i18n="whatif_current_prefix"></span>: <bdi class="wf-money">${expValStr} ${baseCurrencyCode()}</bdi><span data-i18n="whatif_per_month"></span></span>
                   <span>+${localizeDigits("100")}${_pctSym}</span>
                 </div>
               </div>
@@ -107,7 +107,7 @@ function _renderWhatIfView(pane) {
                 <input type="range" class="form-range" id="whatif-gold-slider" min="0" max="${goldMaxSlider}" step="0.5" value="${_goldTargetPct}">
                 <div class="d-flex justify-content-between extra-small" style="color:var(--text-muted);">
                   <span>${localizeDigits("0")}${_pctSym}</span>
-                  <span>Current: ${goldPctStr} of net worth</span>
+                  <span><span data-i18n="whatif_current_prefix"></span>: ${goldPctStr} <span data-i18n="whatif_of_net_worth"></span></span>
                   <span>${localizeDigits(goldMaxSlider)}${_pctSym}</span>
                 </div>
               </div>
@@ -133,6 +133,7 @@ function _renderWhatIfView(pane) {
 
           <!-- Right Column: Comparison Cards + Chart -->
           <div class="col-12 col-lg-7 d-flex flex-column gap-4">
+            <div id="whatif-notices">${_buildWhatIfNoticesHtml(_whatIfData)}</div>
             <!-- Comparison Card -->
             <div class="card border-0 p-3 p-sm-4" style="background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:12px;">
               <h5 class="fw-bold mb-3" style="color:var(--text-primary);" data-i18n="whatif_comparison_title">Baseline vs. Adjusted</h5>
@@ -147,6 +148,7 @@ function _renderWhatIfView(pane) {
               <div style="height:320px; position:relative;">
                 <canvas id="whatIfChart"></canvas>
               </div>
+              <div id="whatif-no-difference" class="small mt-2" style="color:var(--text-muted);">${_whatIfData.no_difference ? '<span data-i18n="whatif_no_difference"></span>' : ""}</div>
             </div>
           </div>
         </div>

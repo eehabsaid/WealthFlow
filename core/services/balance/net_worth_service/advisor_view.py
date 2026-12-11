@@ -22,6 +22,7 @@ class NetWorthAdvisorViewMixin:
             "liabilities": self._mortgage_liabilities(),
             "virtual_rental_income_base": virtual_rent,
             "liquid_assets_total_base": cash_and_banks + certificates + gold,
+            "liquid_cash_certificates_base": cash_and_banks + certificates,  # D2: the one shared liquid-assets definition
             "allocation_values": dict(allocation_values, type_cash=cash_and_banks),
             "totals_by_currency": totals_by_currency,
         }

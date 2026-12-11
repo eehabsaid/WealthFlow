@@ -28,7 +28,8 @@ class RiskAnalysisService(RiskCalcMixin, RiskFindingsMixin, RiskWhatIfMixin, Ris
 
     def __init__(self, owner, today: date | None = None, net_worth_service: NetWorthService | None = None,
                  salary_override: float | None = None,
-                 monthly_expenses_override: float | None = None):
+                 monthly_expenses_override: float | None = None,
+                 goal_capacity_override: float | None = None):
         self.owner = owner
         self.today = today or date.today()
         self._net_worth_service = net_worth_service or NetWorthService(owner)
@@ -38,7 +39,10 @@ class RiskAnalysisService(RiskCalcMixin, RiskFindingsMixin, RiskWhatIfMixin, Ris
             net_worth_service=self._net_worth_service,
             monthly_expenses_override=monthly_expenses_override,
         )
-        self._goal_service = GoalPlanningService(owner, today=self.today)
+        self._goal_service = GoalPlanningService(
+            owner, today=self.today, net_worth_service=self._net_worth_service,
+            monthly_capacity_override=goal_capacity_override,
+        )
         self._salary_override = salary_override
         self._monthly_expenses_override = monthly_expenses_override
 

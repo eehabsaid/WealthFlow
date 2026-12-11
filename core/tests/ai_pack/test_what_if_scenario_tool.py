@@ -148,18 +148,10 @@ class WhatIfScenarioToolTest(TestCase):
 
     # ── Cash-coverage computation fix ─────────────────────────────────────────
 
-    def test_cash_coverage_uses_real_salary_not_cash_proxy(self):
+    def test_cash_coverage_uses_the_liquid_definition_at_the_projected_month(self):
         svc = WhatIfSimulatorService(self.user)
-        # Real salary 1000/month, +100% => +12000 over 12 months.
-        with_salary = svc._compute_cash_coverage(
-            cash_balance=100.0, avg_monthly_expenses=100.0,
-            salary_change_pct=100.0, expenses_change_pct=0.0, monthly_salary=1000.0,
-        )
-        self.assertEqual(with_salary, 121.0)  # (100 + 12000) / 100
-        # Without a real salary the legacy proxy applies: 100 * 1.0 = 200.
-        without_salary = svc._compute_cash_coverage(
-            cash_balance=100.0, avg_monthly_expenses=100.0,
-            salary_change_pct=100.0, expenses_change_pct=0.0, monthly_salary=0.0,
-        )
-        self.assertEqual(without_salary, 2.0)  # (100 + 100) / 100
-
+        point = {"liquid_cash": 700.0, "certificates": 500.0, "gold": 9999.0}
+        self.assertEqual(svc._liquid_coverage_months(point, 100.0), 12.0)  # cash + certificates, gold excluded
+        self.assertEqual(svc._liquid_coverage_months(point, 200.0), 6.0)
+        self.assertIsNone(svc._liquid_coverage_months(point, 0.0))
+        self.assertIsNone(svc._liquid_coverage_months(None, 100.0))

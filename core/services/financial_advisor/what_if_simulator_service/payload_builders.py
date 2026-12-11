@@ -15,6 +15,7 @@ def build_success_payload(ctx: WhatIfContext) -> dict:
         },
         "current_values": {
             "monthly_salary": ctx.monthly_salary,
+            "salary_slider_enabled": ctx.monthly_salary > 0,
             "monthly_expenses": ctx.avg_monthly_expenses,
             "gold_allocation_pct": ctx.current_gold_pct,
             "gold_band_min": ctx.current["gold_band_min"],
@@ -49,6 +50,8 @@ def build_success_payload(ctx: WhatIfContext) -> dict:
             "cash_coverage_favorable": ctx.coverage_favorable,
         },
         "month_labels": ctx.month_labels,
+        "notices": ctx.notices,
+        "no_difference": ctx.no_difference,
     }
 
 
@@ -93,4 +96,6 @@ def build_error_payload(ctx: WhatIfContext, exc: Exception) -> dict:
             "cash_coverage_favorable": False,
         },
         "month_labels": [],
+        "notices": [],
+        "no_difference": True,
     }
