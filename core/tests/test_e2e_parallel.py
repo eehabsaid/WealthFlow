@@ -48,6 +48,36 @@ class JobPlanTests(SimpleTestCase):
         self.assertEqual(len(set(ports)), 6)
 
 
+class RunnerModeTests(SimpleTestCase):
+    def _plan(self, *argv):
+        import run_full_e2e
+        captured = {}
+        with mock.patch.object(sys, "argv", ["run_full_e2e.py", *argv]), \
+                mock.patch.object(run_full_e2e, "_prepare_base_database", return_value=0), \
+                mock.patch.object(run_full_e2e, "run_jobs", side_effect=lambda jobs, lanes, *a: captured.update(jobs=jobs, lanes=lanes)), \
+                mock.patch.object(run_full_e2e, "merge_reports", return_value=mock.Mock(failed_count=0)), \
+                mock.patch.object(run_full_e2e, "print_summary"), \
+                mock.patch.object(run_full_e2e, "save_history") as history:
+            run_full_e2e.main()
+        return captured, history
+
+    def test_default_is_parallel(self):
+        plan, history = self._plan("--headless", "--lanes=3")
+        self.assertGreater(len(plan["jobs"]), 20)
+        self.assertEqual(plan["lanes"], 3)
+        history.assert_called_once()
+
+    def test_parallel_flag_is_the_same_as_the_default(self):
+        plan, _ = self._plan("--headless", "--parallel", "--lanes=3")
+        self.assertGreater(len(plan["jobs"]), 20)
+
+    def test_serial_is_one_job_in_one_lane_running_every_module(self):
+        plan, history = self._plan("--headless", "--serial")
+        self.assertEqual([j.suite_args for j in plan["jobs"]], [["--module=all", "--headless"]])
+        self.assertEqual(plan["lanes"], 1)
+        history.assert_not_called()
+
+
 class MergeTests(SimpleTestCase):
     def _job(self, root, name, steps, code=0):
         folder = os.path.join(root, "_jobs", name)

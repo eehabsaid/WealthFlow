@@ -15,7 +15,9 @@ from real numbers, and a brand-new module or test is picked up automatically (sc
 
     python scripts/run_full_e2e.py --headless                # fastest: auto lanes
     python scripts/run_full_e2e.py --headless --lanes=12     # choose the number of lanes yourself
-    python scripts/run_full_e2e.py --headless --lanes=1      # one job at a time
+    python scripts/run_full_e2e.py --headless --lanes=1      # one job at a time (still a fresh DB per job)
+    python scripts/run_full_e2e.py --headless --serial       # classic: one server, one shared DB, modules in order
+    python scripts/run_full_e2e.py --headless --parallel     # same as no flag (parallel is the default)
 
 WHAT THIS FIXES vs. the previous setup
 ---------------------------------------
@@ -90,7 +92,7 @@ ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT_DIR)
 
 from e2e_merge import merge_reports, print_summary  # noqa: E402
-from e2e_parallel import build_jobs, default_lanes, run_jobs, save_history  # noqa: E402
+from e2e_parallel import Job, build_jobs, default_lanes, run_jobs, save_history  # noqa: E402
 
 PROD_DB = os.path.join(ROOT_DIR, "db.sqlite3")
 SERVER_HOST = os.environ.get("WEALTHFLOW_E2E_HOST", "127.0.0.1")
@@ -105,14 +107,14 @@ def _prepare_base_database(base_db: str, has_prod_db: bool, env: dict) -> int:
     """Copy production once, migrate and seed that ONE copy; every job then starts from a copy of it."""
     if has_prod_db:
         shutil.copy2(PROD_DB, base_db)
-    log("Applying any pending migrations to the TEST database only (production is never migrated)")
+    log("Applying pending migrations to the TEST database only")
     if subprocess.run([sys.executable, "manage.py", "migrate", "--noinput"], cwd=ROOT_DIR, env=env).returncode != 0:
         err("Migration against the disposable copy failed - aborting before starting any server.")
         return 1
     if subprocess.run([sys.executable, os.path.join("scripts", "e2e_seed.py")], cwd=ROOT_DIR, env=env).returncode != 0:
         err("E2E seeding failed - aborting before starting any server.")
         return 1
-    # Refresh the source-code index once up front: otherwise every server would try to refresh the shared file at boot.
+    # Refresh the shared source-code index once, so the servers don't all try to at boot.
     subprocess.run([sys.executable, "manage.py", "shell", "-c", _REFRESH_INDEX], cwd=ROOT_DIR, env=env,
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     return 0
@@ -122,6 +124,9 @@ def main() -> int:
     install_signal_handlers()
     parser = argparse.ArgumentParser(add_help=False)
     parser.add_argument("--lanes", type=int, default=None)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--serial", action="store_true")
+    mode.add_argument("--parallel", action="store_true")
     parser.add_argument("--module", default="all")
     own, suite_args = parser.parse_known_args()
     suite_args = list(suite_args)
@@ -130,7 +135,7 @@ def main() -> int:
         suite_args.append("--headed")
         log("No --headed/--headless flag given - defaulting to --headed so the browser is visible.")
     headed = "--headed" in suite_args and "--headless" not in suite_args
-    lanes = own.lanes or int(os.environ.get("WEALTHFLOW_E2E_LANES", 0)) or (1 if headed else default_lanes())
+    lanes = 1 if own.serial else own.lanes or int(os.environ.get("WEALTHFLOW_E2E_LANES", 0)) or (1 if headed else default_lanes())
 
     try:
         first_port = choose_port(SERVER_HOST, SERVER_PORT, "WEALTHFLOW_E2E_PORT" in os.environ)
@@ -153,8 +158,7 @@ def main() -> int:
     env["WEALTHFLOW_DB_NAME"] = os.path.basename(base_db)
     env["DJANGO_SETTINGS_MODULE"] = "wealthflow.settings"
     env["WEALTHFLOW_E2E_HOST"] = SERVER_HOST
-    existing_pythonpath = env.get("PYTHONPATH", "")
-    env["PYTHONPATH"] = ROOT_DIR + (os.pathsep + existing_pythonpath if existing_pythonpath else "")
+    env["PYTHONPATH"] = os.pathsep.join(filter(None, [ROOT_DIR, env.get("PYTHONPATH")]))
 
     started_at = time.time()
     suite_exit_code = 1
@@ -162,14 +166,15 @@ def main() -> int:
         code = _prepare_base_database(base_db, has_prod_db, env)
         if code:
             return code
-        jobs = build_jobs(own.module)
+        jobs = [Job("serial", [f"--module={own.module}"])] if own.serial else build_jobs(own.module)
         for job in jobs:
             job.suite_args = job.suite_args + suite_args
         log(f"Running the full human-QA E2E suite against disposable TEST databases ({lanes} lane(s))...")
         run_jobs(jobs, lanes, base_db, env, SERVER_HOST, first_port, stamp)
         reporter = merge_reports(jobs, "test_reports", started_at)
         print_summary(reporter, jobs, time.time() - started_at)
-        save_history(jobs)
+        if not own.serial:
+            save_history(jobs)
         clean = reporter.failed_count == 0 and all(j.exit_code == 0 for j in jobs)
         suite_exit_code = 0 if clean else 1
     finally:
@@ -178,7 +183,6 @@ def main() -> int:
             if os.path.exists(path):
                 os.remove(path)
         log(f"Removed disposable test database ({os.path.basename(base_db)})")
-
         if os.path.exists(PROD_DB) and os.path.exists(backup_db):
             if not files_identical(PROD_DB, backup_db):
                 err("Production database changed during the test run - restoring from backup automatically.")
