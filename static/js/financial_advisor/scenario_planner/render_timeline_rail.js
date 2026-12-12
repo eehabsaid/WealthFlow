@@ -114,8 +114,8 @@ window.SP.buildScenarioRailHtml = function () {
             <div class="d-flex align-items-center gap-2">
               <input type="checkbox" class="form-check-input sp-cmp-check" data-id="${sc.id}" ${isChecked ? "checked" : ""} data-i18n-title="scenario_planner_include_in_comparison">
               <div>
-                <div class="fw-bold small" style="color:var(--text-primary);">${wfEsc(window.SP.name(sc))}</div>
-                <div class="extra-small" style="color:var(--text-muted);">${wfEsc(window.SP.fmt("scenario_planner_event_count", { n: eventCount }))}</div>
+                <div class="fw-bold small" style="color:var(--text-primary);"><span style="color:var(--text-primary);">${wfEsc(window.SP.name(sc))}</span></div>
+                <div class="extra-small" style="color:var(--text-secondary);">${wfEsc(window.SP.fmt("scenario_planner_event_count", { n: eventCount }))}</div>
               </div>
             </div>
             <div class="d-flex align-items-center gap-1">

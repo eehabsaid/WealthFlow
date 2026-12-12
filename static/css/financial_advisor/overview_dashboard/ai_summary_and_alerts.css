@@ -128,3 +128,15 @@
   background: rgb(26 110 245 / 15%);
   color: var(--accent-primary);
 }
+
+/* Tall cards with little content (Alerts, AI Summary) keep a readable minimum height on every screen. */
+.overview-alerts-list,
+.overview-summary-body {
+  min-height: 120px;
+}
+
+.overview-empty-state {
+  min-height: 96px;
+  display: flex;
+  align-items: center;
+}
