@@ -65,7 +65,7 @@ class DescriptionsTest(TestCase):
 
     def test_the_fallback_is_the_documented_text_not_a_filler_line(self):
         text = next(u["fallback"] for u in units(self.admin) if u["page"] == "Financial Advisor")
-        self.assertIn("comparing income against expenses", text)            # Cash Flow's documented purpose
+        self.assertIn("how your cash is expected to move", text)            # Cash Flow's documented purpose
         self.assertNotIn("Review the records on this tab", text)
 
     def test_getting_started_comes_first_and_employment_has_its_salary_dialogs(self):
