@@ -13,6 +13,7 @@ from typing import Any, Sequence
 
 from ai.models import AISetting
 from ai.models.ai_message import AIMessage
+from core.services.financial_advisor.registry import advisor_request_cache
 from ai.packs import advisor_payload as get_financial_advisor_payload, advisor_services as get_available_advisor_services
 
 from ai.services.context_builder_service.advisor_semantic import semantic_advisor_matches
@@ -148,8 +149,9 @@ class ContextBuilderService:
             if not service_keys:
                 service_keys = list(DEFAULT_CORE_SERVICES)
 
-        for key in service_keys:
-            payload = get_financial_advisor_payload(key, user)
+        with advisor_request_cache():  # one calculation per advisor service for this whole answer
+            advisor_payloads = [(key, get_financial_advisor_payload(key, user)) for key in service_keys]
+        for key, payload in advisor_payloads:
             if not payload:
                 continue
             sources.append(key)
