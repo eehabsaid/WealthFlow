@@ -106,7 +106,7 @@ window.SP.buildBuilderPaneHtml = function () {
         <!-- Requirement 2: Chronological Life-Event Flow Cards -->
         <h6 class="fw-bold mb-3 d-flex align-items-center gap-2" style="color:var(--text-primary);">
           <i class="bi bi-diagram-3-fill text-primary"></i>
-          <span>Chronological Life-Event Flow</span>
+          <span><span data-i18n="scenario_planner_flow_title"></span></span>
         </h6>
         ${
           configuredEvents.length === 0

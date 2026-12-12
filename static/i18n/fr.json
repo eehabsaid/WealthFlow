@@ -143,6 +143,8 @@
   "scenario_planner_baseline_label": "Référence",
   "scenario_planner_event_house": "Acheter une maison",
   "scenario_planner_baseline_name": "Référence",
+  "scenario_planner_flow_title": "Flux chronologique des événements de vie",
+  "spending_action_item": "Action à mener",
   "scenario_planner_pinned": "Épinglé",
   "scenario_planner_baseline_description": "Votre trajectoire financière actuelle",
   "scenario_planner_scenario_n": "Scénario {id}",

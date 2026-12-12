@@ -1,161 +1,669 @@
 [
-  { "route": "dashboard", "title": "Dashboard", "nested_navigation": [
-      { "name": "User Profile", "type": "modal", "trigger": "eval:window.showProfileModal && window.showProfileModal()" }
-  ]},
-  { "route": "ai", "title": "WealthFlow AI", "purpose": "Ask for a complete user guide to learn every screen and tab available to your account. Choose Word, PDF, or HTML; Word and PDF pages are numbered, chapters are numbered and each starts on a new page; the HTML guide includes linked contents and works right-to-left in Arabic. Attach files with the paperclip, search and rename your chats, confirm AI actions on a card, see charts and attention items (also in the top-bar bell). When speech is enabled in Settings > AI Advisor, hold the microphone button to speak a question that is sent automatically, answers to spoken questions are read aloud while they appear, a speaker button reads the latest answer, and a Stop button halts speech at once. When image generation is enabled in Settings > AI Advisor, ask the assistant to draw or design an image, or attach a picture with the paperclip and ask for a change; the result appears under the answer with a Download button. For system administrators, Agent mode also investigates the application's own source code through a continuously updated code index (kept in sync automatically, never containing user data): it can search the whole repository, trace a feature from the screen through the API to the database, inspect model relations, find tests, diagnose an error from its stack trace and verify a proposed fix, always quoting exact files and lines, before any change is confirmed by the administrator.", "nested_navigation": [
-      { "name": "Pinned Chats", "type": "modal", "trigger": "eval:window.openPinnedChatsModal && window.openPinnedChatsModal()" },
-      { "name": "Prompt Library", "type": "modal", "trigger": "eval:window.openPromptLibraryModal && window.openPromptLibraryModal()" },
-      { "name": "Create Prompt", "type": "modal", "trigger": "eval:if(window.openPromptLibraryModal){ window.openPromptLibraryModal(); setTimeout(() => { if(window._promptLibNewForm) window._promptLibNewForm(); }, 400); }" },
-      { "name": "Learned Answers", "type": "modal", "trigger": "eval:window.openLearnedAnswersModal && window.openLearnedAnswersModal()" },
-      { "name": "AI Memory", "type": "modal", "trigger": "eval:window.openAIMemoryModal && window.openAIMemoryModal()" },
-      { "name": "Knowledge Search", "type": "modal", "trigger": "eval:window.openKnowledgeSearchModal && window.openKnowledgeSearchModal()" },
-      { "name": "Knowledge Base", "type": "modal", "trigger": "eval:window.openKnowledgeBaseModal && window.openKnowledgeBaseModal()" },
-      { "name": "Add Knowledge Entry", "type": "modal", "trigger": "eval:if(window.openKnowledgeBaseModal){ window.openKnowledgeBaseModal(); setTimeout(() => { if(window.KB && window.KB.newForm) window.KB.newForm(); }, 400); }" }
-  ]},
-
-  { "route": "financial-advisor", "title": "Financial Advisor", "tabs": [
-    { "name": "Overview", "id": "overview" }, 
-    { "name": "Cash Flow", "id": "cash-flow" }, 
-    { "name": "Wealth Growth", "id": "wealth-growth" }, 
-    { "name": "Portfolio", "id": "portfolio" }, 
-    { "name": "Goal Planning", "id": "goal-planning", "nested_navigation": [
-        { "name": "Add Goal", "type": "modal", "trigger": "eval:const btn = document.getElementById('btnAddGoal'); if(btn) btn.click();" }
-    ]}, 
-
-    { "name": "Risk Analysis", "id": "risk-analysis" }, 
-    { "name": "Spending Intelligence", "id": "spending-intelligence" }, 
-    { "name": "Opportunity Detection", "id": "opportunity-detection" }, 
-    { "name": "Performance", "id": "performance" }, 
-    { "name": "What If Simulator", "id": "what-if-simulator" },
-    { "name": "Scenario Planner", "id": "scenario-planner" },
-    { "name": "Commitments Calendar", "id": "commitments-calendar" }
-  ]},
-  { "route": "employment", "title": "Employment" },
-  { "route": "balance", "title": "Balance", "tabs": [
-    { "name": "Overview", "id": "overview" }, 
-    { "name": "Accounts", "id": "accounts", "nested_navigation": [
-        { "name": "Add Balance", "type": "modal", "trigger": "eval:showBalanceModal(null)" },
-        { "name": "Edit Balance Entry", "type": "modal", "trigger": "eval:const btn = document.querySelector('table button[onclick*=\"showBalanceModal\"]'); if(btn) btn.click(); else if(typeof showBalanceModal === \"function\") showBalanceModal(1);" }
-    ]}, 
-    { "name": "Transfers", "id": "transfers", "nested_navigation": [
-        { "name": "Add Transfer", "type": "modal", "trigger": "eval:showTransferModal(null)" },
-        { "name": "Edit Transfer", "type": "modal", "trigger": "eval:const btn = document.querySelector('table button[onclick*=\"showTransferModal\"]'); if(btn) btn.click(); else if(typeof showTransferModal === \"function\") showTransferModal(1);" }
-    ]}, 
-    { "name": "Currency Exchange", "id": "currency_exchange", "nested_navigation": [
-        { "name": "New Exchange", "type": "modal", "trigger": "eval:showExchangeModal()" },
-        { "name": "Edit Exchange", "type": "modal", "trigger": "eval:const btn = document.querySelector('table button[onclick*=\"showExchangeModal\"]'); if(btn) btn.click(); else if(typeof showExchangeModal === \"function\") showExchangeModal(1);" }
-    ]}, 
-    { "name": "Bank Interest", "id": "bank_interest", "nested_navigation": [
-        { "name": "Add Bank Interest", "type": "modal", "trigger": "eval:showBankInterestModal(null)" },
-        { "name": "Edit Bank Interest", "type": "modal", "trigger": "eval:const btn = document.querySelector('table button[onclick*=\"showBankInterestModal\"]'); if(btn) btn.click(); else if(typeof showBankInterestModal === \"function\") showBankInterestModal(1);" }
-    ]}, 
-    { "name": "Credit Card Payment", "id": "credit_card_payment", "nested_navigation": [
-        { "name": "Add Credit Card Payment", "type": "modal", "trigger": "eval:showCreditCardPaymentModal(null)" },
-        { "name": "Edit Credit Card Payment", "type": "modal", "trigger": "eval:const btn = document.querySelector('table button[onclick*=\"showCreditCardPaymentModal\"]'); if(btn) btn.click(); else if(typeof showCreditCardPaymentModal === \"function\") showCreditCardPaymentModal(1);" }
-    ]}, 
-    { "name": "Card Renewal Fee", "id": "card_renewal_fee", "nested_navigation": [
-        { "name": "Add Card Renewal Fee", "type": "modal", "trigger": "eval:showCardRenewalFeeModal(null)" },
-        { "name": "Edit Card Renewal Fee", "type": "modal", "trigger": "eval:const btn = document.querySelector('table button[onclick*=\"showCardRenewalFeeModal\"]'); if(btn) btn.click(); else if(typeof showCardRenewalFeeModal === \"function\") showCardRenewalFeeModal(1);" }
-    ]}, 
-    { "name": "Allocation", "id": "allocation" }, 
-    { "name": "Forecasts", "id": "forecasts" }, 
-    { "name": "Recommendations", "id": "recommendations" }
-  ]},
-  { "route": "bank-certificates", "title": "Bank Certificates", "nested_navigation": [
-      { "name": "Add Certificate", "type": "modal", "trigger": "showBankCertificateModal" },
-      { "name": "Interest History", "type": "modal", "trigger": "showBankCertificateInterestHistory" }
-  ]},
-  { "route": "fixed-assets", "title": "Fixed Assets", "tabs": [
-    { "name": "Assets", "id": "assets" }, 
-    { "name": "Dashboard", "id": "dashboard" }, 
-    { "name": "Analytics", "id": "analytics" }, 
-    { "name": "Reports", "id": "reports" }
-  ]},
-  { "route": "billing-plans", "title": "Plans" },
-  { "route": "exchange-rates", "title": "Exchange Rates" },
-  { "route": "gold-price", "title": "Gold Price" },
-  { "route": "expenses", "title": "Expenses", "nested_navigation": [
-      { "name": "Edit Add Expenses", "type": "modal", "trigger": "showExpenseModal" }
-  ]},
-  { "route": "expense-categories", "title": "Categories", "nested_navigation": [
-      { "name": "Add Category", "type": "modal", "trigger": "showCategoryModal" },
-      { "name": "Add Subcategory", "type": "modal", "trigger": "showSubcategoryModal" }
-  ]},
-  { "route": "budgets", "title": "Budgets", "nested_navigation": [
-      { "name": "Add Budget", "type": "modal", "trigger": "eval:window.showBudgetModal && window.showBudgetModal(null)" },
-      { "name": "Add Recurring", "type": "modal", "trigger": "eval:window.showRecurringModal && window.showRecurringModal(null)" }
-  ]},
-  { "route": "import-data", "title": "Import Data" },
-  { "route": "reports", "title": "Reports", "tabs": [
-    { "name": "Monthly", "id": "monthly" }, 
-    { "name": "Yearly", "id": "yearly" }, 
-    { "name": "Custom Range", "id": "custom" }
-  ]},
-  { "route": "advanced-reports", "title": "Advanced Reports", "tabs": [
-    { "name": "Salary", "id": "salary" }, 
-    { "name": "Company", "id": "company" }, 
-    { "name": "Balance", "id": "balance" }, 
-    { "name": "Certificates", "id": "certificates" },
-    { "name": "Income", "id": "income" }
-  ]},
-
-  { "route": "settings", "title": "Settings", "is_admin": true, "tabs": [
-    { "name": "Languages", "id": "settings-languages", "nested_navigation": [
-        { "name": "Add Language", "type": "modal", "trigger": "eval:showAddLangModal()" },
-        { "name": "Edit Language", "type": "modal", "trigger": "eval:const btn = document.querySelector('table button[onclick*=\"showLanguageModal\"]'); if(btn) btn.click(); else if(window.showLanguageModal) showLanguageModal(1);" }
-    ]}, 
-    { "name": "Companies", "id": "settings-companies", "nested_navigation": [
-        { "name": "Add Company", "type": "modal", "trigger": "eval:showCompanyModal()" },
-        { "name": "Edit Company", "type": "modal", "trigger": "eval:const btn = document.querySelector('table button[onclick*=\"showCompanyModal\"]'); if(btn) btn.click(); else if(window.showCompanyModal) showCompanyModal(1);" }
-    ]}, 
-    { "name": "Banks", "id": "settings-banks", "nested_navigation": [
-        { "name": "Add Bank", "type": "modal", "trigger": "eval:showBankModal()" },
-        { "name": "Edit Bank", "type": "modal", "trigger": "eval:const btn = document.querySelector('table button[onclick*=\"showBankModal\"]'); if(btn) btn.click(); else if(window.showBankModal) showBankModal(1);" }
-    ]}, 
-    { "name": "Currency", "id": "settings-currency", "nested_navigation": [
-        { "name": "Add Currency", "type": "modal", "trigger": "eval:showCurrencyModal()" },
-        { "name": "Edit Currency", "type": "modal", "trigger": "eval:const btn = document.querySelector('table button[onclick*=\"showCurrencyModal\"]'); if(btn) btn.click(); else if(window.showCurrencyModal) showCurrencyModal(1);" }
-    ]}, 
-    { "name": "Users", "id": "settings-users", "nested_navigation": [
-        { "name": "Add User", "type": "modal", "trigger": "eval:showUserModal()" },
-        { "name": "Edit User", "type": "modal", "trigger": "eval:const btn = document.querySelector('table button[onclick*=\"showUserModal\"]'); if(btn) btn.click(); else if(window.showUserModal) showUserModal(1);" },
-        { "name": "Manage Permissions", "type": "modal", "trigger": "eval:window.showPermissionsModal && window.showPermissionsModal(1)" }
-    ]}, 
-    { "name": "Roles", "id": "settings-roles", "nested_navigation": [
-        { "name": "Add Role", "type": "modal", "trigger": "eval:showRoleModal(null)" },
-        { "name": "Edit Role", "type": "modal", "trigger": "eval:const btn = document.querySelector('table button[onclick*=\"showRoleModal\"]'); if(btn) btn.click(); else if(window.showRoleModal) showRoleModal(1);" }
-    ]}, 
-    { "name": "Billing Plans", "id": "settings-billing", "nested_navigation": [
-        { "name": "Add Plan", "type": "modal", "trigger": "eval:showPlanCreateModal()" },
-        { "name": "Edit Plan", "type": "modal", "trigger": "eval:const btn = document.querySelector('table button[onclick*=\"showPlanEditModal\"]'); if(btn) btn.click(); else if(window.showPlanEditModal) showPlanEditModal(1);" },
-        { "name": "Customer Invoices", "type": "modal", "trigger": "eval:const btn = document.querySelector('#customersTable button[onclick*=\"showCustomerInvoices\"]'); if(btn) btn.click();" }
-    ]}, 
-    { "name": "Email Templates", "id": "settings-emailtemplates", "nested_navigation": [
-        { "name": "Edit Template", "type": "modal", "trigger": "eval:const btn = document.querySelector('table button[onclick*=\"showEmailTemplateModal\"]'); if(btn) btn.click(); else if(window.showEmailTemplateModal) showEmailTemplateModal(1);" }
-    ]}, 
-    { "name": "Translations", "id": "settings-translations" }, 
-    { "name": "Translation Coverage", "id": "settings-translationcoverage", "nested_navigation": [{ "name": "Missing Report", "type": "modal", "trigger": "eval:showMissingTranslationsReport()" }] }, 
-    { "name": "Reminders", "id": "settings-reminders", "nested_navigation": [
-        { "name": "Add Reminder", "type": "modal", "trigger": "eval:showReminderRuleModal()" },
-        { "name": "Edit Reminder", "type": "modal", "trigger": "eval:const btn = document.querySelector('table button[onclick*=\"showReminderRuleModal\"]'); if(btn) btn.click(); else if(window.showReminderRuleModal) showReminderRuleModal(1);" }
-    ]}, 
-    { "name": "Certificate Status", "id": "settings-certstatus", "nested_navigation": [
-        { "name": "Add Status", "type": "modal", "trigger": "eval:showCertStatusModal()" },
-        { "name": "Edit Status", "type": "modal", "trigger": "eval:const btn = document.querySelector('table button[onclick*=\"showCertStatusModal\"]'); if(btn) btn.click(); else if(window.showCertStatusModal) showCertStatusModal(1);" }
-    ]}, 
-    { "name": "Gold Settings", "id": "settings-goldsettings", "nested_navigation": [
-        { "name": "Add Gold Type", "type": "modal", "trigger": "eval:showGoldTypeModal()" },
-        { "name": "Edit Gold Type", "type": "modal", "trigger": "eval:const btn = document.querySelector('table button[onclick*=\"showGoldTypeModal\"]'); if(btn) btn.click(); else if(window.showGoldTypeModal) showGoldTypeModal(1);" },
-        { "name": "Add Gold Purity", "type": "modal", "trigger": "eval:showGoldPurityModal()" },
-        { "name": "Edit Gold Purity", "type": "modal", "trigger": "eval:const btn = document.querySelector('table button[onclick*=\"showGoldPurityModal\"]'); if(btn) btn.click(); else if(window.showGoldPurityModal) showGoldPurityModal(1);" }
-    ]}, 
-    { "name": "Property Valuation Settings", "id": "settings-propertyvaluation" },
-
-    { "name": "Dashboard", "id": "settings-dashboard" }, 
-    { "name": "Backup and Restore", "id": "settings-backuprestore" },
-    { "name": "Documentation", "id": "settings-documentation" },
-    { "name": "AI Advisor", "id": "settings-aiadvisor" },
-    { "name": "Legal Text", "id": "settings-legal" },
-    { "name": "My AI Settings", "id": "settings-myai" }
-  ]}
+  {
+    "route": "dashboard",
+    "title": "Dashboard",
+    "nested_navigation": [
+      {
+        "name": "User Profile",
+        "type": "modal",
+        "trigger": "eval:window.showProfileModal && window.showProfileModal()"
+      }
+    ]
+  },
+  {
+    "route": "ai",
+    "title": "WealthFlow AI",
+    "purpose": "Ask for a complete user guide to learn every screen and tab available to your account. Choose Word, PDF, or HTML; Word and PDF pages are numbered, chapters are numbered and each starts on a new page; the HTML guide includes linked contents and works right-to-left in Arabic. Attach files with the paperclip, search and rename your chats, confirm AI actions on a card, see charts and attention items (also in the top-bar bell). When speech is enabled in Settings > AI Advisor, hold the microphone button to speak a question that is sent automatically, answers to spoken questions are read aloud while they appear, a speaker button reads the latest answer, and a Stop button halts speech at once. When image generation is enabled in Settings > AI Advisor, ask the assistant to draw or design an image, or attach a picture with the paperclip and ask for a change; the result appears under the answer with a Download button. For system administrators, Agent mode also investigates the application's own source code through a continuously updated code index (kept in sync automatically, never containing user data): it can search the whole repository, trace a feature from the screen through the API to the database, inspect model relations, find tests, diagnose an error from its stack trace and verify a proposed fix, always quoting exact files and lines, before any change is confirmed by the administrator.",
+    "nested_navigation": [
+      {
+        "name": "Pinned Chats",
+        "type": "modal",
+        "trigger": "eval:window.openPinnedChatsModal && window.openPinnedChatsModal()"
+      },
+      {
+        "name": "Prompt Library",
+        "type": "modal",
+        "trigger": "eval:window.openPromptLibraryModal && window.openPromptLibraryModal()"
+      },
+      {
+        "name": "Create Prompt",
+        "type": "modal",
+        "trigger": "eval:if(window.openPromptLibraryModal){ window.openPromptLibraryModal(); setTimeout(() => { if(window._promptLibNewForm) window._promptLibNewForm(); }, 400); }"
+      },
+      {
+        "name": "Learned Answers",
+        "type": "modal",
+        "trigger": "eval:window.openLearnedAnswersModal && window.openLearnedAnswersModal()"
+      },
+      {
+        "name": "AI Memory",
+        "type": "modal",
+        "trigger": "eval:window.openAIMemoryModal && window.openAIMemoryModal()"
+      },
+      {
+        "name": "Knowledge Search",
+        "type": "modal",
+        "trigger": "eval:window.openKnowledgeSearchModal && window.openKnowledgeSearchModal()"
+      },
+      {
+        "name": "Knowledge Base",
+        "type": "modal",
+        "trigger": "eval:window.openKnowledgeBaseModal && window.openKnowledgeBaseModal()"
+      },
+      {
+        "name": "Add Knowledge Entry",
+        "type": "modal",
+        "trigger": "eval:if(window.openKnowledgeBaseModal){ window.openKnowledgeBaseModal(); setTimeout(() => { if(window.KB && window.KB.newForm) window.KB.newForm(); }, 400); }"
+      }
+    ]
+  },
+  {
+    "route": "financial-advisor",
+    "title": "Financial Advisor",
+    "tabs": [
+      {
+        "name": "Overview",
+        "id": "overview"
+      },
+      {
+        "name": "Cash Flow",
+        "id": "cash-flow"
+      },
+      {
+        "name": "Wealth Growth",
+        "id": "wealth-growth"
+      },
+      {
+        "name": "Portfolio",
+        "id": "portfolio"
+      },
+      {
+        "name": "Goal Planning",
+        "id": "goal-planning",
+        "nested_navigation": [
+          {
+            "name": "Add Goal",
+            "type": "modal",
+            "trigger": "eval:const btn = document.getElementById('btnAddGoal'); if(btn) btn.click();"
+          }
+        ]
+      },
+      {
+        "name": "Risk Analysis",
+        "id": "risk-analysis"
+      },
+      {
+        "name": "Spending Intelligence",
+        "id": "spending-intelligence"
+      },
+      {
+        "name": "Opportunity Detection",
+        "id": "opportunity-detection"
+      },
+      {
+        "name": "Performance",
+        "id": "performance"
+      },
+      {
+        "name": "What If Simulator",
+        "id": "what-if-simulator"
+      },
+      {
+        "name": "Scenario Planner",
+        "id": "scenario-planner"
+      },
+      {
+        "name": "Commitments Calendar",
+        "id": "commitments-calendar"
+      }
+    ],
+    "shared_elements": [
+      {
+        "id": "data-basis",
+        "name": "Data basis strip",
+        "where": "top of every tab",
+        "purpose": "Shows the monthly expense baseline (average of the last 3 full months, one-off asset costs excluded) and liquid assets (cash + bank balances + certificates). Every tab reads these same numbers."
+      },
+      {
+        "id": "goal-affordability",
+        "name": "Can I afford my plan?",
+        "where": "Goal Planning",
+        "purpose": "Monthly capacity (income minus expenses minus mortgage) against what all goals need each month, with the monthly gap and the share of the plan you can fund."
+      },
+      {
+        "id": "goal-funding-order",
+        "name": "Suggested funding order",
+        "where": "Goal Planning",
+        "purpose": "Goals in funding order (priority, then target date) with the amount funded per goal and its state: fully funded, partly funded, not funded, overdue or unknown."
+      },
+      {
+        "id": "forecast-assumptions",
+        "name": "Forecast assumptions",
+        "where": "Wealth Growth",
+        "purpose": "The values each scenario (conservative, expected, optimistic) uses for gold growth, fixed-asset appreciation, spending inflation and certificate rate."
+      },
+      {
+        "id": "cash-flow-summary",
+        "name": "Cash flow summary and assumptions",
+        "where": "Cash Flow",
+        "purpose": "Expected increase and decrease, net change, lowest balance with its month, largest one-off events, and the assumptions behind the forecast."
+      },
+      {
+        "id": "what-if-notices",
+        "name": "What-if notices",
+        "where": "What-If Simulator",
+        "purpose": "Explains when a change has no effect (for example a salary change with no salary on file) and shows when the two lines are identical."
+      },
+      {
+        "id": "scenario-notices",
+        "name": "Scenario event notices",
+        "where": "Scenario Planner",
+        "purpose": "Explains events that have no effect, events dated in the past, and events beyond the 12-month horizon."
+      }
+    ]
+  },
+  {
+    "route": "employment",
+    "title": "Employment"
+  },
+  {
+    "route": "balance",
+    "title": "Balance",
+    "tabs": [
+      {
+        "name": "Overview",
+        "id": "overview"
+      },
+      {
+        "name": "Accounts",
+        "id": "accounts",
+        "nested_navigation": [
+          {
+            "name": "Add Balance",
+            "type": "modal",
+            "trigger": "eval:showBalanceModal(null)"
+          },
+          {
+            "name": "Edit Balance Entry",
+            "type": "modal",
+            "trigger": "eval:const btn = document.querySelector('table button[onclick*=\"showBalanceModal\"]'); if(btn) btn.click(); else if(typeof showBalanceModal === \"function\") showBalanceModal(1);"
+          }
+        ]
+      },
+      {
+        "name": "Transfers",
+        "id": "transfers",
+        "nested_navigation": [
+          {
+            "name": "Add Transfer",
+            "type": "modal",
+            "trigger": "eval:showTransferModal(null)"
+          },
+          {
+            "name": "Edit Transfer",
+            "type": "modal",
+            "trigger": "eval:const btn = document.querySelector('table button[onclick*=\"showTransferModal\"]'); if(btn) btn.click(); else if(typeof showTransferModal === \"function\") showTransferModal(1);"
+          }
+        ]
+      },
+      {
+        "name": "Currency Exchange",
+        "id": "currency_exchange",
+        "nested_navigation": [
+          {
+            "name": "New Exchange",
+            "type": "modal",
+            "trigger": "eval:showExchangeModal()"
+          },
+          {
+            "name": "Edit Exchange",
+            "type": "modal",
+            "trigger": "eval:const btn = document.querySelector('table button[onclick*=\"showExchangeModal\"]'); if(btn) btn.click(); else if(typeof showExchangeModal === \"function\") showExchangeModal(1);"
+          }
+        ]
+      },
+      {
+        "name": "Bank Interest",
+        "id": "bank_interest",
+        "nested_navigation": [
+          {
+            "name": "Add Bank Interest",
+            "type": "modal",
+            "trigger": "eval:showBankInterestModal(null)"
+          },
+          {
+            "name": "Edit Bank Interest",
+            "type": "modal",
+            "trigger": "eval:const btn = document.querySelector('table button[onclick*=\"showBankInterestModal\"]'); if(btn) btn.click(); else if(typeof showBankInterestModal === \"function\") showBankInterestModal(1);"
+          }
+        ]
+      },
+      {
+        "name": "Credit Card Payment",
+        "id": "credit_card_payment",
+        "nested_navigation": [
+          {
+            "name": "Add Credit Card Payment",
+            "type": "modal",
+            "trigger": "eval:showCreditCardPaymentModal(null)"
+          },
+          {
+            "name": "Edit Credit Card Payment",
+            "type": "modal",
+            "trigger": "eval:const btn = document.querySelector('table button[onclick*=\"showCreditCardPaymentModal\"]'); if(btn) btn.click(); else if(typeof showCreditCardPaymentModal === \"function\") showCreditCardPaymentModal(1);"
+          }
+        ]
+      },
+      {
+        "name": "Card Renewal Fee",
+        "id": "card_renewal_fee",
+        "nested_navigation": [
+          {
+            "name": "Add Card Renewal Fee",
+            "type": "modal",
+            "trigger": "eval:showCardRenewalFeeModal(null)"
+          },
+          {
+            "name": "Edit Card Renewal Fee",
+            "type": "modal",
+            "trigger": "eval:const btn = document.querySelector('table button[onclick*=\"showCardRenewalFeeModal\"]'); if(btn) btn.click(); else if(typeof showCardRenewalFeeModal === \"function\") showCardRenewalFeeModal(1);"
+          }
+        ]
+      },
+      {
+        "name": "Allocation",
+        "id": "allocation"
+      },
+      {
+        "name": "Forecasts",
+        "id": "forecasts"
+      },
+      {
+        "name": "Recommendations",
+        "id": "recommendations"
+      }
+    ]
+  },
+  {
+    "route": "bank-certificates",
+    "title": "Bank Certificates",
+    "nested_navigation": [
+      {
+        "name": "Add Certificate",
+        "type": "modal",
+        "trigger": "showBankCertificateModal"
+      },
+      {
+        "name": "Interest History",
+        "type": "modal",
+        "trigger": "showBankCertificateInterestHistory"
+      }
+    ]
+  },
+  {
+    "route": "fixed-assets",
+    "title": "Fixed Assets",
+    "tabs": [
+      {
+        "name": "Assets",
+        "id": "assets"
+      },
+      {
+        "name": "Dashboard",
+        "id": "dashboard"
+      },
+      {
+        "name": "Analytics",
+        "id": "analytics"
+      },
+      {
+        "name": "Reports",
+        "id": "reports"
+      }
+    ]
+  },
+  {
+    "route": "billing-plans",
+    "title": "Plans"
+  },
+  {
+    "route": "exchange-rates",
+    "title": "Exchange Rates"
+  },
+  {
+    "route": "gold-price",
+    "title": "Gold Price"
+  },
+  {
+    "route": "expenses",
+    "title": "Expenses",
+    "nested_navigation": [
+      {
+        "name": "Edit Add Expenses",
+        "type": "modal",
+        "trigger": "showExpenseModal"
+      }
+    ]
+  },
+  {
+    "route": "expense-categories",
+    "title": "Categories",
+    "nested_navigation": [
+      {
+        "name": "Add Category",
+        "type": "modal",
+        "trigger": "showCategoryModal"
+      },
+      {
+        "name": "Add Subcategory",
+        "type": "modal",
+        "trigger": "showSubcategoryModal"
+      }
+    ]
+  },
+  {
+    "route": "budgets",
+    "title": "Budgets",
+    "nested_navigation": [
+      {
+        "name": "Add Budget",
+        "type": "modal",
+        "trigger": "eval:window.showBudgetModal && window.showBudgetModal(null)"
+      },
+      {
+        "name": "Add Recurring",
+        "type": "modal",
+        "trigger": "eval:window.showRecurringModal && window.showRecurringModal(null)"
+      }
+    ]
+  },
+  {
+    "route": "import-data",
+    "title": "Import Data"
+  },
+  {
+    "route": "reports",
+    "title": "Reports",
+    "tabs": [
+      {
+        "name": "Monthly",
+        "id": "monthly"
+      },
+      {
+        "name": "Yearly",
+        "id": "yearly"
+      },
+      {
+        "name": "Custom Range",
+        "id": "custom"
+      }
+    ]
+  },
+  {
+    "route": "advanced-reports",
+    "title": "Advanced Reports",
+    "tabs": [
+      {
+        "name": "Salary",
+        "id": "salary"
+      },
+      {
+        "name": "Company",
+        "id": "company"
+      },
+      {
+        "name": "Balance",
+        "id": "balance"
+      },
+      {
+        "name": "Certificates",
+        "id": "certificates"
+      },
+      {
+        "name": "Income",
+        "id": "income"
+      }
+    ]
+  },
+  {
+    "route": "settings",
+    "title": "Settings",
+    "is_admin": true,
+    "tabs": [
+      {
+        "name": "Languages",
+        "id": "settings-languages",
+        "nested_navigation": [
+          {
+            "name": "Add Language",
+            "type": "modal",
+            "trigger": "eval:showAddLangModal()"
+          },
+          {
+            "name": "Edit Language",
+            "type": "modal",
+            "trigger": "eval:const btn = document.querySelector('table button[onclick*=\"showLanguageModal\"]'); if(btn) btn.click(); else if(window.showLanguageModal) showLanguageModal(1);"
+          }
+        ]
+      },
+      {
+        "name": "Companies",
+        "id": "settings-companies",
+        "nested_navigation": [
+          {
+            "name": "Add Company",
+            "type": "modal",
+            "trigger": "eval:showCompanyModal()"
+          },
+          {
+            "name": "Edit Company",
+            "type": "modal",
+            "trigger": "eval:const btn = document.querySelector('table button[onclick*=\"showCompanyModal\"]'); if(btn) btn.click(); else if(window.showCompanyModal) showCompanyModal(1);"
+          }
+        ]
+      },
+      {
+        "name": "Banks",
+        "id": "settings-banks",
+        "nested_navigation": [
+          {
+            "name": "Add Bank",
+            "type": "modal",
+            "trigger": "eval:showBankModal()"
+          },
+          {
+            "name": "Edit Bank",
+            "type": "modal",
+            "trigger": "eval:const btn = document.querySelector('table button[onclick*=\"showBankModal\"]'); if(btn) btn.click(); else if(window.showBankModal) showBankModal(1);"
+          }
+        ]
+      },
+      {
+        "name": "Currency",
+        "id": "settings-currency",
+        "nested_navigation": [
+          {
+            "name": "Add Currency",
+            "type": "modal",
+            "trigger": "eval:showCurrencyModal()"
+          },
+          {
+            "name": "Edit Currency",
+            "type": "modal",
+            "trigger": "eval:const btn = document.querySelector('table button[onclick*=\"showCurrencyModal\"]'); if(btn) btn.click(); else if(window.showCurrencyModal) showCurrencyModal(1);"
+          }
+        ]
+      },
+      {
+        "name": "Users",
+        "id": "settings-users",
+        "nested_navigation": [
+          {
+            "name": "Add User",
+            "type": "modal",
+            "trigger": "eval:showUserModal()"
+          },
+          {
+            "name": "Edit User",
+            "type": "modal",
+            "trigger": "eval:const btn = document.querySelector('table button[onclick*=\"showUserModal\"]'); if(btn) btn.click(); else if(window.showUserModal) showUserModal(1);"
+          },
+          {
+            "name": "Manage Permissions",
+            "type": "modal",
+            "trigger": "eval:window.showPermissionsModal && window.showPermissionsModal(1)"
+          }
+        ]
+      },
+      {
+        "name": "Roles",
+        "id": "settings-roles",
+        "nested_navigation": [
+          {
+            "name": "Add Role",
+            "type": "modal",
+            "trigger": "eval:showRoleModal(null)"
+          },
+          {
+            "name": "Edit Role",
+            "type": "modal",
+            "trigger": "eval:const btn = document.querySelector('table button[onclick*=\"showRoleModal\"]'); if(btn) btn.click(); else if(window.showRoleModal) showRoleModal(1);"
+          }
+        ]
+      },
+      {
+        "name": "Billing Plans",
+        "id": "settings-billing",
+        "nested_navigation": [
+          {
+            "name": "Add Plan",
+            "type": "modal",
+            "trigger": "eval:showPlanCreateModal()"
+          },
+          {
+            "name": "Edit Plan",
+            "type": "modal",
+            "trigger": "eval:const btn = document.querySelector('table button[onclick*=\"showPlanEditModal\"]'); if(btn) btn.click(); else if(window.showPlanEditModal) showPlanEditModal(1);"
+          },
+          {
+            "name": "Customer Invoices",
+            "type": "modal",
+            "trigger": "eval:const btn = document.querySelector('#customersTable button[onclick*=\"showCustomerInvoices\"]'); if(btn) btn.click();"
+          }
+        ]
+      },
+      {
+        "name": "Email Templates",
+        "id": "settings-emailtemplates",
+        "nested_navigation": [
+          {
+            "name": "Edit Template",
+            "type": "modal",
+            "trigger": "eval:const btn = document.querySelector('table button[onclick*=\"showEmailTemplateModal\"]'); if(btn) btn.click(); else if(window.showEmailTemplateModal) showEmailTemplateModal(1);"
+          }
+        ]
+      },
+      {
+        "name": "Translations",
+        "id": "settings-translations"
+      },
+      {
+        "name": "Translation Coverage",
+        "id": "settings-translationcoverage",
+        "nested_navigation": [
+          {
+            "name": "Missing Report",
+            "type": "modal",
+            "trigger": "eval:showMissingTranslationsReport()"
+          }
+        ]
+      },
+      {
+        "name": "Reminders",
+        "id": "settings-reminders",
+        "nested_navigation": [
+          {
+            "name": "Add Reminder",
+            "type": "modal",
+            "trigger": "eval:showReminderRuleModal()"
+          },
+          {
+            "name": "Edit Reminder",
+            "type": "modal",
+            "trigger": "eval:const btn = document.querySelector('table button[onclick*=\"showReminderRuleModal\"]'); if(btn) btn.click(); else if(window.showReminderRuleModal) showReminderRuleModal(1);"
+          }
+        ]
+      },
+      {
+        "name": "Certificate Status",
+        "id": "settings-certstatus",
+        "nested_navigation": [
+          {
+            "name": "Add Status",
+            "type": "modal",
+            "trigger": "eval:showCertStatusModal()"
+          },
+          {
+            "name": "Edit Status",
+            "type": "modal",
+            "trigger": "eval:const btn = document.querySelector('table button[onclick*=\"showCertStatusModal\"]'); if(btn) btn.click(); else if(window.showCertStatusModal) showCertStatusModal(1);"
+          }
+        ]
+      },
+      {
+        "name": "Gold Settings",
+        "id": "settings-goldsettings",
+        "nested_navigation": [
+          {
+            "name": "Add Gold Type",
+            "type": "modal",
+            "trigger": "eval:showGoldTypeModal()"
+          },
+          {
+            "name": "Edit Gold Type",
+            "type": "modal",
+            "trigger": "eval:const btn = document.querySelector('table button[onclick*=\"showGoldTypeModal\"]'); if(btn) btn.click(); else if(window.showGoldTypeModal) showGoldTypeModal(1);"
+          },
+          {
+            "name": "Add Gold Purity",
+            "type": "modal",
+            "trigger": "eval:showGoldPurityModal()"
+          },
+          {
+            "name": "Edit Gold Purity",
+            "type": "modal",
+            "trigger": "eval:const btn = document.querySelector('table button[onclick*=\"showGoldPurityModal\"]'); if(btn) btn.click(); else if(window.showGoldPurityModal) showGoldPurityModal(1);"
+          }
+        ]
+      },
+      {
+        "name": "Property Valuation Settings",
+        "id": "settings-propertyvaluation"
+      },
+      {
+        "name": "Dashboard",
+        "id": "settings-dashboard"
+      },
+      {
+        "name": "Backup and Restore",
+        "id": "settings-backuprestore"
+      },
+      {
+        "name": "Documentation",
+        "id": "settings-documentation"
+      },
+      {
+        "name": "AI Advisor",
+        "id": "settings-aiadvisor"
+      },
+      {
+        "name": "Legal Text",
+        "id": "settings-legal"
+      },
+      {
+        "name": "My AI Settings",
+        "id": "settings-myai"
+      }
+    ]
+  }
 ]

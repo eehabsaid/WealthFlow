@@ -143,6 +143,8 @@
   "scenario_planner_baseline_label": "الوضع الحالي",
   "scenario_planner_event_house": "شراء منزل",
   "scenario_planner_baseline_name": "الوضع الحالي",
+  "scenario_planner_flow_title": "تسلسل أحداث الحياة زمنيًا",
+  "spending_action_item": "بند إجراء",
   "scenario_planner_pinned": "مثبّت",
   "scenario_planner_baseline_description": "مسارك المالي الحالي",
   "scenario_planner_scenario_n": "السيناريو {id}",

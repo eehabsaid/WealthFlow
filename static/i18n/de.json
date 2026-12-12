@@ -143,6 +143,8 @@
   "scenario_planner_baseline_label": "Basislinie",
   "scenario_planner_event_house": "Haus kaufen",
   "scenario_planner_baseline_name": "Basisszenario",
+  "scenario_planner_flow_title": "Chronologischer Lebensereignis-Verlauf",
+  "spending_action_item": "Handlungspunkt",
   "scenario_planner_pinned": "Angeheftet",
   "scenario_planner_baseline_description": "Ihr aktueller finanzieller Verlauf",
   "scenario_planner_scenario_n": "Szenario {id}",

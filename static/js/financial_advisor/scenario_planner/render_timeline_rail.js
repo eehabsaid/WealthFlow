@@ -19,7 +19,7 @@ window.SP.buildTimelineHtml = function () {
     return `
         <div class="py-3 text-center text-muted extra-small rounded" style="background:var(--bg-tertiary); border:1px dashed var(--border-color);">
           <i class="bi bi-calendar-event me-2 text-primary fs-6"></i>
-          <span>No life events added yet.</span>
+          <span><span data-i18n="scenario_planner_no_events"></span></span>
           <button class="btn btn-sm btn-link p-0 text-primary fw-bold ms-2 text-decoration-none" id="sp-btn-timeline-add">
             + Add Your First Event
           </button>
@@ -96,7 +96,7 @@ window.SP.buildScenarioRailHtml = function () {
   if (window.SP.state.cachedScenarios.length === 0) {
     return `
         <div class="p-3 text-center text-muted extra-small rounded" style="background:var(--bg-tertiary);">
-          <p class="m-0 mb-2">No saved scenarios yet.</p>
+          <p class="m-0 mb-2"><span data-i18n="scenario_planner_no_scenarios"></span></p>
           <button class="btn btn-sm btn-primary py-1 px-3" id="sp-btn-rail-new-empty">+ Create Scenario</button>
         </div>
       `;

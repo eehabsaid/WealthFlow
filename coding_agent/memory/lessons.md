@@ -22,3 +22,5 @@
 - 2026-12-03: Financial E2E CRUD fixtures must provide a funded BalanceEntry matching the selected bank and currency; seed dedicated disposable-database entries and resolve their IDs through authenticated APIs instead of choosing arbitrary first options.
 - 2026-12-03: The full headless E2E suite runs Settings > Documentation and rewrites ignored `docs/generated/latest`, `runtime/status.json`, and timestamped outputs. Preserve a pre-run snapshot and restore only generated artifacts after testing; verify the tracked database hash separately.
 - 2026-12-09: Advanced Reports > Income comparison modes need both a matching `income_<mode>` entry in `page_descriptions.json` and registration in the doc engine's `INCOME_MODES`; otherwise the mode-specific screenshot or guide text is missing.
+2026-12-12: A translated English value can collide with user-entered data (a budget named "Monthly expenses") and make the human-journey checker fail; pick wording that is not a common user label.
+2026-12-12: Full suite takes about 23 minutes and full E2E about 35; run them detached and poll, or the process may stop when the tool call ends.

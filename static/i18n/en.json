@@ -147,6 +147,8 @@
   "scenario_planner_baseline_label": "Baseline",
   "scenario_planner_event_house": "Buy House",
   "scenario_planner_baseline_name": "Baseline",
+  "scenario_planner_flow_title": "Chronological life-event flow",
+  "spending_action_item": "Action item",
   "scenario_planner_pinned": "Pinned",
   "scenario_planner_baseline_description": "Your current financial trajectory",
   "scenario_planner_scenario_n": "Scenario {id}",

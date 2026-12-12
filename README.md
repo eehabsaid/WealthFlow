@@ -6,3 +6,19 @@ WealthFlow is a Django-based personal finance and wealth tracking application.
 
 This project has been renamed to WealthFlow.
 The Django project package is now `wealthflow`, and the user-facing application branding has been updated accordingly.
+## Financial Advisor calculations
+
+Every Financial Advisor tab, the Balance page, the AI assistant and the exports read the same numbers. Tunable values live in one place: `core/services/financial_advisor/advisor_config.py`. Each value can be overridden with a Django setting (`ADVISOR_<NAME>`) or an environment variable (`WEALTHFLOW_ADVISOR_<NAME>`).
+
+- **Monthly expense baseline:** the average of the last 3 full calendar months. Months with no spending count as zero. Asset renovation, acquisition, furniture and credit-card payment mirror rows are excluded, because they are one-off entries or are already counted as purchases. With fewer full months, the available full months are used; with none, the current month is scaled to a full month.
+- **Liquid assets:** cash + bank balances + certificates. Gold is not included, and projected rows are not counted as cash.
+- **Emergency fund months:** liquid assets divided by the monthly expense baseline. Shown as "n/a" when there is no expense data.
+- **Mortgage:** a liability, not negative cash. It is shown with its remaining balance, end date and monthly installment. Net worth is assets minus liabilities.
+- **Allocation:** percentages use gross assets, so they add up to 100%. Liabilities and equity are shown separately.
+- **Goals:** capacity is monthly income minus the expense baseline minus the mortgage installment. Goals are funded in priority order, then by target date. A goal in a currency without an exchange rate is shown as unknown, with a warning.
+- **Risk:** six categories, each with a weight. The headline score is the weighted sum of the breakdown. Scores change continuously, with no sudden jumps. What-if cards use the same calculation as the headline score.
+- **Wealth growth:** monthly series on a fixed grid (month 0 is today). Reallocating to gold is zero-sum against cash. Matured certificates are reinvested or paid out, as chosen. Gold growth is capped and fades over time.
+- **Cash flow:** the current month counts only its remaining days. A mortgage stops at its end date and never exceeds its remaining balance. Warnings cover negative balances, large expenses in the warning window, and missing exchange rates.
+- **Performance:** moving averages use calendar days and only start once the history covers the full window. Trends show "n/a" when there is not enough history.
+
+Tests that guard these rules live in `core/tests/financial_advisor/`.

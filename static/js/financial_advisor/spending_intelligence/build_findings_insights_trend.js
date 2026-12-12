@@ -79,7 +79,7 @@ function buildSpendingFindingsInsightsTrendHtml(ctx) {
             <div class="d-flex justify-content-between align-items-center">
                 <div style="display:flex; gap:12px; align-items:center;">
                     <i class="bi bi-check-circle-fill" style="color:var(--bs-success, #198754); font-size:16px;"></i>
-                    <span style="font-size:12px; font-weight:700; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.5px;">Action Item</span>
+                    <span style="font-size:12px; font-weight:700; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.5px;"><span data-i18n="spending_action_item"></span></span>
                 </div>
                 ${priorityBadge}
             </div>
