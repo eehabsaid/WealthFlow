@@ -26,7 +26,7 @@ $$\text{Savings Rate} = \left( \frac{\text{Net Cash Flow}}{\text{Monthly Net Inc
 
 ## 5. Forecasting & Compounding Assumptions
 - Long-term growth projections apply compounding interest formulas to liquid holdings reinvested at the user's weighted average certificate/yield rate.
-- Inflation stress tests compound baseline expenses at annual inflation rate $i$:
+- Wealth Growth scenarios (conservative, expected, optimistic) compound spending at the scenario's yearly inflation rate $i$ (set in the advisor configuration):
 $$E_{t} = E_0 \times (1 + i)^t$$
 
 ## 6. Expense Amount Field Rule — CRITICAL
@@ -50,3 +50,13 @@ All non-home-currency values must be converted using live `ExchangeRate` records
 - Gold for every other user is the Egyptian dealer price in EGP with buy and sell prices, converted to the base currency when it is not EGP.
 - To answer "what is the gold price" for a Gulf-market user, read the `/api/gold/` values (`market = "spot"`, `currency` = base code) and never quote EGP figures.
 - Plan prices in EGP are not offered to a Gulf-market user who holds no EGP.
+
+## 10. Financial Advisor — shared numbers (every tab and the AI read the same values)
+- **Monthly expense baseline**: the average of the last 3 FULL calendar months (months with no spending count as zero). One-off asset costs (acquisition, renovation, furniture) and credit-card payment mirror rows are excluded; bank interest and card renewal fees are real costs. With fewer full months the available ones are used; with none, the current month is scaled to a full month.
+- **Liquid assets** = cash + bank balances + certificates (gold excluded). **Emergency fund months** = liquid assets ÷ monthly expense baseline; with no expense data it is "n/a", never a number.
+- **Mortgage is a liability, not negative cash.** Net worth = gross assets − liabilities. Allocation percentages use gross assets, so they add up to 100%. Projected rent and the projected mortgage row never count as cash for the advisor.
+- **Goal capacity** = monthly income (salary + rent + certificate interest) − expense baseline − mortgage installment. Goals are funded in order of priority, then target date; each goal's status (on track, needs attention, at risk, achieved, unknown) comes from that funding, and the counts always add up to the total. A goal whose currency has no exchange rate is "unknown", never "achieved".
+- **Risk score** = the weighted sum of the six displayed breakdown scores (weights are shown). Scores change smoothly with the inputs. A "what if" card uses the same calculation and shows "Already met" when its target is satisfied.
+- **Cash flow**: the current month only charges its remaining days; a mortgage stops at its end date; "monthly spending" is shown separately from real one-off events.
+- **Forecast months** use one grid: month 0 is today and month m is the end of the m-th calendar month ahead. A monthly change of 1,000 shows 1,000 at month 1 and 12,000 at month 12. Certificates: "reinvest" rolls matured principal into a new certificate; "cashout" keeps it as cash.
+- All thresholds, weights and assumptions live in the advisor configuration (`core/services/financial_advisor/advisor_config.py`) and are not edited in chat.
