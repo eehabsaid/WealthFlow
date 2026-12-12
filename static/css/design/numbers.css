@@ -18,7 +18,7 @@
 .num-fmtpresent,
 .num-fmtint,
 .num-fmtRate {
-  font-variant-numeric: lining-nums;
+  font-variant-numeric: tabular-nums lining-nums;
   font-feature-settings:
     "tnum" 1,
     "lnum" 1;
@@ -69,7 +69,7 @@
   word-break: keep-all;
   unicode-bidi: isolate;
   max-width: 100%;
-  font-variant-numeric: lining-nums;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 /* Inside the Financial Advisor the figure shrinks with its card instead of wrapping. */
