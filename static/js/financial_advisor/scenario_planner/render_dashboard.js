@@ -61,52 +61,52 @@ window.SP.buildDashboardPaneHtml = function () {
         <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xxl-5 g-3">
           <div class="col">
             <div class="card border-0 p-3 h-100" style="background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:12px;">
-              <div class="d-flex align-items-center justify-content-between">
+              <div class="d-flex align-items-center justify-content-between flex-wrap gap-1">
                 <div class="extra-small text-muted fw-bold uppercase" data-i18n="scenario_planner_kpi_networth">Net Worth (12m)</div>
                 ${_renderKpiBadge(nwDelta)}
               </div>
               <div class="fs-5 fw-bold mt-2" style="color:var(--text-primary); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${_compactMoney(nwVal)}</div>
-              <div class="extra-small text-muted mt-1" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Baseline: ${_compactMoney(nwBase)}</div>
+              <div class="extra-small text-muted mt-1" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"><span data-i18n="scenario_planner_baseline_name"></span>: ${_compactMoney(nwBase)}</div>
             </div>
           </div>
           <div class="col">
             <div class="card border-0 p-3 h-100" style="background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:12px;">
-              <div class="d-flex align-items-center justify-content-between">
+              <div class="d-flex align-items-center justify-content-between flex-wrap gap-1">
                 <div class="extra-small text-muted fw-bold uppercase" data-i18n="scenario_planner_kpi_cashflow">Monthly Cash Flow</div>
                 ${_renderKpiBadge(flowDelta)}
               </div>
               <div class="fs-5 fw-bold mt-2 text-nowrap" style="color:var(--text-primary);">${window.SP.money(flowVal)}</div>
-              <div class="extra-small text-muted mt-1 text-nowrap">Baseline: ${window.SP.money(flowBase)}</div>
+              <div class="extra-small text-muted mt-1 text-nowrap"><span data-i18n="scenario_planner_baseline_name"></span>: ${window.SP.money(flowBase)}</div>
             </div>
           </div>
           <div class="col">
             <div class="card border-0 p-3 h-100" style="background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:12px;">
-              <div class="d-flex align-items-center justify-content-between">
+              <div class="d-flex align-items-center justify-content-between flex-wrap gap-1">
                 <div class="extra-small text-muted fw-bold uppercase" data-i18n="scenario_planner_kpi_debt">Total Debt</div>
                 ${_renderKpiBadge(debtDelta, true)}
               </div>
               <div class="fs-5 fw-bold mt-2 text-nowrap" style="color:var(--text-primary);">${window.SP.money(debtVal)}</div>
-              <div class="extra-small text-muted mt-1 text-nowrap">Baseline: ${window.SP.money(debtBase)}</div>
+              <div class="extra-small text-muted mt-1 text-nowrap"><span data-i18n="scenario_planner_baseline_name"></span>: ${window.SP.money(debtBase)}</div>
             </div>
           </div>
           <div class="col">
             <div class="card border-0 p-3 h-100" style="background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:12px;">
-              <div class="d-flex align-items-center justify-content-between">
+              <div class="d-flex align-items-center justify-content-between flex-wrap gap-1">
                 <div class="extra-small text-muted fw-bold uppercase" data-i18n="scenario_planner_kpi_coverage">Cash Coverage</div>
                 ${_renderKpiBadge(covDelta)}
               </div>
               <div class="fs-5 fw-bold mt-2 text-nowrap" style="color:var(--text-primary);">${covVal !== null && covVal !== undefined ? covVal + " mo" : "-"}</div>
-              <div class="extra-small text-muted mt-1 text-nowrap">Baseline: ${covBase ?? "-"} mo</div>
+              <div class="extra-small text-muted mt-1 text-nowrap"><span data-i18n="scenario_planner_baseline_name"></span>: ${covBase ?? "-"} mo</div>
             </div>
           </div>
           <div class="col">
             <div class="card border-0 p-3 h-100" style="background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:12px;">
-              <div class="d-flex align-items-center justify-content-between">
+              <div class="d-flex align-items-center justify-content-between flex-wrap gap-1">
                 <div class="extra-small text-muted fw-bold uppercase" data-i18n="scenario_planner_kpi_readiness">Retirement Readiness</div>
                 ${_renderKpiBadge(readinessDelta)}
               </div>
               <div class="fs-5 fw-bold mt-2 text-nowrap" style="color:var(--text-primary);">${readinessPct}%</div>
-              <div class="extra-small text-muted mt-1 text-nowrap">Baseline: ${baseReadiness}%</div>
+              <div class="extra-small text-muted mt-1 text-nowrap"><span data-i18n="scenario_planner_baseline_name"></span>: ${baseReadiness}%</div>
             </div>
           </div>
         </div>

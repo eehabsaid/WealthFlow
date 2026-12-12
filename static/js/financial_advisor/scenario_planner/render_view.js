@@ -46,9 +46,9 @@ window.SP.renderScenarioPlannerView = function (pane) {
               <div class="p-2 mb-3 rounded d-flex align-items-center justify-content-between" style="background:var(--bg-tertiary); border:1px solid var(--accent-primary); font-size:12px; color:var(--text-secondary);">
                 <div class="d-flex align-items-center gap-2">
                   <i class="bi bi-pin-angle-fill text-primary"></i>
-                  <span class="fw-bold text-light" data-i18n="scenario_planner_baseline_label">Baseline</span>
+                  <span class="fw-bold scenario-text-primary" data-i18n="scenario_planner_baseline_label">Baseline</span>
                 </div>
-                <span class="badge bg-primary bg-opacity-25 text-primary extra-small">Pinned</span>
+                <span class="badge bg-primary bg-opacity-25 text-primary extra-small" data-i18n="scenario_planner_pinned"></span>
               </div>
 
               <!-- Scenarios List -->

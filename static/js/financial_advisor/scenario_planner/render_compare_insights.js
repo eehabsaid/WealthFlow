@@ -24,33 +24,33 @@ window.SP.buildComparePaneHtml = function () {
             <tbody>
               <tr class="border-bottom border-secondary border-opacity-10">
                 <td class="fw-semibold text-secondary" data-i18n="scenario_planner_metric_nw">Net Worth (12m)</td>
-                <td class="fw-bold text-light">${window.SP.money(base.net_worth_12m)}</td>
-                ${scenarios.map((sc) => `<td class="fw-bold text-light">${window.SP.money(sc.net_worth_12m)}</td>`).join("")}
+                <td class="fw-bold scenario-text-primary">${window.SP.money(base.net_worth_12m)}</td>
+                ${scenarios.map((sc) => `<td class="fw-bold scenario-text-primary">${window.SP.money(sc.net_worth_12m)}</td>`).join("")}
               </tr>
               <tr class="border-bottom border-secondary border-opacity-10">
                 <td class="fw-semibold text-secondary" data-i18n="scenario_planner_metric_cashflow">Monthly Cash Flow</td>
-                <td class="fw-bold text-light">${window.SP.money(base.monthly_cash_flow)}</td>
-                ${scenarios.map((sc) => `<td class="fw-bold text-light">${window.SP.money(sc.monthly_cash_flow)}</td>`).join("")}
+                <td class="fw-bold scenario-text-primary">${window.SP.money(base.monthly_cash_flow)}</td>
+                ${scenarios.map((sc) => `<td class="fw-bold scenario-text-primary">${window.SP.money(sc.monthly_cash_flow)}</td>`).join("")}
               </tr>
               <tr class="border-bottom border-secondary border-opacity-10">
                 <td class="fw-semibold text-secondary" data-i18n="scenario_planner_metric_debt">Total Debt</td>
-                <td class="fw-bold text-light">${window.SP.money(base.total_debt)}</td>
-                ${scenarios.map((sc) => `<td class="fw-bold text-light">${window.SP.money(sc.total_debt)}</td>`).join("")}
+                <td class="fw-bold scenario-text-primary">${window.SP.money(base.total_debt)}</td>
+                ${scenarios.map((sc) => `<td class="fw-bold scenario-text-primary">${window.SP.money(sc.total_debt)}</td>`).join("")}
               </tr>
               <tr class="border-bottom border-secondary border-opacity-10">
                 <td class="fw-semibold text-secondary" data-i18n="scenario_planner_metric_coverage">Cash Coverage (months)</td>
-                <td class="fw-bold text-light">${base.cash_coverage_months ?? "-"}</td>
-                ${scenarios.map((sc) => `<td class="fw-bold text-light">${sc.cash_coverage_months ?? "-"}</td>`).join("")}
+                <td class="fw-bold scenario-text-primary">${base.cash_coverage_months ?? "-"}</td>
+                ${scenarios.map((sc) => `<td class="fw-bold scenario-text-primary">${sc.cash_coverage_months ?? "-"}</td>`).join("")}
               </tr>
               <tr class="border-bottom border-secondary border-opacity-10">
                 <td class="fw-semibold text-secondary" data-i18n="scenario_planner_metric_risk">Risk Score</td>
-                <td class="fw-bold text-light">${base.risk_score}</td>
-                ${scenarios.map((sc) => `<td class="fw-bold text-light">${sc.risk_score}</td>`).join("")}
+                <td class="fw-bold scenario-text-primary">${base.risk_score}</td>
+                ${scenarios.map((sc) => `<td class="fw-bold scenario-text-primary">${sc.risk_score}</td>`).join("")}
               </tr>
               <tr class="border-bottom border-secondary border-opacity-10">
                 <td class="fw-semibold text-secondary" data-i18n="scenario_planner_metric_readiness">Retirement Readiness</td>
-                <td class="fw-bold text-light">${base.retirement_readiness?.readiness_pct ?? 0}%</td>
-                ${scenarios.map((sc) => `<td class="fw-bold text-light">${sc.retirement_readiness?.readiness_pct ?? 0}%</td>`).join("")}
+                <td class="fw-bold scenario-text-primary">${base.retirement_readiness?.readiness_pct ?? 0}%</td>
+                ${scenarios.map((sc) => `<td class="fw-bold scenario-text-primary">${sc.retirement_readiness?.readiness_pct ?? 0}%</td>`).join("")}
               </tr>
             </tbody>
           </table>
@@ -86,7 +86,7 @@ window.SP.buildInsightsPaneHtml = function () {
                   <div class="p-3 rounded d-flex align-items-start gap-3" style="background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:10px;">
                     <i class="bi ${ins.severity === "good" ? "bi-check-circle-fill text-success" : ins.severity === "bad" ? "bi-exclamation-octagon-fill text-danger" : "bi-exclamation-triangle-fill text-warning"} fs-4 mt-1"></i>
                     <div class="w-100">
-                      <div class="fw-bold small text-light mb-1" data-i18n="${ins.title_key}">${ins.title_key}</div>
+                      <div class="fw-bold small scenario-text-primary mb-1" data-i18n="${ins.title_key}">${ins.title_key}</div>
                       <div class="extra-small text-muted mb-2" data-i18n="${ins.body_key}">${ins.body_key}</div>
 
                       <!-- Structured Impact, Action, and Alternative -->

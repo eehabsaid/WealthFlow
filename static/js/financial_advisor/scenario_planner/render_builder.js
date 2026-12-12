@@ -125,7 +125,7 @@ window.SP.buildBuilderPaneHtml = function () {
                 <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
                   <div class="d-flex align-items-center gap-2">
                     <span class="badge bg-primary me-1">${ev.event_type ? ev.event_type.replace("_", " ").toUpperCase() : "EVENT"}</span>
-                    <span class="fw-bold small text-light">${typeof formatDate === "function" ? formatDate(ev.event_date) : ev.event_date}</span>
+                    <span class="fw-bold small scenario-text-primary">${typeof formatDate === "function" ? formatDate(ev.event_date) : ev.event_date}</span>
                   </div>
                   <button class="btn btn-sm btn-link text-danger p-0 sp-btn-delete-event" data-event-id="${ev.id}" title="Remove Event">
                     <i class="bi bi-trash"></i>
@@ -135,7 +135,7 @@ window.SP.buildBuilderPaneHtml = function () {
                   ${Object.entries(ev.params || {})
                     .map(
                       ([k, v]) =>
-                        `<span class="badge bg-secondary bg-opacity-50 text-light extra-small">${k.replace("_", " ")}: ${v}</span>`
+                        `<span class="badge bg-secondary bg-opacity-50 scenario-text-primary extra-small">${k.replace("_", " ")}: ${v}</span>`
                     )
                     .join("")}
                 </div>
