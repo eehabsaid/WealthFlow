@@ -14,6 +14,11 @@
 // - modal_actions.js             New/duplicate/delete scenario + event CRUD actions
 
 window.SP = window.SP || {};
+window.SP.name = (sc) =>
+  sc.name_key ? t(sc.name_key) : sc.name || t("scenario_planner_scenario_n").replace("{id}", sc.id);
+window.SP.fmt = (key, values) =>
+  Object.keys(values).reduce((text, k) => text.replace(`{${k}}`, values[k]), t(key));
+
 window.SP.state = {
   scenarioPlannerData: null,
   cachedScenarios: [],

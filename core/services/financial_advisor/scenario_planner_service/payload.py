@@ -62,7 +62,8 @@ class PayloadMixin:
                 "baseline": {
                     "id": 0,
                     "name": "Baseline",
-                    "description": "Baseline fallback",
+                    "name_key": "scenario_planner_baseline_name",
+                    "description_key": "scenario_planner_baseline_description",
                     "net_worth_12m": 0.0,
                     "monthly_cash_flow": 0.0,
                     "total_debt": 0.0,

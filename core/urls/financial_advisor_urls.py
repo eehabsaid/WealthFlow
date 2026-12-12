@@ -1,7 +1,12 @@
 from django.urls import path
 from .. import views
+from ..views.balance.forecasts.data_basis_view import DataBasisView
 
 urlpatterns = [
+    path(
+            "api/financial-advisor/data-basis/",
+            DataBasisView.as_view(),
+        ),
     path(
             "api/financial-advisor/cash-flow-forecast/",
             views.CashFlowForecastView.as_view(),

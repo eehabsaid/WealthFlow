@@ -100,3 +100,21 @@ class PortfolioEngineTests(TestCase):
         row = next(r for r in service._top_assets(comp, 400000.0) if r["type"] == "Certificates")
         self.assertEqual(row["gain"], 6000.0)  # Jul-Dec 10th: six payments of 1,000
         self.assertEqual(row["gain_pct"], 6.0)
+
+    def test_projected_rent_stays_out_of_advisor_cash_but_the_balance_page_keeps_it(self):
+        from core.models import AssetRental
+        from core.services.balance.net_worth_service import NetWorthService
+
+        self._cash(600000)
+        home = self._home(1000000, remaining=400000)
+        AssetRental.objects.create(asset=home, monthly_rent=800, occupancy_rate=100,
+                                   contract_start=date(2020, 1, 1), contract_end=date(2040, 1, 1))
+        service = NetWorthService(self.user)
+        comp = service.portfolio_components()
+        advisor = service.advisor_components()
+        self.assertEqual(advisor["allocation_values"]["type_cash"], 600000.0)
+        self.assertEqual(advisor["liquid_assets_total_base"], 600000.0)
+        self.assertEqual(advisor["virtual_rental_income_base"], 800.0)
+        self.assertEqual(advisor["net_worth_base"], 1200000.0)
+        self.assertEqual(advisor["totals_by_currency"], {"EGP": 600000.0})
+        self.assertEqual(comp["cash_total_base"], 600000.0 - 400000.0 + 800.0)  # Balance page: unchanged projected view

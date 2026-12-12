@@ -1,8 +1,9 @@
-"""Scenario-event-to-forecast-override translation mixin for ScenarioPlannerService.
+"""Scenario-event-to-forecast-override translation for ScenarioPlannerService.
 
-NOTE (200-line file convention): extracted from the original monolithic
-core/services/financial_advisor/scenario_planner_service.py (716 lines).
-See __init__.py for the full package layout.
+Every effect is placed on the shared month grid (see wealth_growth_forecast_service/grid.py): recurring effects
+start in the event's month, one-off amounts land in it, and houses/cars/businesses add an asset and (when
+financed) a loan that amortizes, so net worth is right. Events with no effect, past dates and dates beyond
+the 12-month horizon produce notices instead of being silently clamped.
 """
 from __future__ import annotations
 
@@ -12,129 +13,97 @@ from core.models import ScenarioEvent
 
 from .config import _to_float
 
+HORIZON_MONTHS = 12
+
 
 class OverridesMixin:
-    """Provides _events_to_overrides(); mixed into ScenarioPlannerService."""
-
     def _events_to_overrides(
         self, events: List[ScenarioEvent], monthly_salary: float = 0.0
     ) -> tuple[dict, float, int | None]:
-        """Translates a list of ScenarioEvents into WealthGrowthForecastService overrides.
-
-        Returns (overrides_dict, scenario_added_debt, scenario_target_age).
-        Reuses existing override keys (monthly_salary_scale, monthly_expense_scale)
-        and minimal extended keys (monthly_salary_delta, monthly_expense_delta,
-        lump_sum_outflows, lump_sum_inflows).
-        """
-        salary_scale = 1.0
-        salary_delta = 0.0
-        expense_delta = 0.0
-        lump_outflows: List[dict] = []
-        lump_inflows: List[dict] = []
+        """Returns (overrides for WealthGrowthForecastService, total added debt, retirement target age)."""
+        recurring: List[dict] = []
+        outflows: List[dict] = []
+        inflows: List[dict] = []
+        assets: List[dict] = []
+        loans: List[dict] = []
+        notices: List[dict] = []
         added_debt = 0.0
-        scenario_target_age: int | None = None
+        target_age: int | None = None
 
-        for idx, ev in enumerate(events):
+        for ev in events:
             etype = str(ev.event_type or "").lower()
             p = ev.params or {}
             ev_date = ev.event_date or self.today
+            idx = (ev_date.year - self.today.year) * 12 + ev_date.month - self.today.month
+            note = lambda key, **extra: notices.append({"event_id": ev.id, "event_type": etype, "key": key, **extra})
+            if idx > HORIZON_MONTHS:
+                note("scenario_planner_warning_beyond_horizon", months=idx)
+                continue
+            if ev_date < self.today:
+                note("scenario_planner_warning_past_dated")
+                idx = 0
+            start = max(1, idx)
 
-            # Calculate month_index (1..12) relative to current month
-            m_index = max(1, (ev_date.year - self.today.year) * 12 + (ev_date.month - self.today.month) + 1)
-            m_index = min(12, m_index)
+            def cost(amount: float) -> None:
+                if amount > 0:
+                    outflows.append({"month_index": idx, "amount": amount})
 
-            if etype == "house":
-                down_pay = _to_float(p.get("down_payment"))
-                price = _to_float(p.get("purchase_price"))
-                installment = _to_float(p.get("monthly_installment"))
-                if down_pay > 0:
-                    lump_outflows.append({"month_index": m_index, "amount": down_pay})
-                if installment > 0:
-                    expense_delta += installment
-                if price > down_pay:
-                    added_debt += (price - down_pay)
+            def monthly(amount: float, kind: str, begin: int = start, end: int | None = None) -> None:
+                if amount:
+                    recurring.append({"start_month": begin, "end_month": end, "monthly_delta": amount, "kind": kind})
 
-            elif etype == "car":
-                down_pay = _to_float(p.get("down_payment"))
-                price = _to_float(p.get("purchase_price"))
-                installment = _to_float(p.get("monthly_installment"))
-                maint = _to_float(p.get("maintenance_monthly"))
-                if down_pay > 0:
-                    lump_outflows.append({"month_index": m_index, "amount": down_pay})
-                if (installment + maint) > 0:
-                    expense_delta += (installment + maint)
-                if price > down_pay:
-                    added_debt += (price - down_pay)
+            def finance(price: float, down: float, payment: float, rate: float) -> None:
+                nonlocal added_debt
+                if price > 0:
+                    assets.append({"month_index": idx, "value": price})
+                if price > down:
+                    loans.append({"origin_month": idx, "start_month": start, "principal": price - down, "monthly_payment": payment,
+                                  "annual_rate_pct": rate})
+                    added_debt += price - down
+                monthly(-payment, "expense")
 
+            if etype in ("house", "car"):
+                price, down = _to_float(p.get("purchase_price")), _to_float(p.get("down_payment"))
+                cost(down)
+                finance(price, down, _to_float(p.get("monthly_installment")), _to_float(p.get("mortgage_rate_pct")))
+                monthly(-_to_float(p.get("maintenance_monthly")), "expense")
+                if price <= 0 and down <= 0:
+                    note("scenario_planner_notice_no_effect_zero_amounts")
             elif etype == "salary_change":
-                change_type = str(p.get("change_type", "percentage"))
-                if change_type == "percentage":
-                    pct = _to_float(p.get("salary_change_pct"))
-                    salary_scale *= (1.0 + pct / 100.0)
+                if p.get("change_type", "percentage") == "percentage":
+                    amount = monthly_salary * _to_float(p.get("salary_change_pct")) / 100.0
+                    if monthly_salary <= 0:
+                        note("scenario_planner_notice_no_effect_no_salary")
                 else:
-                    amt = _to_float(p.get("salary_change_amount"))
-                    salary_delta += amt
-
-            elif etype == "marriage":
-                cost = _to_float(p.get("one_time_cost"))
-                new_exp = _to_float(p.get("new_monthly_expense"))
-                if cost > 0:
-                    lump_outflows.append({"month_index": m_index, "amount": cost})
-                if new_exp > 0:
-                    expense_delta += new_exp
-
-            elif etype == "child":
-                cost = _to_float(p.get("one_time_cost"))
-                new_exp = _to_float(p.get("new_monthly_expense"))
-                if cost > 0:
-                    lump_outflows.append({"month_index": m_index, "amount": cost})
-                if new_exp > 0:
-                    expense_delta += new_exp
-
+                    amount = _to_float(p.get("salary_change_amount"))
+                monthly(amount, "salary")
+            elif etype in ("marriage", "child"):
+                cost(_to_float(p.get("one_time_cost")))
+                monthly(-_to_float(p.get("new_monthly_expense")), "expense")
             elif etype == "inheritance":
-                amt = _to_float(p.get("lump_sum_amount"))
-                if amt > 0:
-                    lump_inflows.append({"month_index": m_index, "amount": amt})
-
+                if _to_float(p.get("lump_sum_amount")) > 0:
+                    inflows.append({"month_index": idx, "amount": _to_float(p.get("lump_sum_amount"))})
             elif etype == "medical":
-                cost = _to_float(p.get("one_time_cost"))
-                ongoing = _to_float(p.get("monthly_ongoing_cost") or p.get("ongoing_cost"))
-                if cost > 0:
-                    lump_outflows.append({"month_index": m_index, "amount": cost})
-                if ongoing > 0:
-                    expense_delta += ongoing
-
+                cost(_to_float(p.get("one_time_cost")))
+                monthly(-_to_float(p.get("monthly_ongoing_cost") or p.get("ongoing_cost")), "expense")
             elif etype == "business":
-                cap = _to_float(p.get("capital_investment"))
-                profit = _to_float(p.get("monthly_net_profit"))
-                if cap > 0:
-                    lump_outflows.append({"month_index": m_index, "amount": cap})
-                salary_delta += profit
-
+                capital = _to_float(p.get("capital_investment"))
+                cost(capital)
+                if capital > 0:
+                    assets.append({"month_index": idx, "value": capital})
+                monthly(_to_float(p.get("monthly_net_profit")), "income")
             elif etype == "job_loss":
-                # Approximation: Lump-sum hit for duration_months of lost salary vs flat global scale-to-zero.
-                duration = int(_to_float(p.get("duration_months") or 12))
-                duration = max(1, min(duration, 12))
-                lost_salary = monthly_salary * duration
-                if lost_salary > 0:
-                    lump_outflows.append({"month_index": m_index, "amount": lost_salary})
-
+                months = max(1, int(_to_float(p.get("duration_months") or HORIZON_MONTHS)))
+                if monthly_salary <= 0:
+                    note("scenario_planner_notice_no_effect_no_salary")
+                monthly(-monthly_salary, "salary", end=start + months - 1)
             elif etype == "retirement":
-                age_val = _to_float(p.get("target_age"))
-                if age_val > 0:
-                    scenario_target_age = int(age_val)
+                age = _to_float(p.get("target_age"))
+                target_age = int(age) if age > 0 else target_age
 
-        overrides: Dict[str, Any] = {}
-        if salary_scale != 1.0:
-            overrides["monthly_salary_scale"] = salary_scale
-        if salary_delta != 0.0:
-            overrides["monthly_salary_delta"] = salary_delta
-        if expense_delta != 0.0:
-            overrides["monthly_expense_delta"] = expense_delta
-        if lump_outflows:
-            overrides["lump_sum_outflows"] = lump_outflows
-        if lump_inflows:
-            overrides["lump_sum_inflows"] = lump_inflows
-
-        return overrides, added_debt, scenario_target_age
-
+        overrides: Dict[str, Any] = {"notices": notices}
+        for key, value in (("recurring_effects", recurring), ("lump_sum_outflows", outflows), ("lump_sum_inflows", inflows),
+                           ("asset_additions", assets), ("liabilities", loans)):
+            if value:
+                overrides[key] = value
+        return overrides, added_debt, target_age

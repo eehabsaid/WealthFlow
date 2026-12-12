@@ -288,93 +288,106 @@
     ]
   },
   "financial-advisor::overview": {
-    "purpose": "Get AI-driven insights summarizing your entire financial standing and immediate action items.",
+    "purpose": "A one-screen summary of your finances: net worth, the 12-month projection, emergency fund, risk, goals, cash flow and alerts. Every figure is the same one shown on the detailed tabs.",
     "steps": [
-      "Navigate to the Financial Advisor Overview tab.",
-      "Read the AI-generated summary of your wealth.",
-      "Review the top recommendations for immediate action."
+      "Open Financial Advisor. The strip under the tab bar (Data basis) shows the two numbers every tab shares: your monthly expenses (average of the last 3 full months, one-off asset costs excluded) and your liquid assets (cash, banks and certificates).",
+      "Read the top cards: net worth, projected net worth in 12 months, emergency fund months (liquid assets divided by monthly expenses) and your risk score and level, which come from the Risk Analysis tab.",
+      "Check the Goals card: total, on track, needs attention and at risk goals, plus the next goal due. These counts match the Goal Planning tab.",
+      "Look at the Cash Flow card for the 6-month trend, current cash and the next big event, then read the Alerts. Alerts appear only when something needs your attention, for example a certificate maturing soon or a mortgage installment due within days.",
+      "Select any card to jump to its detailed tab."
     ]
   },
   "financial-advisor::cash-flow": {
-    "purpose": "Analyze your historical and current cash flow metrics, comparing income against expenses.",
+    "purpose": "See how your cash is expected to move over the next 12 months, month by month, and when it is lowest.",
     "steps": [
-      "Select the Cash Flow tab.",
-      "Adjust the time period filter.",
-      "Analyze income versus expense breakdowns.",
-      "Read the projected cash balance chart: the solid line is your forecast ending cash per month and the dashed line is today's cash.",
-      "Check the Forecast status panel beside the chart for a plain-language reading of the forecast; use its See summary link to jump to the summary section on the same page."
+      "Select the Cash Flow tab. The summary shows expected increase, expected decrease, net change, your lowest balance with its month, the nearest certificate maturity and the largest cash event.",
+      "Read Largest one-off events: real dated events such as certificate maturities and asset sales. Your normal monthly spending is shown separately as Estimated monthly spending, so it is never mistaken for a one-off.",
+      "Open the Assumptions card: spending uses the shared baseline, a mortgage stops at its end date, and the current month only counts its remaining days (the timeline shows, for example, 21 of 31 days).",
+      "Scroll the Timeline for each month's events. Warnings appear for a negative balance, a large expense inside the next 60 days, a certificate maturing soon or a missing exchange rate.",
+      "Use Custom Cash Projection to pick a date up to far in the future, choose base currency only or all currencies, and see your projected balance with the included events."
     ]
   },
   "financial-advisor::wealth-growth": {
-    "purpose": "Track the historical growth of your net worth and investment portfolio over time.",
+    "purpose": "Project your net worth for the next 12 months under conservative, expected and optimistic scenarios.",
     "steps": [
-      "Select the Wealth Growth tab.",
-      "Review your net worth trajectory.",
-      "Identify periods of high growth or decline."
+      "Select the Wealth Growth tab and read the chart: month 0 is your net worth today and each point is the end of a later month.",
+      "Compare the three scenarios. They differ in gold growth, fixed-asset appreciation, spending inflation and the rate earned on rolled-over certificates.",
+      "Open Forecast assumptions to see exactly which values each scenario uses. They come from the advisor configuration and are the same for everyone.",
+      "Read the note on certificates: matured certificates are rolled into new ones (reinvest) or paid out as cash. A planned sale of an asset removes that asset from the forecast on the sale date.",
+      "If a warning appears (for example not enough cash to buy the gold in a what-if), read it before relying on the numbers."
     ]
   },
   "financial-advisor::portfolio": {
-    "purpose": "Review your asset allocation and portfolio diversification across different asset classes.",
+    "purpose": "Review how your gross assets are spread across cash, certificates, gold, real estate, vehicles and other assets, and what to improve.",
     "steps": [
-      "Navigate to the Portfolio tab.",
-      "Review the pie chart showing asset distribution.",
-      "Identify any over-concentrated asset classes."
+      "Select the Portfolio tab. Allocation percentages are shares of your gross assets, so they always add up to 100%. Liabilities (such as a mortgage) and net worth are shown separately.",
+      "Check each allocation card against its recommended range. The advice below uses exactly the same ranges.",
+      "Read the concentration measures: largest asset class, largest fixed asset, largest bank and largest currency. If any is too high you get one clear recommendation, and Risk Analysis reports the same figures.",
+      "The emergency fund shows n/a when no expenses are recorded yet, instead of an invented number.",
+      "Review the top assets list; the certificate gain is the interest earned so far."
     ]
   },
   "financial-advisor::goal-planning": {
-    "purpose": "Set, track, and manage your long-term financial goals and milestones.",
+    "purpose": "Set savings goals and see whether your monthly income can pay for all of them.",
     "steps": [
-      "Navigate to Goal Planning.",
-      "Create a new financial goal.",
-      "Track your progress towards the target amount."
+      "Open Goal Planning and read Can I afford my plan?: monthly capacity (income minus expenses minus mortgage), what all goals need each month, the monthly gap and the share of the plan you can fund.",
+      "Read Suggested funding order: goals are funded by priority, then by target date, and each shows how much of its monthly need is covered (fully, partly or not funded).",
+      "Use the KPI counts (on track, needs attention, at risk). They are the same counts as on the Overview tab. A goal in a currency with no exchange rate shows as unknown with a warning, never as achieved.",
+      "Use Add Goal to create a goal, and edit or delete goals from the list."
     ]
   },
   "financial-advisor::risk-analysis": {
-    "purpose": "Evaluate your exposure to market risks, currency fluctuations, and liquidity constraints.",
+    "purpose": "Measure your financial risk in six areas and see which actions would reduce it most.",
     "steps": [
-      "Open the Risk Analysis tab.",
-      "Review the AI risk score.",
-      "Read the mitigation strategies provided by the advisor."
+      "Open Risk Analysis. The headline score is the weighted sum of the six rows in the breakdown (liquidity, bank concentration, asset concentration, currency exposure, income stability and goals); each row shows its weight.",
+      "Read the findings and stress tests: stronger foreign currency, falling gold or real estate prices, and losing your salary.",
+      "In What if I… each card shows the new score if one area reached its target, for example 23 to 17 (6 points better). A card reads Already met when that area is already at target.",
+      "Use the priority actions list; the points gained match the What if cards because they use the same calculation."
     ]
   },
   "financial-advisor::spending-intelligence": {
-    "purpose": "Gain deep insights into your spending habits, identifying unnecessary subscriptions or high-expense categories.",
+    "purpose": "Understand your spending: categories, the monthly trend and what changed.",
     "steps": [
-      "Navigate to Spending Intelligence.",
-      "Review the breakdown of discretionary vs mandatory spending.",
-      "Identify areas to cut costs."
+      "Open Spending Intelligence. Figures cover your living costs; one-off asset entries and system entries are shown separately in a note.",
+      "Compare the last two full months. The month in progress is not used, so a partly finished month never looks like a drop.",
+      "Review the top categories and the key findings (largest expense, most frequent category).",
+      "Read the AI insights and recommendations. The Overview alert for spending compares this month so far with your baseline for the same number of days."
     ]
   },
   "financial-advisor::opportunity-detection": {
-    "purpose": "Discover personalized investment opportunities and strategies to optimize your idle cash.",
+    "purpose": "See practical ways to put idle money to work, based on the same numbers as the Portfolio tab.",
     "steps": [
       "Open Opportunity Detection.",
-      "Review the systems suggestions for high-yield savings or asset purchases.",
-      "Assess the projected ROI for each opportunity."
+      "Review the suggestions. Idle cash is only what exceeds your emergency fund target; a gold suggestion appears only when gold is below its recommended share and there is an actual amount to buy.",
+      "Read the signals and amounts for each opportunity before acting."
     ]
   },
   "financial-advisor::performance": {
-    "purpose": "Analyze historical gold prices, exchange rate trends, and your total gold exposure impact in your default currency over time.",
+    "purpose": "Follow gold prices and exchange rates, and see how price moves affect your holdings.",
     "steps": [
-      "Navigate to Performance.",
-      "Review 24K gold historical prices, moving averages, and exposure impacts.",
-      "Analyze exchange rate trends and moving averages across USD, EUR, and SAR."
+      "Open Performance and read the gold section: 24K history, moving averages (calendar days, shown only once there is enough history) and 7, 30 and 90 day trends.",
+      "A trend or average shows n/a when the history is too short to measure it, never 0.",
+      "Open Currency Analysis: the tabs are your own active currencies, with trend and moving averages for each.",
+      "Read the exposure impact: how much your gold holding gained or lost over each period."
     ]
   },
   "financial-advisor::what-if-simulator": {
-    "purpose": "Simulate various financial scenarios to see their impact on your net worth.",
+    "purpose": "Try changes to salary, spending and gold and see the effect on net worth, risk and cash coverage.",
     "steps": [
-      "Navigate to the What-If Simulator.",
-      "Adjust the sliders to model different economic or personal scenarios.",
-      "Review the projected impact on your long-term wealth."
+      "Open the What-If Simulator and move the sliders. Cash coverage is liquid assets (cash, banks, certificates) divided by monthly expenses, taken after the month-by-month projection.",
+      "If no salary is on file the salary slider is disabled with a link to Employment / Salary, because it could not change anything.",
+      "Choose whether matured certificates are reinvested or cashed out; gold changes are paid from or added to cash.",
+      "Read the chart: both lines are drawn, and a note tells you when your changes make no difference.",
+      "Notices explain any change that had no effect."
     ]
   },
   "financial-advisor::scenario-planner": {
-    "purpose": "Simulate multi-event life scenarios and compare trajectories against your real baseline.",
+    "purpose": "Combine life events (house, car, job loss, business, marriage, retirement) and compare each scenario with your baseline.",
     "steps": [
-      "Navigate to the Scenario Planner.",
-      "Configure life events like buying a house, salary changes, marriage, or starting a business.",
-      "Review the side-by-side N-scenario comparison and rule-based insights."
+      "Open the Scenario Planner and create a scenario, then add life events with their dates.",
+      "Each event takes effect from its own month. A house or car adds the asset and a loan that is paid down, so net worth stays correct; a job loss removes your salary for the number of months you set.",
+      "Notices tell you when an event has no effect (for example no salary on file), is dated in the past, or is more than 12 months away.",
+      "Compare scenarios side by side, read the insights and the retirement readiness, which counts only investable assets."
     ]
   },
   "financial-advisor::commitments-calendar": {

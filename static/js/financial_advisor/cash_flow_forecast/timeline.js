@@ -36,7 +36,11 @@ function _buildCashFlowTimelineHtml(timeline) {
               return `
             <div class="cash-flow-event-row">
               <span class="cash-flow-event-date">${eventDate}</span>
-              <span class="cash-flow-event-name" data-i18n="${_eventTranslationKey(event.type)}"></span>
+              <span class="cash-flow-event-name"><span data-i18n="${_eventTranslationKey(event.type)}"></span>${
+                event.days_in_month
+                  ? ` <small class="text-muted">(${t("cash_flow_partial_month").replace("{days}", event.days_counted).replace("{total}", event.days_in_month)})</small>`
+                  : ""
+              }</span>
               <span class="cash-flow-event-amount ${
                 isPositive ? "is-positive" : "is-negative"
               }">${sign}${amountText}</span>

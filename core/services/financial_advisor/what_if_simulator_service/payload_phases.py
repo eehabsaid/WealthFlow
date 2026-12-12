@@ -54,14 +54,21 @@ def compute_baseline(ctx: WhatIfContext) -> None:
 
     ctx.baseline_risk_score = service._compute_risk_score(None, None)
 
-    ctx.baseline_cash_coverage = (
-        round(ctx.cash_balance / ctx.avg_monthly_expenses, 1)
-        if ctx.avg_monthly_expenses > 0 else None
+    ctx.baseline_goal_capacity = service._baseline_goal_capacity()
+    ctx.baseline_cash_coverage = service._liquid_coverage_months(
+        ctx.baseline_points[-1] if ctx.baseline_points else None, ctx.avg_monthly_expenses
     )
 
 
 def build_forecast_overrides(ctx: WhatIfContext) -> None:
     """Build adjusted scenario overrides."""
+    ctx.notices = []
+    if ctx.monthly_salary <= 0:
+        if ctx.salary_change_pct != 0:
+            ctx.notices.append({"key": "what_if_notice_no_salary"})
+        ctx.salary_change_pct = 0.0  # no salary on file: the slider has nothing to change
+    if ctx.avg_monthly_expenses <= 0 and ctx.expenses_change_pct != 0:
+        ctx.notices.append({"key": "what_if_notice_no_expenses"})
     ctx.salary_scale = 1.0 + ctx.salary_change_pct / 100.0
     ctx.expense_scale = 1.0 + ctx.expenses_change_pct / 100.0
 
@@ -98,12 +105,16 @@ def compute_adjusted(ctx: WhatIfContext) -> None:
     # ── Adjusted risk score via RiskAnalysisService with overridden inputs
     adj_salary_for_risk = max(0.0, ctx.monthly_salary * ctx.salary_scale) if ctx.salary_change_pct != 0 else None
     adj_expenses_for_risk = max(0.0, ctx.avg_monthly_expenses * ctx.expense_scale) if ctx.expenses_change_pct != 0 else None
-    ctx.adjusted_risk_score = service._compute_risk_score(adj_salary_for_risk, adj_expenses_for_risk)
+    income_delta = ctx.monthly_salary * (ctx.salary_scale - 1.0)
+    expense_delta = ctx.avg_monthly_expenses * (ctx.expense_scale - 1.0)
+    adj_capacity = max(0.0, ctx.baseline_goal_capacity + income_delta - expense_delta)
+    ctx.adjusted_risk_score = service._compute_risk_score(
+        adj_salary_for_risk, adj_expenses_for_risk, adj_capacity if adj_capacity != ctx.baseline_goal_capacity else None
+    )
 
-    # ── Adjusted cash coverage via NetWorthService formula ────────────
-    ctx.adjusted_cash_coverage = service._compute_cash_coverage(
-        ctx.cash_balance, ctx.avg_monthly_expenses, ctx.salary_change_pct, ctx.expenses_change_pct,
-        monthly_salary=ctx.monthly_salary,
+    # ── Adjusted coverage: liquid money after the month-by-month projection / adjusted monthly expenses
+    ctx.adjusted_cash_coverage = service._liquid_coverage_months(
+        ctx.adjusted_points[-1] if ctx.adjusted_points else None, ctx.avg_monthly_expenses * ctx.expense_scale
     )
 
 
@@ -125,7 +136,7 @@ def compute_deltas(ctx: WhatIfContext) -> None:
     ctx.risk_favorable = ctx.risk_delta < 0
     ctx.coverage_favorable = (ctx.coverage_delta is not None and ctx.coverage_delta > 0)
 
-    ctx.month_labels = ["Current"] + [
-        pt["month_end"]
-        for pt in ctx.baseline_points[1:]
-    ]
+    ctx.month_labels = [pt["month_end"] for pt in ctx.baseline_points]
+    ctx.no_difference = (
+        ctx.nw_delta == 0 and ctx.risk_delta == 0 and not (ctx.coverage_delta or 0)
+    )

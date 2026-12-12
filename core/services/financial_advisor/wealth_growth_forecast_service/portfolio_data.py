@@ -11,7 +11,7 @@ class PortfolioDataMixin:
     """Gathers current portfolio state used as the baseline for forecasts."""
 
     def _portfolio(self) -> Dict[str, Any]:
-        comp = self._net_worth_service.portfolio_components()
+        comp = self._net_worth_service.advisor_components()
         forecast = self._net_worth_service.certificate_forecast_payload(today=self.today)
         cash_payload = self._cash_flow_service.payload()
         return {
@@ -54,6 +54,6 @@ class PortfolioDataMixin:
     def _convert_rate(self, currency_code: str) -> float:
         from core.services.shared.base_currency import get_user_base_code
 
-        rates = self._net_worth_service.portfolio_components()["rates"]
+        rates = self._net_worth_service.advisor_components()["rates"]
         code = str(currency_code or "").upper() or get_user_base_code(self.owner)
         return _to_float(rates.get(code)) or 0.0

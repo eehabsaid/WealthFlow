@@ -148,8 +148,11 @@ class ContextBuilderService:
             if not service_keys:
                 service_keys = list(DEFAULT_CORE_SERVICES)
 
-        for key in service_keys:
-            payload = get_financial_advisor_payload(key, user)
+        from ai.packs import advisor_batch
+
+        with advisor_batch():  # one calculation per advisor service for this whole answer
+            advisor_payloads = [(key, get_financial_advisor_payload(key, user)) for key in service_keys]
+        for key, payload in advisor_payloads:
             if not payload:
                 continue
             sources.append(key)

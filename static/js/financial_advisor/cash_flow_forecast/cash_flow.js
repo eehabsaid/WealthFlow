@@ -5,61 +5,6 @@
 // (month-by-month timeline builder). This file composes them plus the
 // summary section and owns loadCashFlowForecast().
 
-function _buildCashFlowSummaryHtml(summary) {
-  const largestEvent = summary.largest_cash_event || {};
-  const largestExpense = summary.largest_planned_expense || {};
-  const nearestMaturity = summary.nearest_certificate_maturity || {};
-
-  return `
-    <div class="card border-0" id="cash_flow_summary_section" style="background:var(--bg-secondary); border:1px solid var(--border-color);">
-      <div class="card-body" style="padding:20px;">
-        <div style="color:var(--text-primary); font-weight:700; margin-bottom:12px;" data-i18n="cash_flow_summary_title"></div>
-        <div class="row g-3">
-          <div class="col-12 col-md-4">
-            <div class="asset-summary-card h-100" style="background:var(--bg-primary);">
-              <div class="asset-summary-label" data-i18n="cash_flow_expected_increase"></div>
-              <div class="asset-summary-value">${_money(summary.expected_increase || 0)}</div>
-            </div>
-          </div>
-          <div class="col-12 col-md-4">
-            <div class="asset-summary-card h-100" style="background:var(--bg-primary);">
-              <div class="asset-summary-label" data-i18n="cash_flow_expected_decrease"></div>
-              <div class="asset-summary-value">${_money(summary.expected_decrease || 0)}</div>
-            </div>
-          </div>
-          <div class="col-12 col-md-4">
-            <div class="asset-summary-card h-100" style="background:var(--bg-primary);">
-              <div class="asset-summary-label" data-i18n="cash_flow_net_change"></div>
-              <div class="asset-summary-value">${_money(summary.net_cash_change || 0)}</div>
-            </div>
-          </div>
-          <div class="col-12 col-md-4">
-            <div class="asset-summary-card h-100" style="background:var(--bg-primary);">
-              <div class="asset-summary-label" data-i18n="cash_flow_largest_cash_event"></div>
-              <div style="color:var(--text-secondary); margin-bottom:6px;" data-i18n="${_eventTranslationKey(largestEvent.type)}"></div>
-              <div class="asset-summary-value">${_money(Math.abs(largestEvent.amount || 0))}</div>
-            </div>
-          </div>
-          <div class="col-12 col-md-4">
-            <div class="asset-summary-card h-100" style="background:var(--bg-primary);">
-              <div class="asset-summary-label" data-i18n="cash_flow_nearest_maturity"></div>
-              <div style="color:var(--text-secondary); margin-bottom:6px;">${formatDate(nearestMaturity.date) || "-"}</div>
-              <div class="asset-summary-value">${_money(nearestMaturity.amount || 0)}</div>
-            </div>
-          </div>
-          <div class="col-12 col-md-4">
-            <div class="asset-summary-card h-100" style="background:var(--bg-primary);">
-              <div class="asset-summary-label" data-i18n="cash_flow_largest_planned_expense"></div>
-              <div style="color:var(--text-secondary); margin-bottom:6px;" data-i18n="${_eventTranslationKey(largestExpense.type)}"></div>
-              <div class="asset-summary-value">${_money(largestExpense.amount || 0)}</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
-}
-
 function _renderCashFlowForecast(payload) {
   const pane = document.getElementById(_cashFlowPaneId());
   if (!pane) return;

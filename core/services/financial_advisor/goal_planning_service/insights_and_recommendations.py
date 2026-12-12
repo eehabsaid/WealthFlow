@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import List
 
+from core.services.financial_advisor import advisor_config
+
 from .context import GoalCalc
 
 
@@ -36,7 +38,7 @@ class InsightsAndRecommendationsMixin:
                 "severity_key": "goal_planning_severity_medium",
             })
 
-        if summary["overall_progress_pct"] >= 70:
+        if summary["overall_progress_pct"] >= advisor_config.get_float("GOAL_GOOD_PROGRESS_PCT"):
             insights.append({
                 "key": "goal_planning_insight_good_progress",
                 "severity": "low",

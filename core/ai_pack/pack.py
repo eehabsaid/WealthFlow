@@ -17,6 +17,12 @@ class _Advisor:
         from core.services.financial_advisor.registry import get_financial_advisor_payload
         return get_financial_advisor_payload(key, user)
 
+    @staticmethod
+    def batch():
+        """One calculation per advisor service for the whole answer (see registry.advisor_request_cache)."""
+        from core.services.financial_advisor.registry import advisor_request_cache
+        return advisor_request_cache()
+
 
 def _salary_enricher(res, user, query):
     if isinstance(res.get("salary"), dict):

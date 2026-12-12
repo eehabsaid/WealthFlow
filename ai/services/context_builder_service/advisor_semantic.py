@@ -19,8 +19,11 @@ ADVISOR_SERVICE_DESCRIPTIONS: dict[str, str] = {
     "cash_flow": "monthly cash flow forecast, income versus outgoings, upcoming bills and runway",
     "wealth_growth": "long term wealth growth projection, compounding, future net worth forecast",
     "portfolio_optimizer": "portfolio allocation across asset classes, diversification, rebalancing",
-    "goal_planning": "saving goals, retirement, house or car purchase planning, target dates and required monthly savings",
-    "risk_analysis": "financial risk exposure, emergency fund, concentration, debt and liquidity risk",
+    "goal_planning": "saving goals, retirement, house or car purchase planning, target dates, required monthly savings and which goals can be funded",
+    "risk_analysis": (
+        "financial risk exposure, emergency fund, concentration, debt and liquidity risk, and stress tests "
+        "(stronger foreign currency, falling gold or real estate prices, losing salary)"
+    ),
     "spending_intelligence": "spending habits, category trends, overspending, discretionary costs, ways to cut expenses",
     "opportunity_detection": "idle cash, better savings yield, certificate opportunities, ways to earn more on money",
     "performance": "historical investment performance, gains and losses, returns over time",
@@ -29,7 +32,11 @@ ADVISOR_SERVICE_DESCRIPTIONS: dict[str, str] = {
         "decrease, saving an extra amount each month, reaching a financial goal earlier, a one-time "
         "bonus or windfall, and comparing multiple hypothetical scenarios"
     ),
-    "scenario_planner": "stress test scenarios such as recession, inflation, currency devaluation or job loss",
+    "scenario_planner": (
+        "life event scenarios such as buying a house or car, losing a job, starting a business, marriage, "
+        "an inheritance or retirement, and comparing their effect on net worth"
+    ),
+    "commitments_calendar": "upcoming bills, renewals and due dates, commitments calendar, what must be paid soon",
 }
 
 

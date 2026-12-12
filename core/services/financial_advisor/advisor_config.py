@@ -117,6 +117,33 @@ _DEFAULTS: dict[str, object] = {
     # Bonus points (max) for a positive monthly surplus, and the liquidity score floor when cash is high but the emergency fund is met.
     "PORTFOLIO_SURPLUS_BONUS_MAX": 4.0,
     "PORTFOLIO_HIGH_LIQUIDITY_SCORE": (88.0, 0.65, 18.0),
+    # AI chat: how many days ahead the commitments (bills, renewals, due dates) context covers.
+    "AI_COMMITMENTS_WINDOW_DAYS": 90,
+    # ── Performance analytics ────────────────────────────────────────────
+    # History window (days) loaded for gold and currency series; moving averages use calendar days inside it.
+    "PERFORMANCE_HISTORY_DAYS": 365,
+    "PERFORMANCE_MA_SHORT_DAYS": 7,
+    "PERFORMANCE_MA_LONG_DAYS": 30,
+    # Trend periods (days) reported; a period with no snapshot that old is "n/a", never 0.
+    "PERFORMANCE_TREND_DAYS": (7, 30, 90),
+    # How many currency tabs Currency Analysis offers (the user's own active currencies, base excluded).
+    "PERFORMANCE_CURRENCY_COUNT": 3,
+    # Display order preference among the user's active currencies (others follow alphabetically).
+    "PERFORMANCE_CURRENCY_PRIORITY": ("USD", "EUR", "SAR", "AED", "GBP", "EGP"),
+    # Diversification rating: points for asset classes owned (1 point per class above one, max 3), for the largest class
+    # share (<= each step in %: 3, 2, 1 points), for cash share (inside ideal range 2 points, inside ok range 1),
+    # for the diversification metric (>= each step: 2, 1); total points >= each step is excellent, good, moderate.
+    "PORTFOLIO_DIVERSIFICATION": {
+        "classes_max_points": 3, "concentration_steps_pct": (35.0, 50.0, 65.0),
+        "cash_ideal_pct": (15.0, 35.0), "cash_ok_pct": (10.0, 45.0),
+        "metric_steps": (75.0, 55.0), "rating_steps": (8, 6, 4),
+    },
+    # Goal insight "good progress" is shown at or above this overall progress (%).
+    "GOAL_GOOD_PROGRESS_PCT": 70.0,
+    # Income stability level: score >= first value is Healthy, >= second Moderate, below Weak.
+    "RISK_INCOME_LEVEL_STEPS": (60.0, 40.0),
+    # Scenario planner advice: keep debt-to-income under this share (%).
+    "SCENARIO_DTI_LIMIT_PCT": 40.0,
     "RISK_ACTION_MIN_SCORES": {"bank": 40.0, "liquidity": 40.0, "goal": 50.0, "asset": 60.0, "income": 50.0},
 }
 

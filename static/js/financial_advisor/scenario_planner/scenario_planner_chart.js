@@ -68,7 +68,7 @@
       const pts = (sc.series || []).map((pt) => Number(pt.net_worth || 0));
 
       datasets.push({
-        label: sc.name || `Scenario ${sc.id}`,
+        label: window.SP.name(sc),
         data: pts,
         borderColor: palette.border,
         backgroundColor: palette.bg,

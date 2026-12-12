@@ -54,3 +54,38 @@
 .fi-metric-title {
   letter-spacing: 0.04em;
 }
+
+/* Shared money component: a figure never breaks mid-number, on any screen or in RTL.
+   Use class "wf-money" on any amount; the legacy value classes below get the same behaviour. */
+.wf-money,
+.asset-summary-value,
+.overview-kpi-value,
+.portfolio-allocation-value,
+.portfolio-allocation-pct,
+.fi-metric-main,
+.cur-amount {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  unicode-bidi: isolate;
+  max-width: 100%;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Inside the Financial Advisor the figure shrinks with its card instead of wrapping. */
+#financialAdvisorTabsContent .asset-summary-card,
+#financialAdvisorTabsContent .portfolio-allocation-card,
+#financialAdvisorTabsContent .overview-kpi-card {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+#financialAdvisorTabsContent .asset-summary-value,
+#financialAdvisorTabsContent .portfolio-allocation-value,
+#financialAdvisorTabsContent .wf-money-fluid {
+  font-size: clamp(0.8rem, 8cqi, 1.25rem);
+}
+
+#financialAdvisorTabsContent .portfolio-allocation-pct {
+  font-size: clamp(0.95rem, 10cqi, 1.5rem);
+}

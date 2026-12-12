@@ -142,3 +142,20 @@
     height: 260px;
   }
 }
+
+/* Financial Advisor tab strip on phones: every tab keeps its full label and the strip scrolls sideways (RTL-safe). */
+@media (width <= 991.98px) {
+  #financialAdvisorTabs .wf-main-tabs {
+    min-width: 0;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 12px;
+    overscroll-behavior-x: contain;
+  }
+
+  #financialAdvisorTabs .wf-tab {
+    max-width: none;
+    overflow: visible;
+    text-overflow: clip;
+    scroll-snap-align: start;
+  }
+}

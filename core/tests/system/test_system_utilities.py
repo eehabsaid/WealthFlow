@@ -59,9 +59,7 @@ class PerformanceTest(TestCase):
         self.assertIn("exposure", payload["gold"])
         self.assertIn("rate_history_available", payload["currencies"])
         self.assertIn("data", payload["currencies"])
-        self.assertIn("USD", payload["currencies"]["data"])
-        self.assertIn("EUR", payload["currencies"]["data"])
-        self.assertIn("SAR", payload["currencies"]["data"])
+        self.assertIsInstance(payload["currencies"]["data"], dict)  # tabs come from the user's own active currencies
 
     def test_performance_service_empty_db_defensive(self):
         from core.services.financial_advisor.performance_service import PerformanceService
@@ -73,8 +71,8 @@ class PerformanceTest(TestCase):
         payload = svc.payload()
         self.assertEqual(payload["gold"]["current_price_24k"], 0.0)
         self.assertEqual(payload["gold"]["exposure"]["gold_value"], 0.0)
-        self.assertEqual(payload["gold"]["exposure"]["impact_7d"], 0.0)
-        self.assertEqual(payload["gold"]["exposure"]["impact_30d"], 0.0)
+        self.assertIsNone(payload["gold"]["exposure"]["impact_7d"])  # no history: n/a, never a fake 0.0
+        self.assertIsNone(payload["gold"]["exposure"]["impact_30d"])
         self.assertFalse(payload["currencies"]["rate_history_available"])
 
     def test_performance_view_unauthenticated(self):

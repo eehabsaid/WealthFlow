@@ -15,6 +15,20 @@ class SeriesBuilderMixin:
         owned = max(0.0, portfolio["fixed_assets"] - sold)
         return owned * ((1.0 + annual_pct / 100.0) ** (month_index / 12.0))
 
+    @staticmethod
+    def _loan_balance(loan: Dict[str, Any], month_index: int) -> float:
+        """Remaining loan after the payments made so far (standard amortization; rate 0 = straight-line)."""
+        if month_index < loan.get("origin_month", loan["start_month"]):
+            return 0.0  # the loan does not exist yet
+        paid = max(0, month_index - loan["start_month"] + 1)
+        rate = loan.get("annual_rate_pct", 0.0) / 1200.0
+        growth = (1.0 + rate) ** paid
+        if rate == 0:
+            remaining = loan["principal"] - loan["monthly_payment"] * paid
+        else:
+            remaining = loan["principal"] * growth - loan["monthly_payment"] * (growth - 1.0) / rate
+        return max(0.0, remaining)
+
     def _expense_inflation_cost(self, portfolio: Dict[str, Any], month_index: int, annual_pct: float) -> float:
         """Extra spending versus today's level, accumulated over the months so far."""
         base = portfolio["monthly_expenses"]
@@ -32,12 +46,15 @@ class SeriesBuilderMixin:
         liquid_cash = cash + cert_cash + portfolio["bank_balances"]
         fixed_assets = self._fixed_assets_at(portfolio, month_end, month_index, a["fixed_asset_annual_pct"])
         gold_value = self._project_gold(portfolio["gold_value"], month_index, gold_rate)
-        net_worth = liquid_cash + fixed_assets + gold_value + certificates
+        added_assets = sum(a["value"] for a in portfolio.get("asset_additions", []) if a["month_index"] <= month_index)
+        liabilities = sum(self._loan_balance(loan, month_index) for loan in portfolio.get("liabilities", []))
+        net_worth = liquid_cash + fixed_assets + added_assets + gold_value + certificates - liabilities
         return {
             "month_index": month_index,
             "month_end": month_end.isoformat(),
             "liquid_cash": round(liquid_cash, 2),
-            "fixed_assets": round(fixed_assets, 2),
+            "fixed_assets": round(fixed_assets + added_assets, 2),
+            "liabilities": round(liabilities, 2),
             "gold": round(gold_value, 2),
             "certificates": round(certificates, 2),
             "net_worth": round(net_worth, 2),

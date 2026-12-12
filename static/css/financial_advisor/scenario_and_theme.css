@@ -34,3 +34,8 @@
 [data-theme="light"] #custom_projection_date::-webkit-calendar-picker-indicator {
   filter: none;
 }
+
+/* Readable in both themes: never the fixed light-on-dark "text-light" colour. */
+.scenario-text-primary {
+  color: var(--text-primary);
+}

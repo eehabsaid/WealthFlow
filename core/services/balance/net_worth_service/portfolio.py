@@ -40,21 +40,22 @@ class NetWorthPortfolioMixin:
 
             cashback_map = self._gold_cashback_by_key()
 
-            liabilities_total = 0.0
-            virtual_rental_income = 0.0
+            # Advisor view (see advisor_view.py): projected rows are not cash; Balance totals keep them.
+            adv_cash = adv_banks = liabilities_total = virtual_rental_income = 0.0
+            adv_totals_by_currency: Dict[str, float] = {}
 
             for item in entries:
                 code = str(item.get("currency_code") or "").upper()
                 amount = _to_float(item.get("amount"))
                 balance_type = str(item.get("balance_type") or "")
                 entry_id = str(item.get("id") or "")
-                # Projected (virtual) rows are not cash: a mortgage is a liability, rental income is a projection.
+                is_virtual = entry_id.startswith("virtual-")
                 if entry_id.startswith("virtual-mortgage-liability"):
                     liabilities_total += abs(self._converted_base(amount, code, rates))
-                    continue
-                if entry_id.startswith("virtual-rental-income"):
+                elif entry_id.startswith("virtual-rental-income"):
                     virtual_rental_income += self._converted_base(amount, code, rates)
-                    continue
+                elif not is_virtual:
+                    adv_totals_by_currency[code] = adv_totals_by_currency.get(code, 0.0) + amount
                 totals_by_currency[code] = totals_by_currency.get(code, 0.0) + amount
 
                 if balance_type == BalanceEntry.BalanceType.CERTIFICATE:
@@ -78,8 +79,10 @@ class NetWorthPortfolioMixin:
 
                 if balance_type == BalanceEntry.BalanceType.BANK:
                     banks_total += converted
+                    adv_banks += 0.0 if is_virtual else converted
                 else:
                     cash_total += converted
+                    adv_cash += 0.0 if is_virtual else converted
 
             cert_total_base = 0.0
             cert_interest_total_base = 0.0
@@ -96,8 +99,7 @@ class NetWorthPortfolioMixin:
             fixed_breakdown = self._fixed_assets_breakdown()
             fixed_total = fixed_breakdown["real_estate"] + fixed_breakdown["vehicles"] + fixed_breakdown["other_assets"]
             liquid_total = cash_total + banks_total + cert_total_base + gold_value
-            gross_assets = liquid_total + fixed_total
-            net_worth = gross_assets - liabilities_total
+            net_worth = liquid_total + fixed_total
 
             allocation_values = {
                 "type_cash": cash_total + banks_total,
@@ -108,11 +110,17 @@ class NetWorthPortfolioMixin:
                 "type_other_assets": fixed_breakdown["other_assets"],
             }
             allocation_pct = {
-                key: round((value / gross_assets) * 100, 2) if gross_assets > 0 else 0.0
+                key: round((value / net_worth) * 100, 2) if net_worth > 0 else 0.0
                 for key, value in allocation_values.items()
             }
 
+            advisor = self._advisor_view(
+                adv_cash + adv_banks, cert_total_base, gold_value, fixed_total, liabilities_total,
+                virtual_rental_income, allocation_values, adv_totals_by_currency,
+            )
+
             return {
+                "advisor": advisor,
                 "entries": entries,
                 "totals_by_currency": totals_by_currency,
                 "rates": rates,
@@ -129,32 +137,11 @@ class NetWorthPortfolioMixin:
                 "fixed_assets_total_base": fixed_total,
                 "liquid_assets_total_base": liquid_total,
                 "net_worth_base": net_worth,
-                "gross_assets_base": gross_assets,
-                "liabilities_total_base": liabilities_total,
-                "liabilities": self._mortgage_liabilities(),
-                "virtual_rental_income_base": virtual_rental_income,
                 "allocation_values": allocation_values,
                 "allocation_percentages": allocation_pct,
             }
 
         return self._cached("portfolio_components", _build)
-
-    def _mortgage_liabilities(self) -> list:
-        """Mortgages as their own component: remaining balance, end date and monthly installment (assets are in base currency)."""
-        from core.models import AssetMortgage
-
-        rows = AssetMortgage.objects.select_related("asset").filter(
-            asset__owner=self.owner, asset__status="Owned", remaining_balance__gt=0
-        ).order_by("id")
-        return [
-            {
-                "asset_name": m.asset.name,
-                "remaining_balance": _to_float(m.remaining_balance),
-                "monthly_installment": _to_float(m.monthly_installment),
-                "end_date": m.end_date.isoformat() if m.end_date else None,
-            }
-            for m in rows
-        ]
 
     def balance_payload(self) -> dict:
         comp = self.portfolio_components()
@@ -173,11 +160,10 @@ class NetWorthPortfolioMixin:
         usd_value = usd_amount * usd_rate
         eur_value = eur_amount * eur_rate
         sar_value = sar_amount * sar_rate
-        # Balance-only grand total: every currency held, converted into the
-        # user's default currency (rates.get is 0 for gold, whose value is added
-        # separately), plus the gold value, plus this month's projected rental income
-        # (shown as a row on the Balance page; it is NOT cash/liquid, so it stays out of those components).
-        balance_only_grand_total = _to_float(comp["gold_value_base"]) + _to_float(comp["virtual_rental_income_base"]) + sum(
+        # Balance-only grand total: every currency held (including the projected rent row, which the Balance
+        # page shows), converted into the user's default currency, plus the gold value. The advisor never uses
+        # this total: it reads advisor_components(), where projected rows are not cash.
+        balance_only_grand_total = _to_float(comp["gold_value_base"]) + sum(
             _to_float(amount) * _to_float(rates.get(code))
             for code, amount in totals_by_currency.items()
         )

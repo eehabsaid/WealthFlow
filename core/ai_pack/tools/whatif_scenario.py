@@ -97,6 +97,9 @@ def _run_scenario(owner, params: dict[str, Any]) -> dict[str, Any]:
         "baseline": payload.get("baseline", {}),
         "adjusted": payload.get("adjusted", {}),
         "delta": payload.get("delta", {}),
+        # So the assistant never reports an effect that was ignored (e.g. salary change with no salary on file).
+        "notices": payload.get("notices", []),
+        "no_difference": payload.get("no_difference", False),
     }
 
 

@@ -1,0 +1,99 @@
+"""
+Financial Advisor — real quality checks (not just "switch tab and pass").
+
+Per tab: no NaN/undefined/null/raw i18n keys, no horizontal overflow, non-zero charts,
+money values never wrapped, the shared Data basis strip filled.
+Across tabs: one expense baseline and one liquid-assets number everywhere, Overview goals
+equal the Goal tab, Overview risk equals the Risk tab.
+"""
+
+_TAB_CHECK_JS = """() => {
+  const pane = document.querySelector('#financialAdvisorTabsContent .tab-pane.active');
+  if (!pane) return {error: 'no active pane'};
+  const text = pane.innerText || '';
+  const bad = (text.match(/\\b(NaN|undefined|null)\\b/g) || []).slice(0, 5);
+  const rawKeys = (text.match(/\\b[a-z]+(?:_[a-z0-9]+){2,}\\b/g) || []).slice(0, 5);
+  const doc = document.documentElement;
+  const overflowX = doc.scrollWidth - window.innerWidth;
+  const canvases = [...pane.querySelectorAll('canvas')].filter(c => c.offsetParent !== null);
+  const emptyCanvases = canvases.filter(c => c.clientWidth === 0 || c.clientHeight === 0).length;
+  const wrapped = [...pane.querySelectorAll('.wf-money, .asset-summary-value, .portfolio-allocation-value, .portfolio-allocation-pct, .overview-kpi-value')]
+    .filter(el => el.offsetParent !== null && /\\d/.test(el.textContent))
+    .filter(el => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return new Set([...range.getClientRects()].map(r => Math.round(r.top))).size > 1;
+    }).map(el => el.textContent.trim()).slice(0, 5);
+  const strip = document.getElementById('faDataBasis');
+  const values = strip ? strip.querySelectorAll('.fa-data-basis-value').length : 0;
+  return {bad, rawKeys, overflowX, canvases: canvases.length, emptyCanvases, wrapped, dataBasisValues: values};
+}"""
+
+_CROSS_TAB_JS = """async () => {
+  const get = async (u) => (await fetch(u)).json();
+  const [basis, overview, goals, risk, optimizer, cash] = await Promise.all([
+    get('/api/financial-advisor/data-basis/'), get('/api/financial-advisor/overview/'),
+    get('/api/financial-advisor/goal-planning/'), get('/api/financial-advisor/risk-analysis/'),
+    get('/api/financial-advisor/portfolio-optimizer/'), get('/api/financial-advisor/cash-flow-forecast/')]);
+  return {
+    baseline: basis.monthly_expenses.amount,
+    optimizerBaseline: optimizer.expense_baseline.avg_monthly_expenses,
+    cashFlowSpending: cash.summary.estimated_monthly_spending,
+    overviewGoals: [overview.goals.total, overview.goals.on_track, overview.goals.delayed],
+    goalTab: [goals.summary.total_goals, goals.summary.on_track_goals, goals.summary.at_risk_goals],
+    overviewRisk: overview.risk.has_data ? [overview.risk.score, overview.risk.level_key] : null,
+    riskTab: [risk.risk_score.score, risk.risk_score.level_key],
+  };
+}"""
+
+
+def run_tab_quality_checks(context, reporter, tab_id, tab_label):
+    res = context.page.evaluate(_TAB_CHECK_JS)
+    problems = []
+    if res.get("error"):
+        problems.append(res["error"])
+    else:
+        if res["bad"]:
+            problems.append(f"NaN/undefined/null text: {res['bad']}")
+        if res["rawKeys"]:
+            problems.append(f"raw i18n keys: {res['rawKeys']}")
+        if res["overflowX"] > 1:
+            problems.append(f"horizontal overflow {res['overflowX']}px")
+        if res["emptyCanvases"]:
+            problems.append(f"{res['emptyCanvases']} chart(s) with zero size")
+        if res["wrapped"]:
+            problems.append(f"wrapped money values: {res['wrapped']}")
+        if res["dataBasisValues"] < 2:
+            problems.append("Data basis strip is empty")
+    reporter.add_step(f"Financial Advisor quality: {tab_label}", "Financial Advisor",
+                      "FAIL" if problems else "PASS", "; ".join(problems) or f"clean ({res.get('canvases', 0)} charts)")
+
+
+def run_cross_tab_checks(context, reporter):
+    res = context.page.evaluate(_CROSS_TAB_JS)
+    problems = []
+    if not (res["baseline"] == res["optimizerBaseline"] == res["cashFlowSpending"]):
+        problems.append(f"expense baseline differs: {res['baseline']} / {res['optimizerBaseline']} / {res['cashFlowSpending']}")
+    if res["overviewGoals"] != res["goalTab"]:
+        problems.append(f"Overview goals {res['overviewGoals']} != Goal tab {res['goalTab']}")
+    if res["overviewRisk"] is not None and res["overviewRisk"] != res["riskTab"]:
+        problems.append(f"Overview risk {res['overviewRisk']} != Risk tab {res['riskTab']}")
+    reporter.add_step("Financial Advisor cross-tab consistency", "Financial Advisor",
+                      "FAIL" if problems else "PASS", "; ".join(problems) or "same baseline, goals and risk on every tab")
+
+
+def run_what_if_checks(context, reporter):
+    state = context.page.evaluate("""() => {
+      const s = document.getElementById('whatif-salary-slider');
+      const spinner = document.querySelector('#whatif-spinner-slot .spinner-border');
+      return {salaryDisabled: !!(s && s.disabled), spinnerIdle: !spinner};
+    }""")
+    api = context.page.evaluate("async () => (await fetch('/api/financial-advisor/what-if-simulator/')).json()")
+    enabled = api["current_values"].get("salary_slider_enabled", True)
+    problems = []
+    if state["salaryDisabled"] == enabled:
+        problems.append(f"salary slider disabled={state['salaryDisabled']} but salary_slider_enabled={enabled}")
+    if not state["spinnerIdle"]:
+        problems.append("a loading spinner is still in the DOM")
+    reporter.add_step("What-If: salary slider state and idle spinner", "Financial Advisor",
+                      "FAIL" if problems else "PASS", "; ".join(problems) or "slider and spinner behave")

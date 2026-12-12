@@ -14,29 +14,30 @@ function renderPerformanceView(container) {
   const currencyCodes = currencies.codes || ["USD", "EUR", "SAR"];
   if (!currencyCodes.includes(_selectedCurrency)) _selectedCurrency = currencyCodes[0];
 
-  const goldTrend7 = gold.trend_7d || 0;
-  const goldTrend30 = gold.trend_30d || 0;
-  const goldTrend7Icon = goldTrend7 >= 0 ? "bi-arrow-up-right" : "bi-arrow-down-right";
-  const goldTrend7BadgeBg = goldTrend7 >= 0 ? "rgba(34, 197, 94, 0.15)" : "rgba(239, 68, 68, 0.15)";
+  const goldTrend7 = gold.trend_7d ?? null;
+  const goldTrend30 = gold.trend_30d ?? null;
+  const goldTrend7Icon = (goldTrend7 ?? 0) >= 0 ? "bi-arrow-up-right" : "bi-arrow-down-right";
+  const goldTrend7BadgeBg =
+    (goldTrend7 ?? 0) >= 0 ? "rgba(34, 197, 94, 0.15)" : "rgba(239, 68, 68, 0.15)";
   const goldTrend7BadgeColor =
-    goldTrend7 >= 0 ? "var(--accent-green, #22c55e)" : "var(--accent-red, #ef4444)";
+    (goldTrend7 ?? 0) >= 0 ? "var(--accent-green, #22c55e)" : "var(--accent-red, #ef4444)";
 
-  const goldTrend30Icon = goldTrend30 >= 0 ? "bi-arrow-up-right" : "bi-arrow-down-right";
+  const goldTrend30Icon = (goldTrend30 ?? 0) >= 0 ? "bi-arrow-up-right" : "bi-arrow-down-right";
   const goldTrend30BadgeBg =
-    goldTrend30 >= 0 ? "rgba(34, 197, 94, 0.15)" : "rgba(239, 68, 68, 0.15)";
+    (goldTrend30 ?? 0) >= 0 ? "rgba(34, 197, 94, 0.15)" : "rgba(239, 68, 68, 0.15)";
   const goldTrend30BadgeColor =
-    goldTrend30 >= 0 ? "var(--accent-green, #22c55e)" : "var(--accent-red, #ef4444)";
+    (goldTrend30 ?? 0) >= 0 ? "var(--accent-green, #22c55e)" : "var(--accent-red, #ef4444)";
 
   const exposure = gold.exposure || {};
-  const impact7d = exposure.impact_7d || 0;
-  const impact30d = exposure.impact_30d || 0;
+  const impact7d = exposure.impact_7d ?? null;
+  const impact30d = exposure.impact_30d ?? null;
 
   const activeCurrencyObj = currData[_selectedCurrency] || {};
   const skippedDays = activeCurrencyObj.skipped_days || 0;
   const currRate = activeCurrencyObj.current_rate || 0;
-  const currTrend7 = activeCurrencyObj.trend_7d || 0;
-  const currTrend30 = activeCurrencyObj.trend_30d || 0;
-  const currTrend90 = activeCurrencyObj.trend_90d || 0;
+  const currTrend7 = activeCurrencyObj.trend_7d ?? null;
+  const currTrend30 = activeCurrencyObj.trend_30d ?? null;
+  const currTrend90 = activeCurrencyObj.trend_90d ?? null;
 
   const goldTimeseries = gold.timeseries || [];
   const hasGoldHistory = goldTimeseries.length > 0;

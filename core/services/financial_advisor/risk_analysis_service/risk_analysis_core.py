@@ -28,7 +28,8 @@ class RiskAnalysisService(RiskCalcMixin, RiskFindingsMixin, RiskWhatIfMixin, Ris
 
     def __init__(self, owner, today: date | None = None, net_worth_service: NetWorthService | None = None,
                  salary_override: float | None = None,
-                 monthly_expenses_override: float | None = None):
+                 monthly_expenses_override: float | None = None,
+                 goal_capacity_override: float | None = None):
         self.owner = owner
         self.today = today or date.today()
         self._net_worth_service = net_worth_service or NetWorthService(owner)
@@ -38,7 +39,10 @@ class RiskAnalysisService(RiskCalcMixin, RiskFindingsMixin, RiskWhatIfMixin, Ris
             net_worth_service=self._net_worth_service,
             monthly_expenses_override=monthly_expenses_override,
         )
-        self._goal_service = GoalPlanningService(owner, today=self.today)
+        self._goal_service = GoalPlanningService(
+            owner, today=self.today, net_worth_service=self._net_worth_service,
+            monthly_capacity_override=goal_capacity_override,
+        )
         self._salary_override = salary_override
         self._monthly_expenses_override = monthly_expenses_override
 
@@ -60,7 +64,7 @@ class RiskAnalysisService(RiskCalcMixin, RiskFindingsMixin, RiskWhatIfMixin, Ris
         if salary_value > 0:
             sources.append({"id": "salary", "label_key": "risk_analysis_income_salary", "value": salary_value})
 
-        comp = self._net_worth_service.portfolio_components()
+        comp = self._net_worth_service.advisor_components()
         cert_interest = _to_float(comp.get("certificate_interest_total_base"))
         if cert_interest > 0:
             sources.append({"id": "certificate", "label_key": "risk_analysis_income_certificates", "value": cert_interest})
@@ -78,7 +82,7 @@ class RiskAnalysisService(RiskCalcMixin, RiskFindingsMixin, RiskWhatIfMixin, Ris
         return sorted(sources, key=lambda x: x["value"], reverse=True)
 
     def payload(self) -> dict:
-        comp = self._net_worth_service.portfolio_components()
+        comp = self._net_worth_service.advisor_components()
         optimizer_payload = self._optimizer_service.payload()
         portfolio_health_val = optimizer_payload.get("health", {}).get("score", 100)
 
@@ -114,7 +118,8 @@ class RiskAnalysisService(RiskCalcMixin, RiskFindingsMixin, RiskWhatIfMixin, Ris
         }
 
         income_stability_score = round(max(0.0, 100.0 - v_inc), 1)
-        inc_level = "Healthy" if income_stability_score >= 60 else "Moderate" if income_stability_score >= 40 else "Weak"
+        healthy_min, moderate_min = advisor_config.get("RISK_INCOME_LEVEL_STEPS")
+        inc_level = "Healthy" if income_stability_score >= healthy_min else "Moderate" if income_stability_score >= moderate_min else "Weak"
         inc_level_key = f"risk_analysis_income_level_{inc_level.lower()}"
 
         actions = self._generate_priority_actions(metrics_dict)

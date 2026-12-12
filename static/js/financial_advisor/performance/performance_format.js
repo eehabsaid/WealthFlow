@@ -36,3 +36,13 @@ function formatRateBase(val) {
   const num = Number(val) || 0;
   return `${fmtNum(num, 2)} ${baseCurrencyCode()}`;
 }
+
+function _perfNa() {
+  return t("performance_not_available");
+}
+
+// Signed percentage, or "n/a" when the history is too short to measure (never a fake 0.0).
+function _perfSignedPct(value) {
+  if (value === null || value === undefined) return _perfNa();
+  return `${value >= 0 ? "+" : ""}${fmtPct(value, 2)}`;
+}

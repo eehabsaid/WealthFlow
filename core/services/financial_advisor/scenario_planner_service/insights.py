@@ -21,8 +21,6 @@ class InsightsMixin:
 
         Uses SCENARIO_PLANNER_CONFIG threshold constants for warnings/good news.
         """
-        from core.services.shared.base_currency import get_user_base_code
-
         insights: List[dict] = []
 
         emer_min = _to_float(self.config.get("EMERGENCY_FUND_MIN_MONTHS", 3.0))
@@ -36,9 +34,6 @@ class InsightsMixin:
                 "title_key": "scenario_planner_insight_emer_fund_low_title",
                 "body_key": "scenario_planner_insight_emer_fund_low_body",
                 "params": {"months": str(scen_cov), "min": str(emer_min)},
-                "impact_text": f"Cash coverage drops to {scen_cov} months (below the {emer_min}-month minimum safety buffer).",
-                "action_text": "Consider staging down payments or building liquidity before executing major capital outflows.",
-                "alternative_text": "Alternative: Extend loan tenure or utilize certificate interest liquidity to cushion cash reserves.",
             })
         elif scen_cov < base_cov and scen_cov >= emer_min:
             insights.append({
@@ -46,9 +41,6 @@ class InsightsMixin:
                 "title_key": "scenario_planner_insight_emer_fund_reduced_title",
                 "body_key": "scenario_planner_insight_emer_fund_reduced_body",
                 "params": {"months": str(scen_cov)},
-                "impact_text": f"Liquidity buffer is reduced from {base_cov} to {scen_cov} months of expenses.",
-                "action_text": "Monitor monthly surplus to ensure unexpected expenses can still be absorbed smoothly.",
-                "alternative_text": "Alternative: Allocate a portion of monthly cash surplus directly to high-yield liquid reserves.",
             })
 
         # 2. Goal probability drop
@@ -62,14 +54,11 @@ class InsightsMixin:
                 "title_key": "scenario_planner_insight_goal_risk_title",
                 "body_key": "scenario_planner_insight_goal_risk_body",
                 "params": {"drop_pt": str(round(base_goal_pct - scen_goal_pct, 1))},
-                "impact_text": f"Goal achievement probability decreases by {round(base_goal_pct - scen_goal_pct, 1)}%.",
-                "action_text": "Re-evaluate non-essential goal target dates or adjust monthly contribution targets.",
-                "alternative_text": "Alternative: Re-invest maturing certificate principal directly into target goal allocations.",
             })
 
         # 3. Gold allocation band check
         gold_band = PortfolioOptimizerService.RECOMMENDED_BANDS.get("gold")
-        gold_min = gold_band.min_pct if gold_band else 10.0
+        gold_min = gold_band.min_pct
         scen_gold_pct = _to_float(scenario_data.get("gold_allocation_pct"))
         if 0 < scen_gold_pct < gold_min:
             insights.append({
@@ -77,9 +66,6 @@ class InsightsMixin:
                 "title_key": "scenario_planner_insight_gold_low_title",
                 "body_key": "scenario_planner_insight_gold_low_body",
                 "params": {"pct": str(scen_gold_pct), "min": str(gold_min)},
-                "impact_text": f"Gold allocation drops to {scen_gold_pct}% (recommended band is {gold_min}%–20%).",
-                "action_text": "Maintain minimum gold allocation to preserve portfolio inflation protection.",
-                "alternative_text": "Alternative: Liquidate secondary cash accounts instead of gold reserves.",
             })
 
         # 4. Debt increase notice
@@ -92,9 +78,6 @@ class InsightsMixin:
                 "title_key": "scenario_planner_insight_debt_added_title",
                 "body_key": "scenario_planner_insight_debt_added_body",
                 "params": {"added_debt": str(round(debt_diff, 2))},
-                "impact_text": f"New liabilities of +{round(debt_diff, 2):,} {get_user_base_code(self.user)} added to your balance sheet.",
-                "action_text": "Ensure your debt-to-income ratio remains under 40% to maintain financial flexibility.",
-                "alternative_text": "Alternative: Increase initial down payment to lower total interest expenses over time.",
             })
 
         # 5. Net worth positive growth despite events
@@ -107,9 +90,6 @@ class InsightsMixin:
                 "title_key": "scenario_planner_insight_nw_growth_title",
                 "body_key": "scenario_planner_insight_nw_growth_body",
                 "params": {"diff": str(round(nw_diff, 2))},
-                "impact_text": f"Net worth projects an additional +{round(nw_diff, 2):,} {get_user_base_code(self.user)} growth over baseline at 12 months.",
-                "action_text": "Re-invest projected surplus into diversified yield assets.",
-                "alternative_text": "Alternative: Accelerate debt payoff or contribute to long-term goals ahead of schedule.",
             })
 
         if not insights:
@@ -118,10 +98,25 @@ class InsightsMixin:
                 "title_key": "scenario_planner_insight_stable_title",
                 "body_key": "scenario_planner_insight_stable_body",
                 "params": {},
-                "impact_text": "Scenario maintains overall financial stability and liquidity reserves.",
-                "action_text": "Proceed with planned milestones while keeping regular periodic reviews.",
-                "alternative_text": "Alternative: Explore opportunity investments if cash surplus increases.",
             })
 
+        for item in insights:
+            stem = item["title_key"].removesuffix("_title")
+            item["impact_key"], item["action_key"], item["alternative_key"] = (f"{stem}_{part}" for part in ("impact", "action", "alternative"))
+            item["params"].update(self._insight_extra_params(baseline, scenario_data))
         return insights
+
+    def _insight_extra_params(self, baseline: dict, scenario_data: dict) -> dict:
+        from core.services.shared.base_currency import get_user_base_code
+        from core.services.financial_advisor import advisor_config
+
+        gold_band = PortfolioOptimizerService.RECOMMENDED_BANDS["gold"]
+        return {
+            "base": str(_to_float(baseline.get("cash_coverage_months"))),
+            "max": str(gold_band.max_pct),
+            "currency": get_user_base_code(self.user),
+            "dti": str(advisor_config.get_float("SCENARIO_DTI_LIMIT_PCT")),
+            "added_debt": f"{_to_float(scenario_data.get('total_debt')) - _to_float(baseline.get('total_debt')):,.2f}",
+            "diff": f"{_to_float(scenario_data.get('net_worth_12m')) - _to_float(baseline.get('net_worth_12m')):,.2f}",
+        }
 

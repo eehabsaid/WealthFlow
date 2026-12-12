@@ -106,20 +106,20 @@ function buildCurrencyChartAnalysisRow(ctx) {
                     <hr style="border-color:var(--border-color); margin:8px 0;">
                     <div class="d-flex justify-content-between align-items-center py-1">
                       <span class="extra-small" style="color:var(--text-secondary);" data-i18n="performance_trend_7d">7-Day Change</span>
-                      <span class="fw-bold extra-small ${currTrend7 >= 0 ? "text-success" : "text-danger"}">
-                        ${currTrend7 >= 0 ? "+" : ""}${fmtPct(currTrend7, 2)}
+                      <span class="fw-bold extra-small ${(currTrend7 ?? 0) >= 0 ? "text-success" : "text-danger"}">
+                        ${_perfSignedPct(currTrend7)}
                       </span>
                     </div>
                     <div class="d-flex justify-content-between align-items-center py-1">
                       <span class="extra-small" style="color:var(--text-secondary);" data-i18n="performance_trend_30d">30-Day Change</span>
-                      <span class="fw-bold extra-small ${currTrend30 >= 0 ? "text-success" : "text-danger"}">
-                        ${currTrend30 >= 0 ? "+" : ""}${fmtPct(currTrend30, 2)}
+                      <span class="fw-bold extra-small ${(currTrend30 ?? 0) >= 0 ? "text-success" : "text-danger"}">
+                        ${_perfSignedPct(currTrend30)}
                       </span>
                     </div>
                     <div class="d-flex justify-content-between align-items-center py-1">
                       <span class="extra-small" style="color:var(--text-secondary);" data-i18n="performance_trend_90d">90-Day Change</span>
-                      <span class="fw-bold extra-small ${currTrend90 >= 0 ? "text-success" : "text-danger"}">
-                        ${currTrend90 >= 0 ? "+" : ""}${fmtPct(currTrend90, 2)}
+                      <span class="fw-bold extra-small ${(currTrend90 ?? 0) >= 0 ? "text-success" : "text-danger"}">
+                        ${_perfSignedPct(currTrend90)}
                       </span>
                     </div>
                   `

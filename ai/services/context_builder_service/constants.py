@@ -10,8 +10,23 @@ TOPIC_KEYWORD_MAP: dict[str, list[str]] = {
     "portfolio_optimizer": ["portfolio", "allocation", "rebalance", "diversification", "asset class"],
     "wealth_growth": ["growth", "future wealth", "long term", "projection", "forecast", "compounding"],
     "spending_intelligence": ["spending", "expense", "category", "budget", "trend", "cost", "discretionary"],
-    "opportunity_detection": ["opportunity", "idle cash", "yield", "optimize", "savings", "return"],
-    "performance": ["performance", "return", "historical", "gain", "loss", "metric"],
+    "opportunity_detection": ["opportunity", "idle cash", "yield", "optimize", "savings"],
+    "performance": ["performance", "returns", "historical", "gain", "loss", "metric"],
+    "risk_analysis": [
+        "risk", "stress test", "emergency fund", "liquidity", "concentration",
+        "مخاطر", "اختبار الضغط", "صندوق الطوارئ", "risque", "test de résistance", "fonds d'urgence",
+        "risiko", "stresstest", "notfallfonds",
+    ],
+    "goal_planning": [
+        "goal", "goals", "retirement", "target date", "down payment", "saving target",
+        "هدف", "أهداف", "تقاعد", "objectif", "objectifs", "retraite", "ziel", "ziele", "ruhestand",
+    ],
+    "commitments_calendar": [
+        "bill", "bills", "renewal", "renewals", "due", "calendar", "commitment", "commitments", "upcoming payments",
+        "فاتورة", "فواتير", "تجديد", "استحقاق", "تقويم", "التزامات",
+        "facture", "factures", "renouvellement", "échéance", "calendrier", "engagements",
+        "rechnung", "rechnungen", "verlängerung", "fällig", "kalender", "verpflichtungen",
+    ],
     "what_if_simulator": [
         "what if", "simulate", "simulation", "salary increase", "windfall",
         "if my salary", "if my expenses", "if i save", "extra savings", "save more",
@@ -20,7 +35,10 @@ TOPIC_KEYWORD_MAP: dict[str, list[str]] = {
         "si mon salaire", "si mes dépenses", "si j'épargne", "épargne en plus",
         "wenn mein gehalt", "wenn meine ausgaben", "wenn ich mehr spare", "zusätzlich spare",
     ],
-    "scenario_planner": ["scenario", "recession", "stress test", "crisis", "inflation"],
+    "scenario_planner": [
+        "scenario", "life event", "buy a house", "buy a car", "job loss", "lose my job", "start a business",
+        "marriage", "inheritance", "سيناريو", "حدث", "scénario", "événement de vie", "szenario", "lebensereignis",
+    ],
 }
 
 

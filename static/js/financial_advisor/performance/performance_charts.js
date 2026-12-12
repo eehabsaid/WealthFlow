@@ -18,8 +18,8 @@ function buildPerformanceChart({ canvasId, label, timeseries, valueKey, labelKey
   const labels = timeseries.map((item) => item[labelKey] || "");
   const values = timeseries.map((item) => item[valueKey] || 0);
 
-  const maShortSeries = timeseries.map((item) => item.ma_short || 0);
-  const maLongSeries = timeseries.map((item) => item.ma_long || 0);
+  const maShortSeries = timeseries.map((item) => item.ma_short ?? null);
+  const maLongSeries = timeseries.map((item) => item.ma_long ?? null);
 
   const textColor =
     getComputedStyle(document.documentElement).getPropertyValue("--text-secondary").trim() ||
