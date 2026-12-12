@@ -1,34 +1,48 @@
-$dualGpuVars = @{
-    "OLLAMA_VULKAN"                = "1"
-    "OLLAMA_IGPU_ENABLE"           = "1"
-    "GGML_VK_VISIBLE_DEVICES"      = "0,1"
-    "OLLAMA_FLASH_ATTENTION"       = "1"
-    "OLLAMA_KV_CACHE_TYPE"         = "q4_0"
-    "OLLAMA_KEEP_ALIVE"            = "30m"
-    "OLLAMA_MODELS"                = "D:\Ollama\Models"
-    "OLLAMA_NUM_PARALLEL"          = "2"
-    "OLLAMA_MAX_LOADED_MODELS"     = "2"
-    "HF_HUB_DISABLE_TELEMETRY"     = "1"
-    "OFFLINE_MODE"                 = "true"
-    "OLLAMA_SCHED_SPREAD"          = "1"
-    "OLLAMA_LOAD_TIMEOUT"          = "60m"
-    "OLLAMA_MAX_TRANSFER_STREAMS"  = "1"
-    "OLLAMA_LLM_LIBRARY"           = "cuda_v13"
-}
+@echo off
+echo Removing conflicting Ollama variables...
 
-# Clear old CUDA variable from both User and Machine scopes first
-#[Environment]::SetEnvironmentVariable("OLLAMA_LLM_LIBRARY", $null, [System.EnvironmentVariableTarget]::User)
-#[Environment]::SetEnvironmentVariable("OLLAMA_LLM_LIBRARY", $null, [System.EnvironmentVariableTarget]::Machine)
+for %%V in (
+    OLLAMA_VULKAN
+    OLLAMA_IGPU_ENABLE
+    GGML_VK_VISIBLE_DEVICES
+    OLLAMA_SCHED_SPREAD
+    OLLAMA_LLM_LIBRARY
+) do (
+    reg delete "HKCU\Environment" /v "%%V" /f >nul 2>&1
+    reg delete "HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Environment" /v "%%V" /f >nul 2>&1
+)
 
-foreach ($key in $dualGpuVars.Keys) {
-    # 1. Apply to User Environment
-    [Environment]::SetEnvironmentVariable($key, $dualGpuVars[$key], [System.EnvironmentVariableTarget]::User)
-    
-    # 2. Apply to System (Machine) Environment (Global for all accounts)
-    [Environment]::SetEnvironmentVariable($key, $dualGpuVars[$key], [System.EnvironmentVariableTarget]::Machine)
-    
-    # 3. Update current active PowerShell session
-    Set-Item "Env:\$key" $dualGpuVars[$key]
-}
+echo Setting recommended Qwen4 single-GPU CUDA variables...
 
-Write-Host "Variables successfully applied to User, Machine, and Session scopes!" -ForegroundColor Green
+setx OLLAMA_FLASH_ATTENTION "1" >nul
+setx OLLAMA_FLASH_ATTENTION "1" /M >nul
+
+setx OLLAMA_KV_CACHE_TYPE "q8_0" >nul
+setx OLLAMA_KV_CACHE_TYPE "q8_0" /M >nul
+
+setx OLLAMA_KEEP_ALIVE "30m" >nul
+setx OLLAMA_KEEP_ALIVE "30m" /M >nul
+
+setx OLLAMA_MODELS "D:\Ollama\Models" >nul
+setx OLLAMA_MODELS "D:\Ollama\Models" /M >nul
+
+setx OLLAMA_NUM_PARALLEL "1" >nul
+setx OLLAMA_NUM_PARALLEL "1" /M >nul
+
+setx OLLAMA_MAX_LOADED_MODELS "1" >nul
+setx OLLAMA_MAX_LOADED_MODELS "1" /M >nul
+
+setx HF_HUB_DISABLE_TELEMETRY "1" >nul
+setx HF_HUB_DISABLE_TELEMETRY "1" /M >nul
+
+setx OFFLINE_MODE "true" >nul
+setx OFFLINE_MODE "true" /M >nul
+
+setx OLLAMA_LOAD_TIMEOUT "60m" >nul
+setx OLLAMA_LOAD_TIMEOUT "60m" /M >nul
+
+setx OLLAMA_MAX_TRANSFER_STREAMS "1" >nul
+setx OLLAMA_MAX_TRANSFER_STREAMS "1" /M >nul
+
+echo Done! Conflicting variables removed and recommended Qwen4 variables applied.
+pause
