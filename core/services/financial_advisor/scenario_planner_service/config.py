@@ -6,6 +6,8 @@ See __init__.py for the full package layout.
 """
 from __future__ import annotations
 
+from core.services.financial_advisor import advisor_config
+
 
 def _to_float(value) -> float:
     try:
@@ -15,11 +17,12 @@ def _to_float(value) -> float:
 
 
 # ── Centralized Financial Configuration ───────────────────────────────────────
+# Values come from advisor_config (one place for every tunable number); see that module for meanings.
 SCENARIO_PLANNER_CONFIG = {
-    "EMERGENCY_FUND_MIN_MONTHS": 3.0,
-    "EMERGENCY_FUND_TARGET_MONTHS": 6.0,
-    "GOAL_PROBABILITY_DROP_THRESHOLD_PCT": 10.0,
-    "DEFAULT_RETIREMENT_AGE": 60,  # used when the user has no birthday or the scenario sets no target age
-    "DEFAULT_WITHDRAWAL_RATE": 0.04,
-    "DEBT_TO_INCOME_HIGH_THRESHOLD_PCT": 40.0,
+    "EMERGENCY_FUND_MIN_MONTHS": advisor_config.get_float("SCENARIO_EMERGENCY_MIN_MONTHS"),
+    "EMERGENCY_FUND_TARGET_MONTHS": float(advisor_config.get_int("EMERGENCY_FUND_TARGET_MONTHS")),
+    "GOAL_PROBABILITY_DROP_THRESHOLD_PCT": advisor_config.get_float("SCENARIO_GOAL_DROP_THRESHOLD_PCT"),
+    "DEFAULT_RETIREMENT_AGE": advisor_config.get_int("SCENARIO_DEFAULT_RETIREMENT_AGE"),
+    "DEFAULT_WITHDRAWAL_RATE": advisor_config.get_float("SCENARIO_WITHDRAWAL_RATE"),
+    "DEBT_TO_INCOME_HIGH_THRESHOLD_PCT": advisor_config.get_float("SCENARIO_DTI_LIMIT_PCT"),
 }

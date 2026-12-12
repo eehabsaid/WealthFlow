@@ -23,7 +23,7 @@ class InsightsMixin:
         """
         insights: List[dict] = []
 
-        emer_min = _to_float(self.config.get("EMERGENCY_FUND_MIN_MONTHS", 3.0))
+        emer_min = _to_float(self.config["EMERGENCY_FUND_MIN_MONTHS"])
         base_cov = _to_float(baseline.get("cash_coverage_months"))
         scen_cov = _to_float(scenario_data.get("cash_coverage_months"))
 
@@ -46,7 +46,7 @@ class InsightsMixin:
         # 2. Goal probability drop
         base_goal_pct = _to_float(baseline.get("goal_achievement_pct"))
         scen_goal_pct = _to_float(scenario_data.get("goal_achievement_pct"))
-        goal_drop_limit = _to_float(self.config.get("GOAL_PROBABILITY_DROP_THRESHOLD_PCT", 10.0))
+        goal_drop_limit = _to_float(self.config["GOAL_PROBABILITY_DROP_THRESHOLD_PCT"])
 
         if (base_goal_pct - scen_goal_pct) >= goal_drop_limit:
             insights.append({

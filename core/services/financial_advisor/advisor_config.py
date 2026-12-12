@@ -144,6 +144,15 @@ _DEFAULTS: dict[str, object] = {
     "RISK_INCOME_LEVEL_STEPS": (60.0, 40.0),
     # Scenario planner advice: keep debt-to-income under this share (%).
     "SCENARIO_DTI_LIMIT_PCT": 40.0,
+    # ── Scenario planner ─────────────────────────────────────────────────
+    # Emergency fund below this many months of expenses is a scenario warning.
+    "SCENARIO_EMERGENCY_MIN_MONTHS": 3.0,
+    # Goal achievement probability dropping by more than this many points is flagged.
+    "SCENARIO_GOAL_DROP_THRESHOLD_PCT": 10.0,
+    # Retirement age used when the user has no birthday or the scenario sets no target age.
+    "SCENARIO_DEFAULT_RETIREMENT_AGE": 60,
+    # Safe withdrawal rate (share of the nest egg per year). The nest egg is annual expenses / this rate.
+    "SCENARIO_WITHDRAWAL_RATE": 0.04,
     "RISK_ACTION_MIN_SCORES": {"bank": 40.0, "liquidity": 40.0, "goal": 50.0, "asset": 60.0, "income": 50.0},
 }
 
