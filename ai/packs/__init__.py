@@ -75,3 +75,12 @@ def advisor_services() -> list:
 def advisor_payload(key, user):
     adv = ext("advisor")
     return adv.payload(key, user) if adv else {}
+
+
+def advisor_batch():
+    """Context manager: advisor payloads read inside it are computed once. No-op when no advisor is installed."""
+    import contextlib
+
+    adv = ext("advisor")
+    batch = getattr(adv, "batch", None)
+    return batch() if batch else contextlib.nullcontext()
