@@ -92,6 +92,9 @@ def _check_money(context, reporter, shots):
     bad = [t for t in adv if re.search(r"\d[.\u066b]\d{3,}", t)]
     _step(reporter, shots, page, "Advisor KPI values never show more than 2 decimals", bool(adv) and not bad, f"checked={len(adv)} bad={bad}", "advisor_money")
 
+    raw = page.evaluate("() => (document.getElementById('fa-overview-content').innerText.match(/\\{\\w+\\}|NaN/g) || [])")
+    _step(reporter, shots, page, "Advisor overview has no unfilled placeholders", not raw, f"found={raw}", "advisor_placeholders")
+
 
 def _check_mobile_overflow(context, reporter, shots):
     page = context.page

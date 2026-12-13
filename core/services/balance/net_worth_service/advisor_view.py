@@ -27,6 +27,12 @@ class NetWorthAdvisorViewMixin:
             "totals_by_currency": totals_by_currency,
         }
 
+    @staticmethod
+    def _gross_shares(advisor: dict) -> Dict[str, float]:
+        """Each asset class as a percentage of gross assets, so the shares add up to 100."""
+        gross = advisor["gross_assets_base"]
+        return {k: round(v / gross * 100, 2) if gross > 0 else 0.0 for k, v in advisor["allocation_values"].items()}
+
     def advisor_components(self) -> dict:
         """portfolio_components with the advisor's clean numbers: no projected rent / mortgage rows in cash,
         liquid assets, allocation or currency totals; mortgages are exposed as liabilities."""

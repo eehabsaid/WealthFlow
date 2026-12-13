@@ -1,9 +1,9 @@
 from datetime import datetime
 from decimal import Decimal
+
 from django.db import transaction
-from django.db.models import F
-from core.services.shared.base_currency import get_user_base_code
-from core.models import Company, SalaryEntry, BalanceEntry, Currency
+from core.models import Company, SalaryEntry
+from core.services.salary.bonus_service import adjust_salary_balance, apply_bonus_change
 
 MONTH_ORDER = ["January", "February", "March", "April", "May", "June",
                "July", "August", "September", "October", "November", "December"]
@@ -47,31 +47,10 @@ class SalaryService:
     def mark_salary_paid(self, salary_id: int, mark_paid: bool, owner) -> dict:
         salary = SalaryEntry.objects.select_related("company").get(id=salary_id, company__owner=owner)
 
-        currency = salary.company.current_salary_currency
-        if not currency:
-            currency = Currency.objects.filter(code__iexact=get_user_base_code(owner), owner=owner).first() or Currency.objects.filter(owner=owner).first()
-
         if mark_paid and salary.paid == 0:
             # Mark as PAID
             salary.paid = salary.expected
-            # Update bank balance
-            if salary.company.default_bank:
-                balance_entry = BalanceEntry.objects.filter(
-                    owner=owner,
-                    bank=salary.company.default_bank,
-                    currency=currency
-                ).first()
-                if not balance_entry:
-                    balance_entry = BalanceEntry.objects.create(
-                        owner=owner,
-                        bank=salary.company.default_bank,
-                        balance_type=BalanceEntry.BalanceType.CASH,
-                        currency=currency,
-                        title=f"{salary.company.default_bank.name} Bank Account Balance",
-                        amount=Decimal("0.00"),
-                    )
-                balance_entry.amount = F("amount") + salary.expected
-                balance_entry.save()
+            adjust_salary_balance(salary.company, owner, salary.expected)
             salary.save()
             return {"success": True, "message": "Salary marked as paid. Bank balance updated."}
 
@@ -79,13 +58,7 @@ class SalaryService:
             # REVERSE payment
             amount_to_reverse = salary.paid
             salary.paid = Decimal("0.00")
-            # Reverse bank balance
-            if salary.company.default_bank:
-                BalanceEntry.objects.filter(
-                    owner=owner,
-                    bank=salary.company.default_bank,
-                    currency=currency,
-                ).update(amount=F("amount") - amount_to_reverse)
+            adjust_salary_balance(salary.company, owner, -amount_to_reverse)
             salary.save()
             return {"success": True, "message": "Payment reversed. Bank balance adjusted."}
 
@@ -95,6 +68,7 @@ class SalaryService:
     def update_salary(self, salary_id: int, data: dict, owner) -> SalaryEntry:
         entry = SalaryEntry.objects.select_related("company").get(id=salary_id, company__owner=owner)
         old_paid = entry.paid
+        old_bonus = entry.bonus
 
         for field in ["year", "month", "expected", "paid", "bonus", "notes"]:
             if field in data:
@@ -107,48 +81,17 @@ class SalaryService:
             g = data["gross"]
             entry.gross = Decimal(str(g)) if g not in (None, "") else None
 
-        new_paid = entry.paid
-        diff = new_paid - old_paid
-
-        if diff != 0 and entry.company.default_bank:
-            currency = entry.company.current_salary_currency
-            if not currency:
-                currency = Currency.objects.filter(code__iexact=get_user_base_code(owner), owner=owner).first() or Currency.objects.filter(owner=owner).first()
-
-            balance_entry = BalanceEntry.objects.filter(
-                owner=owner,
-                bank=entry.company.default_bank,
-                currency=currency
-            ).first()
-            if not balance_entry:
-                balance_entry = BalanceEntry.objects.create(
-                    owner=owner,
-                    bank=entry.company.default_bank,
-                    balance_type=BalanceEntry.BalanceType.CASH,
-                    currency=currency,
-                    title=f"{entry.company.default_bank.name} Bank Account Balance",
-                    amount=Decimal("0.00"),
-                )
-            balance_entry.amount = F("amount") + diff
-            balance_entry.save()
+        adjust_salary_balance(entry.company, owner, entry.paid - old_paid)
 
         entry.save()
+        apply_bonus_change(entry, owner, old_bonus)
         return entry
 
     @transaction.atomic
     def delete_salary(self, salary_id: int, owner) -> None:
         entry = SalaryEntry.objects.select_related("company").get(id=salary_id, company__owner=owner)
 
-        if entry.paid > 0 and entry.company.default_bank:
-            currency = entry.company.current_salary_currency
-            if not currency:
-                currency = Currency.objects.filter(code__iexact=get_user_base_code(owner), owner=owner).first() or Currency.objects.filter(owner=owner).first()
-
-            BalanceEntry.objects.filter(
-                owner=owner,
-                bank=entry.company.default_bank,
-                currency=currency,
-            ).update(amount=F("amount") - entry.paid)
+        adjust_salary_balance(entry.company, owner, -(max(entry.paid, 0) + entry.bonus_deposited))
 
         entry.delete()
 

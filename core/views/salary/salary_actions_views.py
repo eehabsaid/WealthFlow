@@ -95,7 +95,7 @@ class SalarySummaryView(View):
                 }
             )
             grand["total_months"] += agg["months"]
-            grand["total_expected"] += exp
+            grand["total_expected"] += company_total_exp
             grand["total_paid"] += company_total_paid
             grand["total_remaining"] += company_remaining
             grand["total_bonus"] += bonus

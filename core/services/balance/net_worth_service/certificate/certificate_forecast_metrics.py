@@ -72,7 +72,7 @@ def build_forecast_metrics(service, today: date | None = None) -> ForecastContex
     upcoming.sort(key=lambda x: x["days_left"])
     nearest_maturity = upcoming[0]["days_left"] if upcoming else None
 
-    total_portfolio = comp["net_worth_base"]
+    total_portfolio = comp["advisor"]["gross_assets_base"]  # same base as the Allocation tab
     if total_portfolio <= 0:
         total_portfolio = 1
 

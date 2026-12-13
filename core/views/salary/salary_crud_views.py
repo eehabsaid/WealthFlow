@@ -6,6 +6,7 @@ from core.validators.json_body import parse_json_body
 from core.models import Company, SalaryEntry
 from core.validators import _api_auth_required
 from core.utils import month_sort_key
+from core.services.salary.bonus_service import apply_bonus_change
 
 class SalaryListView(View):
     def get(self, request):
@@ -48,6 +49,8 @@ class SalaryListView(View):
             gross=data.get("gross") if data.get("gross") not in (None, "") else None,
             notes=data.get("notes", ""),
         )
+        entry.refresh_from_db()
+        apply_bonus_change(entry, request.user, 0)
         return JsonResponse(entry.to_dict(), status=201)
 
 class SalaryDetailView(View):

@@ -46,24 +46,26 @@ function _categoryColor(key) {
   return colors[key] || "var(--accent-primary)";
 }
 
+// Puts server params into a translated template: amounts as money, ISO dates as
+// dates, whole numbers (days, counts) without decimals.
+function _fillOverviewText(template, params) {
+  let text = template;
+  for (const [k, v] of Object.entries(params || {})) {
+    if (k === "asset_class_key") text = text.replace("{asset_class}", t(v, v));
+    else if (k === "amount") text = text.replace(`{${k}}`, _money(v));
+    else if (typeof v === "string") text = text.replace(`{${k}}`, formatDate(v));
+    else text = text.replace(`{${k}}`, Number.isInteger(v) ? String(v) : fmt(v));
+  }
+  return text;
+}
+
 function _formatOverviewAiSummary(execSummary) {
   if (!execSummary || !execSummary.recommendation_paragraphs) return "";
 
   // Render list of paragraphs with spacing
   return execSummary.recommendation_paragraphs
     .map((p) => {
-      let text = t(p.key);
-      if (p.params) {
-        for (const [k, v] of Object.entries(p.params)) {
-          if (k === "asset_class_key") {
-            text = text.replace("{asset_class}", t(v, v));
-          } else if (k === "amount") {
-            text = text.replace(`{${k}}`, _money(v));
-          } else {
-            text = text.replace(`{${k}}`, fmt(v));
-          }
-        }
-      }
+      const text = _fillOverviewText(t(p.key), p.params);
       return `<p class="mb-2" style="margin-bottom:8px !important; line-height: 1.6; color: var(--text-secondary);">${_escapeHtml(text)}</p>`;
     })
     .join("");

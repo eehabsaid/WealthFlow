@@ -33,7 +33,7 @@ function deriveBalanceSummary(bData) {
   const grandTotal = summary.grand_total || 0;
   const netWorth = summary.net_worth || grandTotal || 0;
   const allocationValues = summary.allocation_values || {};
-  const cashAllocationValue = (allocationValues.type_cash || 0) + (allocationValues.type_bank || 0);
+  const cashAllocationValue = allocationValues.type_cash || 0;
 
   return {
     totals,

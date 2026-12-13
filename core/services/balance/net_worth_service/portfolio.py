@@ -190,8 +190,8 @@ class NetWorthPortfolioMixin:
                 "other_assets_value": round(comp["fixed_assets"]["other_assets"], 2),
                 "net_worth": round(comp["net_worth_base"], 2),
                 "grand_total": round(balance_only_grand_total, 2),
-                "allocation_values": comp["allocation_values"],
-                "allocation_percentages": comp["allocation_percentages"],
+                "allocation_values": comp["advisor"]["allocation_values"],  # no projected mortgage in cash
+                "allocation_percentages": self._gross_shares(comp["advisor"]),
             },
         }
 
