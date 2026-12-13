@@ -24,3 +24,4 @@
 - 2026-12-09: Advanced Reports > Income comparison modes need both a matching `income_<mode>` entry in `page_descriptions.json` and registration in the doc engine's `INCOME_MODES`; otherwise the mode-specific screenshot or guide text is missing.
 2026-12-12: A translated English value can collide with user-entered data (a budget named "Monthly expenses") and make the human-journey checker fail; pick wording that is not a common user label.
 2026-12-12: Full suite takes about 23 minutes and full E2E about 35; run them detached and poll, or the process may stop when the tool call ends.
+- 2026-12-13: browse 0.4.0 installed via the official installer; the relay listens on 127.0.0.1:19988 and pairs with Chrome through the browse extension (chrome-extension://mfnicocicmmlkpjnaffgihfjhdgjkdjg). Browse tools appear in OpenCode after an MCP reload; if missing, restart OpenCode. Use the browse status tool to confirm the connection before browser work.
