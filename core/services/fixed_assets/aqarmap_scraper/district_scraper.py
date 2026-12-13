@@ -13,7 +13,9 @@ from .rsc_parsing import _decode_rsc, _extract_avg_price_data, _latest_apartment
 logger = logging.getLogger(__name__)
 
 
-BLOCK_CODES = (401, 403, 429, 503)
+# 405 is the AWS WAF CAPTCHA refusal. A district page is always HTTP 200, so a 202 is never a
+# successful load either — it is the WAF's challenge page (_get_page normalizes it to 403).
+BLOCK_CODES = (401, 403, 405, 429, 503)
 
 
 def _failure_reason(diag: dict) -> str:
@@ -37,11 +39,14 @@ def _get_page(chain: FetcherChain, url: str, timeout: int, diag: dict):
             logger.warning("%s via %s error: %s", url, chain.name, exc)
             r = None
         if r is not None:
-            diag["statuses"][r.status_code] = diag["statuses"].get(r.status_code, 0) + 1
-            if r.status_code not in BLOCK_CODES:
+            code = r.status_code
+            if code == 202:
+                code = 403   # a district page is always 200, so a 202 is never a successful load — it is the WAF challenge
+            diag["statuses"][code] = diag["statuses"].get(code, 0) + 1
+            if code not in BLOCK_CODES:
                 diag["backend"] = chain.name
                 return r
-            logger.info("Aqarmap refused %s (HTTP %d) — trying the next backend", chain.name, r.status_code)
+            logger.info("Aqarmap refused %s (HTTP %d) — trying the next backend", chain.name, code)
         if not chain.switch():
             raise NoBackendLeft()
 
@@ -75,6 +80,8 @@ def _scrape_districts(timeout: int = 20, diag: dict | None = None) -> dict[str, 
     A district whose slug redirects to the city page is retried with its alternative slugs
     (DISTRICT_ALT_PATHS); if none works, baseline is used. Requests go through FetcherChain
     (curl_cffi → cloudscraper → real Chromium); a refused backend is replaced by the next one.
+    A district that exhausts the chain re-arms it and the loop goes on — a transient rate-limit
+    costs one baseline district, never the tail of the run.
     `diag`, when given, is filled with `statuses` ({http code: count}) and, if nothing live came back, `reason`.
     """
     diag = diag if diag is not None else {}
@@ -83,18 +90,20 @@ def _scrape_districts(timeout: int = 20, diag: dict | None = None) -> dict[str, 
     results: dict[str, float] = {}
     try:
         for path, name in DISTRICT_PATHS.items():
-            for candidate in (path, *DISTRICT_ALT_PATHS.get(name, ())):
-                price = _fetch_price(chain, candidate, timeout, diag)
-                time.sleep(random.uniform(0.5, 1.2))
-                if price:
-                    results[name] = price
-                    logger.info("%-30s %10s EGP/sqm  [live]", name, f"{price:,.0f}")
-                    break
-    except NoBackendLeft:
-        logger.warning("Aqarmap: every backend was missing or refused (tried: %s)", ", ".join(chain.tried) or "none")
+            try:
+                for candidate in (path, *DISTRICT_ALT_PATHS.get(name, ())):
+                    price = _fetch_price(chain, candidate, timeout, diag)
+                    time.sleep(random.uniform(0.5, 1.2))
+                    if price:
+                        results[name] = price
+                        logger.info("%-30s %10s EGP/sqm  [live]", name, f"{price:,.0f}")
+                        break
+            except NoBackendLeft:
+                logger.warning("Aqarmap: every backend was missing or refused for %s (tried: %s) — re-arming for the next district", name, ", ".join(chain.tried) or "none")
+                chain.reset()
     finally:
         chain.close()
-        diag["backends_tried"] = chain.tried
+        diag["backends_tried"] = list(dict.fromkeys(chain.tried))
 
     if not results:
         diag["reason"] = "not_installed" if not chain.tried else _failure_reason(diag)

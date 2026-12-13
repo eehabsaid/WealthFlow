@@ -3,3 +3,4 @@
 - 2026-12-03: In the VS Code extension, reuse the shared provider/model settings UI but keep API-key entry exclusively in the host's secure command; the webview must not fetch or render secrets.
 2026-12-12: Financial Advisor uses one expense baseline (last 3 full months, one-offs excluded) and one liquid-assets definition everywhere; all tunables live in core/services/financial_advisor/advisor_config.py.
 2026-12-12: AI code must never import core; core supplies advisor data and batching through the pack extension (ai/packs).
+2026-12-13: Aqarmap scraping treats every HTTP 202 as blocked (normalized to 403) and detects AWS WAF via the x-amzn-waf-action header plus body markers; the district loop catches NoBackendLeft per district and resets the backend chain, so a WAF rate-limit costs at most one baseline district per run.

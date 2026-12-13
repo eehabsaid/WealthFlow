@@ -1,8 +1,10 @@
 """
 HTTP backends for the Aqarmap scraper, strongest-first fallback chain.
 
-Aqarmap sits behind Cloudflare, which keeps changing what it blocks. One library is never enough for long,
-so the scraper walks this chain and moves to the next backend as soon as one is refused (401/403/429/503):
+Aqarmap sits behind an anti-bot WAF (AWS WAF behind CloudFront, earlier Cloudflare) that keeps changing
+what it blocks. One library is never enough for long, so the scraper walks this chain and moves to the
+next backend as soon as one is refused (401/403/405/429/503; a 202 is never a district page, so it
+counts as a challenge):
 
 1. curl_cffi    — a real Chrome TLS/HTTP2 fingerprint (what Cloudflare checks first); fast.
 2. cloudscraper — solves the older Cloudflare JS challenge.
@@ -21,7 +23,7 @@ from .constants import _HEADERS
 
 logger = logging.getLogger(__name__)
 
-_CHALLENGE_MARKERS = ("Just a moment", "cf-chl", "challenge-platform")
+_CHALLENGE_MARKERS = ("Just a moment", "cf-chl", "challenge-platform", "awsWafCookieDomainList", "gokuProps", "challenge.js")
 
 
 class NoBackendLeft(Exception):
@@ -34,7 +36,12 @@ class _SessionFetcher:
         self._headers = headers
 
     def get(self, url, timeout):
-        return self._session.get(url, headers=self._headers, timeout=timeout)
+        resp = self._session.get(url, headers=self._headers, timeout=timeout)
+        # AWS WAF answers the challenge with HTTP 202 + x-amzn-waf-action; report it as a block
+        # so the chain advances to the next backend instead of treating 202 as success.
+        if resp.status_code == 202 and any(str(k).lower() == "x-amzn-waf-action" for k in resp.headers):
+            resp = types.SimpleNamespace(status_code=403, text=resp.text, headers=resp.headers)
+        return resp
 
     def close(self):
         close = getattr(self._session, "close", None)
@@ -43,7 +50,7 @@ class _SessionFetcher:
 
 
 class _BrowserFetcher:
-    """A real Chromium page; waits out the Cloudflare challenge, then returns the rendered HTML."""
+    """A real Chromium page; waits out the WAF challenge, then returns the rendered HTML."""
 
     def __init__(self):
         from playwright.sync_api import sync_playwright
@@ -64,14 +71,21 @@ class _BrowserFetcher:
         except Exception:
             return self._pw.chromium.launch(headless=True, args=args)
 
+    def _content(self):
+        try:
+            return self._page.content()
+        except Exception:   # the page is navigating; retry on the next tick
+            return ""
+
     def get(self, url, timeout):
         resp = self._page.goto(url, wait_until="domcontentloaded", timeout=timeout * 1000)
-        html = self._page.content()
+        html = self._content()
         for _ in range(timeout):
-            if "__next_f" in html or not any(m in html for m in _CHALLENGE_MARKERS):
+            # Empty html means content() raced with the navigation: keep waiting, never settle on it.
+            if html and ("__next_f" in html or not any(m in html for m in _CHALLENGE_MARKERS)):
                 break
             self._page.wait_for_timeout(1000)
-            html = self._page.content()
+            html = self._content()
         if "__next_f" in html:
             status = 200
         elif any(m in html for m in _CHALLENGE_MARKERS):
@@ -135,6 +149,11 @@ class FetcherChain:
     def switch(self) -> bool:
         self.close()
         return self._open_next()
+
+    def reset(self):
+        """Re-arm the backend list after a district has exhausted the chain; the next district starts fresh."""
+        self.close()
+        self._pending = list(BACKENDS)
 
     def close(self):
         if self._current is not None:

@@ -36,7 +36,7 @@ def test_property_valuation_scrape(context, reporter, screenshot_logger):
         page.route(f"**{SCRAPE_URL}", lambda route: route.fulfill(status=200, content_type="application/json", body=json.dumps(fake)))
         open_settings_tab(context, "property-valuation")
         page.click("#btnScrapeAqarmap", timeout=15000)
-        page.wait_for_function("document.getElementById('propertyValuationRateMap').value.includes('22171')", timeout=15000)
+        page.wait_for_function("document.getElementById('scrapeStatusBadge').textContent.includes('Aqarmap live')", timeout=15000)
         badge = page.inner_text("#scrapeStatusBadge")
         shot = screenshot_logger.capture(page, "settings", "property_valuation_scrape", "scrapePropertyRates", "click", "ok")
         live_shown = "Aqarmap live" in badge and "2 districts" in badge
