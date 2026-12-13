@@ -49,8 +49,8 @@ window.SP.buildComparePaneHtml = function () {
               </tr>
               <tr class="border-bottom border-secondary border-opacity-10">
                 <td class="fw-semibold text-secondary" data-i18n="scenario_planner_metric_readiness">Retirement Readiness</td>
-                <td class="fw-bold scenario-text-primary">${base.retirement_readiness?.readiness_pct ?? 0}%</td>
-                ${scenarios.map((sc) => `<td class="fw-bold scenario-text-primary">${sc.retirement_readiness?.readiness_pct ?? 0}%</td>`).join("")}
+                <td class="fw-bold scenario-text-primary">${fmtPct(base.retirement_readiness?.readiness_pct ?? 0)}</td>
+                ${scenarios.map((sc) => `<td class="fw-bold scenario-text-primary">${fmtPct(sc.retirement_readiness?.readiness_pct ?? 0)}</td>`).join("")}
               </tr>
             </tbody>
           </table>

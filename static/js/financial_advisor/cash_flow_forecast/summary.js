@@ -67,8 +67,8 @@ function _buildCashFlowSummaryHtml(summary) {
           ${_cashFlowKpiCard("cash_flow_expected_decrease", _money(summary.expected_decrease || 0))}
           ${_cashFlowKpiCard("cash_flow_net_change", _money(summary.net_cash_change || 0))}
           ${_cashFlowKpiCard("cash_flow_lowest_balance", _money(lowest.amount || 0), `<div style="color:var(--text-secondary); margin-bottom:6px;">${_cashFlowMonthLabel(lowest.month)}</div>`)}
-          ${_cashFlowKpiCard("cash_flow_nearest_maturity", _money(nearestMaturity.amount || 0), `<div style="color:var(--text-secondary); margin-bottom:6px;">${formatDate(nearestMaturity.date) || "-"}</div>`)}
-          ${_cashFlowKpiCard("cash_flow_largest_cash_event", _money(Math.abs(largestEvent.amount || 0)), `<div style="color:var(--text-secondary); margin-bottom:6px;" data-i18n="${_eventTranslationKey(largestEvent.type)}"></div>`)}
+          ${_cashFlowKpiCard("cash_flow_nearest_maturity", nearestMaturity.amount != null ? _money(nearestMaturity.amount) : `<span data-i18n="no_data"></span>`, `<div style="color:var(--text-secondary); margin-bottom:6px;">${formatDate(nearestMaturity.date) || "-"}</div>`)}
+          ${_cashFlowKpiCard("cash_flow_largest_cash_event", largestEvent.amount != null ? _money(Math.abs(largestEvent.amount)) : `<span data-i18n="no_data"></span>`, `<div style="color:var(--text-secondary); margin-bottom:6px;" data-i18n="${_eventTranslationKey(largestEvent.type)}"></div>`)}
         </div>
         <div class="row g-3 mt-1">
           <div class="col-12 col-lg-7">

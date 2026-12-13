@@ -62,7 +62,7 @@ function _drawGoalTypeChart(payload) {
               const total = values.reduce((sum, value) => sum + value, 0);
               const raw = Number(ctx.raw || 0);
               const pct = total > 0 ? (raw / total) * 100 : 0;
-              return `${ctx.label}: ${fmt(raw)} (${fmtpresent(pct)}%)`;
+              return `${ctx.label}: ${fmt(raw)} (${fmtPct(pct)})`;
             },
           },
         },

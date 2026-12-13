@@ -112,6 +112,37 @@ class VersionAndRecoveryTest(RepoTestCase):
         self.assertEqual(counts, expected)
         self.assertEqual(store.get_meta(conn, "state"), "ready")
 
+    def test_concurrent_refresh_waits_instead_of_racing(self):
+        import threading
+        import time
+
+        self.index()
+        started = threading.Event()
+        real = indexer._refresh
+
+        def slow(conn, full):
+            started.set()
+            time.sleep(1.0)
+            return real(conn, full)
+
+        results = {}
+
+        def caller(key, fn):
+            results[key] = fn()
+
+        with mock.patch.object(indexer, "_refresh", slow):
+            t1 = threading.Thread(target=caller, args=("first", lambda: indexer.refresh()))
+            t1.start()
+            started.wait(timeout=10)
+            t2 = threading.Thread(target=caller, args=("second", lambda: indexer.refresh()))
+            t2.start()
+            t1.join(timeout=30)
+            t2.join(timeout=30)
+        self.assertFalse(t1.is_alive())
+        self.assertFalse(t2.is_alive())
+        self.assertEqual(store.get_meta(self.conn(), "state"), "ready")
+        self.assertEqual(self.conn().execute("SELECT COUNT(*) FROM files").fetchone()[0], results["first"]["files"])
+
     def test_damaged_file_record_is_detected_and_repaired(self):
         self.index()
         conn = self.conn()

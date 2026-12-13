@@ -50,15 +50,15 @@ class JobPlanTests(SimpleTestCase):
 
 class RunnerModeTests(SimpleTestCase):
     def _plan(self, *argv):
-        import run_full_e2e
+        from run_full_e2e_lib import runner
         captured = {}
         with mock.patch.object(sys, "argv", ["run_full_e2e.py", *argv]), \
-                mock.patch.object(run_full_e2e, "_prepare_base_database", return_value=0), \
-                mock.patch.object(run_full_e2e, "run_jobs", side_effect=lambda jobs, lanes, *a: captured.update(jobs=jobs, lanes=lanes)), \
-                mock.patch.object(run_full_e2e, "merge_reports", return_value=mock.Mock(failed_count=0)), \
-                mock.patch.object(run_full_e2e, "print_summary"), \
-                mock.patch.object(run_full_e2e, "save_history") as history:
-            run_full_e2e.main()
+                mock.patch.object(runner, "_prepare_base_database", return_value=0), \
+                mock.patch.object(runner, "run_jobs", side_effect=lambda jobs, lanes, *a: captured.update(jobs=jobs, lanes=lanes)), \
+                mock.patch.object(runner, "merge_reports", return_value=mock.Mock(failed_count=0)), \
+                mock.patch.object(runner, "print_summary"), \
+                mock.patch.object(runner, "save_history") as history:
+            runner.main()
         return captured, history
 
     def test_default_is_parallel(self):

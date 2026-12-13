@@ -127,7 +127,7 @@ function buildOverviewAllocationRowsHtml(portfolio) {
           ${compactAmount}
         </span>
         <span class="fw-bold text-end" style="color:var(--text-primary); min-width: 34px; flex-shrink: 0; font-variant-numeric: tabular-nums;">
-          ${fmt(card.percentage)}%
+          ${fmtPct(card.percentage)}
         </span>
       </div>
     `;

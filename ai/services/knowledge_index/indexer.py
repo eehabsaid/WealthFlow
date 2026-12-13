@@ -10,6 +10,8 @@ from ai.services.knowledge_index import config, relations, scan, store
 from ai.services.knowledge_index.parsers import js_acorn, parse, split_words
 
 _LOCK = threading.Lock()
+_BUSY = threading.Lock()      # held while a refresh is running: a second caller waits for it instead of racing it
+_BUSY_WAIT_S = 600.0
 
 
 def _lang(rel: str) -> str:
@@ -56,15 +58,23 @@ def _index_files(conn, cands: list, shas: dict) -> int:
 
 
 def refresh(conn=None, *, full: bool = False) -> dict:
-    """Bring the index in line with the repository. Safe to call at any time and from several threads."""
-    with _LOCK:
-        own = conn is None
-        conn = conn or store.connect()
-        try:
-            return _refresh(conn, full)
-        finally:
-            if own:
-                conn.close()
+    """Bring the index in line with the repository. Safe to call at any time and from several threads.
+
+    If another refresh is already running, wait for it to finish and report the index as it is then: two concurrent
+    refreshes would otherwise interleave their state writes and could leave the index reported as "building"."""
+    if not _BUSY.acquire(timeout=_BUSY_WAIT_S):
+        raise TimeoutError("knowledge index refresh: another refresh has been running for over %ds" % int(_BUSY_WAIT_S))
+    try:
+        with _LOCK:
+            own = conn is None
+            conn = conn or store.connect()
+            try:
+                return _refresh(conn, full)
+            finally:
+                if own:
+                    conn.close()
+    finally:
+        _BUSY.release()
 
 
 def _refresh(conn, full: bool) -> dict:

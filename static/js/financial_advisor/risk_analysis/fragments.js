@@ -92,7 +92,7 @@ window.RA.buildRiskAnalysisFragments = function ({
       (item) => `
     <div class="d-flex align-items-center mb-3 p-3 rounded" style="background:var(--bg-secondary); border:1px solid var(--border-color);">
       <div class="me-3" style="min-width: 90px; text-align: end;" dir="ltr">
-        <span class="fs-5" style="font-weight:bold; color:${item.impact_pct >= 0 ? "#34c759" : "#ff6b6b"};">${item.impact_pct >= 0 ? "+" : ""}${item.impact_pct}%</span>
+        <span class="fs-5" style="font-weight:bold; color:${item.impact_pct >= 0 ? "#34c759" : "#ff6b6b"};">${item.impact_pct >= 0 ? "+" : ""}${fmtPct(item.impact_pct)}</span>
         <div style="font-size:0.75em; color:${item.impact_amount >= 0 ? "#34c759" : "#ff6b6b"};">${item.impact_amount >= 0 ? "+" : ""}${fmt(item.impact_amount)}</div>
       </div>
       <div style="flex:3; padding:0 15px; border-inline-start: 1px solid var(--border-color);">
@@ -159,7 +159,7 @@ window.RA.buildRiskAnalysisFragments = function ({
       (s) => `
     <div class="d-flex justify-content-between mb-2">
       <div style="color:var(--text-primary);"><i class="bi bi-circle-fill me-2" style="font-size:0.5em;color:${s.id === "salary" ? "#34c759" : "#007aff"};"></i><span data-i18n="${s.label_key}"></span></div>
-      <div style="font-weight:bold; color:var(--text-primary);">${s.percentage}%</div>
+      <div style="font-weight:bold; color:var(--text-primary);">${fmtPct(s.percentage)}</div>
     </div>
   `
     )

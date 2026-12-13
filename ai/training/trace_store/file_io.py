@@ -35,7 +35,7 @@ def locked(path: str):
         try:
             os.close(os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY))
             break
-        except FileExistsError:
+        except (FileExistsError, PermissionError):
             try:
                 if time.time() - os.path.getmtime(lock) > LOCK_STALE_S:
                     os.remove(lock)

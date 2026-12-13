@@ -43,6 +43,9 @@ _CROSS_TAB_JS = """async () => {
     goalTab: [goals.summary.total_goals, goals.summary.on_track_goals, goals.summary.at_risk_goals],
     overviewRisk: overview.risk.has_data ? [overview.risk.score, overview.risk.level_key] : null,
     riskTab: [risk.risk_score.score, risk.risk_score.level_key],
+    goldAssets: overview.kpis ? overview.kpis.gold_assets : overview.gold_assets,
+    goldAssetsPct: overview.kpis ? overview.kpis.gold_assets_pct : overview.gold_assets_pct,
+    goldCard: !!document.querySelector('[data-i18n="overview_kpi_gold_assets"]'),
   };
 }"""
 
@@ -65,21 +68,41 @@ def run_tab_quality_checks(context, reporter, tab_id, tab_label):
             problems.append(f"wrapped money values: {res['wrapped']}")
         if res["dataBasisValues"] < 2:
             problems.append("Data basis strip is empty")
-    reporter.add_step(f"Financial Advisor quality: {tab_label}", "Financial Advisor",
-                      "FAIL" if problems else "PASS", "; ".join(problems) or f"clean ({res.get('canvases', 0)} charts)")
+    reporter.add_step(
+        f"Financial Advisor quality: {tab_label}",
+        "Financial Advisor",
+        "FAIL" if problems else "PASS",
+        "; ".join(problems) or f"clean ({res.get('canvases', 0)} charts)",
+    )
 
 
 def run_cross_tab_checks(context, reporter):
     res = context.page.evaluate(_CROSS_TAB_JS)
     problems = []
     if not (res["baseline"] == res["optimizerBaseline"] == res["cashFlowSpending"]):
-        problems.append(f"expense baseline differs: {res['baseline']} / {res['optimizerBaseline']} / {res['cashFlowSpending']}")
+        problems.append(
+            f"expense baseline differs: {res['baseline']} / {res['optimizerBaseline']} / {res['cashFlowSpending']}"
+        )
     if res["overviewGoals"] != res["goalTab"]:
-        problems.append(f"Overview goals {res['overviewGoals']} != Goal tab {res['goalTab']}")
+        problems.append(
+            f"Overview goals {res['overviewGoals']} != Goal tab {res['goalTab']}"
+        )
     if res["overviewRisk"] is not None and res["overviewRisk"] != res["riskTab"]:
-        problems.append(f"Overview risk {res['overviewRisk']} != Risk tab {res['riskTab']}")
-    reporter.add_step("Financial Advisor cross-tab consistency", "Financial Advisor",
-                      "FAIL" if problems else "PASS", "; ".join(problems) or "same baseline, goals and risk on every tab")
+        problems.append(
+            f"Overview risk {res['overviewRisk']} != Risk tab {res['riskTab']}"
+        )
+    if not res["goldCard"]:
+        problems.append("Overview gold KPI card missing")
+    if res["goldAssets"] is None or res["goldAssetsPct"] is None:
+        problems.append(
+            f"Overview gold payload incomplete: {res['goldAssets']}/{res['goldAssetsPct']}"
+        )
+    reporter.add_step(
+        "Financial Advisor cross-tab consistency",
+        "Financial Advisor",
+        "FAIL" if problems else "PASS",
+        "; ".join(problems) or "same baseline, goals and risk on every tab",
+    )
 
 
 def run_what_if_checks(context, reporter):
@@ -88,12 +111,20 @@ def run_what_if_checks(context, reporter):
       const spinner = document.querySelector('#whatif-spinner-slot .spinner-border');
       return {salaryDisabled: !!(s && s.disabled), spinnerIdle: !spinner};
     }""")
-    api = context.page.evaluate("async () => (await fetch('/api/financial-advisor/what-if-simulator/')).json()")
+    api = context.page.evaluate(
+        "async () => (await fetch('/api/financial-advisor/what-if-simulator/')).json()"
+    )
     enabled = api["current_values"].get("salary_slider_enabled", True)
     problems = []
     if state["salaryDisabled"] == enabled:
-        problems.append(f"salary slider disabled={state['salaryDisabled']} but salary_slider_enabled={enabled}")
+        problems.append(
+            f"salary slider disabled={state['salaryDisabled']} but salary_slider_enabled={enabled}"
+        )
     if not state["spinnerIdle"]:
         problems.append("a loading spinner is still in the DOM")
-    reporter.add_step("What-If: salary slider state and idle spinner", "Financial Advisor",
-                      "FAIL" if problems else "PASS", "; ".join(problems) or "slider and spinner behave")
+    reporter.add_step(
+        "What-If: salary slider state and idle spinner",
+        "Financial Advisor",
+        "FAIL" if problems else "PASS",
+        "; ".join(problems) or "slider and spinner behave",
+    )

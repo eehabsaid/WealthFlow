@@ -40,7 +40,7 @@
 
 .goal-toolbar-left {
   display: grid;
-  grid-template-columns: 1.8fr repeat(5, minmax(110px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 8px;
   width: 100%;
 }

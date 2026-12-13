@@ -40,17 +40,17 @@ function _renderGoalPlanningKPIs(
         <div class="goal-kpi-card">
           <div class="goal-kpi-head"><span class="goal-kpi-icon" aria-hidden="true"><i class="bi bi-check2-circle"></i></span><span data-i18n="goal_planning_achieved_goals"></span></div>
           <strong>${completedCount}</strong>
-          <small>${fmtpresent(completedPct)}%</small>
+          <small>${fmtPct(completedPct)}</small>
         </div>
         <div class="goal-kpi-card">
           <div class="goal-kpi-head"><span class="goal-kpi-icon" aria-hidden="true"><i class="bi bi-graph-up-arrow"></i></span><span data-i18n="goal_planning_on_track_goals"></span></div>
           <strong>${onTrackCount}</strong>
-          <small>${fmtpresent(onTrackPct)}%</small>
+          <small>${fmtPct(onTrackPct)}</small>
         </div>
         <div class="goal-kpi-card">
           <div class="goal-kpi-head"><span class="goal-kpi-icon" aria-hidden="true"><i class="bi bi-exclamation-triangle"></i></span><span data-i18n="goal_planning_at_risk_goals"></span></div>
           <strong>${atRiskCount}</strong>
-          <small>${fmtpresent(atRiskPct)}%</small>
+          <small>${fmtPct(atRiskPct)}</small>
         </div>
         <div class="goal-kpi-card">
           <div class="goal-kpi-head"><span class="goal-kpi-icon" aria-hidden="true"><i class="bi bi-wallet2"></i></span><span data-i18n="goal_planning_total_target"></span></div>
@@ -60,7 +60,7 @@ function _renderGoalPlanningKPIs(
         <div class="goal-kpi-card">
           <div class="goal-kpi-head"><span class="goal-kpi-icon" aria-hidden="true"><i class="bi bi-piggy-bank"></i></span><span data-i18n="goal_planning_total_saved"></span></div>
           <strong>${fmt(totalSaved)}</strong>
-          <small>${fmtpresent(savedTargetPct)}% <span data-i18n="goal_planning_of_target"></span></small>
+          <small>${fmtPct(savedTargetPct)} <span data-i18n="goal_planning_of_target"></span></small>
         </div>
       </div>
   `;

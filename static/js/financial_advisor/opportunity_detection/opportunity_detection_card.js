@@ -42,7 +42,7 @@ function buildOpportunityCardHtml(item) {
                 </tr>
                 <tr>
                   <td class="opp-signal-label" data-i18n="signal_current_allocation"></td>
-                  <td class="opp-signal-val">${s.current_gold_allocation_pct}% <span style="font-weight:400; color:var(--text-secondary);">(target &ge;${s.target_gold_min_pct}%)</span></td>
+                  <td class="opp-signal-val">${fmtPct(s.current_gold_allocation_pct)} <span style="font-weight:400; color:var(--text-secondary);">(target &ge;${fmtPct(s.target_gold_min_pct)})</span></td>
                 </tr>
               </table>
             </div>

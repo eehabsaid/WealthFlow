@@ -55,12 +55,18 @@ function _renderCashFlowForecast(payload) {
     </div>
 
     <div class="row g-3">
-      <div class="col-12 col-xl-7" id="cash_flow_timeline_container">
+      <div class="col-12" id="cash_flow_timeline_container">
         <div style="color:var(--text-primary); font-weight:700; margin-bottom:12px;" data-i18n="cash_flow_timeline_title"></div>
         ${timelineSectionHtml}
       </div>
-      <div class="col-12 col-xl-5">
+    </div>
+    <div class="row g-3">
+      <div class="col-12">
         <div id="cash_flow_custom_projection_container" class="mb-4"></div>
+      </div>
+    </div>
+    <div class="row g-3">
+      <div class="col-12">
         ${summaryHtml}
       </div>
     </div>

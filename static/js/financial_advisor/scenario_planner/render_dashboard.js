@@ -105,8 +105,8 @@ window.SP.buildDashboardPaneHtml = function () {
                 <div class="extra-small text-muted fw-bold uppercase" data-i18n="scenario_planner_kpi_readiness">Retirement Readiness</div>
                 ${_renderKpiBadge(readinessDelta)}
               </div>
-              <div class="fs-5 fw-bold mt-2 text-nowrap" style="color:var(--text-primary);">${readinessPct}%</div>
-              <div class="extra-small text-muted mt-1 text-nowrap"><span data-i18n="scenario_planner_baseline_name"></span>: ${baseReadiness}%</div>
+              <div class="fs-5 fw-bold mt-2 text-nowrap" style="color:var(--text-primary);">${fmtPct(readinessPct)}</div>
+              <div class="extra-small text-muted mt-1 text-nowrap"><span data-i18n="scenario_planner_baseline_name"></span>: ${fmtPct(baseReadiness)}</div>
             </div>
           </div>
         </div>

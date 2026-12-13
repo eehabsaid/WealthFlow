@@ -22,10 +22,10 @@ function _buildPortfolioOptimizerFragments(payload) {
     <div class="portfolio-allocation-card ${_portfolioStatusClass(card.status)}">
       <div class="portfolio-allocation-title" data-i18n="${card.label_key}"></div>
       <div class="portfolio-allocation-value">${fmt(Number(card.value || 0))}</div>
-      <div class="portfolio-allocation-pct">${fmtpresent(Number(card.percentage || 0))}%</div>
+      <div class="portfolio-allocation-pct">${fmtPct(Number(card.percentage || 0))}</div>
       <div class="portfolio-allocation-range">
         <span data-i18n="portfolio_optimizer_recommended"></span>
-        <span>${fmtpresent(Number(card.recommended_min || 0))}% - ${fmtpresent(Number(card.recommended_max || 0))}%</span>
+        <span>${fmtPct(Number(card.recommended_min || 0))} - ${fmtPct(Number(card.recommended_max || 0))}</span>
       </div>
       <div class="portfolio-allocation-status ${_portfolioStatusClass(card.status)}" data-i18n="${card.status_key}"></div>
     </div>
@@ -52,7 +52,7 @@ function _buildPortfolioOptimizerFragments(payload) {
         <td>${item.asset || t("portfolio_optimizer_no_data", "No data available")}</td>
         <td>${item.type || "-"}</td>
         <td>${fmt(Number(item.value || 0))}</td>
-        <td>${fmtpresent(Number(item.portfolio_pct || 0))}%</td>
+        <td>${fmtPct(Number(item.portfolio_pct || 0))}</td>
         <td class="${Number(item.gain || 0) >= 0 ? "portfolio-gain-up" : "portfolio-gain-down"}">${Number(item.gain || 0) >= 0 ? "+" : ""}${fmt(Number(item.gain || 0))}</td>
       </tr>
     `

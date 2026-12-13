@@ -3,7 +3,9 @@ from __future__ import annotations
 from typing import Any, Dict, Optional
 
 from core.services.financial_advisor.goal_planning_service import GoalPlanningService
-from core.services.financial_advisor.portfolio_optimizer_service import PortfolioOptimizerService
+from core.services.financial_advisor.portfolio_optimizer_service import (
+    PortfolioOptimizerService,
+)
 from core.services.financial_advisor.risk_analysis_service import RiskAnalysisService
 from core.services.financial_advisor.what_if_simulator_service.helpers import _to_float
 
@@ -13,7 +15,9 @@ class ComputationMixin:
 
     def _current_values(self) -> Dict[str, Any]:
         """Fetch real current portfolio values.  Called once per payload() call."""
-        cert_forecast = self._net_worth_service.certificate_forecast_payload(today=self.today)
+        cert_forecast = self._net_worth_service.certificate_forecast_payload(
+            today=self.today
+        )
         comp = self._net_worth_service.advisor_components()
 
         monthly_salary = _to_float(cert_forecast.get("monthly_salary"))
@@ -22,7 +26,9 @@ class ComputationMixin:
 
         total_net_worth = _to_float(comp.get("net_worth_base"))
         gold_value = _to_float(comp.get("gold_value_base"))
-        gold_pct = (gold_value / total_net_worth * 100.0) if total_net_worth > 0 else 0.0
+        gold_pct = (
+            (gold_value / total_net_worth * 100.0) if total_net_worth > 0 else 0.0
+        )
 
         gold_band = PortfolioOptimizerService.RECOMMENDED_BANDS.get("gold")
         gold_band_min = gold_band.min_pct if gold_band else 10.0
@@ -34,6 +40,9 @@ class ComputationMixin:
             "salary_slider_enabled": monthly_salary > 0,
             "monthly_expenses": round(avg_monthly_expenses, 2),
             "cash_balance": round(cash_balance, 2),
+            "liquid_base": round(
+                _to_float(comp.get("liquid_cash_certificates_base")), 2
+            ),
             "gold_value": round(gold_value, 2),
             "total_net_worth": round(total_net_worth, 2),
             "gold_allocation_pct": round(gold_pct, 2),
@@ -43,10 +52,15 @@ class ComputationMixin:
             "reinvestment_options": list(self.REINVESTMENT_OPTIONS),
         }
 
-    def _compute_net_worth_series(self, scenario_overrides: dict | None) -> Dict[str, Any]:
+    def _compute_net_worth_series(
+        self, scenario_overrides: dict | None
+    ) -> Dict[str, Any]:
         """Return the expected-scenario 12-month series via forecast_with_overrides().
-        When scenario_overrides is None or empty, output is identical to _build_series()."""
-        series = self._forecast_service.forecast_with_overrides("expected", scenario_overrides)
+        When scenario_overrides is None or empty, output is identical to _build_series().
+        """
+        series = self._forecast_service.forecast_with_overrides(
+            "expected", scenario_overrides
+        )
         return series
 
     def _compute_risk_score(
@@ -72,12 +86,16 @@ class ComputationMixin:
         )._monthly_capacity_base()
 
     @staticmethod
-    def _liquid_coverage_months(point: Optional[Dict[str, Any]], monthly_expenses: float) -> Optional[float]:
+    def _liquid_coverage_months(
+        point: Optional[Dict[str, Any]], monthly_expenses: float
+    ) -> Optional[float]:
         """Months of expenses covered by liquid money (cash + banks + certificates, no gold) at a forecast point.
 
         Same liquid definition the Risk and Overview tabs use; the point comes from the month-by-month projection.
         """
         if not point or monthly_expenses <= 0:
             return None
-        liquid = _to_float(point.get("liquid_cash")) + _to_float(point.get("certificates"))
+        liquid = _to_float(point.get("liquid_cash")) + _to_float(
+            point.get("certificates")
+        )
         return round(max(0.0, liquid) / monthly_expenses, 1)

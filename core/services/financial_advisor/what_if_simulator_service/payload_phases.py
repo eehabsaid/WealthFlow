@@ -2,10 +2,14 @@ from __future__ import annotations
 
 from typing import Any, Dict
 
-from core.services.financial_advisor.what_if_simulator_service.context import \
-    WhatIfContext
+from core.services.financial_advisor.shared.coverage import coverage_months
+from core.services.financial_advisor.what_if_simulator_service.context import (
+    WhatIfContext,
+)
 from core.services.financial_advisor.what_if_simulator_service.helpers import (
-    _clamp, _to_float)
+    _clamp,
+    _to_float,
+)
 
 
 def clamp_params(ctx: WhatIfContext) -> None:
@@ -50,13 +54,17 @@ def compute_baseline(ctx: WhatIfContext) -> None:
     service = ctx.service
     ctx.baseline_series = service._compute_net_worth_series(None)
     ctx.baseline_points = ctx.baseline_series.get("points", [])
-    ctx.baseline_nw_12m = ctx.baseline_points[-1]["net_worth"] if ctx.baseline_points else ctx.total_net_worth
+    ctx.baseline_nw_12m = (
+        ctx.baseline_points[-1]["net_worth"]
+        if ctx.baseline_points
+        else ctx.total_net_worth
+    )
 
     ctx.baseline_risk_score = service._compute_risk_score(None, None)
 
     ctx.baseline_goal_capacity = service._baseline_goal_capacity()
-    ctx.baseline_cash_coverage = service._liquid_coverage_months(
-        ctx.baseline_points[-1] if ctx.baseline_points else None, ctx.avg_monthly_expenses
+    ctx.baseline_cash_coverage = coverage_months(
+        ctx.current.get("liquid_base", 0.0), ctx.avg_monthly_expenses
     )
 
 
@@ -66,7 +74,9 @@ def build_forecast_overrides(ctx: WhatIfContext) -> None:
     if ctx.monthly_salary <= 0:
         if ctx.salary_change_pct != 0:
             ctx.notices.append({"key": "what_if_notice_no_salary"})
-        ctx.salary_change_pct = 0.0  # no salary on file: the slider has nothing to change
+        ctx.salary_change_pct = (
+            0.0  # no salary on file: the slider has nothing to change
+        )
     if ctx.avg_monthly_expenses <= 0 and ctx.expenses_change_pct != 0:
         ctx.notices.append({"key": "what_if_notice_no_expenses"})
     ctx.salary_scale = 1.0 + ctx.salary_change_pct / 100.0
@@ -76,15 +86,24 @@ def build_forecast_overrides(ctx: WhatIfContext) -> None:
     # Only when the caller explicitly supplied a gold target — otherwise the
     # original gold value is preserved exactly (no rounding drift).
     ctx.target_gold_value = None
-    if ctx.gold_target_supplied and ctx.total_net_worth > 0 and ctx.gold_allocation_target_pct is not None:
-        ctx.target_gold_value = (ctx.gold_allocation_target_pct / 100.0) * ctx.total_net_worth
+    if (
+        ctx.gold_target_supplied
+        and ctx.total_net_worth > 0
+        and ctx.gold_allocation_target_pct is not None
+    ):
+        ctx.target_gold_value = (
+            ctx.gold_allocation_target_pct / 100.0
+        ) * ctx.total_net_worth
 
     forecast_overrides: Dict[str, Any] = {}
     if ctx.salary_scale != 1.0:
         forecast_overrides["monthly_salary_scale"] = ctx.salary_scale
     if ctx.expense_scale != 1.0:
         forecast_overrides["monthly_expense_scale"] = ctx.expense_scale
-    if ctx.target_gold_value is not None and abs(ctx.target_gold_value - ctx.current_gold_value) > 0.01:
+    if (
+        ctx.target_gold_value is not None
+        and abs(ctx.target_gold_value - ctx.current_gold_value) > 0.01
+    ):
         forecast_overrides["gold_value"] = ctx.target_gold_value
     if ctx.certificate_reinvestment_choice == "cashout":
         forecast_overrides["certificate_reinvest"] = "cashout"
@@ -100,21 +119,36 @@ def compute_adjusted(ctx: WhatIfContext) -> None:
         ctx.forecast_overrides if ctx.forecast_overrides else None
     )
     ctx.adjusted_points = ctx.adjusted_series.get("points", [])
-    ctx.adjusted_nw_12m = ctx.adjusted_points[-1]["net_worth"] if ctx.adjusted_points else ctx.baseline_nw_12m
+    ctx.adjusted_nw_12m = (
+        ctx.adjusted_points[-1]["net_worth"]
+        if ctx.adjusted_points
+        else ctx.baseline_nw_12m
+    )
 
     # ── Adjusted risk score via RiskAnalysisService with overridden inputs
-    adj_salary_for_risk = max(0.0, ctx.monthly_salary * ctx.salary_scale) if ctx.salary_change_pct != 0 else None
-    adj_expenses_for_risk = max(0.0, ctx.avg_monthly_expenses * ctx.expense_scale) if ctx.expenses_change_pct != 0 else None
+    adj_salary_for_risk = (
+        max(0.0, ctx.monthly_salary * ctx.salary_scale)
+        if ctx.salary_change_pct != 0
+        else None
+    )
+    adj_expenses_for_risk = (
+        max(0.0, ctx.avg_monthly_expenses * ctx.expense_scale)
+        if ctx.expenses_change_pct != 0
+        else None
+    )
     income_delta = ctx.monthly_salary * (ctx.salary_scale - 1.0)
     expense_delta = ctx.avg_monthly_expenses * (ctx.expense_scale - 1.0)
     adj_capacity = max(0.0, ctx.baseline_goal_capacity + income_delta - expense_delta)
     ctx.adjusted_risk_score = service._compute_risk_score(
-        adj_salary_for_risk, adj_expenses_for_risk, adj_capacity if adj_capacity != ctx.baseline_goal_capacity else None
+        adj_salary_for_risk,
+        adj_expenses_for_risk,
+        adj_capacity if adj_capacity != ctx.baseline_goal_capacity else None,
     )
 
     # ── Adjusted coverage: liquid money after the month-by-month projection / adjusted monthly expenses
     ctx.adjusted_cash_coverage = service._liquid_coverage_months(
-        ctx.adjusted_points[-1] if ctx.adjusted_points else None, ctx.avg_monthly_expenses * ctx.expense_scale
+        ctx.adjusted_points[-1] if ctx.adjusted_points else None,
+        ctx.avg_monthly_expenses * ctx.expense_scale,
     )
 
 
@@ -127,14 +161,15 @@ def compute_deltas(ctx: WhatIfContext) -> None:
             (ctx.adjusted_cash_coverage or 0.0) - (ctx.baseline_cash_coverage or 0.0),
             1,
         )
-        if ctx.adjusted_cash_coverage is not None and ctx.baseline_cash_coverage is not None
+        if ctx.adjusted_cash_coverage is not None
+        and ctx.baseline_cash_coverage is not None
         else None
     )
 
     # Higher net worth = favorable; lower risk score = favorable; higher coverage = favorable
     ctx.nw_favorable = ctx.nw_delta > 0
     ctx.risk_favorable = ctx.risk_delta < 0
-    ctx.coverage_favorable = (ctx.coverage_delta is not None and ctx.coverage_delta > 0)
+    ctx.coverage_favorable = ctx.coverage_delta is not None and ctx.coverage_delta > 0
 
     ctx.month_labels = [pt["month_end"] for pt in ctx.baseline_points]
     ctx.no_difference = (

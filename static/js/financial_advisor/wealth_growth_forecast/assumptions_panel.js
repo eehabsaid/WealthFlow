@@ -17,16 +17,10 @@ function _buildWealthGrowthWarningsHtml(payload) {
 function _buildWealthGrowthAssumptionsHtml(payload) {
   const assumptions = payload?.assumptions || {};
   const rows = [
-    ["wealth_growth_assumption_gold", (a) => `${fmtpresent(a.gold_monthly_pct)}%`],
-    ["wealth_growth_assumption_fixed_assets", (a) => `${fmtpresent(a.fixed_asset_annual_pct)}%`],
-    [
-      "wealth_growth_assumption_expense_growth",
-      (a) => `${fmtpresent(a.expense_growth_annual_pct)}%`,
-    ],
-    [
-      "wealth_growth_assumption_cert_rate",
-      (a) => `${fmtpresent(a.certificate_rate_factor * 100)}%`,
-    ],
+    ["wealth_growth_assumption_gold", (a) => `${fmtPct(a.gold_monthly_pct)}`],
+    ["wealth_growth_assumption_fixed_assets", (a) => `${fmtPct(a.fixed_asset_annual_pct)}`],
+    ["wealth_growth_assumption_expense_growth", (a) => `${fmtPct(a.expense_growth_annual_pct)}`],
+    ["wealth_growth_assumption_cert_rate", (a) => `${fmtPct(a.certificate_rate_factor * 100)}`],
   ];
   const header = _WEALTH_SCENARIO_ORDER
     .map((name) => `<th class="text-end" data-i18n="wealth_growth_scenario_${name}"></th>`)

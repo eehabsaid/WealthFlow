@@ -31,7 +31,7 @@ function _buildWealthGrowthFragments(payload) {
             <span data-i18n="wealth_growth_difference"></span>: ${_money(card.difference || 0)}
           </div>
           <div style="color:var(--text-primary); font-size:12px;">
-            <span data-i18n="wealth_growth_growth_pct"></span>: ${fmtpresent(card.growth_pct || 0)}%
+            <span data-i18n="wealth_growth_growth_pct"></span>: ${fmtPct(card.growth_pct || 0)}
           </div>
         </div>
       </div>
@@ -58,20 +58,20 @@ function _buildWealthGrowthFragments(payload) {
                 if (pct > 0) {
                   return (
                     '<span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:6px;background:rgba(32,201,151,0.15);color:#20c997;font-size:12px;font-weight:600;"><i class="bi bi-arrow-up-short" style="margin-inline-end:2px;font-size:14px;"></i>+' +
-                    fmtpresent(pct) +
-                    "%</span>"
+                    fmtPct(pct) +
+                    "</span>"
                   );
                 } else if (pct < 0) {
                   return (
                     '<span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:6px;background:rgba(220,53,69,0.15);color:#dc3545;font-size:12px;font-weight:600;"><i class="bi bi-arrow-down-short" style="margin-inline-end:2px;font-size:14px;"></i>' +
-                    fmtpresent(pct) +
-                    "%</span>"
+                    fmtPct(pct) +
+                    "</span>"
                   );
                 } else {
                   return (
                     '<span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:6px;background:rgba(108,117,125,0.15);color:#adb5bd;font-size:12px;font-weight:600;"><i class="bi bi-dash" style="margin-inline-end:2px;font-size:14px;"></i>' +
-                    fmtpresent(pct) +
-                    "%</span>"
+                    fmtPct(pct) +
+                    "</span>"
                   );
                 }
               })()}

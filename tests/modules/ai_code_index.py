@@ -5,6 +5,8 @@ the index refresh is incremental (second run parses nothing), and the live agent
 in all four languages (en, ar, fr, de).
 """
 
+import time
+
 _FETCH = """async ([url, method, body]) => {
   const res = await fetch(url, {method, headers: {"Content-Type": "application/json",
     "X-CSRFToken": (window.wfGetCsrfToken && window.wfGetCsrfToken()) || ""}, body: body ? JSON.stringify(body) : undefined});
@@ -23,14 +25,25 @@ def _step(reporter, screenshot_logger, page, name, ok, detail, shot_name):
     reporter.add_step(name, "WealthFlow AI", "PASS" if ok else "FAIL", detail, screenshot_path=shot)
 
 
+def _wait_ready(page, timeout_ms=180000):
+    """A background build (server autostart) may still be running after a refresh; wait for it instead of failing."""
+    deadline = time.time() + timeout_ms / 1000
+    while True:
+        data = (page.evaluate(_FETCH, [_URL, "GET", None])["data"] or {})
+        if data.get("state") == "ready" and (data.get("stale_files") or 0) == 0:
+            return data
+        if time.time() >= deadline:
+            return data
+        time.sleep(2)
+
+
 def _run(context, reporter, screenshot_logger):
     page = context.page
     context.goto_route("#ai")
     page.wait_for_selector("#ai-ws-input, #ai-chat-input", timeout=8000)
 
     first = page.evaluate(_FETCH, [_URL, "POST", {}])
-    data = first["data"] or {}
-    status = data.get("status") or {}
+    status = _wait_ready(page)
     ok = first["status"] == 200 and status.get("current") is True and status.get("state") == "ready" and (status.get("counts") or {}).get("symbols", 0) > 1000
     _step(reporter, screenshot_logger, page, "Code index refresh returns a current, ready index with symbols", ok,
           f"status={first['status']} state={status.get('state')} stale={status.get('stale_files')} counts={status.get('counts')}", "code_index_refresh")

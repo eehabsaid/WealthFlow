@@ -95,7 +95,7 @@ function _renderWealthGrowthForecast(payload) {
           <div class="col-12 col-md-6 col-xl-4">
             <div class="asset-summary-card h-100" style="background:var(--bg-tertiary); border-color:rgba(26,110,245,0.18);">
               <div class="asset-summary-label" style="color:var(--text-primary); font-weight:700;" data-i18n="wealth_growth_expected_growth_pct"></div>
-              <div class="asset-summary-value" style="font-size:1.5rem; color:var(--text-primary);">${fmtpresent(summary.expected_growth_pct || 0)}%</div>
+              <div class="asset-summary-value" style="font-size:1.5rem; color:var(--text-primary);">${fmtPct(summary.expected_growth_pct || 0)}</div>
             </div>
           </div>
           <div class="col-12 col-md-6 col-xl-4">

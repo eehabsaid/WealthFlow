@@ -38,7 +38,7 @@ function buildOverviewKpiCardsHtml(payload, kpis) {
   return `
     <div class="row g-3 mb-3">
       <!-- KPI 1: Net Worth -->
-      <div class="col-12 col-sm-6 col-xl-3" style="cursor:pointer;" onclick="sessionStorage.setItem('wf_balance_active_tab', 'overview'); window.location.hash='#balance'">
+      <div class="col-12 col-sm-6 col-xl" style="cursor:pointer;" onclick="sessionStorage.setItem('wf_balance_active_tab', 'overview'); window.location.hash='#balance'">
         <div class="overview-card overview-kpi-card h-100">
           <div class="overview-kpi-icon-wrap" style="background:rgba(123, 147, 201, 0.12); color:#a07cf0; width: 52px; height: 52px; font-size: 28px;">
             <i class="bi bi-wallet2"></i>
@@ -52,7 +52,7 @@ function buildOverviewKpiCardsHtml(payload, kpis) {
       </div>
 
       <!-- KPI 2: Liquid Assets -->
-      <div class="col-12 col-sm-6 col-xl-3" style="cursor:pointer;" onclick="sessionStorage.setItem('wf_balance_active_tab', 'overview'); window.location.hash='#balance'">
+      <div class="col-12 col-sm-6 col-xl" style="cursor:pointer;" onclick="sessionStorage.setItem('wf_balance_active_tab', 'overview'); window.location.hash='#balance'">
         <div class="overview-card overview-kpi-card h-100">
           <div class="overview-kpi-icon-wrap" style="background:rgba(79, 143, 247, 0.12); color:#4f8ff7; width: 52px; height: 52px; font-size: 28px;">
             <i class="bi bi-droplet-fill"></i>
@@ -74,8 +74,24 @@ function buildOverviewKpiCardsHtml(payload, kpis) {
         </div>
       </div>
 
-      <!-- KPI 3: Fixed Assets -->
-      <div class="col-12 col-sm-6 col-xl-3" style="cursor:pointer;" onclick="window.location.hash='#fixed-assets'">
+      <!-- KPI 3: Gold -->
+      <div class="col-12 col-sm-6 col-xl" style="cursor:pointer;" onclick="window.location.hash='#fixed-assets'">
+        <div class="overview-card overview-kpi-card h-100">
+          <div class="overview-kpi-icon-wrap" style="background:rgba(212, 175, 55, 0.12); color:#d4af37; width: 52px; height: 52px; font-size: 28px;">
+            <i class="bi bi-coin-fill"></i>
+          </div>
+          <div class="overview-kpi-details">
+            <div class="overview-kpi-label" data-i18n="overview_kpi_gold_assets">Gold</div>
+            <div class="overview-kpi-value">${_money(kpis.gold_assets)}</div>
+            <div class="overview-kpi-trend neutral">
+              ${t("overview_kpi_pct_net_worth", "{pct}% of net worth").replace("{pct}", fmt(kpis.gold_assets_pct))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI 4: Fixed Assets -->
+      <div class="col-12 col-sm-6 col-xl" style="cursor:pointer;" onclick="window.location.hash='#fixed-assets'">
         <div class="overview-card overview-kpi-card h-100">
           <div class="overview-kpi-icon-wrap" style="background:rgba(243, 200, 70, 0.12); color:#f3c846; width: 52px; height: 52px; font-size: 28px;">
             <i class="bi bi-house-fill"></i>
@@ -90,8 +106,8 @@ function buildOverviewKpiCardsHtml(payload, kpis) {
         </div>
       </div>
 
-      <!-- KPI 4: Portfolio Health -->
-      <div class="col-12 col-sm-6 col-xl-3" style="cursor:pointer;" onclick="switchFinancialAdvisorTab('portfolio-optimizer')">
+      <!-- KPI 5: Portfolio Health -->
+      <div class="col-12 col-sm-6 col-xl" style="cursor:pointer;" onclick="switchFinancialAdvisorTab('portfolio-optimizer')">
         <div class="overview-card overview-kpi-card h-100">
           <div class="overview-kpi-icon-wrap" style="background:rgba(80, 216, 144, 0.12); color:#50d890; width: 52px; height: 52px; font-size: 28px;">
             <i class="bi bi-pie-chart-fill"></i>

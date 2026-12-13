@@ -11,7 +11,10 @@ _HEALTH_LEVELS = (
 
 
 def _health_status_key(score: float) -> str:
-    return next((key for floor, key in _HEALTH_LEVELS if score >= floor), "overview_legend_needs_attention")
+    return next(
+        (key for floor, key in _HEALTH_LEVELS if score >= floor),
+        "overview_legend_needs_attention",
+    )
 
 
 def _diversification_suffix(rating: str) -> str:
@@ -42,23 +45,38 @@ def build_executive_summary(ctx: OverviewContext) -> None:
         goals = "some_track"
 
     rec_paragraphs = [
-        {"key": f"overview_rec_liquidity_{liquidity}", "params": {"months": round(ctx.emergency_months, 1)}},
+        {
+            "key": f"overview_rec_liquidity_{liquidity}",
+            "params": {"months": round(ctx.emergency_months, 1)},
+        },
         {
             "key": f"overview_rec_diversification_{diversification}",
-            "params": {"asset_class_key": ctx.largest_asset_concentration.get("label_key", "portfolio_optimizer_asset_cash")},
+            "params": {
+                "asset_class_key": ctx.largest_asset_concentration.get(
+                    "label_key", "portfolio_optimizer_asset_cash"
+                )
+            },
         },
         {
             "key": f"overview_rec_goals_{goals}",
-            "params": {"on_track": ctx.goals_on_track + ctx.goals_completed, "total": ctx.goals_total},
+            "params": {
+                "on_track": ctx.goals_on_track + ctx.goals_completed,
+                "total": ctx.goals_total,
+                "needs_attention": ctx.goals_needs_attention,
+            },
         },
     ]
 
-    liquidity_status = {"no_data": "no_data", "good": "sufficient", "low": "limited"}[liquidity]
+    liquidity_status = {"no_data": "no_data", "good": "sufficient", "low": "limited"}[
+        liquidity
+    ]
     ctx.executive_summary = {
         "health_score": round(ctx.health_score),
         "health_status_key": _health_status_key(ctx.health_score),
         "yoy_growth": round(ctx.expected_growth_pct, 1),
-        "emergency_months": round(ctx.emergency_months, 1) if ctx.has_expense_baseline else None,
+        "emergency_months": (
+            round(ctx.emergency_months, 1) if ctx.has_expense_baseline else None
+        ),
         "liquidity_status_key": f"overview_liquidity_{liquidity_status}",
         "diversification_status_key": f"overview_diversification_{diversification}",
         "goals_total": ctx.goals_total,

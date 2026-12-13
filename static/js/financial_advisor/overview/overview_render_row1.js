@@ -129,6 +129,7 @@ function buildOverviewRow1Html(ctx) {
                   <span class="fw-bold text-end" style="color:var(--text-primary); flex-shrink:0; white-space:nowrap;">
                     <span style="color: var(--accent-green);">${goals.completed || 0}</span> / 
                     <span style="color: var(--accent-primary);">${goals.on_track || 0}</span> / 
+                    <span style="color: var(--warning);">${goals.needs_attention || 0}</span> / 
                     <span style="color: var(--accent-red);">${goals.delayed || 0}</span>
                   </span>
                 </div>

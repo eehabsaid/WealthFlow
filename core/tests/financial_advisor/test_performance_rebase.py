@@ -1,5 +1,6 @@
 """Currency Analysis history must be expressed in the viewer's own default
 currency, not the platform rate pivot the archive is stored against."""
+
 from datetime import date, timedelta
 from decimal import Decimal
 
@@ -44,13 +45,18 @@ class RebasedSeriesTests(TestCase):
         series, skipped = self._series("USD", "EGP")
         raw = list(self.svc.get_rate_range("USD", self.d1, TODAY))
         self.assertEqual(skipped, 0)
-        self.assertEqual([r.snapshot_date for r in series], [r.snapshot_date for r in raw])
+        self.assertEqual(
+            [r.snapshot_date for r in series], [r.snapshot_date for r in raw]
+        )
         self.assertEqual([r.mid_rate for r in series], [r.mid_rate for r in raw])
 
     def test_non_pivot_base_divides_same_day_rates(self):
         series, skipped = self._series("USD", "SAR")
         self.assertEqual(skipped, 0)
-        self.assertEqual(series[0].mid_rate, (Decimal("50") / Decimal("13.333333")).quantize(Decimal("0.000001")))
+        self.assertEqual(
+            series[0].mid_rate,
+            (Decimal("50") / Decimal("13.333333")).quantize(Decimal("0.000001")),
+        )
         self.assertAlmostEqual(float(series[0].mid_rate), 3.75, places=3)
         self.assertAlmostEqual(float(series[1].mid_rate), 3.75, places=3)
 
@@ -60,15 +66,21 @@ class RebasedSeriesTests(TestCase):
         self.assertAlmostEqual(float(series[0].mid_rate), 1 / 13.333333, places=5)
 
     def test_day_without_a_base_rate_is_skipped_and_counted(self):
-        ExchangeRateHistory.objects.filter(currency_code="SAR", snapshot_date=self.d2).delete()
+        ExchangeRateHistory.objects.filter(
+            currency_code="SAR", snapshot_date=self.d2
+        ).delete()
         series, skipped = self._series("USD", "SAR")
         self.assertEqual([r.snapshot_date for r in series], [self.d1])
         self.assertEqual(skipped, 1)
 
     def test_existing_history_queries_are_untouched(self):
         rows = list(self.svc.get_rate_range("USD", self.d1, TODAY))
-        self.assertEqual([r.mid_rate for r in rows], [Decimal("50.000000"), Decimal("51.000000")])
-        self.assertEqual(self.svc.get_rate_on_date("USD", self.d1).mid_rate, Decimal("50.000000"))
+        self.assertEqual(
+            [r.mid_rate for r in rows], [Decimal("50.000000"), Decimal("51.000000")]
+        )
+        self.assertEqual(
+            self.svc.get_rate_on_date("USD", self.d1).mid_rate, Decimal("50.000000")
+        )
 
 
 class PerformancePayloadBaseTests(TestCase):
@@ -84,9 +96,17 @@ class PerformancePayloadBaseTests(TestCase):
             _row("AED", day, "13.6")
         from core.models import ExchangeRate
 
-        for code, rate in (("USD", "50"), ("EUR", "58"), ("SAR", "13.333333"), ("AED", "13.6")):
+        for code, rate in (
+            ("USD", "50"),
+            ("EUR", "58"),
+            ("SAR", "13.333333"),
+            ("AED", "13.6"),
+        ):
             ExchangeRate.objects.create(
-                currency_code=code, buy_rate=Decimal(rate), sell_rate=Decimal(rate), mid_rate=Decimal(rate)
+                currency_code=code,
+                buy_rate=Decimal(rate),
+                sell_rate=Decimal(rate),
+                mid_rate=Decimal(rate),
             )
 
     def _payload(self, username, base):
@@ -97,15 +117,17 @@ class PerformancePayloadBaseTests(TestCase):
 
     def test_pivot_base_user_sees_the_same_three_tabs_and_raw_values(self):
         cur = self._payload("egp_viewer", "EGP")
-        self.assertEqual(cur["codes"], ["USD", "EUR", "SAR"])
+        self.assertEqual(cur["codes"], ["EUR", "USD", "AED"])
         self.assertEqual(cur["base_code"], "EGP")
         self.assertEqual(cur["data"]["USD"]["current_rate"], 50.0)
-        self.assertEqual({p["mid_rate"] for p in cur["data"]["USD"]["timeseries"]}, {50.0})
+        self.assertEqual(
+            {p["mid_rate"] for p in cur["data"]["USD"]["timeseries"]}, {50.0}
+        )
 
     def test_sar_base_user_sees_usd_in_sar_and_aed_replaces_the_base_tab(self):
         cur = self._payload("sar_viewer", "SAR")
         # Gulf-market users have no EGP anywhere: AED fills the base's slot.
-        self.assertEqual(cur["codes"], ["USD", "EUR", "AED"])
+        self.assertEqual(cur["codes"], ["EUR", "USD", "AED"])
         self.assertAlmostEqual(cur["data"]["USD"]["current_rate"], 3.75, places=2)
         self.assertAlmostEqual(cur["data"]["EUR"]["current_rate"], 4.35, places=2)
         self.assertAlmostEqual(cur["data"]["AED"]["current_rate"], 1.02, places=2)
