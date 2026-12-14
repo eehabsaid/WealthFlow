@@ -6,6 +6,7 @@ from typing import Any
 
 from django.db.models import Count, Q, Sum
 
+from ai.services.bidi import isolate
 from ai.services.query_engine.labels import month_label, range_label, t
 from ai.services.query_engine.spec import QueryResult, Row
 from ai.services.query_engine.executors.common import cell, money, row_cap
@@ -130,7 +131,7 @@ def daily(lang, months, qs, cur):
         return QueryResult(intro=t(lang, "exp_none", label=label))
     rows = []
     for day, es in list(days.items())[:row_cap()]:
-        det = "; ".join(f"{cell((e.category.name if e.category else t(lang, 'uncategorized')) + (': ' + e.description if e.description else ''))} "
+        det = "; ".join(f"{cell(isolate(e.category.name if e.category else t(lang, 'uncategorized')) + (': ' + isolate(e.description) if e.description else ''))} "
                         f"{float(e.amount_base or 0):,.2f}" for e in es)
         rows.append(Row([day, money(sum(float(e.amount_base or 0) for e in es), cur), det]))
     head = t(lang, "head_tx", amount=money(total, cur), n=n)

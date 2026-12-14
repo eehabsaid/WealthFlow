@@ -14,6 +14,8 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from ai.services.bidi import isolate
+
 SALARY_INSTRUCTIONS = (
     " SALARY RULE: for a 'latest'/'last'/'most recent' paid salary, or a specific month, use ONLY "
     "salary.requested_period_answer or salary.latest_paid_salary_answer when present (quote it verbatim), "
@@ -52,7 +54,7 @@ def _month_answer(user: Any, month: int, year: int) -> str:
     if not rows:
         return f"No salary entry is recorded for {label}."
     parts = [
-        f"{provider.format_currency(float(e.paid or 0), currency)} from {e.company.name if e.company else ''}"
+        f"{provider.format_currency(float(e.paid or 0), currency)} from {isolate(e.company.name) if e.company else ''}"
         for e in rows
     ]
     return f"Paid salary for {label}: " + "; ".join(parts) + "."

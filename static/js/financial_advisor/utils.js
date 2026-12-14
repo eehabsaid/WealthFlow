@@ -61,7 +61,7 @@ function _cashFlowPaneId() {
 }
 
 function _money(value) {
-  return fmtMoney(value || 0);
+  return faHasValue(value) ? fmtMoney(value) : faNoData();
 }
 
 function _eventTranslationKey(eventType) {

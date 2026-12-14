@@ -12,6 +12,7 @@ from typing import Any
 
 from django.core.exceptions import FieldError, ValidationError
 
+from ai.services.bidi import isolate
 from ai.services.investigation import data_tools as dt, scope
 
 SKIP_DEFAULT = {"id", "created_at", "updated_at"}
@@ -34,7 +35,7 @@ def cell_text(value: Any) -> str:
     if isinstance(value, (datetime.date, int)):
         return str(value)
     text = " ".join(str(value).replace("|", "/").split())
-    return text if len(text) <= 500 else text[:499] + "…"
+    return isolate(text if len(text) <= 500 else text[:499] + "…")
 
 
 def _as_list(value: Any) -> list:

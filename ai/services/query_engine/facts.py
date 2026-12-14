@@ -6,6 +6,7 @@ from __future__ import annotations
 import logging
 from typing import Any
 
+from ai.services.bidi import isolate
 from ai.services.query_engine.registry import get_capability
 from ai.services.query_engine.render import render
 from ai.services.query_engine.spec import QueryRequest
@@ -25,7 +26,7 @@ def _line(name: str, f: dict[str, Any]) -> str:
             parts.append(f"difference (second - first): {vals[1] - vals[0]:,.2f} ({(vals[1] - vals[0]) / vals[0] * 100:+.1f}%)")
     if "total" in f:
         parts.append(f"total: {float(f['total']):,.2f}")
-    return f"- {name} [{cur}] " + " | ".join(parts) if parts else ""
+    return f"- {isolate(name)} [{cur}] " + " | ".join(parts) if parts else ""
 
 
 def build_facts(user: Any, request: QueryRequest | dict[str, Any]) -> str | None:

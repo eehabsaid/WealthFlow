@@ -11,6 +11,8 @@ import re
 import glob
 from django.conf import settings
 
+from ai.services.bidi import strip_isolates
+
 
 def _base_dir():
     return str(getattr(settings, "BASE_DIR", os.getcwd()))
@@ -117,7 +119,7 @@ def process_pdf_text(text):
     """
     if text is None:
         return ""
-    text_str = str(text)
+    text_str = strip_isolates(str(text))  # the PDF does its own bidi; the font cannot draw the isolate marks
     if not text_str or is_already_reshaped(text_str):
         return text_str
 

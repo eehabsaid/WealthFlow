@@ -9,11 +9,11 @@ function _buildWealthGrowthFragments(payload) {
   const scenarioCards = payload?.scenario_cards || {};
 
   const periodCards = [
-    { key: "wealth_growth_current_net_worth", value: checkpoints.current || 0 },
-    { key: "wealth_growth_end_next_month", value: checkpoints.next_month || 0 },
-    { key: "wealth_growth_end_third_month", value: checkpoints.month_3 || 0 },
-    { key: "wealth_growth_end_sixth_month", value: checkpoints.month_6 || 0 },
-    { key: "wealth_growth_end_twelfth_month", value: checkpoints.month_12 || 0 },
+    { key: "wealth_growth_current_net_worth", value: checkpoints.current },
+    { key: "wealth_growth_end_next_month", value: checkpoints.next_month },
+    { key: "wealth_growth_end_third_month", value: checkpoints.month_3 },
+    { key: "wealth_growth_end_sixth_month", value: checkpoints.month_6 },
+    { key: "wealth_growth_end_twelfth_month", value: checkpoints.month_12 },
   ];
 
   const scenarioCardKeys = ["conservative", "expected", "optimistic"];
@@ -31,7 +31,7 @@ function _buildWealthGrowthFragments(payload) {
             <span data-i18n="wealth_growth_difference"></span>: ${faMoney(card.difference)}
           </div>
           <div style="color:var(--text-primary); font-size:12px;">
-            <span data-i18n="wealth_growth_growth_pct"></span>: ${fmtPct(card.growth_pct || 0)}
+            <span data-i18n="wealth_growth_growth_pct"></span>: ${faPct(card.growth_pct)}
           </div>
         </div>
       </div>

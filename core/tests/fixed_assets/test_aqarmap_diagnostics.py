@@ -3,55 +3,15 @@
 import types
 from unittest import mock
 
-from django.contrib.auth import get_user_model
-from django.test import SimpleTestCase, TestCase
+from django.test import SimpleTestCase
 
 from core.services.fixed_assets.aqarmap_scraper import build_rate_map, fetchers
 from core.services.fixed_assets.aqarmap_scraper.constants import DISTRICT_PATHS
 from core.services.fixed_assets.aqarmap_scraper.district_scraper import _scrape_districts
+from core.tests.fixed_assets.aqarmap_diag_support import ScrapeRunMixin, _fake, _missing, _page, _refuses_then_serves
 
 
-def _fake(status, text=""):
-    """A backend factory whose every page answers `status`; .calls counts the requests."""
-    calls = []
-
-    def get(url, timeout):
-        calls.append(url)
-        return types.SimpleNamespace(status_code=status, text=text)
-
-    factory = lambda: types.SimpleNamespace(get=get, close=lambda: None)  # noqa: E731
-    factory.calls = calls
-    return factory
-
-
-def _refuses_then_serves(fail_first, price=61000):
-    """Refuses the first `fail_first` requests with 403, then serves a page whose slug matches whatever was asked."""
-    calls = []
-
-    def get(url, timeout):
-        calls.append(url)
-        if len(calls) <= fail_first:
-            return types.SimpleNamespace(status_code=403, text="")
-        slug = url.split("/cairo/", 1)[1].rstrip("/")
-        return types.SimpleNamespace(status_code=200, text=_page(slug, price))
-
-    factory = lambda: types.SimpleNamespace(get=get, close=lambda: None)  # noqa: E731
-    factory.calls = calls
-    return factory
-
-
-def _missing():
-    raise ImportError("not installed")
-
-
-def _page(slug, price):
-    import json
-    payload = ('"averagePriceData":{"location":{"slug":"%s"},'
-               '"data":{"1":{"data":{"average_price":[{"value":"%s"}]}}}}' % (slug, price))
-    return "self.__next_f.push([1," + json.dumps(payload) + "])"
-
-
-class ScrapeReasonTest(SimpleTestCase):
+class ScrapeReasonTest(ScrapeRunMixin, SimpleTestCase):
     def _run(self, *backends):
         diag = {}
         with mock.patch.object(fetchers, "BACKENDS", backends), mock.patch("time.sleep"):
@@ -155,65 +115,3 @@ class BrowserStatusTest(SimpleTestCase):
         f._page = page
         self.assertEqual(f.get("https://x", timeout=3).status_code, 200)
         self.assertGreaterEqual(page.wait_for_timeout.call_count, 2)
-
-
-class WafChallengeTest(ScrapeReasonTest):
-    """Aqarmap's AWS WAF answers the challenge with HTTP 202 + x-amzn-waf-action and the CAPTCHA with 405."""
-
-    def _session(self, status, headers):
-        session = mock.Mock()
-        session.get.return_value = types.SimpleNamespace(status_code=status, text="", headers=headers)
-        return fetchers._SessionFetcher(session, {})
-
-    def test_waf_202_with_the_action_header_is_reported_as_a_block(self):
-        resp = self._session(202, {"x-amzn-waf-action": "challenge"}).get("https://x", 10)
-        self.assertEqual(resp.status_code, 403)
-
-    def test_a_plain_202_without_the_header_is_left_alone(self):
-        self.assertEqual(self._session(202, {}).get("https://x", 10).status_code, 202)
-
-    def test_a_bare_202_is_blocked_just_like_a_marked_one(self):
-        # A district page is always HTTP 200, so the WAF's bare 202 (no header, no markers) is a block too.
-        out, diag = self._run(("a", _fake(202)))
-        self.assertEqual((out, diag["reason"]), ({}, "blocked"))
-
-    def test_a_bare_202_hands_over_to_the_next_backend(self):
-        out, diag = self._run(("curl_cffi", _fake(202)), ("browser", _fake(200, _page("el-maadi", 61000))))
-        self.assertEqual(out["Maadi"], 61000.0)
-
-    def test_waf_202_with_page_markers_hands_over_to_the_next_backend(self):
-        aws = "<script>window.awsWafCookieDomainList=[];var gokuProps={};</script>"
-        out, diag = self._run(("curl_cffi", _fake(202, aws)), ("browser", _fake(200, _page("el-maadi", 61000))))
-        self.assertEqual(out["Maadi"], 61000.0)
-        self.assertEqual(diag["backends_tried"], ["curl_cffi", "browser"])
-
-    def test_405_captcha_is_reported_as_blocked(self):
-        out, diag = self._run(("a", _fake(405)))
-        self.assertEqual((out, diag["reason"]), ({}, "blocked"))
-
-
-class ScrapeEndpointTest(TestCase):
-    """The real Settings endpoint (logged-in admin, real POST) reports which way the scrape went."""
-
-    def setUp(self):
-        from core.authentication.services import AuthWorkflowService
-        admin = get_user_model().objects.create_user("scrape-admin", "a@example.com", "x-Pass-123")
-        profile = AuthWorkflowService.get_profile(admin)
-        profile.is_sysadmin = True
-        profile.save(update_fields=["is_sysadmin"])
-        self.client.force_login(admin)
-
-    def _post(self, *backends):
-        with mock.patch.object(fetchers, "BACKENDS", backends), mock.patch("time.sleep"):
-            r = self.client.post("/api/settings/scrape-property-rates/", data="{}", content_type="application/json")
-        self.assertEqual(r.status_code, 200)
-        return r.json()
-
-    def test_refused_everywhere_answers_blocked_with_the_baseline(self):
-        body = self._post(("a", _fake(403)), ("b", _fake(503)))
-        self.assertEqual((body["ok"], body["source"], body["reason"]), (True, "baseline_only", "blocked"))
-
-    def test_the_browser_fallback_brings_live_rates(self):
-        body = self._post(("curl_cffi", _fake(403)), ("browser", _fake(200, _page("el-maadi", 61000))))
-        self.assertEqual((body["source"], body["reason"]), ("aqarmap_live+baseline", ""))
-        self.assertIn('"Maadi": 61000.0', body["rate_map_json"])

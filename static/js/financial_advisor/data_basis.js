@@ -12,8 +12,8 @@ function _faDataBasisHtml(data) {
         ? "advisor_data_basis_expenses_prorated"
         : "advisor_data_basis_expenses_none";
   const note = window.SP
-    ? window.SP.fmt(noteKey, { months: expenses.months_used || 0 })
-    : t(noteKey).replace("{months}", expenses.months_used || 0);
+    ? window.SP.fmt(noteKey, { months: expenses.months_used })
+    : t(noteKey).replace("{months}", faCount(expenses.months_used));
   const money = (value) => `<bdi class="wf-money">${faMoney(value)} ${baseCurrencyCode()}</bdi>`;
   return `
     <div class="fa-data-basis-item">

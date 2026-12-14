@@ -87,7 +87,7 @@ function buildGoalCardsHtml(filtered) {
             <div class="goal-progress-track">
               <div class="goal-progress-fill" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.max(0, Math.min(100, Number(goal.progress_pct || 0)))}" style="--goal-progress:${Math.max(0, Math.min(100, Number(goal.progress_pct || 0)))}%"></div>
             </div>
-            <div class="goal-progress-label">${fmtPct(Number(goal.progress_pct || 0))}</div>
+            <div class="goal-progress-label">${faPct(goal.progress_pct)}</div>
           </div>
 
           <div class="goal-card-footer">

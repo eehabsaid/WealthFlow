@@ -30,11 +30,11 @@ function _renderCashFlowError() {
 function _buildCashFlowCardsHtml(cp) {
   const current = Number(cp.current || 0);
   const cards = [
-    { key: "cash_flow_card_current", value: cp.current || 0 },
-    { key: "cash_flow_card_next_month", value: cp.next_month || 0 },
-    { key: "cash_flow_card_month_3", value: cp.month_3 || 0 },
-    { key: "cash_flow_card_month_6", value: cp.month_6 || 0 },
-    { key: "cash_flow_card_month_12", value: cp.month_12 || 0 },
+    { key: "cash_flow_card_current", value: cp.current },
+    { key: "cash_flow_card_next_month", value: cp.next_month },
+    { key: "cash_flow_card_month_3", value: cp.month_3 },
+    { key: "cash_flow_card_month_6", value: cp.month_6 },
+    { key: "cash_flow_card_month_12", value: cp.month_12 },
   ];
 
   return cards

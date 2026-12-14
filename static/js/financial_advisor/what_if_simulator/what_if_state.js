@@ -19,7 +19,8 @@ let _goldTargetPct = null;
 let _reinvestmentChoice = "reinvest";
 
 function _money(value) {
-  const num = Number(value) || 0;
+  if (!faHasValue(value)) return faNoData();
+  const num = Number(value);
   if (typeof fmtMoney === "function") {
     return fmtMoney(num);
   }
