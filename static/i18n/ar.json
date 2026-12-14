@@ -562,6 +562,7 @@
   "goal_planning_total_goals": "إجمالي الأهداف",
   "goal_planning_achieved_goals": "الأهداف المحققة",
   "goal_planning_at_risk_goals": "الأهداف المعرّضة للخطر",
+  "goal_planning_needs_attention_goals": "أهداف تحتاج انتباهًا",
   "goal_planning_distribution_title": "توزيع مستهدفات الأهداف",
   "goal_planning_milestones_title": "المحطات القادمة",
   "goal_planning_view_calendar": "عرض التقويم",

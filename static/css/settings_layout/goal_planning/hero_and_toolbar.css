@@ -40,9 +40,14 @@
 
 .goal-toolbar-left {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 8px;
   width: 100%;
+}
+
+.goal-toolbar-left > input[type="text"],
+.goal-toolbar-left > input[type="search"] {
+  grid-column: 1 / -1;
 }
 
 .goal-cards-grid {

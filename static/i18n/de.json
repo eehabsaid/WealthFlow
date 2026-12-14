@@ -562,6 +562,7 @@
   "goal_planning_total_goals": "Gesamtziele",
   "goal_planning_achieved_goals": "Erreichte Ziele",
   "goal_planning_at_risk_goals": "Gefährdete Ziele",
+  "goal_planning_needs_attention_goals": "Ziele mit Handlungsbedarf",
   "goal_planning_distribution_title": "Verteilung der Zielbeträge",
   "goal_planning_milestones_title": "Anstehende Meilensteine",
   "goal_planning_view_calendar": "Kalender anzeigen",

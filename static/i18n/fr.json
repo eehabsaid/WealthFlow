@@ -562,6 +562,7 @@
   "goal_planning_total_goals": "Objectifs totaux",
   "goal_planning_achieved_goals": "Objectifs atteints",
   "goal_planning_at_risk_goals": "Objectifs à risque",
+  "goal_planning_needs_attention_goals": "Objectifs à surveiller",
   "goal_planning_distribution_title": "Répartition des montants cibles",
   "goal_planning_milestones_title": "Jalons à venir",
   "goal_planning_view_calendar": "Voir le calendrier",

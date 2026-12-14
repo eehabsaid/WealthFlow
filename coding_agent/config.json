@@ -254,9 +254,8 @@
       "argv": [
         "npx",
         "eslint",
-        "--no-eslintrc",
         "-c",
-        "config/linting/.eslintrc.json",
+        "config/linting/eslint.config.cjs",
         "{files}"
       ],
       "ext": [

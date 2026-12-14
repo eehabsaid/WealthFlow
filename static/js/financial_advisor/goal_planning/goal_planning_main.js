@@ -21,6 +21,8 @@ function _renderGoalPlanning(payload) {
   const completedCount = Number(summary.achieved_goals || 0);
   const onTrackCount = Number(summary.on_track_goals || 0);
   const atRiskCount = Number(summary.at_risk_goals || 0);
+  const needsAttentionCount = Number(summary.needs_attention_goals || 0);
+  const needsAttentionPct = totalGoals ? (needsAttentionCount / totalGoals) * 100 : 0;
   const completedPct = totalGoals ? (completedCount / totalGoals) * 100 : 0;
   const onTrackPct = totalGoals ? (onTrackCount / totalGoals) * 100 : 0;
   const atRiskPct = totalGoals ? (atRiskCount / totalGoals) * 100 : 0;
@@ -31,7 +33,7 @@ function _renderGoalPlanning(payload) {
       ${_renderGoalPlanningHeader(payload)}
       ${_renderGoalPlanningWarnings(payload?.warnings)}
       ${_renderGoalAffordPlanSection(summary, goals)}
-      ${_renderGoalPlanningKPIs(summary, completedCount, onTrackCount, atRiskCount, totalTarget, totalSaved, completedPct, onTrackPct, atRiskPct, savedTargetPct)}
+      ${_renderGoalPlanningKPIs(summary, completedCount, onTrackCount, atRiskCount, totalTarget, totalSaved, completedPct, onTrackPct, atRiskPct, savedTargetPct, needsAttentionCount, needsAttentionPct)}
 
       <div class="row g-3 mb-3">
         <div class="col-12 col-xl-8">

@@ -12,7 +12,9 @@ Every Financial Advisor tab, the Balance page, the AI assistant and the exports 
 
 - **Monthly expense baseline:** the average of the last 3 full calendar months. Months with no spending count as zero. Asset renovation, acquisition, furniture and credit-card payment mirror rows are excluded, because they are one-off entries or are already counted as purchases. With fewer full months, the available full months are used; with none, the current month is scaled to a full month.
 - **Liquid assets:** cash + bank balances + certificates. Gold is not included, and projected rows are not counted as cash.
-- **Emergency fund months:** liquid assets divided by the monthly expense baseline. Shown as "n/a" when there is no expense data.
+- **Coverage (emergency fund) months:** liquid assets divided by the monthly expense baseline, through ONE function (`shared/coverage.py`, one decimal). Overview, Risk, Portfolio, What-If (baseline and adjusted), Scenario Planner, the Balance page and the AI all show the same number. Shown as "n/a" when there is no expense data.
+- **Spending alert (Overview):** warns when this month so far already exceeds one full usual (baseline) month by the configured margin, or, after the configured number of days, when the run-rate projection does. Wording always says "your usual month", never "last month". Thresholds: `OVERVIEW_SPENDING_*` in the advisor config.
+- **Percentages and counts:** one formatter (at most one decimal, locale aware, Arabic digits respected); goal counts are whole numbers and all four states (achieved, on track, needs attention, at risk) are shown.
 - **Mortgage:** a liability, not negative cash. It is shown with its remaining balance, end date and monthly installment. Net worth is assets minus liabilities.
 - **Allocation:** percentages use gross assets, so they add up to 100%. Liabilities and equity are shown separately.
 - **Goals:** capacity is monthly income minus the expense baseline minus the mortgage installment. Goals are funded in priority order, then by target date. A goal in a currency without an exchange rate is shown as unknown, with a warning.

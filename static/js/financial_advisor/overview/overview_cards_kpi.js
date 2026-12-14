@@ -66,7 +66,7 @@ function buildOverviewKpiCardsHtml(payload, kpis) {
                   ? t("overview_kpi_months_expenses_no_data", "Add expenses to measure")
                   : t("overview_kpi_months_expenses", "{months} months of expenses").replace(
                       "{months}",
-                      fmt(Math.round(kpis.emergency_months * 10) / 10)
+                      faNum(kpis.emergency_months, 1)
                     )
               }
             </div>

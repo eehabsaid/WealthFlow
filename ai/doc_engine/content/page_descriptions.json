@@ -291,7 +291,7 @@
     "purpose": "A one-screen summary of your finances: net worth, the 12-month projection, emergency fund, risk, goals, cash flow and alerts. Every figure is the same one shown on the detailed tabs.",
     "steps": [
       "Open Financial Advisor. The strip under the tab bar (Data basis) shows the two numbers every tab shares: your monthly expenses (average of the last 3 full months, one-off asset costs excluded) and your liquid assets (cash, banks and certificates).",
-      "Read the top cards: net worth, liquid assets (cash, banks and certificates) with your emergency-fund months, gold holdings with their share of net worth, fixed assets, and your portfolio health score.",
+      "Read the top cards: net worth, liquid assets (cash, banks and certificates) with your emergency-fund months, gold holdings with their share of net worth, fixed assets, and your portfolio health score. A spending alert appears only when this month so far already exceeds one usual month, or its pace will. The goals row shows achieved / on track / needs attention / at risk.",
       "Check the Goals card: total, on track, needs attention and at risk goals, plus the next goal due. These counts match the Goal Planning tab.",
       "Look at the Cash Flow card for the 6-month trend, current cash and the next big event, then read the Alerts. Alerts appear only when something needs your attention, for example a certificate maturing soon or a mortgage installment due within days.",
       "Select any card to jump to its detailed tab."

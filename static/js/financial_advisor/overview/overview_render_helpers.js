@@ -53,8 +53,9 @@ function _fillOverviewText(template, params) {
   for (const [k, v] of Object.entries(params || {})) {
     if (k === "asset_class_key") text = text.replace("{asset_class}", t(v, v));
     else if (k === "amount") text = text.replace(`{${k}}`, _money(v));
-    else if (typeof v === "string") text = text.replace(`{${k}}`, formatDate(v));
-    else text = text.replace(`{${k}}`, Number.isInteger(v) ? String(v) : fmt(v));
+    else if (typeof v === "string")
+      text = text.replace(`{${k}}`, /^\d{4}-\d{2}-\d{2}/.test(v) ? formatDate(v) : faName(v));
+    else text = text.replace(`{${k}}`, Number.isInteger(v) ? faCount(v) : faNum(v, 1));
   }
   return text;
 }

@@ -28,28 +28,35 @@ function _renderGoalPlanningKPIs(
   completedPct,
   onTrackPct,
   atRiskPct,
-  savedTargetPct
+  savedTargetPct,
+  needsAttentionCount,
+  needsAttentionPct
 ) {
   return `
       <div class="goal-kpi-grid mb-3">
         <div class="goal-kpi-card">
           <div class="goal-kpi-head"><span class="goal-kpi-icon" aria-hidden="true"><i class="bi bi-bullseye"></i></span><span data-i18n="goal_planning_total_goals"></span></div>
-          <strong>${Number(summary.total_goals || 0)}</strong>
+          <strong>${faCount(summary.total_goals)}</strong>
           <small data-i18n="goal_planning_all_goals"></small>
         </div>
         <div class="goal-kpi-card">
           <div class="goal-kpi-head"><span class="goal-kpi-icon" aria-hidden="true"><i class="bi bi-check2-circle"></i></span><span data-i18n="goal_planning_achieved_goals"></span></div>
-          <strong>${completedCount}</strong>
+          <strong>${faCount(completedCount)}</strong>
           <small>${fmtPct(completedPct)}</small>
         </div>
         <div class="goal-kpi-card">
           <div class="goal-kpi-head"><span class="goal-kpi-icon" aria-hidden="true"><i class="bi bi-graph-up-arrow"></i></span><span data-i18n="goal_planning_on_track_goals"></span></div>
-          <strong>${onTrackCount}</strong>
+          <strong>${faCount(onTrackCount)}</strong>
           <small>${fmtPct(onTrackPct)}</small>
         </div>
         <div class="goal-kpi-card">
+          <div class="goal-kpi-head"><span class="goal-kpi-icon" aria-hidden="true"><i class="bi bi-exclamation-circle"></i></span><span data-i18n="goal_planning_needs_attention_goals"></span></div>
+          <strong>${faCount(needsAttentionCount)}</strong>
+          <small>${faPct(needsAttentionPct)}</small>
+        </div>
+        <div class="goal-kpi-card">
           <div class="goal-kpi-head"><span class="goal-kpi-icon" aria-hidden="true"><i class="bi bi-exclamation-triangle"></i></span><span data-i18n="goal_planning_at_risk_goals"></span></div>
-          <strong>${atRiskCount}</strong>
+          <strong>${faCount(atRiskCount)}</strong>
           <small>${fmtPct(atRiskPct)}</small>
         </div>
         <div class="goal-kpi-card">

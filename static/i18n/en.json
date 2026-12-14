@@ -566,6 +566,7 @@
   "goal_planning_total_goals": "Total Goals",
   "goal_planning_achieved_goals": "Achieved Goals",
   "goal_planning_at_risk_goals": "At-Risk Goals",
+  "goal_planning_needs_attention_goals": "Needs-Attention Goals",
   "goal_planning_distribution_title": "Goal Target Distribution",
   "goal_planning_milestones_title": "Upcoming Milestones",
   "goal_planning_view_calendar": "View Calendar",
