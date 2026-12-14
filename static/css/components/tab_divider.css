@@ -12,13 +12,13 @@
 }
 
 .wf-tabs-shell,
-div:has(> .employment-section-label) {
+div:has(> .employment-section-label + .wf-tabs-shell) {
   position: relative;
   padding-top: 17px;
 }
 
 .wf-tabs-shell::before,
-div:has(> .employment-section-label)::before {
+div:has(> .employment-section-label + .wf-tabs-shell)::before {
   content: "";
   position: absolute;
   top: 0;

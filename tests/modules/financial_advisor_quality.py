@@ -88,7 +88,10 @@ _PAGE_DIVIDER_JS = """() => {
   if (!shell) return false;
   const labelled = shell.previousElementSibling?.classList.contains('employment-section-label');
   const line = getComputedStyle(labelled ? shell.parentElement : shell, '::before');
-  return line.height === '1px' && line.backgroundImage.includes('gradient');
+  const lines = [...document.querySelectorAll('#main-content *')].filter(el => el.offsetParent &&
+    getComputedStyle(el, '::before').backgroundImage.includes('gradient') &&
+    getComputedStyle(el, '::before').height === '1px' && getComputedStyle(el, '::before').display !== 'none' && !el.matches('.kpi-card, [si-modern-card]'));
+  return line.height === '1px' && line.backgroundImage.includes('gradient') && lines.length === 1;
 }"""
 
 

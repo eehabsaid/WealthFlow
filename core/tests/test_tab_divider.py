@@ -17,6 +17,11 @@ class TabDividerStyleTests(SimpleTestCase):
     def test_light_theme_has_its_own_colour(self):
         self.assertIn('[data-theme="light"]', self._read("components", "tab_divider.css"))
 
+    def test_year_row_gets_no_line(self):
+        css = self._read("components", "tab_divider.css")
+        self.assertNotIn("div:has(> .employment-section-label)", css)
+        self.assertIn("div:has(> .employment-section-label + .wf-tabs-shell)::before", css)
+
     def test_cards_do_not_draw_a_second_line(self):
         self.assertNotIn(".portfolio-card::before", self._read("cards", "kpi_panels.css"))
 
