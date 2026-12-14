@@ -14,8 +14,7 @@ function _faDataBasisHtml(data) {
   const note = window.SP
     ? window.SP.fmt(noteKey, { months: expenses.months_used || 0 })
     : t(noteKey).replace("{months}", expenses.months_used || 0);
-  const money = (value) =>
-    `<bdi class="wf-money">${fmt(Number(value || 0))} ${baseCurrencyCode()}</bdi>`;
+  const money = (value) => `<bdi class="wf-money">${faMoney(value)} ${baseCurrencyCode()}</bdi>`;
   return `
     <div class="fa-data-basis-item">
       <div class="fa-data-basis-label" data-i18n="advisor_data_basis_expenses"></div>

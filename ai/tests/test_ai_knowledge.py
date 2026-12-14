@@ -2,6 +2,10 @@
 Unit tests for WealthFlow AI System Knowledge Foundation & Manifest Integration.
 """
 
+import os
+import shutil
+import tempfile
+from unittest import mock
 from unittest.mock import patch
 from django.test import TestCase
 from django.contrib.auth import get_user_model
@@ -91,9 +95,11 @@ class SystemKnowledgeEngineTestCase(TestCase):
         self.assertIn("system_knowledge_manifest", res.get("_explanation_metadata", {}).get("context_sources", []))
 
     def test_knowledge_generator_and_management_command(self):
-        res = KnowledgeGenerator.generate_all()
-        self.assertEqual(res["status"], "success")
-        self.assertGreater(res["models_count"], 0)
-
-        # Execute management command
-        call_command("generate_ai_knowledge")
+        with tempfile.TemporaryDirectory() as tmp:  # never rewrite the tracked ai/knowledge files
+            shutil.copytree(KnowledgeGenerator.get_knowledge_dir(), tmp, dirs_exist_ok=True)
+            with mock.patch.dict(os.environ, {"WEALTHFLOW_KNOWLEDGE_DIR": tmp}):
+                res = KnowledgeGenerator.generate_all()
+                self.assertEqual(res["status"], "success")
+                self.assertGreater(res["models_count"], 0)
+                self.assertTrue(res["schema_path"].startswith(tmp))
+                call_command("generate_ai_knowledge")

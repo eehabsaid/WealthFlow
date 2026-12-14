@@ -7,6 +7,7 @@ from core.services.financial_advisor.portfolio_optimizer_service import (
     PortfolioOptimizerService,
 )
 from core.services.financial_advisor.risk_analysis_service import RiskAnalysisService
+from core.services.financial_advisor.shared.coverage import coverage_months
 from core.services.financial_advisor.what_if_simulator_service.helpers import _to_float
 
 
@@ -87,15 +88,21 @@ class ComputationMixin:
 
     @staticmethod
     def _liquid_coverage_months(
-        point: Optional[Dict[str, Any]], monthly_expenses: float
+        point: Optional[Dict[str, Any]],
+        base_point: Optional[Dict[str, Any]],
+        current_liquid: float,
+        monthly_expenses: float,
     ) -> Optional[float]:
-        """Months of expenses covered by liquid money (cash + banks + certificates, no gold) at a forecast point.
+        """Coverage months of today's liquid money moved by the scenario's projected liquid change.
 
-        Same liquid definition the Risk and Overview tabs use; the point comes from the month-by-month projection.
+        Liquid = cash + banks + certificates, no gold (the shared definition). With point == base_point the change
+        is zero, so the baseline equals the number every other tab shows.
         """
-        if not point or monthly_expenses <= 0:
+        if not point or not base_point:
             return None
-        liquid = _to_float(point.get("liquid_cash")) + _to_float(
-            point.get("certificates")
-        )
-        return round(max(0.0, liquid) / monthly_expenses, 1)
+
+        def liquid_of(p: Dict[str, Any]) -> float:
+            return _to_float(p.get("liquid_cash")) + _to_float(p.get("certificates"))
+
+        shifted = current_liquid + liquid_of(point) - liquid_of(base_point)
+        return coverage_months(shifted, monthly_expenses)

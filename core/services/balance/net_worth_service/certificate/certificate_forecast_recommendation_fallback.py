@@ -10,7 +10,6 @@ from __future__ import annotations
 
 from core.services.balance.net_worth_service.certificate.certificate_forecast_context import ForecastContext
 from core.services.balance.net_worth_service.certificate.certificate_forecast_recommendation_helpers import add_financial_recommendation
-from core.services.balance.net_worth_service.helpers import _fmt_pct
 
 
 def append_fallback_recommendation(service, ctx: ForecastContext) -> None:
@@ -25,10 +24,5 @@ def append_fallback_recommendation(service, ctx: ForecastContext) -> None:
                 "certificate_ratio": round(ctx.certificate_ratio, 1),
                 "gold_ratio": round(ctx.gold_ratio, 1),
             },
-            text="Financial position is balanced with healthy liquidity, income coverage, and diversified assets.",
-            reason_text=(
-                f"Cash {_fmt_pct(ctx.cash_ratio, 1)}%, certificates {_fmt_pct(ctx.certificate_ratio, 1)}%, gold {_fmt_pct(ctx.gold_ratio, 1)}%, "
-                f"fixed assets {_fmt_pct(ctx.fixed_assets_ratio, 1)}%."
-            ),
             priority="low",
         )

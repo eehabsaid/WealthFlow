@@ -145,9 +145,11 @@ def compute_adjusted(ctx: WhatIfContext) -> None:
         adj_capacity if adj_capacity != ctx.baseline_goal_capacity else None,
     )
 
-    # ── Adjusted coverage: liquid money after the month-by-month projection / adjusted monthly expenses
+    # ── Adjusted coverage: today's liquid money shifted by the projected liquid change / adjusted monthly expenses
     ctx.adjusted_cash_coverage = service._liquid_coverage_months(
         ctx.adjusted_points[-1] if ctx.adjusted_points else None,
+        ctx.baseline_points[-1] if ctx.baseline_points else None,
+        ctx.current.get("liquid_base", 0.0),
         ctx.avg_monthly_expenses * ctx.expense_scale,
     )
 

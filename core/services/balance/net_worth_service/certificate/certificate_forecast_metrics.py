@@ -13,6 +13,7 @@ from __future__ import annotations
 from datetime import date
 
 from core.services.financial_advisor.shared import get_expense_baseline
+from core.services.financial_advisor.shared.coverage import coverage_months
 from core.services.balance.net_worth_service.certificate.certificate_forecast_context import ForecastContext
 from core.services.balance.net_worth_service.gold.certificate_forecast_gold_signal import compute_gold_signal
 from core.services.balance.net_worth_service.helpers import _to_float
@@ -91,7 +92,7 @@ def build_forecast_metrics(service, today: date | None = None) -> ForecastContex
     monthly_salary = get_current_monthly_salary(service.owner)
     total_monthly_income = monthly_salary + monthly_certificate_income + monthly_rental_income
 
-    cash_coverage_months = cash_balance / avg_monthly_expenses if avg_monthly_expenses > 0 else None
+    cash_coverage_months = coverage_months(comp["advisor"]["liquid_cash_certificates_base"], avg_monthly_expenses)
     certificate_income_ratio = (monthly_certificate_income / total_monthly_income) * 100 if total_monthly_income > 0 else 0
 
     liquidity_coverage_90 = cash_balance / obligations_90 if obligations_90 > 0 else 999.0
@@ -159,6 +160,5 @@ def build_forecast_metrics(service, today: date | None = None) -> ForecastContex
         neutral_band=gold["neutral_band"],
         strong_band=gold["strong_band"],
         gold_trend_state=gold["gold_trend_state"],
-        gold_text=gold["gold_text"],
         gold_reason_params=gold["gold_reason_params"],
     )

@@ -11,7 +11,7 @@ function _renderOpportunityDetection(payload) {
   const pane = document.getElementById("fa-pane-opportunity-detection");
   if (!pane) return;
 
-  const count = Number(payload?.count || 0);
+  const count = faNumOrNull(payload?.count);
   const opportunities = payload?.opportunities || [];
 
   let html = `

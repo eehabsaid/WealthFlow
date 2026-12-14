@@ -68,7 +68,6 @@ class ForecastContext:
     neutral_band: float = 0.0
     strong_band: float = 0.0
     gold_trend_state: str = "Sideways"
-    gold_text: str = ""
     gold_reason_params: Dict[str, Any] = field(default_factory=dict)
 
     investment_recommendations: List[Any] = field(default_factory=list)

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from datetime import date
 
+from core.services.financial_advisor.shared.coverage import coverage_months
 from core.services.financial_advisor.shared.expense_baseline import get_expense_baseline
 
 
@@ -15,5 +16,5 @@ def build_data_basis(owner, today: date | None = None) -> dict:
     return {
         "monthly_expenses": baseline.as_dict(),
         "liquid_assets": {"amount": round(float(liquid), 2)},
-        "emergency_fund_months": round(liquid / baseline.amount, 1) if baseline.amount > 0 else None,
+        "emergency_fund_months": coverage_months(liquid, baseline.amount),
     }

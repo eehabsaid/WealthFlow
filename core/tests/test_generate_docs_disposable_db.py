@@ -33,11 +33,12 @@ class GenerateDocsDisposableDbTests(unittest.TestCase):
         fake_model.objects.filter.return_value = fake_qs
         with mock.patch.dict(os.environ, {"WEALTHFLOW_DB_NAME": "db_docs_run.sqlite3"}):
             with mock.patch("django.setup", autospec=True) as setup:
-                with mock.patch("django.contrib.auth.get_user_model", return_value=fake_model):
+                with mock.patch("django.contrib.auth.get_user_model", return_value=fake_model), mock.patch("django.apps.apps.get_model") as get_model:
                     generate_docs.mask_identity_on_disposable_db("eehab_said")
+        get_model.return_value.objects.filter.return_value.update.assert_called_once_with(full_name="Demo User")
         setup.assert_called_once()
         fake_model.objects.filter.assert_called_once_with(username="eehab_said")
-        fake_qs.update.assert_called_once_with(email="user@example.com")
+        fake_qs.update.assert_called_once_with(email="user@example.com", first_name="Demo", last_name="User")
 
     def test_mask_identity_is_noop_without_username(self):
         with mock.patch("django.setup", autospec=True) as setup:

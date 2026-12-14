@@ -71,7 +71,7 @@ function _buildCashFlowTimelineHtml(timeline) {
               <div style="display:flex; align-items:center; gap:10px;">
                 <div style="text-align:end;">
                   <div style="color:var(--text-secondary); font-size:10px;" data-i18n="cash_flow_timeline_closing"></div>
-                  <div style="color:var(--text-primary); font-weight:600; font-size:13px;">${_money(month.ending_cash || 0)}</div>
+                  <div style="color:var(--text-primary); font-weight:600; font-size:13px;">${faMoney(month.ending_cash)}</div>
                 </div>
                 <svg class="toggle-icon" style="transition: transform 0.2s; fill:currentColor; width:16px; height:16px;" viewBox="0 0 16 16">
                   <path d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/>

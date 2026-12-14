@@ -38,7 +38,7 @@ function buildSpendingCategoryDonutHtml(ctx) {
         </div>
         <div class="flex-grow-1">
           <div class="d-flex justify-content-between align-items-center mb-2">
-            <span style="font-weight:700; font-size:15px; color:var(--text-primary);">${wfEsc(cat.name)}</span>
+            <span style="font-weight:700; font-size:15px; color:var(--text-primary);"><bdi dir="auto">${wfEsc(cat.name)}</bdi></span>
             <span style="font-weight:800; font-size:15px; color:var(--text-primary); text-align:right;">${fmt(Number(cat.amount_base).toFixed(2))} ${baseCurrencyCode()}</span>
           </div>
           <div style="width:100%; height:6px; background:rgba(123,147,201,0.1); border-radius:3px; margin-bottom:10px; overflow:hidden;">
@@ -93,7 +93,7 @@ function buildSpendingCategoryDonutHtml(ctx) {
               <div style="min-width:12px; height:12px; border-radius:50%; background:${color}; margin-right:10px;"></div>
               <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${label}</span>
             </div>
-            <span style="font-weight:800; color:var(--text-secondary); margin-left:8px;">${pct}%</span>
+            <span style="font-weight:800; color:var(--text-secondary); margin-left:8px;">${faPct(pct)}</span>
           </div>
         </div>
       `;

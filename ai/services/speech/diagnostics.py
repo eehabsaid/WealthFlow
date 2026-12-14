@@ -5,6 +5,7 @@ import json
 from ai.services.speech import client
 from ai.services.speech.settings import get_speech_config
 from ai.services.speech.tts import build_tts_payload
+from ai.services.user_messages import message
 
 _REACHABLE_CODES = ("HTTP 400", "HTTP 405", "HTTP 415", "HTTP 422")
 
@@ -24,7 +25,7 @@ def test_speech_endpoint(kind, overrides=None):
     except (ValueError, TypeError):
         cfg["timeout"] = 60
     if not cfg["endpoint"] or not cfg["model"]:
-        raise RuntimeError("Configure the endpoint and model first")
+        raise RuntimeError(message("speech_configure_first"))
     headers = client._auth_headers(cfg)
     headers["Content-Type"] = "application/json"
     payload = build_tts_payload(cfg, "WealthFlow speech connection test")

@@ -6,6 +6,7 @@ from core.constants import REMINDER_TYPE_CHOICES, SALARY_TRIGGER_CHOICES
 from core.models import ReminderRule
 
 from ai.services.actions.common import ActionError, changed_rows, one_of
+from ai.services.user_messages import message
 
 TYPES = dict(REMINDER_TYPE_CHOICES)
 TRIGGERS = dict(SALARY_TRIGGER_CHOICES)
@@ -82,7 +83,7 @@ def execute(user, op: str, params: dict) -> str:
         return f"Reminder #{rule.id} added."
     rule = ReminderRule.objects.filter(owner=user, pk=params["id"]).first()
     if rule is None:
-        raise ActionError("That reminder no longer exists.")
+        raise ActionError(message("action_reminder_gone"))
     if op == "delete":
         rule.delete()
         return f"Reminder #{params['id']} deleted."

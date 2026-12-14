@@ -1,6 +1,9 @@
 {
-  "venvPath": ".",
-  "venv": "venv",
+  "include": [
+    "core/services/financial_advisor",
+    "core/ai_pack",
+    "ai/services"
+  ],
   "typeCheckingMode": "basic",
   "reportMissingTypeStubs": "none",
   "reportUnknownParameterType": "none",

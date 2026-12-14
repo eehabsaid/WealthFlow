@@ -151,7 +151,9 @@ class WhatIfScenarioToolTest(TestCase):
     def test_cash_coverage_uses_the_liquid_definition_at_the_projected_month(self):
         svc = WhatIfSimulatorService(self.user)
         point = {"liquid_cash": 700.0, "certificates": 500.0, "gold": 9999.0}
-        self.assertEqual(svc._liquid_coverage_months(point, 100.0), 12.0)  # cash + certificates, gold excluded
-        self.assertEqual(svc._liquid_coverage_months(point, 200.0), 6.0)
-        self.assertIsNone(svc._liquid_coverage_months(point, 0.0))
-        self.assertIsNone(svc._liquid_coverage_months(None, 100.0))
+        self.assertEqual(svc._liquid_coverage_months(point, point, 1200.0, 100.0), 12.0)  # today's liquid, gold excluded
+        self.assertEqual(svc._liquid_coverage_months(point, point, 1200.0, 200.0), 6.0)
+        self.assertIsNone(svc._liquid_coverage_months(point, point, 1200.0, 0.0))
+        self.assertIsNone(svc._liquid_coverage_months(None, point, 1200.0, 100.0))
+        better = {"liquid_cash": 900.0, "certificates": 500.0, "gold": 0.0}  # +200 liquid versus the baseline point
+        self.assertEqual(svc._liquid_coverage_months(better, point, 1200.0, 100.0), 14.0)

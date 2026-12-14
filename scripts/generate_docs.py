@@ -55,7 +55,7 @@ def disposable_db_cleanup():
 
 
 def mask_identity_on_disposable_db(username):
-    """Replace the captured user's email on the disposable copy with a demo address,
+    """Replace the captured user's email and display name on the disposable copy with demo values,
     so no real identity appears in the screenshots. No-op if the user is unknown."""
     if not username:
         return
@@ -67,8 +67,15 @@ def mask_identity_on_disposable_db(username):
     from django.contrib.auth import get_user_model
 
     User = get_user_model()
-    updated = User.objects.filter(username=username).update(email="user@example.com")
+    updated = User.objects.filter(username=username).update(
+        email="user@example.com", first_name="Demo", last_name="User"
+    )
     if updated:
+        from django.apps import apps
+
+        apps.get_model("core", "UserProfile").objects.filter(
+            user__username=username
+        ).update(full_name="Demo User")  # the display name the app shows
         log(f"Masked identity for '{username}' on the disposable docs DB.")
 
 

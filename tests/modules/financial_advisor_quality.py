@@ -24,9 +24,19 @@ _TAB_CHECK_JS = """() => {
       range.selectNodeContents(el);
       return new Set([...range.getClientRects()].map(r => Math.round(r.top))).size > 1;
     }).map(el => el.textContent.trim()).slice(0, 5);
+  const probe = document.createElement('canvas').getContext('2d');
+  const clipped = [...pane.querySelectorAll('input[placeholder], select')]
+    .filter(el => el.offsetParent !== null && el.clientWidth > 0 && el.style.width !== 'auto')  // width:auto selects are sized by the browser
+    .filter(el => {
+      const cs = getComputedStyle(el);
+      probe.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      const label = el.tagName === 'SELECT' ? (el.selectedOptions[0] || {}).textContent : el.placeholder;
+      const room = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - (el.tagName === 'SELECT' ? 24 : 0);
+      return !!label && probe.measureText(label.trim()).width > room + 1;
+    }).map(el => `${el.id || el.className}: ${(el.tagName === 'SELECT' ? el.selectedOptions[0].textContent : el.placeholder).trim()} (box ${el.clientWidth}px)`).slice(0, 5);
   const strip = document.getElementById('faDataBasis');
   const values = strip ? strip.querySelectorAll('.fa-data-basis-value').length : 0;
-  return {bad, rawKeys, overflowX, canvases: canvases.length, emptyCanvases, wrapped, dataBasisValues: values};
+  return {bad, rawKeys, overflowX, canvases: canvases.length, emptyCanvases, wrapped, clipped, dataBasisValues: values};
 }"""
 
 _CROSS_TAB_JS = """async () => {
@@ -43,6 +53,9 @@ _CROSS_TAB_JS = """async () => {
     goalTab: [goals.summary.total_goals, goals.summary.on_track_goals, goals.summary.at_risk_goals],
     overviewRisk: overview.risk.has_data ? [overview.risk.score, overview.risk.level_key] : null,
     riskTab: [risk.risk_score.score, risk.risk_score.level_key],
+    coverage: [basis.emergency_fund_months, overview.kpis.emergency_months, optimizer.expense_baseline.emergency_fund_months],
+    liquid: [basis.liquid_assets.amount, overview.kpis.liquid_assets],
+    alertTitles: (overview.alerts || []).map(a => a.title_key),
     goldAssets: overview.kpis ? overview.kpis.gold_assets : overview.gold_assets,
     goldAssetsPct: overview.kpis ? overview.kpis.gold_assets_pct : overview.gold_assets_pct,
     goldCard: !!document.querySelector('[data-i18n="overview_kpi_gold_assets"]'),
@@ -56,6 +69,8 @@ def run_tab_quality_checks(context, reporter, tab_id, tab_label):
     if res.get("error"):
         problems.append(res["error"])
     else:
+        if res["clipped"]:
+            problems.append(f"clipped controls/labels: {res['clipped']}")
         if res["bad"]:
             problems.append(f"NaN/undefined/null text: {res['bad']}")
         if res["rawKeys"]:
@@ -91,6 +106,12 @@ def run_cross_tab_checks(context, reporter):
         problems.append(
             f"Overview risk {res['overviewRisk']} != Risk tab {res['riskTab']}"
         )
+    if len(set(res["coverage"])) != 1:
+        problems.append(f"coverage months differ across tabs: {res['coverage']}")
+    if res["liquid"][0] != res["liquid"][1]:
+        problems.append(f"Overview liquid assets {res['liquid'][1]} != Data basis {res['liquid'][0]}")
+    if any(key.startswith("overview_alert_spending_increased") for key in res["alertTitles"]):
+        problems.append("old 'spending up vs last month' alert is still sent")
     if not res["goldCard"]:
         problems.append("Overview gold KPI card missing")
     if res["goldAssets"] is None or res["goldAssetsPct"] is None:
@@ -101,7 +122,7 @@ def run_cross_tab_checks(context, reporter):
         "Financial Advisor cross-tab consistency",
         "Financial Advisor",
         "FAIL" if problems else "PASS",
-        "; ".join(problems) or "same baseline, goals and risk on every tab",
+        "; ".join(problems) or "same baseline, coverage months, liquid assets, goals and risk on every tab",
     )
 
 
@@ -128,3 +149,22 @@ def run_what_if_checks(context, reporter):
         "FAIL" if problems else "PASS",
         "; ".join(problems) or "slider and spinner behave",
     )
+
+
+def run_cash_flow_layout_and_projection_checks(context, reporter):
+    layout = context.page.evaluate("""() => {
+      const summary = document.getElementById('cash_flow_summary_section');
+      const pane = summary && summary.closest('.tab-pane');
+      return {summary: !!summary, ratio: summary && pane ? summary.getBoundingClientRect().width / pane.getBoundingClientRect().width : 0};
+    }""")
+    bad = context.page.evaluate("""async () => {
+      const status = async (q) => (await fetch('/api/financial-advisor/cash-flow-custom-projection/?' + q)).status;
+      return [await status('target_date=not-a-date'), await status('target_date=2000-01-01')];
+    }""")
+    problems = []
+    if not layout["summary"]:
+        problems.append("Forecast Summary section missing")
+    if any(status != 400 for status in bad):
+        problems.append(f"garbage/past custom projection dates must answer 400, got {bad}")
+    reporter.add_step("Cash Flow summary present and Custom Cash Projection validation", "Financial Advisor",
+                      "FAIL" if problems else "PASS", "; ".join(problems) or "summary present; bad dates rejected")

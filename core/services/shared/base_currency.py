@@ -17,6 +17,7 @@ PLATFORM_FALLBACK_CURRENCY = "EGP"
 # Currency the stored gold prices are quoted in (the current source is Egyptian).
 # Becomes a Gold Settings field in the gold delivery.
 GOLD_PRICE_CURRENCY = "EGP"
+GOLD_SPOT_QUOTE_CURRENCY = "USD"  # world gold spot is quoted in US dollars
 # Catalog entries that are units, not money (see gold_sync_service): never a default currency.
 NON_MONEY_CURRENCY_CODES = frozenset({"GOLD"})
 

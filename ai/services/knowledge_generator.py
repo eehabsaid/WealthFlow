@@ -10,6 +10,7 @@ from __future__ import annotations
 import datetime
 import inspect
 import json
+import os
 import logging
 from pathlib import Path
 from typing import Any, Dict, List
@@ -29,6 +30,9 @@ class KnowledgeGenerator:
 
     @classmethod
     def get_knowledge_dir(cls) -> Path:
+        override = os.environ.get("WEALTHFLOW_KNOWLEDGE_DIR")  # tests write here, never into the tracked ai/knowledge
+        if override:
+            return Path(override)
         base_dir = getattr(settings, "BASE_DIR", None)
         if base_dir:
             return Path(base_dir) / "ai" / "knowledge"

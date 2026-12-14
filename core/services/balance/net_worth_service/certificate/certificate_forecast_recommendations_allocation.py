@@ -53,17 +53,6 @@ def append_allocation_recommendations(service, ctx: ForecastContext) -> None:
                 "certificate_ratio": round(ctx.certificate_ratio, 1),
                 "gold_ratio": round(ctx.gold_ratio, 1),
             },
-            text=(
-                "Overall financial health is "
-                + ("strong" if len(strengths) >= 3 and not pressure_points else "stable")
-                + ": "
-                + "; ".join(strengths[:3])
-                + "."
-            ),
-            reason_text=(
-                f"Allocation mix: cash {_fmt_pct(ctx.cash_ratio, 1)}%, certificates {_fmt_pct(ctx.certificate_ratio, 1)}%, "
-                f"gold {_fmt_pct(ctx.gold_ratio, 1)}%, fixed assets {_fmt_pct(ctx.fixed_assets_ratio, 1)}%."
-            ),
             priority="low",
         )
 
@@ -80,12 +69,6 @@ def append_allocation_recommendations(service, ctx: ForecastContext) -> None:
                 "future_cash_30": round(ctx.future_cash_30, 2),
                 "future_cash_90": round(ctx.future_cash_90, 2),
             },
-            text=(
-                "Financial pressure points need attention: " + "; ".join(pressure_points[:3]) + "."
-            ),
-            reason_text=(
-                "Prioritize short-term resilience before increasing long-term risk allocations."
-            ),
             priority="high" if ctx.low_liquidity_flag else "medium",
         )
 
@@ -107,14 +90,6 @@ def append_allocation_recommendations(service, ctx: ForecastContext) -> None:
                 "monthly_expenses": round(ctx.avg_monthly_expenses, 2),
                 "cash_coverage": round(ctx.cash_coverage_months or 0, 1),
             },
-            text=(
-                f"Liquidity is comfortably above requirements ({_fmt_pct(ctx.cash_coverage_months or 0, 1)} months); "
-                "consider deploying part of excess cash gradually into diversified return-generating assets."
-            ),
-            reason_text=(
-                f"Cash weight is {_fmt_pct(ctx.cash_ratio, 1)}% versus certificates {_fmt_pct(ctx.certificate_ratio, 1)}% "
-                f"and gold {_fmt_pct(ctx.gold_ratio, 1)}%."
-            ),
             priority="medium",
         )
 
@@ -129,13 +104,6 @@ def append_allocation_recommendations(service, ctx: ForecastContext) -> None:
                 "gold_ratio": round(ctx.gold_ratio, 1),
                 "certificate_ratio": round(ctx.certificate_ratio, 1),
             },
-            text=(
-                f"Foreign-currency exposure is elevated at {_fmt_pct(ctx.foreign_currency_ratio, 1)}%; "
-                "rebalance gradually to reduce concentration risk."
-            ),
-            reason_text=(
-                f"Current mix vs alternatives: gold {_fmt_pct(ctx.gold_ratio, 1)}%, certificates {_fmt_pct(ctx.certificate_ratio, 1)}%."
-            ),
             priority="medium",
         )
 
@@ -152,13 +120,6 @@ def append_allocation_recommendations(service, ctx: ForecastContext) -> None:
                 "cash_ratio": round(ctx.cash_ratio, 1),
                 "gold_ratio": round(ctx.gold_ratio, 1),
             },
-            text=(
-                f"Certificate allocation is concentrated at {_fmt_pct(ctx.certificate_ratio, 1)}%; "
-                "reduce single-asset dependence by rebalancing future maturities."
-            ),
-            reason_text=(
-                f"Relative weights are cash {_fmt_pct(ctx.cash_ratio, 1)}% and gold {_fmt_pct(ctx.gold_ratio, 1)}%."
-            ),
             priority="medium",
         )
 
@@ -173,13 +134,6 @@ def append_allocation_recommendations(service, ctx: ForecastContext) -> None:
                 "certificate_ratio": round(ctx.certificate_ratio, 1),
                 "target_ratio": round(min_certificate_ratio, 1),
             },
-            text=(
-                f"Certificate allocation is {_fmt_pct(ctx.certificate_ratio, 1)}%, below the target band around "
-                f"{_fmt_pct(min_certificate_ratio, 1)}%."
-            ),
-            reason_text=(
-                "A moderate increase in certificates can improve income stability and reduce return volatility."
-            ),
             priority="medium",
         )
 

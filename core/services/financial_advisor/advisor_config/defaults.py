@@ -119,10 +119,6 @@ _DEFAULTS: dict[str, object] = {
     "SPENDING_HIGH_PRIORITY_PCT": 30.0,
     # Top category share below this (with 3+ categories) is called balanced.
     "SPENDING_BALANCED_PCT": 30.0,
-    # Overview alert: spending this month so far versus the baseline for the same elapsed days.
-    "OVERVIEW_SPENDING_ALERT_PCT": 15.0,
-    # Overview: a mortgage installment is an alert only when it is due within this many days.
-    "OVERVIEW_MORTGAGE_DUE_DAYS": 7,
     # ── Portfolio optimizer ──────────────────────────────────────────────
     # Recommended share (%) of GROSS assets per class: (min, max). Advice and the displayed band use these same values.
     "PORTFOLIO_BANDS": {

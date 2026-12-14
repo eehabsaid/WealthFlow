@@ -138,40 +138,6 @@ def compute_gold_signal(
     if gold_trend_90 <= -12 and gold_trend_state in {"Sideways", "Moderate Uptrend"}:
         gold_trend_state = "Moderate Downtrend"
 
-    # MA figures are stored in the gold price currency (EGP); Gulf-market users
-    # (no EGP anywhere) see them as spot prices in their own base currency.
-    # Lazy import: performance_gold_market pulls in core.services.shared, which
-    # would be circular at module load time.
-    from core.services.financial_advisor.performance_gold_market import GoldMarketView
-
-    gold_view = GoldMarketView(getattr(service, "owner", None))
-    ma_factor = gold_view.factor_21k(gold_history[0] if gold_history else None)
-    gold_text = (
-        f"Gold trend: {gold_trend_state}. "
-        f"7d {gold_trend_7:.2f}%, 30d {gold_trend_30:.2f}%, 90d {gold_trend_90:.2f}%, "
-        f"MA(7) {gold_ma_short * ma_factor:,.2f} {gold_view.currency}, "
-        f"MA(30) {gold_ma_long * ma_factor:,.2f} {gold_view.currency}, gap {gold_ma_gap_pct:.2f}%."
-    )
-    if gold_trend_state == "Strong Uptrend":
-        gold_text += (
-            " Momentum is broad-based; consider a measured increase in gold allocation if liquidity remains comfortable."
-        )
-    elif gold_trend_state == "Moderate Uptrend":
-        gold_text += " Trend is constructive; keep allocation and add gradually on pullbacks rather than in one step."
-    elif gold_trend_state == "Strong Downtrend":
-        gold_text += " Downtrend is pronounced; avoid aggressive additions and prioritize capital preservation."
-    elif gold_trend_state == "Moderate Downtrend":
-        gold_text += " Trend is soft; keep exposure controlled and use only phased entries if rebalancing is needed."
-    elif gold_trend_state == "High Volatility":
-        gold_text += " Price action is choppy; use smaller staged entries and avoid lump-sum timing risk."
-    else:
-        gold_text += " Market is range-bound; maintain strategic allocation and rebalance only if weights drift."
-
-    if gold_ratio < 8 and not low_liquidity_flag:
-        gold_text += f" Current gold weight {gold_ratio:.2f}% is low versus portfolio risk-balancing needs."
-    elif gold_ratio > 28:
-        gold_text += f" Current gold weight {gold_ratio:.2f}% is elevated; avoid increasing concentration."
-
     return {
         "gold_trend_pct": gold_trend_pct,
         "gold_trend_7": gold_trend_7,
@@ -186,6 +152,5 @@ def compute_gold_signal(
         "neutral_band": neutral_band,
         "strong_band": strong_band,
         "gold_trend_state": gold_trend_state,
-        "gold_text": gold_text,
         "gold_reason_params": gold_reason_params,
     }

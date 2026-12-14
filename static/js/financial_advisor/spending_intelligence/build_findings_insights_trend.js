@@ -69,7 +69,9 @@ function buildSpendingFindingsInsightsTrendHtml(ctx) {
     });
 
     sortedRecs.forEach((rec) => {
-      const catNameHtml = rec.params.category ? `<b>${rec.params.category}</b>` : undefined;
+      const catNameHtml = rec.params.category
+        ? `<b>${faNameHtml(rec.params.category)}</b>`
+        : undefined;
       let newParams = { ...rec.params };
       if (catNameHtml) newParams.category = catNameHtml;
       const priorityBadge = getPriorityBadgeHtml(rec.priority || "Low");

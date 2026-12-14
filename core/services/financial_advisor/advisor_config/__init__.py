@@ -11,7 +11,10 @@ import os
 
 from django.conf import settings
 
-from .defaults import _DEFAULTS
+from .defaults import _DEFAULTS as _BASE_DEFAULTS
+from .defaults_overview import DEFAULTS as _OVERVIEW_DEFAULTS
+
+_DEFAULTS = {**_BASE_DEFAULTS, **_OVERVIEW_DEFAULTS}
 
 
 def _freeze(value: object) -> object:

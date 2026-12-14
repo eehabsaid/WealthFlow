@@ -1,12 +1,6 @@
 """AI Financial Advisor — core chat endpoint (AIChatView).
 
-Package layout (the 200-line-per-file convention):
-- conversation_setup.py    conversation lookup, progress-cache bootstrap
-- understand_stage.py      stage 1: domain + intent (no LLM)
-- orchestrator_stage.py    the optional multi-agent branch
-- export_stage.py          "export it to Excel" follow-ups (previous answer -> file); translate_stage.py "translate it to Arabic"
-- generation_pipeline.py   context assembly, provider-generation + retry
-- response_finalizer.py    persistence, knowledge extraction, response build
+Stage helpers live in the sibling *_stage.py, conversation_setup.py, generation_pipeline.py and response_finalizer.py modules.
 
 The default path runs through the staged pipeline in ai/views/ai_chat/chat_pipeline/
 (Understand -> Retrieve -> Reason -> Tool -> Validate -> Respond). `get_active_ai_provider` is invoked
@@ -60,6 +54,12 @@ class AIChatView(View):
     """
 
     def post(self, request):
+        from ai.packs import advisor_batch
+
+        with advisor_batch():  # every advisor calculation (context, tools, executors) runs once per answer
+            return self._answer(request)
+
+    def _answer(self, request):
         log_request_start(getattr(request.user, "id", None), len(request.body or b""))
         auth_error = _api_auth_required(request)
         if auth_error:

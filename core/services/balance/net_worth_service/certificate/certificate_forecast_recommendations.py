@@ -15,7 +15,6 @@ from __future__ import annotations
 from core.services.balance.net_worth_service.certificate.certificate_forecast_context import ForecastContext
 from core.services.balance.net_worth_service.certificate.certificate_forecast_recommendation_helpers import add_financial_recommendation, add_investment_recommendation
 from core.services.balance.net_worth_service.certificate.certificate_forecast_recommendations_allocation import append_allocation_recommendations
-from core.services.balance.net_worth_service.helpers import _fmt_money, _fmt_pct
 
 
 def append_forecast_recommendations(service, ctx: ForecastContext) -> None:
@@ -30,14 +29,6 @@ def append_forecast_recommendations(service, ctx: ForecastContext) -> None:
                     "forecast_30": round(ctx.forecast_30, 2),
                     "forecast_90": round(ctx.forecast_90, 2),
                 },
-                text=(
-                    f"A certificate matures in {ctx.nearest_maturity} days. "
-                    f"Expected inflow: {_fmt_money(ctx.forecast_30)} {ctx.base_code} (30d), {_fmt_money(ctx.forecast_90)} {ctx.base_code} (90d)."
-                ),
-                reason_text=(
-                    f"Short maturity window improves near-term liquidity planning with a visible 90-day inflow pipeline "
-                    f"of {_fmt_money(ctx.forecast_90)} {ctx.base_code}."
-                ),
                 priority="high",
             )
         elif ctx.nearest_maturity <= 30:
@@ -50,13 +41,6 @@ def append_forecast_recommendations(service, ctx: ForecastContext) -> None:
                     "forecast_30": round(ctx.forecast_30, 2),
                     "forecast_90": round(ctx.forecast_90, 2),
                 },
-                text=(
-                    f"A certificate matures in {ctx.nearest_maturity} days. "
-                    f"Expected inflow: {_fmt_money(ctx.forecast_30)} {ctx.base_code} (30d), {_fmt_money(ctx.forecast_90)} {ctx.base_code} (90d)."
-                ),
-                reason_text=(
-                    "The maturity profile supports liquidity and optional reinvestment decisions over the next quarter."
-                ),
                 priority="medium",
             )
 
@@ -71,13 +55,6 @@ def append_forecast_recommendations(service, ctx: ForecastContext) -> None:
                 "forecast_90": round(ctx.forecast_90, 2),
                 "forecast_180": round(ctx.forecast_180, 2),
             },
-            text=(
-                f"Maturity inflows are front-loaded to the coming quarter: "
-                f"30d {_fmt_money(ctx.forecast_30)} {ctx.base_code}, 90d {_fmt_money(ctx.forecast_90)} {ctx.base_code}, 180d {_fmt_money(ctx.forecast_180)} {ctx.base_code}."
-            ),
-            reason_text=(
-                "You can stage renewals and diversification gradually instead of concentrating decisions on a single date."
-            ),
             priority="medium",
         )
 
@@ -94,14 +71,6 @@ def append_forecast_recommendations(service, ctx: ForecastContext) -> None:
                 "future_cash_30": round(ctx.future_cash_30, 2),
                 "future_cash_90": round(ctx.future_cash_90, 2),
             },
-            text=(
-                f"Liquidity is tight: liquid assets {_fmt_money(ctx.cash_balance)} {ctx.base_code} cover about "
-                f"{_fmt_pct(ctx.cash_coverage_months or 0, 1)} months of expenses."
-            ),
-            reason_text=(
-                f"Monthly expenses are {_fmt_money(ctx.avg_monthly_expenses)} {ctx.base_code}, while projected cash is "
-                f"{_fmt_money(ctx.future_cash_30)} {ctx.base_code} (30d) and {_fmt_money(ctx.future_cash_90)} {ctx.base_code} (90d)."
-            ),
             priority="high",
         )
 
@@ -116,12 +85,6 @@ def append_forecast_recommendations(service, ctx: ForecastContext) -> None:
                 "monthly_expenses": round(ctx.avg_monthly_expenses, 2),
                 "cash_coverage": round(ctx.cash_coverage_months, 1),
             },
-            text=(
-                f"Emergency coverage is below target at {_fmt_pct(ctx.cash_coverage_months, 1)} months."
-            ),
-            reason_text=(
-                "Build a larger reserve before increasing risk exposure in gold or long-dated allocations."
-            ),
             priority="high",
         )
 
@@ -133,11 +96,6 @@ def append_forecast_recommendations(service, ctx: ForecastContext) -> None:
         },
         "recommend_reason_gold_signal",
         ctx.gold_reason_params,
-        text=ctx.gold_text,
-        reason_text=(
-            f"Gold signal {_fmt_pct(ctx.gold_signal)} with volatility {_fmt_pct(ctx.gold_volatility)}%; "
-            f"current allocation {_fmt_pct(ctx.gold_ratio)}%."
-        ),
         priority="medium" if ctx.gold_trend_state in {"Strong Uptrend", "Strong Downtrend", "High Volatility"} else "low",
     )
 

@@ -74,11 +74,23 @@ function buildOverviewRow4Html(params) {
                 <div class="overview-summary-stats mb-0">
                   <div class="overview-stat-row">
                     <div class="overview-stat-label" style="color: var(--text-secondary);" data-i18n="overview_goal_active">Active Financial Goals</div>
-                    <div class="overview-stat-value fw-bold" style="color: var(--text-primary);">${goals.total || 0}</div>
+                    <div class="overview-stat-value fw-bold" style="color: var(--text-primary);">${faCount(goals.total)}</div>
                   </div>
                   <div class="overview-stat-row">
                     <div class="overview-stat-label" style="color: var(--text-secondary);" data-i18n="overview_goal_ontrack">On-Track Goals</div>
-                    <div class="overview-stat-value text-success fw-bold">${goals.on_track || 0}</div>
+                    <div class="overview-stat-value text-success fw-bold">${faCount(goals.on_track)}</div>
+                  </div>
+                  <div class="overview-stat-row">
+                    <div class="overview-stat-label" style="color: var(--text-secondary);" data-i18n="goal_planning_status_achieved">Achieved</div>
+                    <div class="overview-stat-value fw-bold">${faCount(goals.completed)}</div>
+                  </div>
+                  <div class="overview-stat-row">
+                    <div class="overview-stat-label" style="color: var(--text-secondary);" data-i18n="goal_planning_status_needs_attention">Needs Attention</div>
+                    <div class="overview-stat-value fw-bold">${faCount(goals.needs_attention)}</div>
+                  </div>
+                  <div class="overview-stat-row">
+                    <div class="overview-stat-label" style="color: var(--text-secondary);" data-i18n="goal_planning_status_at_risk">At Risk</div>
+                    <div class="overview-stat-value text-danger fw-bold">${faCount(goals.delayed)}</div>
                   </div>
                   <div class="overview-stat-row">
                     <div class="overview-stat-label" style="color: var(--text-secondary);" data-i18n="overview_goal_next_target">Next Goal Target Date</div>
@@ -89,7 +101,7 @@ function buildOverviewRow4Html(params) {
               <div style="flex-shrink:0; text-align:center">
                 <div class="overview-score-ring" style="background:${goalRing}; margin:0;">
                   <div class="overview-score-center" style="display:flex; flex-direction:column; align-items:center; justify-content:center;">
-                    <div class="overview-score-value" style="font-size:24px;">${goalProgressPct}%</div>
+                    <div class="overview-score-value" style="font-size:24px;">${faPct(goalProgressPct)}</div>
                     <div style="font-size:10px; color:var(--text-secondary); margin-top:2px;" data-i18n="goal_planning_on_track_goals">On Track</div>
                   </div>
                 </div>

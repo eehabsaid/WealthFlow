@@ -25,6 +25,12 @@ def _diversification_suffix(rating: str) -> str:
     return "concentrated"
 
 
+def _spending_vs_usual_pct(ctx: OverviewContext):
+    """Month-to-date spending vs one usual month, in % (None without a baseline)."""
+    baseline = ctx.spending_alert.get("baseline") or 0
+    return round((ctx.this_month_spending / baseline - 1.0) * 100.0, 1) if baseline > 0 else None
+
+
 def build_executive_summary(ctx: OverviewContext) -> None:
     """Phase 8: Structured AI summary parameters (text comes only from i18n keys; numbers match the cards)."""
     target_months = advisor_config.get_int("EMERGENCY_FUND_TARGET_MONTHS")
@@ -81,6 +87,6 @@ def build_executive_summary(ctx: OverviewContext) -> None:
         "diversification_status_key": f"overview_diversification_{diversification}",
         "goals_total": ctx.goals_total,
         "goals_on_track": ctx.goals_on_track + ctx.goals_completed,
-        "spending_increase_pct": round(ctx.spending_increase, 1),
+        "spending_vs_usual_pct": _spending_vs_usual_pct(ctx),
         "recommendation_paragraphs": rec_paragraphs,
     }

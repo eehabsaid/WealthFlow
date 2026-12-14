@@ -19,8 +19,6 @@ def add_investment_recommendation(
     rec: object,
     reason_key: str,
     reason_params: Dict[str, float | int],
-    text: str,
-    reason_text: str,
     priority: str = "medium",
 ) -> None:
     ctx.investment_recommendations.append(rec)
@@ -36,8 +34,6 @@ def add_investment_recommendation(
             "params": params,
             "reason_key": reason_key,
             "reason_params": reason_params,
-            "text": text,
-            "reason_text": reason_text,
             "priority": priority,
         }
     )
@@ -49,8 +45,6 @@ def add_financial_recommendation(
     key: str,
     reason_key: str,
     reason_params: Dict[str, float | int],
-    text: str,
-    reason_text: str,
     priority: str,
 ) -> None:
     service._append_unique(ctx.financial_recommendations, key)
@@ -60,8 +54,6 @@ def add_financial_recommendation(
             "params": {},
             "reason_key": reason_key,
             "reason_params": reason_params,
-            "text": text,
-            "reason_text": reason_text,
             "priority": priority,
         }
     )

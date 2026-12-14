@@ -12,7 +12,7 @@ function _renderOverview(payload) {
   if (!container) return;
 
   const kpis = payload.kpis || {};
-  const totalNetWorth = Number(kpis.total_net_worth || 0);
+  const totalNetWorth = faNumOrNull(kpis.total_net_worth);
 
   // 1. Graceful Empty State check
   if (totalNetWorth <= 10.0) {
@@ -43,7 +43,7 @@ function _renderOverview(payload) {
   const risk = payload.risk || payload.risk_profile || {};
   const asOf = payload.as_of || { day: "", month_key: "", year: "", time: "" };
 
-  const healthScore = Number(payload.health_score || 0);
+  const healthScore = faNumOrNull(payload.health_score);
 
   // Health Score Color Indicator (Standardized Theme Colors)
   let healthColor = "var(--accent-green)";
@@ -69,12 +69,12 @@ function _renderOverview(payload) {
   const { isUp: nwTrendIsUp, text: nwTrendText } = buildOverviewNwTrend(kpis);
 
   // Cash Flow expected change
-  const cfChangeVal = Number(cashFlow.expected_change_30d || 0);
+  const cfChangeVal = faNumOrNull(cashFlow.expected_change_30d);
   const cfChangeSign = cfChangeVal >= 0 ? "+" : "";
   const cfChangeClass = cfChangeVal >= 0 ? "up" : "down";
 
   // Wealth Growth expected growth
-  const wgGrowthVal = Number(wealthGrowth.expected_growth_pct || 0);
+  const wgGrowthVal = faNumOrNull(wealthGrowth.expected_growth_pct);
   const wgGrowthSign = wgGrowthVal >= 0 ? "+" : "";
 
   // Dynamic Opportunities list with colored severity badge and empty state fallback

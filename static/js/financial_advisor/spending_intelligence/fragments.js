@@ -18,10 +18,10 @@ function _buildSpendingIntelligenceHeaderFragments(payload) {
   `;
 
   // 1. Executive Summary (Main hero card)
-  const totalExpenses = payload?.total_expenses_recorded || 0;
-  const totalTx = payload?.total_transactions || 0;
-  const monthsHistory = payload?.months_history || 0;
-  const avgTxMonth = payload?.avg_transactions_per_month || 0;
+  const totalExpenses = faNumOrNull(payload?.total_expenses_recorded);
+  const totalTx = faNumOrNull(payload?.total_transactions);
+  const monthsHistory = faNumOrNull(payload?.months_history);
+  const avgTxMonth = faNumOrNull(payload?.avg_transactions_per_month);
 
   const periodStrObj = { months: monthsHistory };
 

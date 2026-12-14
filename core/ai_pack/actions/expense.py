@@ -16,16 +16,13 @@ from ai.services.actions.common import (
     one_of,
     pick_by_name,
 )
+from ai.services.user_messages import message
 
 METHODS = {"cash": "Cash", "card": "Card", "bank transfer": "Bank Transfer", "other": "Other"}
-ERRORS = {
-    "bank_account_required": "This payment method needs a bank account.",
-    "category_not_found": "That category does not exist.",
-    "matching_balance_entry_not_found": "There is no balance entry to take this payment from.",
-    "insufficient_balance": "The balance is too low for this amount.",
-    "readonly_mirrored_expense": "This expense mirrors a fixed-asset record and cannot be changed here.",
-    "exchange_rate_missing": "No exchange rate is available for this currency and date.",
-}
+ERROR_KEYS = (
+    "bank_account_required", "category_not_found", "matching_balance_entry_not_found",
+    "insufficient_balance", "readonly_mirrored_expense", "exchange_rate_missing",
+)
 
 
 def _row(e: Expense) -> dict:
@@ -157,6 +154,6 @@ def execute(user, op: str, params: dict) -> str:
         ExpenseService.delete_expense(params["id"], user)
         return f"Expense #{params['id']} deleted."
     except ValueError as exc:
-        raise ActionError(ERRORS.get(str(exc), "The expense could not be saved.")) from None
+        raise ActionError(message(f"action_{exc}" if str(exc) in ERROR_KEYS else "action_expense_not_saved")) from None
     except Expense.DoesNotExist:
-        raise ActionError("That expense no longer exists.") from None
+        raise ActionError(message("action_expense_gone")) from None

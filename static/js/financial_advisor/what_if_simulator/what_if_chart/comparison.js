@@ -7,9 +7,9 @@ function _buildComparisonRowsHtml(data) {
   const adj = data.adjusted || {};
   const delta = data.delta || {};
 
-  const nwBase = base.net_worth_12m || 0;
-  const nwAdj = adj.net_worth_12m || 0;
-  const nwDeltaVal = delta.net_worth_12m || 0;
+  const nwBase = faNumOrNull(base.net_worth_12m);
+  const nwAdj = faNumOrNull(adj.net_worth_12m);
+  const nwDeltaVal = faNumOrNull(delta.net_worth_12m);
   const nwFav = delta.net_worth_12m_favorable;
   const nwBadgeBg = nwFav
     ? "rgba(34,197,94,0.15)"
@@ -22,9 +22,9 @@ function _buildComparisonRowsHtml(data) {
       ? "var(--text-muted, #9ca3af)"
       : "var(--accent-red, #ef4444)";
 
-  const riskBase = base.risk_score || 0;
-  const riskAdj = adj.risk_score || 0;
-  const riskDeltaVal = delta.risk_score || 0;
+  const riskBase = faNumOrNull(base.risk_score);
+  const riskAdj = faNumOrNull(adj.risk_score);
+  const riskDeltaVal = faNumOrNull(delta.risk_score);
   const riskFav = delta.risk_score_favorable;
   const riskBadgeBg = riskFav
     ? "rgba(34,197,94,0.15)"
@@ -58,9 +58,9 @@ function _buildComparisonRowsHtml(data) {
       <div class="p-3 rounded d-flex flex-column flex-xl-row justify-content-between align-items-xl-center gap-2" style="background:var(--bg-tertiary); border:1px solid var(--border-color);">
         <div class="fw-medium text-nowrap" style="color:var(--text-primary);" data-i18n="whatif_networth_12m">Net Worth (12 months)</div>
         <div class="d-flex align-items-center gap-2 gap-sm-3 flex-wrap justify-content-start justify-content-xl-end">
-          <span class="small text-nowrap" style="color:var(--text-secondary);">${_money(nwBase)}</span>
+          <span class="small text-nowrap" style="color:var(--text-secondary);">${faMoney(nwBase)}</span>
           <i class="bi bi-arrow-right text-muted flex-shrink-0"></i>
-          <span class="fw-bold text-nowrap" style="color:var(--text-primary);">${_money(nwAdj)}</span>
+          <span class="fw-bold text-nowrap" style="color:var(--text-primary);">${faMoney(nwAdj)}</span>
           <span class="badge px-2 py-1 fw-semibold flex-shrink-0" style="background:${nwBadgeBg}; color:${nwBadgeColor};">
             ${_fmtDelta(nwDeltaVal)}
           </span>

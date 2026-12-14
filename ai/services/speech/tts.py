@@ -12,6 +12,7 @@ from ai.services.speech import client
 from ai.services.speech.settings import get_speech_config, speech_runtime_enabled
 from ai.services.speech.text_prep import speech_chunks
 from ai.services.speech.voice_sample import voice_sample_path
+from ai.services.user_messages import message
 
 _ARABIC_RANGES = ((0x0600, 0x06FF), (0x0750, 0x077F), (0x08A0, 0x08FF), (0xFB50, 0xFDFF), (0xFE70, 0xFEFF))
 
@@ -103,7 +104,7 @@ def synthesize_speech(text):
     """Markdown text -> (audio bytes, mime). One voice profile is chosen for the whole text."""
     chunks = speech_chunks(text)
     if not chunks:
-        raise RuntimeError("There is no speakable text")
+        raise RuntimeError(message("speech_no_text"))
     cfg = select_tts_profile(" ".join(chunks))
     audio, mime = [], ""
     for chunk in chunks:

@@ -1785,8 +1785,6 @@
   "overview_alert_emergency_fund_low_desc": "لديك مدخرات تغطي مصروفات {months} أشهر فقط.",
   "overview_alert_cert_maturing_title": "تستحق الشهادة خلال {days} يومًا",
   "overview_alert_cert_maturing_desc": "ستستحق شهادة بقيمة {amount} {base} في {date}.",
-  "overview_alert_spending_increased_title": "زيادة الإنفاق",
-  "overview_alert_spending_increased_desc": "حتى الآن هذا الشهر، إنفاقك يتجاوز وتيرتك المعتادة بنسبة {pct}%.",
   "overview_alert_mortgage_due_title": "قسط التمويل العقاري مستحق قريباً",
   "overview_alert_mortgage_due_desc": "المبلغ: {amount} {base}. تاريخ الاستحقاق: {date}.",
   "overview_alert_insurance_up_to_date_title": "مدفوعات التأمين محدثة",
@@ -3224,5 +3222,13 @@
   "ai_grp_speech_desc": "خدمات صوتية اختيارية تُهيأ بشكل مستقل عن نماذج النصوص.",
   "ai_grp_image_desc": "إنشاء الصور وتعديلها اختيارياً بواسطة وكيل الذكاء الاصطناعي عبر مزوّد قابل للضبط.",
   "budget_history_status_near": "قريبة من الحد",
-  "btn_disable": "تعطيل"
+  "btn_disable": "تعطيل",
+  "overview_alert_spending_month_exceeded_title": "الإنفاق أعلى من شهرك المعتاد",
+  "overview_alert_spending_month_exceeded_desc": "أنفقت حتى الآن هذا الشهر {pct}% أكثر من شهرك الكامل المعتاد.",
+  "overview_alert_spending_projected_title": "الإنفاق في طريقه لتجاوز شهرك المعتاد",
+  "overview_alert_spending_projected_desc": "بوتيرة هذا الشهر ستنفق نحو {pct}% أكثر من شهرك المعتاد.",
+  "financial_advisor_no_data": "لا توجد بيانات",
+  "spending_intelligence_change_from_previous_month": "التغير عن الشهر السابق",
+  "opportunity_detection_target_at_least": "الهدف على الأقل",
+  "overview_kpi_precious_metals": "المعادن الثمينة: {amount}"
 }

@@ -37,7 +37,7 @@ function _renderGoalPlanningMilestonesSection(milestones) {
                   </div>
                   <div class="goal-milestone-side">
                     <span class="portfolio-severity-badge portfolio-badge-info" data-i18n="${item.priority_key || "goal_planning_priority_medium"}"></span>
-                    <small><span data-i18n="goal_planning_monthly_required"></span>: ${fmt(Number(item.monthly_required_base || 0))} / <span data-i18n="goal_planning_months_short"></span></small>
+                    <small><span data-i18n="goal_planning_monthly_required"></span>: ${faMoney(item.monthly_required_base)} / <span data-i18n="goal_planning_months_short"></span></small>
                   </div>
                 </div>
               `
@@ -119,7 +119,7 @@ function _renderGoalPlanningWarnings(warnings) {
   const rows = warnings
     .map(
       (item) =>
-        `<div class="small">${_escapeHtml(item.goal_name || "")}: ${_escapeHtml(t(item.key))}</div>`
+        `<div class="small">${faNameHtml(item.goal_name || "")}: ${_escapeHtml(t(item.key))}</div>`
     )
     .join("");
   return `<div class="alert alert-warning mb-3" role="alert">${rows}</div>`;

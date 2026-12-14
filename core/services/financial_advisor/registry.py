@@ -38,6 +38,9 @@ _request_cache: ContextVar[dict | None] = ContextVar("advisor_request_cache", de
 
 @contextmanager
 def advisor_request_cache() -> Iterator[None]:
+    if _request_cache.get() is not None:  # already inside one answer: share its cache instead of starting a second one
+        yield
+        return
     token = _request_cache.set({})
     try:
         yield

@@ -1,12 +1,11 @@
 from __future__ import annotations
 
-import calendar
-
 from django.db.models import Sum
 
 from core.models import Expense
 from core.services.financial_advisor import advisor_config
 from core.services.financial_advisor.overview_service.context import OverviewContext
+from core.services.financial_advisor.overview_service.spending_alert import evaluate_spending
 
 
 def gather_subservice_payloads(ctx: OverviewContext) -> None:
@@ -97,9 +96,4 @@ def extract_spending_trend(ctx: OverviewContext) -> None:
     ).exclude(source_type__in=excluded).aggregate(total=Sum("amount_base"))["total"]
     ctx.this_month_spending = float(spent or 0.0)
 
-    # Month to date versus the baseline for the same elapsed share of the month (not a projection).
-    days_in_month = calendar.monthrange(today.year, today.month)[1]
-    expected_so_far = ctx.avg_monthly_expenses * today.day / days_in_month
-    ctx.spending_increase = 0.0
-    if expected_so_far > 0:
-        ctx.spending_increase = ((ctx.this_month_spending - expected_so_far) / expected_so_far) * 100.0
+    ctx.spending_alert = evaluate_spending(ctx.this_month_spending, ctx.avg_monthly_expenses, today)

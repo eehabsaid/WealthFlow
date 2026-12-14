@@ -90,8 +90,9 @@ def build_alerts(ctx: OverviewContext) -> None:
             icon="bi-clock-fill",
         ))
 
-    if ctx.spending_increase > advisor_config.get_float("OVERVIEW_SPENDING_ALERT_PCT"):
-        alerts.append(_alert("warning", "spending_increased", "spending-intelligence", {"pct": round(ctx.spending_increase, 1)}))
+    spending = ctx.spending_alert
+    if spending.get("mode"):
+        alerts.append(_alert(spending["level"], f"spending_{spending['mode']}", "spending-intelligence", {"pct": spending["pct"]}))
 
     mortgage = _upcoming_mortgage(ctx)
     if mortgage:

@@ -25,7 +25,7 @@ function buildOverviewRow1Html(ctx) {
   } = ctx;
   const nwTrendCompact =
     kpis && kpis.net_worth_growth_yoy != null && nwTrendIsUp !== null
-      ? `${nwTrendIsUp ? "↑" : "↓"} ${fmt(Math.abs(kpis.net_worth_growth_yoy))}${isArabicUI() ? "٪" : "%"}`
+      ? `${nwTrendIsUp ? "↑" : "↓"} ${faPct(Math.abs(kpis.net_worth_growth_yoy))}`
       : "";
   const asOf = (payload && payload.as_of) || {};
   const asOfText = asOf.day
@@ -127,10 +127,10 @@ function buildOverviewRow1Html(ctx) {
                   <span style="color: var(--text-secondary); flex-shrink:0; white-space:nowrap;" data-i18n="goal_planning_goal_progress">Goals</span>
                   <span style="flex:1; border-bottom:1px dotted var(--border-color); margin:0 8px; align-self:flex-end; opacity:0.4; min-width:12px;"></span>
                   <span class="fw-bold text-end" style="color:var(--text-primary); flex-shrink:0; white-space:nowrap;">
-                    <span style="color: var(--accent-green);">${goals.completed || 0}</span> / 
-                    <span style="color: var(--accent-primary);">${goals.on_track || 0}</span> / 
-                    <span style="color: var(--warning);">${goals.needs_attention || 0}</span> / 
-                    <span style="color: var(--accent-red);">${goals.delayed || 0}</span>
+                    <span style="color: var(--accent-green);">${faCount(goals.completed)}</span> / 
+                    <span style="color: var(--accent-primary);">${faCount(goals.on_track)}</span> / 
+                    <span style="color: var(--warning);">${faCount(goals.needs_attention)}</span> / 
+                    <span style="color: var(--accent-red);">${faCount(goals.delayed)}</span>
                   </span>
                 </div>
 

@@ -90,7 +90,7 @@ def from_tool_calls(message: Any, user: Any) -> tuple[str, str | None] | None:
     for index, call in enumerate(calls):
         args = call.get("arguments") or {}
         title = str(args.get("title") or "")
-        specs = args.get("datasets") if isinstance(args.get("datasets"), list) else ([args["dataset"]] if args.get("dataset") else [])
+        specs: list = list(args.get("datasets") or []) if isinstance(args.get("datasets"), list) else ([args["dataset"]] if args.get("dataset") else [])
         for spec in specs:
             try:
                 parts.append(dataset_markdown(user, spec, cfg.max_rows, title if len(specs) == 1 else ""))

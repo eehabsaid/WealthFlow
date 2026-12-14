@@ -13,7 +13,7 @@ function _buildPortfolioOptimizerFragments(payload) {
   const expenseBaseline = payload?.expense_baseline || {};
   const cards = (allocation.cards || []).filter((card) => card.key !== "banks");
 
-  const scoreValue = Number(health.score || 0);
+  const scoreValue = faNumOrNull(health.score);
   const scoreRing = `conic-gradient(#34c759 ${Math.max(0, Math.min(100, scoreValue))}%, rgba(123,147,201,0.20) 0)`;
 
   const allocationCardsHtml = cards
@@ -21,7 +21,7 @@ function _buildPortfolioOptimizerFragments(payload) {
       (card) => `
     <div class="portfolio-allocation-card ${_portfolioStatusClass(card.status)}">
       <div class="portfolio-allocation-title" data-i18n="${card.label_key}"></div>
-      <div class="portfolio-allocation-value">${fmt(Number(card.value || 0))}</div>
+      <div class="portfolio-allocation-value">${faMoney(card.value)}</div>
       <div class="portfolio-allocation-pct">${fmtPct(Number(card.percentage || 0))}</div>
       <div class="portfolio-allocation-range">
         <span data-i18n="portfolio_optimizer_recommended"></span>
@@ -51,9 +51,9 @@ function _buildPortfolioOptimizerFragments(payload) {
       <tr>
         <td>${item.asset || t("portfolio_optimizer_no_data", "No data available")}</td>
         <td>${item.type || "-"}</td>
-        <td>${fmt(Number(item.value || 0))}</td>
+        <td>${faMoney(item.value)}</td>
         <td>${fmtPct(Number(item.portfolio_pct || 0))}</td>
-        <td class="${Number(item.gain || 0) >= 0 ? "portfolio-gain-up" : "portfolio-gain-down"}">${Number(item.gain || 0) >= 0 ? "+" : ""}${fmt(Number(item.gain || 0))}</td>
+        <td class="${Number(item.gain || 0) >= 0 ? "portfolio-gain-up" : "portfolio-gain-down"}">${Number(item.gain || 0) >= 0 ? "+" : ""}${faMoney(item.gain)}</td>
       </tr>
     `
         )

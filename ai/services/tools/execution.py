@@ -18,6 +18,7 @@ from ai.packs import registry as packs_registry
 from ai.services.tools.rejections import make_rejection
 from ai.services.tools.schema_validation import coerce_and_validate
 from ai.services.tools.permissions import resolve_granted_tier, tool_allowed_at_tier, tool_tier
+from ai.services.user_messages import message
 
 logger = logging.getLogger(__name__)
 
@@ -62,7 +63,7 @@ def validate_and_execute_tool(
     # unambiguous string->bool/int/list coercion happens here, see schema_validation.py)
     for field in required_fields:
         if field not in clean_params or clean_params[field] is None:
-            return make_rejection(clean_name, timestamp, clean_params, f"Missing required parameter '{field}'")
+            return make_rejection(clean_name, timestamp, clean_params, message("tool_missing_param", field=field))
 
     clean_params, type_error = coerce_and_validate(fn_schema, clean_params)
     if type_error:
@@ -78,11 +79,11 @@ def validate_and_execute_tool(
 
     # Rule 3: Authenticated User Check
     if not user or not getattr(user, "is_authenticated", False):
-        return make_rejection(clean_name, timestamp, clean_params, "User authentication required")
+        return make_rejection(clean_name, timestamp, clean_params, message("tool_auth_required"))
 
     # Rule 4: Authorization Check
     if not getattr(user, "is_active", True):
-        return make_rejection(clean_name, timestamp, clean_params, "User account is inactive")
+        return make_rejection(clean_name, timestamp, clean_params, message("tool_account_inactive"))
 
     # Rule 5: business rules supplied by packs (e.g. an event schema inside create_scenario)
     for validator in packs_registry().business_validators:

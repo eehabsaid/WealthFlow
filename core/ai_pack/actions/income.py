@@ -9,6 +9,7 @@ from core.models import SalaryEntry
 from core.services.salary.salary_service import SalaryService
 
 from ai.services.actions.common import ActionError, changed_rows, money, one_of
+from ai.services.user_messages import message
 
 FIELDS = ("expected", "paid", "bonus")
 
@@ -56,4 +57,4 @@ def execute(user, op: str, params: dict) -> str:
         SalaryService().update_salary(params["id"], params["data"], user)
         return f"Salary entry #{params['id']} updated."
     except SalaryEntry.DoesNotExist:
-        raise ActionError("That salary entry no longer exists.") from None
+        raise ActionError(message("action_salary_gone")) from None

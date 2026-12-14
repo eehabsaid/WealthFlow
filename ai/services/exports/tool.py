@@ -25,7 +25,7 @@ def generate_file(user: Any, params: dict) -> dict:
     fmt = get_format(params.get("format"))
     if fmt is None:
         return {"error": f"Unsupported format '{params.get('format')}'", "supported_formats": [f.key for f in all_formats()]}
-    specs = params.get("datasets") if isinstance(params.get("datasets"), list) else ([params["dataset"]] if params.get("dataset") else [])
+    specs: list = list(params.get("datasets") or []) if isinstance(params.get("datasets"), list) else ([params["dataset"]] if params.get("dataset") else [])
     table, content = params.get("table"), params.get("content")
     if not specs and not isinstance(table, dict) and not content:
         return {"error": "give a `dataset` (database query), a `table`, or text/code `content`"}

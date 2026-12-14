@@ -1789,8 +1789,6 @@
   "overview_alert_emergency_fund_low_desc": "You have only {months} months of expenses saved.",
   "overview_alert_cert_maturing_title": "Certificate matures in {days} days",
   "overview_alert_cert_maturing_desc": "A certificate for {amount} {base} will mature on {date}.",
-  "overview_alert_spending_increased_title": "Spending increased",
-  "overview_alert_spending_increased_desc": "So far this month, your spending is running {pct}% ahead of your usual pace.",
   "overview_alert_mortgage_due_title": "Mortgage payment due soon",
   "overview_alert_mortgage_due_desc": "Amount: {amount} {base}. Due date: {date}.",
   "overview_alert_insurance_up_to_date_title": "Insurance payments are up to date",
@@ -3224,5 +3222,13 @@
   "ai_grp_speech_desc": "Optional speech services, configured independently from text AI.",
   "ai_grp_image_desc": "Optional image creation and editing by the AI agent through a configurable provider.",
   "budget_history_status_near": "Near limit",
-  "btn_disable": "Disable"
+  "btn_disable": "Disable",
+  "overview_alert_spending_month_exceeded_title": "Spending above your usual month",
+  "overview_alert_spending_month_exceeded_desc": "This month so far you have already spent {pct}% more than your usual full month.",
+  "overview_alert_spending_projected_title": "Spending on pace to exceed your usual month",
+  "overview_alert_spending_projected_desc": "At this month's pace you will spend about {pct}% more than your usual month.",
+  "financial_advisor_no_data": "No data",
+  "spending_intelligence_change_from_previous_month": "Change from previous month",
+  "opportunity_detection_target_at_least": "target at least",
+  "overview_kpi_precious_metals": "Precious metals: {amount}"
 }

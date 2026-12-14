@@ -11,6 +11,7 @@ from ai.models.ai_attachment import AIAttachment
 from ai.models.ai_attachment import GENERATED_PREFIX
 
 from ai.services.image_generation.providers.base import ImageProviderError, SourceImage
+from ai.services.user_messages import message
 
 FORMATS = {"PNG": ("image/png", "png"), "JPEG": ("image/jpeg", "jpg"), "WEBP": ("image/webp", "webp")}
 MAX_BYTES = 20 * 1024 * 1024
@@ -24,9 +25,9 @@ def inspect_image(data: bytes) -> tuple[str, str, tuple[int, int]]:
         with Image.open(io.BytesIO(data)) as img:
             fmt, size = img.format, img.size
     except Exception:
-        raise ImageProviderError("The provider did not return a valid image.") from None
+        raise ImageProviderError(message("image_invalid")) from None
     if fmt not in FORMATS or len(data) > MAX_BYTES:
-        raise ImageProviderError("The provider returned an unsupported or oversized image.")
+        raise ImageProviderError(message("image_unsupported"))
     return FORMATS[fmt][0], FORMATS[fmt][1], size
 
 
@@ -43,11 +44,11 @@ def resolve_source(user, source_id=None, use_previous: bool = False) -> SourceIm
     if source_id not in (None, ""):
         item = qs.filter(pk=source_id).first() if str(source_id).isdigit() else None
         if item is None:
-            raise ImageProviderError("The image to edit was not found among your images.")
+            raise ImageProviderError(message("image_source_missing"))
     elif use_previous:
         item = qs.order_by("-id").first()
         if item is None:
-            raise ImageProviderError("There is no earlier image to edit. Ask the user to attach one.")
+            raise ImageProviderError(message("image_no_previous"))
     else:
         return None
     return SourceImage(data=bytes(item.data or b""), name=item.name, mime=item.mime)

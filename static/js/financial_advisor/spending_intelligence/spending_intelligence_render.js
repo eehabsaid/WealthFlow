@@ -90,7 +90,7 @@ function _renderMonthlyTrendBars(payload, selectedCatId = "all") {
           const icon = isIncrease ? "▲" : "▼";
           diffHtml = `
             <div style="text-align:center;">
-              <div style="font-size:12px; color:${color}; font-weight:700;" title="Change from previous month">${icon} ${Math.abs(diffPct).toFixed(1)}%</div>
+              <div style="font-size:12px; color:${color}; font-weight:700;" title="${_escapeHtml(t("spending_intelligence_change_from_previous_month"))}">${icon} ${faPct(Math.abs(diffPct))}</div>
               <div style="font-size:10px; color:rgba(123,147,201,0.7); margin-top:2px;" data-i18n="spending_intelligence_compared_prev"></div>
             </div>
           `;
@@ -137,7 +137,7 @@ function _buildKeyFindingsHtml(keyFindings) {
   if (keyFindings.most_frequent) {
     const mf = keyFindings.most_frequent;
     const catAvg = mf.count > 0 ? mf.avg_per_tx : 0;
-    const catNameHtml = `<b>${wfEsc(mf.name)}</b>`;
+    const catNameHtml = `<b><bdi dir="auto">${wfEsc(mf.name)}</bdi></b>`;
     const paramsObj = {
       category: catNameHtml,
       count: mf.count,

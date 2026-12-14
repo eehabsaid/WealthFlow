@@ -26,9 +26,9 @@ function _buildWealthGrowthFragments(payload) {
         <div class="asset-summary-card h-100" style="background:var(--bg-tertiary); border-color:rgba(26,110,245,0.25); box-shadow:0 0 0 1px rgba(255,255,255,0.02) inset;">
           <div class="asset-summary-label" style="color:var(--text-primary); font-weight:700;" data-i18n="${_scenarioTitle(key)}"></div>
           <div style="color:var(--text-primary); font-size:12px; margin-bottom:8px; opacity:0.9;" data-i18n="wealth_growth_scenario_label"></div>
-          <div class="asset-summary-value" style="font-size:1.5rem; color:var(--text-primary);">${_money(card.forecast || 0)}</div>
+          <div class="asset-summary-value" style="font-size:1.5rem; color:var(--text-primary);">${faMoney(card.forecast)}</div>
           <div style="margin-top:8px; color:var(--text-primary); font-size:12px;">
-            <span data-i18n="wealth_growth_difference"></span>: ${_money(card.difference || 0)}
+            <span data-i18n="wealth_growth_difference"></span>: ${faMoney(card.difference)}
           </div>
           <div style="color:var(--text-primary); font-size:12px;">
             <span data-i18n="wealth_growth_growth_pct"></span>: ${fmtPct(card.growth_pct || 0)}
@@ -48,9 +48,9 @@ function _buildWealthGrowthFragments(payload) {
         <div class="asset-summary-card h-100" style="background:var(--bg-tertiary); border-color:rgba(26,110,245,0.18); box-shadow:0 0 0 1px rgba(255,255,255,0.02) inset;">
           <div class="asset-summary-label" style="color:var(--text-primary); font-weight:700;" data-i18n="${_wealthComponentTitle(key)}"></div>
           <div style="display:grid;gap:6px;">
-            <div style="color:var(--text-primary);"><span style="font-weight:600;" data-i18n="wealth_growth_current"></span>: ${_money(item.current || 0)}</div>
-            <div style="color:var(--text-primary);"><span style="font-weight:600;" data-i18n="wealth_growth_forecast"></span>: ${_money(item.forecast || 0)}</div>
-            <div style="color:var(--text-primary);"><span style="font-weight:600;" data-i18n="wealth_growth_difference"></span>: ${_money(item.difference || 0)}</div>
+            <div style="color:var(--text-primary);"><span style="font-weight:600;" data-i18n="wealth_growth_current"></span>: ${faMoney(item.current)}</div>
+            <div style="color:var(--text-primary);"><span style="font-weight:600;" data-i18n="wealth_growth_forecast"></span>: ${faMoney(item.forecast)}</div>
+            <div style="color:var(--text-primary);"><span style="font-weight:600;" data-i18n="wealth_growth_difference"></span>: ${faMoney(item.difference)}</div>
             <div style="color:var(--text-primary); display:flex; align-items:center; margin-top:2px;">
               <span style="font-weight:600;" data-i18n="wealth_growth_growth_pct"></span><span style="margin-inline-start:2px;margin-inline-end:8px;">:</span>
               ${(() => {

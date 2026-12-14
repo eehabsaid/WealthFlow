@@ -8,6 +8,7 @@ from core.models import Expense
 from core.services.financial_advisor.overview_service.alerts import build_alerts
 from core.services.financial_advisor.overview_service.context import OverviewContext
 from core.services.financial_advisor.overview_service.metrics_extraction import extract_spending_trend
+from core.services.financial_advisor.overview_service.spending_alert import evaluate_spending
 from core.services.financial_advisor.spending_intelligence_service.service import SpendingIntelligenceService
 
 TODAY = date(2026, 12, 11)
@@ -38,22 +39,46 @@ class SpendingTests(TestCase):
         self.assertIn("spending_intelligence_insight_increased", keys)
         self.assertNotIn("spending_intelligence_insight_decreased", keys)
 
-    def test_overview_spending_alert_is_month_to_date_against_the_baseline(self):
-        for month_start in (date(2026, 9, 1), date(2026, 10, 1), date(2026, 11, 1)):
-            self._add(month_start, 3100)
-        self._add(date(2026, 12, 3), 2000)  # baseline 3100 * 11/31 = 1100 expected so far
+    def _spending_alerts(self, spent: float, baseline: float, today: date):
+        service = SimpleNamespace(owner=self.user, today=today)
+        ctx = OverviewContext(service=service)
+        ctx.avg_monthly_expenses, ctx.this_month_spending = baseline, spent
+        ctx.spending_alert = evaluate_spending(spent, baseline, today)
+        ctx.has_expense_baseline, ctx.emergency_months = True, 8.0
+        ctx.nearest_maturity, ctx.cash_flow_payload = {}, {"timeline": []}
+        build_alerts(ctx)
+        return ctx.spending_alert, [a for a in ctx.alerts_sorted if a["title_key"].startswith("overview_alert_spending_")]
+
+    def test_month_to_date_spending_is_read_from_real_expenses(self):
+        self._add(date(2026, 12, 3), 2000)
         service = SimpleNamespace(owner=self.user, today=TODAY)
         ctx = OverviewContext(service=service)
         ctx.avg_monthly_expenses = 3100.0
         extract_spending_trend(ctx)
         self.assertEqual(ctx.this_month_spending, 2000.0)
-        self.assertAlmostEqual(ctx.spending_increase, (2000 - 1100) / 1100 * 100, places=1)
-        ctx.has_expense_baseline, ctx.emergency_months = True, 8.0
-        ctx.nearest_maturity, ctx.cash_flow_payload = {}, {"timeline": []}
-        build_alerts(ctx)
-        spending = [a for a in ctx.alerts_sorted if a["title_key"] == "overview_alert_spending_increased_title"]
-        self.assertEqual(spending[0]["severity"], "warning")
-        self.assertNotIn("title_fallback", spending[0])
+        self.assertEqual(ctx.spending_alert["mode"], "projected")  # day 11 pace: 2000/11*31 is far above 3100
+
+    def test_early_month_lump_below_a_usual_month_does_not_warn_before_the_minimum_days(self):
+        result, alerts = self._spending_alerts(2000.0, 3100.0, date(2026, 12, 5))
+        self.assertIsNone(result["mode"])
+        self.assertEqual(alerts, [])
+
+    def test_genuinely_high_month_warns_against_a_full_usual_month(self):
+        result, alerts = self._spending_alerts(3600.0, 3100.0, TODAY)
+        self.assertEqual(result["mode"], "month_exceeded")
+        self.assertEqual(alerts[0]["title_key"], "overview_alert_spending_month_exceeded_title")
+        self.assertEqual(alerts[0]["severity"], "warning")
+        danger, _ = self._spending_alerts(4200.0, 3100.0, TODAY)
+        self.assertEqual(danger["level"], "danger")
+
+    def test_run_rate_projection_warns_after_the_minimum_days(self):
+        result, alerts = self._spending_alerts(2000.0, 3100.0, date(2026, 12, 15))
+        self.assertEqual(result["mode"], "projected")
+        self.assertEqual(alerts[0]["title_key"], "overview_alert_spending_projected_title")
+
+    def test_normal_month_and_no_history_do_not_warn(self):
+        self.assertIsNone(self._spending_alerts(1000.0, 3100.0, TODAY)[0]["mode"])
+        self.assertIsNone(self._spending_alerts(500.0, 0.0, TODAY)[0]["mode"])
 
     def test_mortgage_alert_only_when_an_installment_is_really_due_soon(self):
         service = SimpleNamespace(owner=self.user, today=TODAY)

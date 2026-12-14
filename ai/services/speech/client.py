@@ -7,6 +7,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from ai.services.speech.settings import get_speech_config
+from ai.services.user_messages import message
 
 
 def _request(url, body, headers, timeout, retries=0):
@@ -25,13 +26,13 @@ def _request(url, body, headers, timeout, retries=0):
                 continue
             detail = " ".join(detail.split())[:500]
             suffix = f": {detail}" if detail else ""
-            raise RuntimeError(f"Speech API returned HTTP {exc.code}{suffix}") from None
+            raise RuntimeError(message("speech_http", code=exc.code, suffix=suffix)) from None
         except (URLError, TimeoutError, OSError):
             if attempt < retries:
                 time.sleep(attempt + 1)
                 continue
-            raise RuntimeError("Speech API connection failed or timed out") from None
-    raise RuntimeError("Speech API request failed")
+            raise RuntimeError(message("speech_connection")) from None
+    raise RuntimeError(message("speech_failed"))
 
 
 def _auth_headers(cfg):

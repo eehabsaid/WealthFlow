@@ -46,7 +46,7 @@ function _buildCashFlowSummaryHtml(summary) {
   const largestEvent = summary.largest_cash_event || {};
   const nearestMaturity = summary.nearest_certificate_maturity || {};
   const lowest = summary.lowest_balance || {};
-  const monthly = _money(summary.estimated_monthly_spending || 0);
+  const monthly = faMoney(summary.estimated_monthly_spending);
   const assumptions = [
     "cash_flow_assumption_spending",
     "cash_flow_assumption_mortgage",
@@ -63,10 +63,10 @@ function _buildCashFlowSummaryHtml(summary) {
       <div class="card-body" style="padding:20px;">
         <div style="color:var(--text-primary); font-weight:700; margin-bottom:12px;" data-i18n="cash_flow_summary_title"></div>
         <div class="row g-3">
-          ${_cashFlowKpiCard("cash_flow_expected_increase", _money(summary.expected_increase || 0))}
-          ${_cashFlowKpiCard("cash_flow_expected_decrease", _money(summary.expected_decrease || 0))}
-          ${_cashFlowKpiCard("cash_flow_net_change", _money(summary.net_cash_change || 0))}
-          ${_cashFlowKpiCard("cash_flow_lowest_balance", _money(lowest.amount || 0), `<div style="color:var(--text-secondary); margin-bottom:6px;">${_cashFlowMonthLabel(lowest.month)}</div>`)}
+          ${_cashFlowKpiCard("cash_flow_expected_increase", faMoney(summary.expected_increase))}
+          ${_cashFlowKpiCard("cash_flow_expected_decrease", faMoney(summary.expected_decrease))}
+          ${_cashFlowKpiCard("cash_flow_net_change", faMoney(summary.net_cash_change))}
+          ${_cashFlowKpiCard("cash_flow_lowest_balance", faMoney(lowest.amount), `<div style="color:var(--text-secondary); margin-bottom:6px;">${_cashFlowMonthLabel(lowest.month)}</div>`)}
           ${_cashFlowKpiCard("cash_flow_nearest_maturity", nearestMaturity.amount != null ? _money(nearestMaturity.amount) : `<span data-i18n="no_data"></span>`, `<div style="color:var(--text-secondary); margin-bottom:6px;">${formatDate(nearestMaturity.date) || "-"}</div>`)}
           ${_cashFlowKpiCard("cash_flow_largest_cash_event", largestEvent.amount != null ? _money(Math.abs(largestEvent.amount)) : `<span data-i18n="no_data"></span>`, `<div style="color:var(--text-secondary); margin-bottom:6px;" data-i18n="${_eventTranslationKey(largestEvent.type)}"></div>`)}
         </div>

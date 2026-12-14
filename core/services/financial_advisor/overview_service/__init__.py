@@ -27,6 +27,7 @@ from core.services.financial_advisor.overview_service.ai_summary import (
 )
 from core.services.financial_advisor.overview_service.alerts import build_alerts
 from core.services.financial_advisor.overview_service.context import OverviewContext
+from core.services.financial_advisor.overview_service.kpis import build_kpis
 from core.services.financial_advisor.overview_service.metrics_extraction import (
     build_risk_block,
     build_top_appreciating_asset,
@@ -105,48 +106,7 @@ class OverviewService:
             ),
             "executive_summary": ctx.executive_summary,
             "alerts": ctx.alerts_sorted,
-            "kpis": {
-                "total_net_worth": ctx.current_nw,
-                "net_worth_growth_yoy": (
-                    ctx.expected_growth_pct if ctx.has_growth_basis else None
-                ),
-                "liquid_assets": ctx.portfolio_comp.get(
-                    "liquid_cash_certificates_base", 0.0
-                ),
-                "gold_assets": ctx.portfolio_comp.get("gold_value_base", 0.0),
-                "gold_assets_pct": round(
-                    (
-                        (
-                            ctx.portfolio_comp.get("gold_value_base", 0.0)
-                            / ctx.current_nw
-                            * 100.0
-                        )
-                        if ctx.current_nw > 0
-                        else 0.0
-                    ),
-                    1,
-                ),
-                "emergency_months": (
-                    ctx.emergency_months if ctx.has_expense_baseline else None
-                ),
-                "fixed_assets": ctx.portfolio_comp.get("fixed_assets_total_base", 0.0),
-                "fixed_assets_pct": round(
-                    (
-                        (
-                            ctx.portfolio_comp.get("fixed_assets_total_base", 0.0)
-                            / ctx.current_nw
-                            * 100.0
-                        )
-                        if ctx.current_nw > 0
-                        else 0.0
-                    ),
-                    1,
-                ),
-                "portfolio_health": ctx.health_score,
-                "portfolio_health_status_key": ctx.portfolio_health.get(
-                    "label_key", "portfolio_optimizer_health_good"
-                ),
-            },
+            "kpis": build_kpis(ctx),
             "cash_flow": {
                 "current_cash": ctx.current_cash,
                 "expected_change_30d": ctx.expected_change_30d,

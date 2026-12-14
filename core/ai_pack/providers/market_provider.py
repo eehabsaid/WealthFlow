@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from typing import Any
 from core.models import GoldPrice
+from core.services.shared.base_currency import GOLD_PRICE_CURRENCY
 from core.services.shared.latest_rates import latest_exchange_rates
 from ai.services.providers.base import BaseContextProvider
 
@@ -41,7 +42,7 @@ class MarketDataProvider(BaseContextProvider):
 
         gulf = user is not None and getattr(user, "is_authenticated", False) and is_gulf_user(user)
         if gulf:
-            qs = qs.exclude(currency_code__iexact="EGP")  # Gulf-market users have no EGP anywhere
+            qs = qs.exclude(currency_code__iexact=GOLD_PRICE_CURRENCY)  # Gulf-market users have no Egyptian-pound rates anywhere
         if limit is not None and limit > 0:
             qs = qs[:limit]
         rates = list(qs)

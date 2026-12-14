@@ -54,7 +54,7 @@ class OverviewContext:
     # Phase 6: Spending trend
     this_month_spending: float = 0.0
     timeline: List[Dict[str, Any]] = field(default_factory=list)
-    spending_increase: float = 0.0
+    spending_alert: Dict[str, Any] = field(default_factory=dict)
 
     # Phase 7: Alerts
     alerts_sorted: List[Dict[str, Any]] = field(default_factory=list)

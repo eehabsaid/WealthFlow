@@ -1785,8 +1785,6 @@
   "overview_alert_emergency_fund_low_desc": "Sie haben Ausgaben für nur {months} Monate gespart.",
   "overview_alert_cert_maturing_title": "Zertifikat läuft in {days} Tagen ab",
   "overview_alert_cert_maturing_desc": "Ein Zertifikat über {amount} {base} wird am {date} fällig.",
-  "overview_alert_spending_increased_title": "Ausgaben gestiegen",
-  "overview_alert_spending_increased_desc": "Bisher diesen Monat liegen Ihre Ausgaben um {pct}% über Ihrem üblichen Tempo.",
   "overview_alert_mortgage_due_title": "Hypothekenzahlung fällig",
   "overview_alert_mortgage_due_desc": "Betrag: {amount} {base}. Fälligkeitsdatum: {date}.",
   "overview_alert_insurance_up_to_date_title": "Versicherungszahlungen sind auf dem neuesten Stand",
@@ -3224,5 +3222,13 @@
   "ai_grp_speech_desc": "Optionale Sprachdienste, unabhängig von der Text-KI konfiguriert.",
   "ai_grp_image_desc": "Optionales Erstellen und Bearbeiten von Bildern durch den KI-Agenten über einen konfigurierbaren Anbieter.",
   "budget_history_status_near": "Nahe am Limit",
-  "btn_disable": "Deaktivieren"
+  "btn_disable": "Deaktivieren",
+  "overview_alert_spending_month_exceeded_title": "Ausgaben über Ihrem üblichen Monat",
+  "overview_alert_spending_month_exceeded_desc": "Seit Monatsbeginn haben Sie bereits {pct}% mehr ausgegeben als in einem üblichen ganzen Monat.",
+  "overview_alert_spending_projected_title": "Ausgaben überschreiten voraussichtlich Ihren üblichen Monat",
+  "overview_alert_spending_projected_desc": "Im Tempo dieses Monats geben Sie etwa {pct}% mehr aus als in Ihrem üblichen Monat.",
+  "financial_advisor_no_data": "Keine Daten",
+  "spending_intelligence_change_from_previous_month": "Veränderung zum Vormonat",
+  "opportunity_detection_target_at_least": "Ziel mindestens",
+  "overview_kpi_precious_metals": "Edelmetalle: {amount}"
 }

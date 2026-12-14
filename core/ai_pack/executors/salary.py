@@ -62,7 +62,7 @@ def _yearly(user: Any, req: QueryRequest, cur: str) -> QueryResult:
     if not years:
         return QueryResult(intro=t(lang, "sal_none_any"))
     out = [Row([str(y["year"]), money(y["total_expected"], cur), money(y["total_paid"], cur), money(y["total_bonus"], cur),
-                "-" if y["yoy_growth_pct"] is None else f"{y['yoy_growth_pct']:+.2f}%"]) for y in years]
+                "-" if y["yoy_growth_pct"] is None else f"{y['yoy_growth_pct']:+.1f}%"]) for y in years]
     sums = [sum(y[k] for y in years) for k in ("total_expected", "total_paid", "total_bonus")]
     out.append(Row([t(lang, "grand"), *(money(x, cur) for x in sums), ""], bold=True))
     return QueryResult(intro=t(lang, "sal_year_table", cur=cur), rows=out,

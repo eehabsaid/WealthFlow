@@ -1,5 +1,4 @@
 import datetime
-import time
 from django.http import JsonResponse
 from django.views import View
 
@@ -110,30 +109,14 @@ class PortfolioOptimizerView(View):
         return JsonResponse(payload)
 
 
-# Keyed by user id so one user's cached payload is never served to another
-# — a bare module-level (payload, expiry) tuple would leak across users.
-_overview_cache: dict = {}
-
-
 class OverviewView(View):
     def get(self, request):
         auth_error = _api_auth_required(request)
         if auth_error:
             return auth_error
 
-        now = time.time()
-        cached = _overview_cache.get(request.user.id)
-        if cached is not None:
-            payload, expiry = cached
-            if now < expiry:
-                return JsonResponse(payload)
-
-        _run_certificate_interest_sync()
-        payload = OverviewService(request.user, today=datetime.date.today()).payload()
-
-        _overview_cache[request.user.id] = (payload, now + 30.0)
-
-        return JsonResponse(payload)
+        _run_certificate_interest_sync()  # always fresh: a cached Overview could disagree with the other tabs
+        return JsonResponse(OverviewService(request.user, today=datetime.date.today()).payload())
 
 
 class CommitmentsCalendarView(View):

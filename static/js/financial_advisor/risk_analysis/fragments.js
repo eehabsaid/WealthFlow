@@ -14,10 +14,10 @@ window.RA.buildRiskAnalysisFragments = function ({
   priorityActions,
   incomeStability,
 }) {
-  const healthScore = Number(health.score || 0);
+  const healthScore = faNumOrNull(health.score);
   const healthRing = `conic-gradient(#34c759 ${Math.max(0, Math.min(100, healthScore))}%, rgba(123,147,201,0.20) 0)`;
 
-  const riskScore = Number(score.score || 0);
+  const riskScore = faNumOrNull(score.score);
   const riskColor = riskScore > 66 ? "#ff3b30" : riskScore > 33 ? "#ff9500" : "#34c759";
   const riskRing = `conic-gradient(${riskColor} ${Math.max(0, Math.min(100, riskScore))}%, rgba(123,147,201,0.20) 0)`;
 

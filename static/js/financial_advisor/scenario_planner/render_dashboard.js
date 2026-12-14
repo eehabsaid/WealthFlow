@@ -10,16 +10,16 @@ window.SP.buildDashboardPaneHtml = function () {
     scList.find((s) => s.id === window.SP.state.activeScenarioId) || scList[0] || base;
 
   // Deltas vs Baseline
-  const nwVal = activeSc.net_worth_12m || 0;
-  const nwBase = base.net_worth_12m || 0;
+  const nwVal = faNumOrNull(activeSc.net_worth_12m);
+  const nwBase = faNumOrNull(base.net_worth_12m);
   const nwDelta = nwVal - nwBase;
 
-  const flowVal = activeSc.monthly_cash_flow || 0;
-  const flowBase = base.monthly_cash_flow || 0;
+  const flowVal = faNumOrNull(activeSc.monthly_cash_flow);
+  const flowBase = faNumOrNull(base.monthly_cash_flow);
   const flowDelta = flowVal - flowBase;
 
-  const debtVal = activeSc.total_debt || 0;
-  const debtBase = base.total_debt || 0;
+  const debtVal = faNumOrNull(activeSc.total_debt);
+  const debtBase = faNumOrNull(base.total_debt);
   const debtDelta = debtVal - debtBase;
 
   const covVal = activeSc.cash_coverage_months;
@@ -27,8 +27,8 @@ window.SP.buildDashboardPaneHtml = function () {
   const covDelta = covVal !== null && covBase !== null ? covVal - covBase : 0;
 
   const retireObj = activeSc.retirement_readiness || {};
-  const readinessPct = retireObj.readiness_pct || 0;
-  const baseReadiness = base.retirement_readiness?.readiness_pct || 0;
+  const readinessPct = faNumOrNull(retireObj.readiness_pct);
+  const baseReadiness = faNumOrNull(base.retirement_readiness?.readiness_pct);
   const readinessDelta = readinessPct - baseReadiness;
 
   function _renderKpiBadge(delta, isInverse = false) {

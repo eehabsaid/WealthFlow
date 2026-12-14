@@ -29,7 +29,7 @@ function buildOverviewKpiCardsHtml(payload, kpis) {
   const nwTrendClass = nwTrend.cls;
   const nwTrendText = nwTrend.text;
 
-  const healthScore = Number(payload.health_score || 0);
+  const healthScore = faNumOrNull(payload.health_score);
   let healthColor = "var(--accent-green)";
   if (healthScore < 60) healthColor = "var(--accent-red)";
   else if (healthScore < 75) healthColor = "var(--accent-yellow)";

@@ -1785,8 +1785,6 @@
   "overview_alert_emergency_fund_low_desc": "Vous n'avez épargné que {months} mois de dépenses.",
   "overview_alert_cert_maturing_title": "Le certificat expire dans {days} jours",
   "overview_alert_cert_maturing_desc": "Un certificat de {amount} {base} arrivera à échéance le {date}.",
-  "overview_alert_spending_increased_title": "Dépenses en hausse",
-  "overview_alert_spending_increased_desc": "À ce jour ce mois-ci, vos dépenses dépassent votre rythme habituel de {pct}%.",
   "overview_alert_mortgage_due_title": "Paiement hypothécaire dû bientôt",
   "overview_alert_mortgage_due_desc": "Montant: {amount} {base}. Date d'échéance: {date}.",
   "overview_alert_insurance_up_to_date_title": "Les paiements d'assurance sont à jour",
@@ -3224,5 +3222,13 @@
   "ai_grp_speech_desc": "Services vocaux facultatifs, configurés indépendamment de l’IA textuelle.",
   "ai_grp_image_desc": "Création et modification d'images facultatives par l'agent IA via un fournisseur configurable.",
   "budget_history_status_near": "Proche de la limite",
-  "btn_disable": "Désactiver"
+  "btn_disable": "Désactiver",
+  "overview_alert_spending_month_exceeded_title": "Dépenses supérieures à votre mois habituel",
+  "overview_alert_spending_month_exceeded_desc": "Depuis le début du mois, vous avez déjà dépensé {pct}% de plus qu'un mois complet habituel.",
+  "overview_alert_spending_projected_title": "Dépenses en passe de dépasser votre mois habituel",
+  "overview_alert_spending_projected_desc": "Au rythme de ce mois, vous dépenserez environ {pct}% de plus que votre mois habituel.",
+  "financial_advisor_no_data": "Aucune donnée",
+  "spending_intelligence_change_from_previous_month": "Variation par rapport au mois précédent",
+  "opportunity_detection_target_at_least": "objectif minimum",
+  "overview_kpi_precious_metals": "Métaux précieux : {amount}"
 }

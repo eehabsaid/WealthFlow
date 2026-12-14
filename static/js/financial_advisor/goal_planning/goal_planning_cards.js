@@ -64,19 +64,19 @@ function buildGoalCardsHtml(filtered) {
 
           <div class="goal-card-meta">
             <span data-i18n="goal_planning_target_amount"></span>
-            <strong>${fmt(Number(goal.target_amount_base || 0))}</strong>
+            <strong>${faMoney(goal.target_amount_base)}</strong>
           </div>
           <div class="goal-card-meta goal-card-meta-strong">
             <span data-i18n="goal_planning_saved_amount"></span>
-            <strong>${fmt(Number(goal.current_saved_base || 0))}</strong>
+            <strong>${faMoney(goal.current_saved_base)}</strong>
           </div>
           <div class="goal-card-meta goal-card-meta-strong">
             <span data-i18n="goal_planning_remaining_amount"></span>
-            <strong>${fmt(Number(goal.remaining_amount_base || 0))}</strong>
+            <strong>${faMoney(goal.remaining_amount_base)}</strong>
           </div>
           <div class="goal-card-meta goal-card-meta-strong">
             <span data-i18n="goal_planning_monthly_required"></span>
-            <strong>${fmt(Number(goal.monthly_required_base || 0))}</strong>
+            <strong>${faMoney(goal.monthly_required_base)}</strong>
           </div>
           <div class="goal-card-meta">
             <span data-i18n="goal_planning_time_left"></span>

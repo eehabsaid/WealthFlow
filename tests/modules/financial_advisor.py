@@ -19,7 +19,7 @@ Tests:
 from tests.core.data_generator import get_unique_goal_data
 from tests.core.crud_verifier import CrudVerifier
 from tests.modules.financial_advisor_quality import (
-    run_cross_tab_checks, run_tab_quality_checks, run_what_if_checks)
+    run_cash_flow_layout_and_projection_checks, run_cross_tab_checks, run_tab_quality_checks, run_what_if_checks)
 
 def test_financial_advisor_module(context, reporter, screenshot_logger):
 
@@ -77,6 +77,8 @@ def test_financial_advisor_module(context, reporter, screenshot_logger):
             run_tab_quality_checks(context, reporter, tab_id, tab_label)
             if tab_id == "what-if-simulator":
                 run_what_if_checks(context, reporter)
+            if tab_id == "cash-flow-forecast":
+                run_cash_flow_layout_and_projection_checks(context, reporter)
             shot_tab = screenshot_logger.capture(context.page, "financial-advisor", tab_id, "none", "view", "ok")
             reporter.add_step(f"Financial Advisor Tab: {tab_label}", "Financial Advisor", "PASS", f"Swept tab '{tab_label}'.", screenshot_path=shot_tab)
         except Exception as ex:

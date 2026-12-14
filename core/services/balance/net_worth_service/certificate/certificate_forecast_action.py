@@ -12,7 +12,6 @@ from __future__ import annotations
 from core.models import AppSettings
 
 from core.services.balance.net_worth_service.certificate.certificate_forecast_context import ForecastContext
-from core.services.balance.net_worth_service.helpers import _fmt_money, _fmt_pct
 
 
 def build_action_plan(ctx: ForecastContext) -> dict:
@@ -78,28 +77,6 @@ def build_action_plan(ctx: ForecastContext) -> dict:
     elif ctx.gold_signal >= ctx.neutral_band or ctx.gold_signal <= -ctx.neutral_band:
         action_reason_key = "action_reason_gold_tilt"
 
-    action_reason_text = (
-        f"Allocation context: cash {_fmt_pct(ctx.cash_ratio, 1)}%, gold {_fmt_pct(ctx.gold_ratio, 1)}%, "
-        f"certificates {_fmt_pct(ctx.certificate_ratio, 1)}%. "
-    )
-    if action_plan.get("key") == "action_renew_certificate":
-        action_reason_text += (
-            f"Certificate maturity impact on income is material ({_fmt_pct(income_loss_ratio, 1)}% of monthly income), "
-            "so preserving income continuity is prioritized."
-        )
-    elif ctx.low_liquidity_flag:
-        action_reason_text += (
-            f"Liquidity protection takes priority because cash coverage is {_fmt_pct(ctx.cash_coverage_months or 0, 1)} months "
-            f"with near-term projected cash {_fmt_money(ctx.future_cash_30)} {ctx.base_code} (30d)."
-        )
-    elif ctx.gold_trend_state in {"Strong Uptrend", "Moderate Uptrend", "Strong Downtrend", "Moderate Downtrend", "High Volatility"}:
-        action_reason_text += (
-            f"Gold signal is {_fmt_pct(ctx.gold_signal)} ({ctx.gold_trend_state}), so the split is aimed at balancing trend opportunity "
-            "with concentration and liquidity risk."
-        )
-    else:
-        action_reason_text += "Portfolio is broadly balanced, so this action keeps diversification while preserving flexibility."
-
     action_plan["reason_key"] = action_reason_key
     action_plan["reason_params"] = {
         "cash_ratio": round(ctx.cash_ratio, 1),
@@ -108,7 +85,6 @@ def build_action_plan(ctx: ForecastContext) -> dict:
         "cash_coverage": round(ctx.cash_coverage_months or 0, 1),
         "gold_signal": round(ctx.gold_signal, 2),
     }
-    action_plan["reason_text"] = action_reason_text
 
     return action_plan
 

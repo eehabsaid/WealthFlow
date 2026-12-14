@@ -22,12 +22,12 @@ function _renderGoalFundingOrderRows(goals) {
         index
       ) => `<div class="d-flex justify-content-between align-items-center gap-2 py-2" style="border-bottom:1px solid var(--border-color);">
         <div class="min-w-0">
-          <div class="fw-semibold">${goal.funding_order > 0 ? `${index + 1}. ` : ""}${_escapeHtml(goal.name)}</div>
+          <div class="fw-semibold">${goal.funding_order > 0 ? `${index + 1}. ` : ""}${faNameHtml(goal.name)}</div>
           <div class="small" style="color:var(--text-muted);" data-i18n="${_goalFundingStateKey(goal.funding_state)}"></div>
         </div>
         <div class="text-end">
-          <div class="wf-money fw-bold">${_money(goal.funded_monthly_base || 0)}</div>
-          <div class="small wf-money" style="color:var(--text-muted);">/ ${_money(goal.monthly_required_base || 0)}</div>
+          <div class="wf-money fw-bold">${faMoney(goal.funded_monthly_base)}</div>
+          <div class="small wf-money" style="color:var(--text-muted);">/ ${faMoney(goal.monthly_required_base)}</div>
         </div>
       </div>`
     )
@@ -73,7 +73,7 @@ function _renderGoalAffordPlanSection(summary, goals) {
         </div>
         <div class="mt-3">
           <div class="d-flex justify-content-between small mb-1" style="color:var(--text-secondary);">
-            <span data-i18n="goal_planning_afford_coverage"></span><span dir="ltr">${Math.round(coverage)}%</span>
+            <span data-i18n="goal_planning_afford_coverage"></span><span dir="ltr">${faPct(Math.round(coverage))}</span>
           </div>
           <div style="background:rgba(123,147,201,0.15); height:8px; border-radius:4px; overflow:hidden;">
             <div style="width:${coverage}%; height:100%; background:${barColor};"></div>

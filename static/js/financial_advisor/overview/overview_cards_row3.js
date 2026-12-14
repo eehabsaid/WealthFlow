@@ -81,7 +81,7 @@ function buildOverviewRow3Html(params) {
                 <div class="overview-stat-row">
                   <div class="overview-stat-label" style="color: var(--text-secondary);" data-i18n="overview_wealth_growth_highest">Highest Appreciating Asset</div>
                   <div class="overview-stat-value" style="color: var(--text-primary); font-size:12px; font-weight:700;">
-                    ${wealthGrowth.top_appreciating_asset ? `<span dir="auto">${_escapeHtml(wealthGrowth.top_appreciating_asset.name)}</span> <span dir="ltr">(+)${fmtPct(wealthGrowth.top_appreciating_asset.growth_pct)}</span>` : "-"}
+                    ${wealthGrowth.top_appreciating_asset ? `${faNameHtml(wealthGrowth.top_appreciating_asset.name)} <span dir="ltr">(${faSignedPct(wealthGrowth.top_appreciating_asset.growth_pct)})</span>` : "-"}
                   </div>
                 </div>
               </div>

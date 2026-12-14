@@ -3,6 +3,7 @@ Input validation for AI Prompt Library create/update requests.
 """
 
 from ai.models.ai_prompt import AIPrompt, AIPromptCategory
+from ai.services.user_messages import message
 
 
 class PromptValidationMixin:
@@ -15,21 +16,21 @@ class PromptValidationMixin:
         category_code = str(data.get("category_code", "") or "").strip()
 
         if not name:
-            errors["name"] = "Prompt name is required."
+            errors["name"] = message("prompt_name_required")
         elif len(name) > 255:
-            errors["name"] = "Prompt name must not exceed 255 characters."
+            errors["name"] = message("prompt_name_too_long", max=255)
         else:
             # Check duplicate name among ACTIVE prompts
             qs = AIPrompt.objects.filter(is_active=True, name__iexact=name)
             if instance_id:
                 qs = qs.exclude(id=instance_id)
             if qs.exists():
-                errors["name"] = f"An active prompt with the name '{name}' already exists."
+                errors["name"] = message("prompt_name_duplicate", name=name)
 
         if not content:
-            errors["content"] = "Prompt content is required."
+            errors["content"] = message("prompt_content_required")
         elif len(content) > 10000:
-            errors["content"] = "Prompt content must not exceed 10000 characters."
+            errors["content"] = message("prompt_content_too_long", max=10000)
 
         category = None
         if category_id:
@@ -43,6 +44,6 @@ class PromptValidationMixin:
             if not category:
                 category = AIPromptCategory.objects.filter(is_active=True).first()
             if not category:
-                errors["category"] = "Valid prompt category is required."
+                errors["category"] = message("prompt_category_required")
 
         return len(errors) == 0, errors, category

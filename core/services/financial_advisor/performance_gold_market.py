@@ -10,7 +10,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import Any, Dict, Optional
 
-from core.services.shared.base_currency import GOLD_PRICE_CURRENCY, get_user_base_code
+from core.services.shared.base_currency import GOLD_PRICE_CURRENCY, GOLD_SPOT_QUOTE_CURRENCY, get_user_base_code
 from core.services.shared.market_profile import CARAT_PURITY, is_gulf_user
 
 
@@ -25,7 +25,7 @@ class GoldMarketView:
         self._usd_rate: Optional[Decimal] = None
         self._egp_rate: Optional[Decimal] = None
         if self.gulf:
-            self._usd_rate = CurrencyConversionService.calculate_exchange_rate("USD", self.currency)
+            self._usd_rate = CurrencyConversionService.calculate_exchange_rate(GOLD_SPOT_QUOTE_CURRENCY, self.currency)
             self._egp_rate = CurrencyConversionService.calculate_exchange_rate(
                 GOLD_PRICE_CURRENCY, self.currency
             )

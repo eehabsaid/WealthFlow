@@ -59,7 +59,7 @@ def score_task(root, task: dict, run: dict) -> dict:
         data = json.loads((folder / "ledger.json").read_text(encoding="utf-8")) if folder else None
     except (OSError, ValueError):
         data = None
-    if data is None:
+    if data is None or folder is None:
         row["why"] = "timed out" if row["timed_out"] else f"no readable task folder (exit code {run['returncode']}): " + str(run.get("tail") or "")[-300:].strip()
         return row
     project, events = Project(root), trajectory.read_events(folder / "events.jsonl")

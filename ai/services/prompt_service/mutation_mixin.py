@@ -7,6 +7,7 @@ from django.utils import timezone
 
 from ai.models.ai_prompt import AIPrompt
 from ai.services.prompt_serializer import serialize_prompt
+from ai.services.user_messages import message
 
 
 class PromptMutationMixin:
@@ -105,7 +106,7 @@ class PromptMutationMixin:
     def duplicate_prompt(prompt_id):
         source = AIPrompt.objects.filter(id=prompt_id, is_active=True).first()
         if not source:
-            return False, "Source prompt not found.", None
+            return False, message("prompt_source_missing"), None
 
         base_name = source.name
         copy_suffix = " (Copy)"

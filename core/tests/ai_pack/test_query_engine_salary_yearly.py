@@ -28,7 +28,7 @@ class SalaryYearlyTests(TestCase):
             with self.subTest(q=q), NO_LLM as gen:
                 data = fx.ask(self, q)
                 text = data["message"]["content"]
-                for needle in ("2025", "2026", "80,000.00", "87,643.86", "+9.55%", "167,643.86"):
+                for needle in ("2025", "2026", "80,000.00", "87,643.86", "+9.6%", "167,643.86"):
                     self.assertIn(needle, text)
                 self.assertNotIn("111.00", text)
                 call = data["message"]["tool_calls"][0]
