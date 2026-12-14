@@ -19,7 +19,8 @@ Tests:
 from tests.core.data_generator import get_unique_goal_data
 from tests.core.crud_verifier import CrudVerifier
 from tests.modules.financial_advisor_quality import (
-    run_cash_flow_layout_and_projection_checks, run_cross_tab_checks, run_tab_quality_checks, run_what_if_checks)
+    run_cash_flow_layout_and_projection_checks, run_cross_tab_checks, run_divider_check, run_page_divider_checks, run_tab_quality_checks,
+    run_what_if_checks)
 
 def test_financial_advisor_module(context, reporter, screenshot_logger):
 
@@ -75,6 +76,7 @@ def test_financial_advisor_module(context, reporter, screenshot_logger):
 
             context.page.wait_for_timeout(600)
             run_tab_quality_checks(context, reporter, tab_id, tab_label)
+            run_divider_check(context, reporter, tab_id, tab_label)
             if tab_id == "what-if-simulator":
                 run_what_if_checks(context, reporter)
             if tab_id == "cash-flow-forecast":
@@ -85,6 +87,8 @@ def test_financial_advisor_module(context, reporter, screenshot_logger):
             reporter.add_step(f"Financial Advisor Tab: {tab_label}", "Financial Advisor", "FAIL", f"Exception: {ex}")
 
     run_cross_tab_checks(context, reporter)
+    run_page_divider_checks(context, reporter)
+    context.goto_route("#financial-advisor")
 
     # Goal CRUD Test — real, API-verified. Save/edit/delete here are wired
     # via addEventListener on real buttons reading a hidden #goalIdInput,

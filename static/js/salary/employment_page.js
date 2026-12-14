@@ -65,7 +65,7 @@ async function renderEmploymentPage(companyId = null) {
     .join("");
 
   mc.innerHTML = `
-        <div class="page-header mb-3">
+        <div class="page-header">
             <div>
                 <div class="page-title" id="employmentPageTitle">${initialCompany ? initialCompany.display_name || initialCompany.name : ""}</div>
                 <div class="page-subtitle" id="employmentPageSubtitle" style="font-size:13px;color:var(--text-secondary);margin-top:2px">${initialCompany ? initialCompany.group_name || "" : ""}</div>

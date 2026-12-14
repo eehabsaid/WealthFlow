@@ -22,8 +22,7 @@
 
 /* Subtle top edge lighting effect for cards */
 [si-modern-card]::before,
-.kpi-card::before,
-.portfolio-card::before {
+.kpi-card::before {
   content: "";
   position: absolute;
   top: 0;

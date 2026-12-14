@@ -106,12 +106,12 @@
 
 /* ── Reduce gap between page title and tabs shell ────────────────────────── */
 .balance-page-header {
-  margin-bottom: 10px;
+  margin-bottom: 22px;
 }
 
 /* ── Reduce outer card padding to shrink left/right margins ──────────────── */
 .balance-page-card > .card-body {
-  padding: 10px 12px !important;
+  padding: 16px 12px 10px !important;
 }
 
 /* ── Currency Exchange Tab & Form Controls Contrast Fixes ── */

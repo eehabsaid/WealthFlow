@@ -97,6 +97,11 @@
     gap: 6px;
   }
 
+  /* Fixed Assets has no "More" menu, so its row scrolls itself. */
+  #fixedAssetsTabsBar {
+    overflow-x: auto;
+  }
+
   .wf-main-tabs {
     display: flex;
     flex: 1 1 auto;

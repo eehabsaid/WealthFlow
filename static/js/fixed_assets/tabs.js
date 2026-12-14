@@ -21,7 +21,7 @@ function renderFixedAssets(activeTab = "assets") {
   }
 
   target.innerHTML = `
-        <div class="d-flex justify-content-between align-items-center mb-3 pb-2" style="border-bottom: 1px solid var(--border-color); gap: 1rem;">
+        <div class="d-flex justify-content-between align-items-center" style="gap: 1rem; margin-bottom: 22px;">
             <h3 class="m-0 font-weight-bold fixed-assets-heading" data-i18n="${activeKey}">${t(activeKey, activeLabel)}</h3>
             <div id="fixedAssetsHeaderAction"></div>
         </div>

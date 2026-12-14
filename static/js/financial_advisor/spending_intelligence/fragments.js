@@ -60,7 +60,8 @@ function _buildSpendingIntelligenceHeaderFragments(payload) {
               <div style="font-size:12px; font-weight:600; color:rgba(123,147,201,0.8); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px;" data-i18n="spending_intelligence_avg_tx_per_month"></div>
               <div style="font-size:28px; font-weight:700; color:var(--text-primary); margin-bottom:4px; letter-spacing:-0.5px;">${fmt(Number(avgTxMonth).toFixed(1))} <span style="font-size:14px; font-weight:600; color:var(--text-secondary);" data-i18n="spending_intelligence_tx"></span></div>
               <div style="font-size:12px; color:var(--text-secondary); margin-top:4px;"><span data-i18n-key="spending_intelligence_period" data-i18n-params='${JSON.stringify(periodStrObj).replace(/'/g, "&apos;")}'></span></div>
-          
+            </div>
+          </div>
         </div>
       </div>
     </div>

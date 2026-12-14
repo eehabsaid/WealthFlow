@@ -1,0 +1,67 @@
+/*
+ * The divider between a page title and its tabs, for every tabbed page.
+ * The stops reproduce the line the Portfolio tab used to show (eight faint
+ * card highlights stacked on the page panel), now drawn once.
+ */
+:root {
+  --tab-divider-rgb: 255 255 255;
+}
+
+[data-theme="light"] {
+  --tab-divider-rgb: 100 116 139;
+}
+
+.wf-tabs-shell,
+div:has(> .employment-section-label) {
+  position: relative;
+  padding-top: 17px;
+}
+
+.wf-tabs-shell::before,
+div:has(> .employment-section-label)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0,
+    rgb(var(--tab-divider-rgb) / 26%) 12.5%,
+    rgb(var(--tab-divider-rgb) / 46%) 25%,
+    rgb(var(--tab-divider-rgb) / 61%) 37.5%,
+    rgb(var(--tab-divider-rgb) / 73%) 50%,
+    rgb(var(--tab-divider-rgb) / 61%) 62.5%,
+    rgb(var(--tab-divider-rgb) / 46%) 75%,
+    rgb(var(--tab-divider-rgb) / 26%) 87.5%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* Pages whose tabs sit in a panel: the line runs along the top edge of the panel. */
+.card > .card-body > .wf-tabs-shell {
+  padding-top: 0;
+}
+
+.card > .card-body > .wf-tabs-shell::before {
+  top: -16px;
+  left: -16px;
+  right: -16px;
+}
+
+/* Balance uses a narrower panel padding. */
+.balance-page-card > .card-body > .wf-tabs-shell::before {
+  left: -12px;
+  right: -12px;
+}
+
+/* Employment labels its tabs, so the line goes above the label. */
+.employment-section-label + .wf-tabs-shell {
+  padding-top: 0;
+}
+
+.employment-section-label + .wf-tabs-shell::before {
+  display: none;
+}

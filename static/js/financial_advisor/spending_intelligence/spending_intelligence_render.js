@@ -113,7 +113,7 @@ function _renderMonthlyTrendBars(payload, selectedCatId = "all") {
     });
 
     html += `
-      <div class="d-flex justify-content-center" style="gap:32px; overflow-x:auto; padding-bottom:8px;">
+      <div class="d-flex justify-content-center" style="gap:32px; overflow-x:auto; padding-bottom:8px; contain:inline-size; justify-content:safe center !important;">
         ${barsHtml}
       </div>
     `;

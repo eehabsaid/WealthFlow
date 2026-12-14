@@ -5,6 +5,6 @@
  *   cash_position.css  — Future Cash Position card styles
  *   currency_cards.css — Currency cards (Balance module)
  */
-@import url("kpi_panels.css");
+@import url("kpi_panels.css?v=1797240000");
 @import url("cash_position.css");
 @import url("currency_cards.css");

@@ -1,0 +1,93 @@
+/* Financial Advisor on narrow phones. !important beats the inline styles in the tab templates. */
+@media (width <= 575px) {
+  #financialAdvisorTabsContent .d-flex.justify-content-between.mb-3,
+  #financialAdvisorTabsContent .goal-header-actions {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  #financialAdvisorTabsContent .portfolio-optimizer-date {
+    white-space: nowrap;
+  }
+
+  #financialAdvisorTabsContent .goal-planning-hero {
+    padding: 8px;
+  }
+
+  #financialAdvisorTabsContent .goal-kpi-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* Spending Intelligence: tighter cards, one summary figure per row. */
+  #fa-pane-spending-intelligence .container-fluid {
+    padding: 0;
+  }
+
+  #fa-pane-spending-intelligence .card-body {
+    padding: 14px !important;
+  }
+
+  #fa-pane-spending-intelligence .row.align-items-center > [class*="col-"] {
+    width: 100%;
+    border: 0 !important;
+    margin-bottom: 12px !important;
+  }
+
+  #fa-pane-spending-intelligence .row.align-items-center > [class*="col-"] > div {
+    padding-left: 0 !important;
+  }
+
+  #fa-pane-spending-intelligence .si-cat-row .justify-content-between {
+    flex-wrap: wrap;
+    column-gap: 8px;
+  }
+
+  /* Risk breakdown: factor name on its own line, score and badge below it. */
+  #fa-pane-risk-analysis .portfolio-card .mb-3 > .d-flex.mb-1 {
+    flex-wrap: wrap;
+  }
+
+  #fa-pane-risk-analysis .portfolio-card .mb-3 > .d-flex.mb-1 > div:first-child {
+    flex-basis: 100% !important;
+  }
+
+  /* Recommended actions: drop the decorative icon so the text has room. */
+  #fa-pane-risk-analysis .portfolio-card .ms-3:last-child {
+    display: none;
+  }
+
+  #fa-pane-commitments-calendar .btn-group {
+    max-width: 100%;
+  }
+
+  #fa-pane-commitments-calendar .btn-group > .btn {
+    min-width: 0 !important;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  /* Overview summary rows may wrap instead of leaving the card. */
+  #fa-pane-overview .d-flex.justify-content-between.mb-2 {
+    flex-wrap: wrap;
+  }
+}
+
+/* Seven-figure goal totals stay on one line. */
+@media (width <= 420px) {
+  #financialAdvisorTabsContent .goal-kpi-card:nth-child(n + 5) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* The page panel and the content padding were doubling up and left very little width. */
+@media (width <= 420px) {
+  #main-content .card:has(#financialAdvisorTabs) > .card-body {
+    padding: 16px 8px !important;
+  }
+
+  #main-content .card > .card-body > .wf-tabs-shell:has(#financialAdvisorTabs)::before {
+    left: -8px;
+    right: -8px;
+  }
+}

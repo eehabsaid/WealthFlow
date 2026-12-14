@@ -10,13 +10,18 @@ window.RA.drawRiskRadarChart = function (payload) {
 
   const canvas = document.getElementById("riskRadarChart");
   if (!canvas || !window.Chart) return;
-  const labels = radarData.labels.map((k) => (typeof t === "function" ? t(k, k) : k));
+  // On narrow cards long labels are cut off, so they break into one word per line.
+  const narrow = canvas.parentElement.clientWidth < 360;
+  const buildLabels = () =>
+    radarData.labels.map((k) => {
+      const text = typeof t === "function" ? t(k, k) : k;
+      return narrow ? text.split(" ") : text;
+    });
+  const labels = buildLabels();
 
   document.addEventListener("languageChanged", () => {
     if (window._riskRadarChart) {
-      window._riskRadarChart.data.labels = radarData.labels.map((k) =>
-        typeof t === "function" ? t(k, k) : k
-      );
+      window._riskRadarChart.data.labels = buildLabels();
       window._riskRadarChart.update();
     }
   });
@@ -59,7 +64,7 @@ window.RA.drawRiskRadarChart = function (payload) {
           grid: { color: gridColor },
           pointLabels: {
             color: "#888",
-            font: { size: 11, family: "system-ui, -apple-system, sans-serif" },
+            font: { size: narrow ? 9 : 11, family: "system-ui, -apple-system, sans-serif" },
           },
           ticks: {
             backdropColor: "transparent",

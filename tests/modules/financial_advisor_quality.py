@@ -63,6 +63,44 @@ _CROSS_TAB_JS = """async () => {
 }"""
 
 
+_DIVIDER_JS = """(tabId) => {
+  const tab = document.getElementById('fa-tab-' + tabId);
+  if (!tab) return false;
+  bootstrap.Tab.getOrCreateInstance(tab).show();
+  const shell = document.getElementById('financialAdvisorTabs').closest('.wf-tabs-shell');
+  const own = getComputedStyle(shell, '::before').height === '1px';
+  const extra = [...document.querySelectorAll('#fa-pane-' + tabId + ' .portfolio-card')]
+    .filter(el => getComputedStyle(el, '::before').height === '1px').length;
+  return own && extra === 0;
+}"""
+
+
+def run_divider_check(context, reporter, tab_id, tab_label):
+    ok = context.page.evaluate(_DIVIDER_JS, tab_id)
+    reporter.add_step(f"One divider below page title: {tab_label}", "Financial Advisor",
+                      "PASS" if ok else "FAIL", f"divider={ok}")
+
+
+_TABBED_PAGES = ("balance", "employment", "fixed-assets", "settings", "reports", "advanced-reports")
+
+_PAGE_DIVIDER_JS = """() => {
+  const shell = [...document.querySelectorAll('#main-content .wf-tabs-shell')].find(el => el.offsetParent);
+  if (!shell) return false;
+  const labelled = shell.previousElementSibling?.classList.contains('employment-section-label');
+  const line = getComputedStyle(labelled ? shell.parentElement : shell, '::before');
+  return line.height === '1px' && line.backgroundImage.includes('gradient');
+}"""
+
+
+def run_page_divider_checks(context, reporter):
+    for page in _TABBED_PAGES:
+        context.goto_route("#" + page)
+        context.page.wait_for_timeout(1200)
+        ok = context.page.evaluate(_PAGE_DIVIDER_JS)
+        reporter.add_step(f"Divider below page title: {page}", "Financial Advisor",
+                          "PASS" if ok else "FAIL", f"divider={ok}")
+
+
 def run_tab_quality_checks(context, reporter, tab_id, tab_label):
     res = context.page.evaluate(_TAB_CHECK_JS)
     problems = []

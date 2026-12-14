@@ -10,7 +10,7 @@
  * Load order does not matter for these (non-overlapping selectors/media
  * queries), but this file re-imports them all as the umbrella entry point.
  */
-@import url("components.css");
+@import url("components.css?v=1797240000");
 @import url("settings_tabs.css");
 @import url("sidebar_desktop.css");
 @import url("sidebar_mobile.css");
