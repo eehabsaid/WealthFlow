@@ -6,6 +6,7 @@ from core.views.settings.documentation.documentation_constants import (
     DOCS_DIR,
     STATUS_FILE,
     CANCEL_FILE,
+    generator_bootstrap_code,
     read_json_file,
     write_json_file,
 )
@@ -27,18 +28,18 @@ def run_documentation_generation_only(execution_id, doc_type="all"):
         python_exe = sys.executable
     
     with open(log_path, "a", encoding="utf-8") as log_file:
-        log_file.write("\\n[System] Running Document Generator...\\n")
+        log_file.write("\n[System] Running Document Generator...\n")
         log_file.flush()
-        doc_cmd = [python_exe, "-c", f"import sys, os; sys.path.insert(0, os.path.abspath('.')); from ai.doc_engine.document_generator import DocumentationGenerator; DocumentationGenerator().generate_all('{doc_type}')"]
+        doc_cmd = [python_exe, "-c", generator_bootstrap_code() + f"from ai.doc_engine.document_generator import DocumentationGenerator; DocumentationGenerator().generate_all('{doc_type}')"]
         
         has_fatal_error = False
         try:
             doc_result = subprocess.run(doc_cmd, cwd=BASE_DIR, stdout=log_file, stderr=subprocess.STDOUT)
             if doc_result.returncode != 0:
                 has_fatal_error = True
-                log_file.write("\\n[System] Document Generator failed.\\n")
+                log_file.write("\n[System] Document Generator failed.\n")
         except Exception as e:
-            log_file.write(f"\\n[System] Exception occurred: {str(e)}\\n")
+            log_file.write(f"\n[System] Exception occurred: {str(e)}\n")
             has_fatal_error = True
             
     execution.finished_at = now()
