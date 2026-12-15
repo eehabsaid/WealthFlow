@@ -11,12 +11,19 @@ core.py.
 from __future__ import annotations
 
 from datetime import date, timedelta
-from typing import Dict, List
+from typing import TYPE_CHECKING, Callable, Dict, List
 
 from .helpers import ForecastEvent, to_float
 
 
 class TimelineMixin:
+    # Contract provided by the composed CashFlowForecastService (core.py) and
+    # EventsMixin; declared for type checkers only (no runtime effect).
+    if TYPE_CHECKING:
+        today: date
+        CHECKPOINT_DAYS: list[int]
+        _month_end_dates: Callable[[], List[date]]
+
     def _checkpoints(self, initial_cash: float, events: List[ForecastEvent]) -> Dict[int, float]:
         checkpoint_dates = {days: self.today + timedelta(days=days) for days in self.CHECKPOINT_DAYS}
         result: Dict[int, float] = {}

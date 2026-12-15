@@ -6,14 +6,24 @@ advisor_config; scores move continuously (no cliffs) as the inputs change.
 """
 from __future__ import annotations
 
-from typing import List, Tuple
+from typing import TYPE_CHECKING, List, Tuple
 
 from core.services.financial_advisor import advisor_config
 from core.services.financial_advisor.risk_analysis_service.metrics import _to_float
 from core.services.financial_advisor.shared import concentration_score, piecewise
 
+if TYPE_CHECKING:
+    from core.services.financial_advisor.goal_planning_service import GoalPlanningService
+    from core.services.financial_advisor.portfolio_optimizer_service import PortfolioOptimizerService
+
 
 class RiskCalcMixin:
+    # Contract provided by the composed RiskAnalysisService (risk_analysis_core.py);
+    # declared for type checkers only (no runtime effect).
+    if TYPE_CHECKING:
+        _goal_service: GoalPlanningService
+        _monthly_expenses_override: float | None
+        _optimizer_service: PortfolioOptimizerService
     def _calc_liquidity_risk(self, comp: dict) -> Tuple[float, str, dict]:
         if self._monthly_expenses_override is not None:
             monthly_expenses = max(0.0, self._monthly_expenses_override)
@@ -24,7 +34,7 @@ class RiskCalcMixin:
             return advisor_config.get_float("RISK_NO_EXPENSE_SCORE"), "risk_analysis_reason_liq_no_data", {}
         cash_val = _to_float(comp.get("allocation_values", {}).get("type_cash"))
         cert_val = _to_float(comp.get("allocation_values", {}).get("bank_certificates"))
-        months = self._optimizer_service._emergency_fund_months(cash_val + cert_val, monthly_expenses)
+        months = self._optimizer_service._emergency_fund_months(cash_val + cert_val, monthly_expenses) or 0.0
         score = piecewise(months, advisor_config.get_points("RISK_LIQUIDITY_POINTS"))
         params = {"months": str(round(months, 1))}
         if months >= advisor_config.get_int("EMERGENCY_FUND_TARGET_MONTHS"):

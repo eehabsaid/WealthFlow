@@ -11,6 +11,7 @@ from __future__ import annotations
 import copy
 import json
 from pathlib import Path
+from typing import Any
 
 from ai.services.image_generation.providers.base import ImageProviderError
 
@@ -36,7 +37,7 @@ def pick_template(model: str) -> dict:
     raise ImageProviderError(f"No ComfyUI workflow template matches the model '{model}'. Add one to the workflows folder.")
 
 
-def _fill(value, values: dict):
+def _fill(value, values: dict) -> Any:
     if isinstance(value, dict):
         return {k: _fill(v, values) for k, v in value.items()}
     if isinstance(value, str) and "{{" in value:

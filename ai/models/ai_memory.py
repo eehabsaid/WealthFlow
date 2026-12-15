@@ -1,3 +1,4 @@
+from typing import TYPE_CHECKING
 from django.conf import settings
 from django.db import models
 
@@ -5,6 +6,11 @@ from django.db import models
 class AIMemoryNote(models.Model):
     """One free-text reminder the AI wrote for itself from past chats (goals, results with numbers and dates,
     decisions, preferences). Per user, never shared. Notes are reminders, not facts: live data overrides them."""
+
+    if TYPE_CHECKING:
+        # Django creates these implicitly; the stubs do not expose them to pyright.
+        id: int
+        source_conversation_id: int | None
 
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="ai_memory_notes")
     title = models.CharField(max_length=120)

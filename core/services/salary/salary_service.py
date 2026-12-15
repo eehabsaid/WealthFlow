@@ -96,7 +96,7 @@ class SalaryService:
         entry.delete()
 
 
-def get_current_monthly_salary(owner=None, year: int = None, month: str = None) -> float:
+def get_current_monthly_salary(owner=None, year: int | None = None, month: str | None = None) -> float:
     """
     Centralized resolver for active monthly salary across all analytics, dashboards, and financial advisor services.
 

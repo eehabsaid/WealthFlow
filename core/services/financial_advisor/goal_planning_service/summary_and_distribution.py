@@ -2,13 +2,18 @@
 
 from __future__ import annotations
 
-from typing import Dict, List
+from typing import TYPE_CHECKING, Callable, Dict, List
 
 from .context import GoalCalc
 
 
 class SummaryAndDistributionMixin:
     """Portfolio-level summary, distribution breakdowns, and milestone list."""
+
+    # Contract provided by the composed GoalPlanningService (__init__.py);
+    # declared for type checkers only (no runtime effect).
+    if TYPE_CHECKING:
+        _priority_weight: Callable[[str], int]
 
     def _summary(self, goals: List[GoalCalc], monthly_capacity_base: float) -> dict:
         def _count(*statuses: str) -> int:

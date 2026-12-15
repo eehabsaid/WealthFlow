@@ -1,3 +1,4 @@
+from typing import TYPE_CHECKING
 from django.db import models
 from django.db.models.signals import post_delete, post_save
 from django.dispatch import receiver
@@ -7,6 +8,10 @@ from core.models.fixed_assets_realestate.utils import _date_to_iso
 
 
 class AssetMortgage(models.Model):
+
+    if TYPE_CHECKING:
+        # Django creates these implicitly; the stubs do not expose them to pyright.
+        id: int
     asset = models.OneToOneField(
         FixedAsset,
         on_delete=models.CASCADE,

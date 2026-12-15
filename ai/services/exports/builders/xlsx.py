@@ -51,7 +51,7 @@ def _write_table(ws, start: int, block, widths: dict[int, int]) -> int:
 
 def _build(doc: ExportDocument, lang: str) -> bytes:
     wb = Workbook()
-    ws = wb.active
+    ws = wb.active or wb.create_sheet()   # a fresh Workbook always has an active sheet; the stubs type it Optional
     ws.title = (_BAD_SHEET_CHARS.sub(" ", plain(doc.title)).strip() or "Sheet1")[:_MAX_SHEET_TITLE]
     ws.sheet_view.rightToLeft = lang == "ar"
     row = 1

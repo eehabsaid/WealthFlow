@@ -118,7 +118,7 @@ class RiskAnalysisService(RiskCalcMixin, RiskFindingsMixin, RiskWhatIfMixin, Ris
         }
 
         income_stability_score = round(max(0.0, 100.0 - v_inc), 1)
-        healthy_min, moderate_min = advisor_config.get("RISK_INCOME_LEVEL_STEPS")
+        healthy_min, moderate_min = advisor_config.get_numbers("RISK_INCOME_LEVEL_STEPS")
         inc_level = "Healthy" if income_stability_score >= healthy_min else "Moderate" if income_stability_score >= moderate_min else "Weak"
         inc_level_key = f"risk_analysis_income_level_{inc_level.lower()}"
 

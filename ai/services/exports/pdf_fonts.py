@@ -17,10 +17,10 @@ from ai.services.bidi import strip_isolates
 def _base_dir():
     return str(getattr(settings, "BASE_DIR", os.getcwd()))
 
-_REGISTERED_PDF_FONT = None
-_REGISTERED_PDF_BOLD_FONT = None
+_REGISTERED_PDF_FONT: str | None = None
+_REGISTERED_PDF_BOLD_FONT: str | None = None
 
-def get_arabic_pdf_font():
+def get_arabic_pdf_font() -> tuple[str, str]:
     """
     Finds and registers a TTF font supporting Arabic characters in ReportLab.
     Searches in:
@@ -30,7 +30,7 @@ def get_arabic_pdf_font():
     Returns (font_name, font_bold_name).
     """
     global _REGISTERED_PDF_FONT, _REGISTERED_PDF_BOLD_FONT
-    if _REGISTERED_PDF_FONT:
+    if _REGISTERED_PDF_FONT and _REGISTERED_PDF_BOLD_FONT:
         return _REGISTERED_PDF_FONT, _REGISTERED_PDF_BOLD_FONT
 
     try:

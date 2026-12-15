@@ -4,6 +4,7 @@ NOTE: Split out of the former core/models/fixed_assets_history.py (562
 lines) per the 200-line file split rule. One model per file; see
 core/models/fixed_assets_history/__init__.py for the package convention.
 """
+from typing import TYPE_CHECKING
 from decimal import Decimal
 
 from django.db import models
@@ -17,6 +18,11 @@ from core.models.balance import BalanceEntry
 
 
 class AssetSale(models.Model):
+
+    if TYPE_CHECKING:
+        # Django creates these implicitly; the stubs do not expose them to pyright.
+        id: int
+        asset_id: int
     PAYMENT_METHOD_CHOICES = [
         ("Cash", "Cash"),
         ("Card", "Card"),

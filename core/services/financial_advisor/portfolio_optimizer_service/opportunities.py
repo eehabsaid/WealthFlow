@@ -6,14 +6,25 @@ core/services/financial_advisor/portfolio_optimizer_service.py (659 lines).
 """
 from __future__ import annotations
 
-from typing import Dict, List
+from typing import TYPE_CHECKING, Callable, Dict, List
 
 from core.services.financial_advisor import advisor_config
 
 from .shared import _to_float
 
+if TYPE_CHECKING:
+    from .shared import AllocationBand
+
 
 class OpportunitiesMixin:
+    # Contract provided by the composed PortfolioOptimizerService (__init__.py)
+    # and sibling mixins; declared for type checkers only (no runtime effect).
+    if TYPE_CHECKING:
+        RECOMMENDED_BANDS: Dict[str, "AllocationBand"]
+        _emergency_fund_months: Callable[..., float | None]
+        _monthly_expense_average: Callable[[], float]
+        _upcoming_certificate_maturity_base: Callable[..., float]
+
     def _opportunities(self, percentages: Dict[str, float], recommendations: List[dict], comp: dict) -> List[dict]:
         opportunities: List[dict] = []
 

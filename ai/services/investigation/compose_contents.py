@@ -59,7 +59,7 @@ def drop_contents(markdown: str, protect: frozenset = frozenset()) -> str:
         lines = chapter.splitlines()
         drop: set[int] = set()
         for first, last in _blocks(lines):
-            items = [ITEM.match(ln).group(1) for ln in lines[first:last + 1] if ITEM.match(ln)]
+            items = [m.group(1) for ln in lines[first:last + 1] if (m := ITEM.match(ln))]
             if is_contents(items, known):
                 drop.update(range(first, last + 1))
         if not drop:

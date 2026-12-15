@@ -99,7 +99,7 @@ def rank(query: str, chunks: list[dict[str, Any]], limit: int = 12) -> list[tupl
         sem = None
     if not sem:
         return lex
-    top = max(s for _, s in lex) or 1.0
+    top = max(s for s, _ in lex) or 1.0
     rescored = [(s / top + SEMANTIC_WEIGHT * sem.get(c["id"], 0.0), c) for s, c in head] + [(s / top, c) for s, c in lex[SEMANTIC_CANDIDATES:]]
     rescored.sort(key=lambda sc: -sc[0])
     return rescored

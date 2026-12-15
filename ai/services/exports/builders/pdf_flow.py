@@ -13,12 +13,12 @@ from ai.services.exports.pdf_rtl import rtl_markup, visual
 class RtlParagraph(Paragraph):
     """Text is wrapped on its logical words for the width it is given, then each line is reshaped + bidi'd on its own."""
 
-    def __init__(self, text, style, runs=None, faces=None, bold_all=False, **kw):
+    def __init__(self, text, style, runs: list[tuple[str, bool]] | None = None, faces: tuple[str, str] | None = None, bold_all: bool = False, **kw):
         self._runs, self._faces, self._bold_all, self._for_width = runs, faces, bold_all, None
         super().__init__(text if runs is None else "", style, **kw)
 
     def wrap(self, availWidth, availHeight):
-        if self._runs is not None and self._for_width != availWidth:
+        if self._runs is not None and self._faces is not None and self._for_width != availWidth:
             width = availWidth - self.style.leftIndent - self.style.rightIndent
             Paragraph.__init__(self, rtl_markup(self._runs, self._faces, self.style.fontSize, width, self._bold_all), self.style)
             self._for_width = availWidth

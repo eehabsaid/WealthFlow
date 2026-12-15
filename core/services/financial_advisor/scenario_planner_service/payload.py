@@ -10,16 +10,27 @@ See __init__.py for the full package layout.
 """
 from __future__ import annotations
 
-from typing import List
+from datetime import date
+from typing import TYPE_CHECKING, Any, Dict, List
 
 from core.services.financial_advisor.portfolio_optimizer_service import PortfolioOptimizerService
 
 from .payload_baseline import build_baseline
 from .payload_scenarios import build_scenarios
 
+if TYPE_CHECKING:
+    from django.contrib.auth.models import User
+
 
 class PayloadMixin:
     """Provides payload(); mixed into ScenarioPlannerService."""
+
+    # Contract provided by the composed ScenarioPlannerService (__init__.py);
+    # declared for type checkers only (no runtime effect).
+    if TYPE_CHECKING:
+        config: Dict[str, Any]
+        today: date
+        user: User
 
     def payload(self, scenario_ids: List[int] | None = None) -> dict:
         """Computes baseline + requested N scenarios for Scenario Planner tab.
@@ -35,9 +46,12 @@ class PayloadMixin:
 
             month_labels = ["Current"] + [pt["month_end"] for pt in ctx.baseline_pts[1:]]
 
+            # user.profile is a reverse OneToOne relation Django adds at runtime;
+            # fetch it via getattr so the type checker does not need to model it.
             user_birth_year = None
-            if self.user and hasattr(self.user, "profile") and self.user.profile and self.user.profile.birthday:
-                user_birth_year = self.user.profile.birthday.year
+            profile = getattr(self.user, "profile", None) if self.user else None
+            if profile is not None and profile.birthday:
+                user_birth_year = profile.birthday.year
 
             return {
                 "as_of": self.today.isoformat(),

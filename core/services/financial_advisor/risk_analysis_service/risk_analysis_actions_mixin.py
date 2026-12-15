@@ -6,11 +6,10 @@ single top-line recommendation. Reads metrics only; never mutates them
 """
 from __future__ import annotations
 
-from typing import Dict, List
+from typing import TYPE_CHECKING, Callable, Dict, List, Tuple
 
 from core.services.financial_advisor import advisor_config
 from core.services.financial_advisor.risk_analysis_service.metrics import RiskMetric
-
 
 _ACTIONS = {
     "bank": ("risk_analysis_action_diversify_certs", "High", "Easy"),
@@ -22,6 +21,12 @@ _ACTIONS = {
 
 
 class RiskActionsMixin:
+    # Contract provided by the composed RiskAnalysisService (risk_analysis_core.py);
+    # declared for type checkers only (no runtime effect).
+    if TYPE_CHECKING:
+        WEIGHTS: Dict[str, float]
+        _determine_level: Callable[[float], Tuple[str, str]]
+
     def _generate_priority_actions(self, metrics: Dict[str, RiskMetric]) -> List[dict]:
         min_scores = advisor_config.get_dict("RISK_ACTION_MIN_SCORES")
         good_scores = advisor_config.get_dict("RISK_GOOD_SCORES")

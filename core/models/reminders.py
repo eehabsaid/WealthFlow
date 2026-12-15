@@ -1,3 +1,5 @@
+from typing import TYPE_CHECKING
+
 from django.conf import settings
 from django.db import models
 from django.utils import timezone
@@ -6,6 +8,11 @@ from core.constants import REMINDER_TYPE_CHOICES, SALARY_TRIGGER_CHOICES
 
 class ReminderRule(models.Model):
     """Fully configurable reminder rule — no hardcoded values."""
+
+    if TYPE_CHECKING:
+        # Django creates these implicitly; the type stubs do not expose them to pyright.
+        id: int
+        owner_id: int | None
 
     owner = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
@@ -69,6 +76,11 @@ class ReminderRule(models.Model):
 
 class ReminderLog(models.Model):
     """Records each time a reminder was shown to avoid daily duplicates."""
+
+    if TYPE_CHECKING:
+        # Django creates these implicitly; the type stubs do not expose them to pyright.
+        id: int
+        rule_id: int
 
     rule = models.ForeignKey(
         ReminderRule, on_delete=models.CASCADE, related_name="logs"

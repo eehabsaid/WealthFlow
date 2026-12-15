@@ -1,3 +1,4 @@
+from typing import TYPE_CHECKING
 from decimal import Decimal
 
 from django.conf import settings
@@ -7,8 +8,16 @@ from core.constants import ASSET_STATUS, ASSET_TYPES, VALUATION_SOURCE
 from core.models.fixed_assets.calculations_mixin import FixedAssetCalculationsMixin
 from core.models.fixed_assets.serialization_mixin import FixedAssetSerializationMixin
 
+if TYPE_CHECKING:
+    from core.models.fixed_assets_gold import GoldDetails
+
 
 class FixedAsset(FixedAssetCalculationsMixin, FixedAssetSerializationMixin, models.Model):
+
+    if TYPE_CHECKING:
+        # Django creates these implicitly; the stubs do not expose them to pyright.
+        id: int
+        gold_details: "GoldDetails"
     owner = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
         null=True, blank=True, related_name="fixed_assets",

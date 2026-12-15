@@ -7,16 +7,25 @@ the 12-month horizon produce notices instead of being silently clamped.
 """
 from __future__ import annotations
 
-from typing import Any, Dict, List
+from datetime import date
+from typing import TYPE_CHECKING, Any, Dict, List
 
 from core.models import ScenarioEvent
 
 from .config import _to_float
 
+if TYPE_CHECKING:
+    from django.contrib.auth.models import User
+
 HORIZON_MONTHS = 12
 
 
 class OverridesMixin:
+    # Contract provided by the composed ScenarioPlannerService (__init__.py);
+    # declared for type checkers only (no runtime effect).
+    if TYPE_CHECKING:
+        today: date
+        user: User
     def _events_to_overrides(
         self, events: List[ScenarioEvent], monthly_salary: float = 0.0
     ) -> tuple[dict, float, int | None]:

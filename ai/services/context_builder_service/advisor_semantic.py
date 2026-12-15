@@ -57,5 +57,5 @@ def semantic_advisor_matches(query: str, available: list[str]) -> list[str]:
     if not scores:
         return []
     picked = select_semantic_matches(scores)
-    ranked = sorted(picked, key=picked.get, reverse=True)[:MAX_SEMANTIC_ADVISORS]
+    ranked = sorted(picked, key=lambda k: picked[k], reverse=True)[:MAX_SEMANTIC_ADVISORS]
     return [k[len(_PREFIX):] for k in ranked]

@@ -1,8 +1,16 @@
+from datetime import date
+from typing import TYPE_CHECKING
+
 from core.services.financial_advisor import advisor_config
 
 
 class InsightsMixin:
     """AI insight and recommendation generation from category and monthly data."""
+
+    # Contract provided by the composed SpendingIntelligenceService (service.py);
+    # declared for type checkers only (no runtime effect).
+    if TYPE_CHECKING:
+        today: date
 
     def _build_insights(self, months, categories):
         insights = []

@@ -10,6 +10,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from django.conf import settings
+from django.db.models import Model
 
 from ai.services.app_knowledge.constants import FILE_NAME
 
@@ -18,11 +19,17 @@ def _yes(flag: bool) -> str:
     return "yes" if flag else "no"
 
 
+def _choice_values(model: type[Model], field_name: str) -> list:
+    """The field's choices as a list of values (Django allows a field's choices to be a zero-argument callable)."""
+    choices = model._meta.get_field(field_name).choices
+    return [value for value, _ in (choices() if callable(choices) else choices)]
+
+
 def _expense_rules() -> list[str]:
     from core.models import Expense
     from core.services.expenses.expense_balance_helpers import _expense_affects_balance, _expense_requires_bank
 
-    methods = [value for value, _ in Expense._meta.get_field("payment_method").choices]
+    methods = _choice_values(Expense, "payment_method")
     return [f"- Expense payment method '{m}': deducts a balance entry: {_yes(_expense_affects_balance(m))}; "
             f"needs a bank account: {_yes(_expense_requires_bank(m))}" for m in methods]
 
@@ -31,7 +38,7 @@ def _asset_payment_rules() -> list[str]:
     from core.models import AssetPurchasePayment
     from core.services.fixed_assets.asset_purchase_service import _asset_payment_requires_bank
 
-    methods = [value for value, _ in AssetPurchasePayment._meta.get_field("payment_method").choices]
+    methods = _choice_values(AssetPurchasePayment, "payment_method")
     return [f"- Asset purchase payment method '{m}': needs a bank account: {_yes(_asset_payment_requires_bank(m))}" for m in methods]
 
 
@@ -40,7 +47,7 @@ def _asset_type_lines() -> list[str]:
     from core.models import OtherAssetDetails
 
     other_fields = [f.name for f in OtherAssetDetails._meta.get_fields()
-                    if f.concrete and not f.primary_key and f.name not in {"asset", "created_at", "updated_at"}]
+                    if f.concrete and not f.primary_key and f.name not in {"asset", "created_at", "updated_at"}]  # type: ignore[reportAttributeAccessIssue]  # django-stubs does not declare Field.concrete; it is set at runtime (set_attributes_from_name), and ForeignObjectRel.concrete=False short-circuits the same check
     lines = [f"- Asset types (Fixed Assets page): {', '.join(v for v, _ in ASSET_TYPES)}."]
     lines.append(f"- Acquisition costs, renovations and furniture are kept only for type(s): {', '.join(sorted(REAL_ESTATE_ASSET_TYPES))}; "
                  "for every other type they are discarded on save.")

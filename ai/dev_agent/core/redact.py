@@ -8,6 +8,7 @@ never masked. Hashes (exactly 40 or 64 hex characters) are not secrets either: t
 from __future__ import annotations
 
 import re
+from typing import Any
 
 MASK = "***REDACTED***"
 
@@ -76,8 +77,8 @@ def redact(text: str, pii: bool = True, money: bool = True) -> tuple[str, int]:
     return text, hits + more
 
 
-def redact_value(value, pii: bool = True, money: bool = True) -> tuple[object, int]:
-    """Redact every string inside a JSON-like value (dict keys are kept). Returns (copy, number of masked spots)."""
+def redact_value(value, pii: bool = True, money: bool = True) -> tuple[Any, int]:
+    """Redact every string inside a JSON-like value (dict keys are kept). Returns (copy of the same shape, number of masked spots)."""
     if isinstance(value, str):
         return redact(value, pii, money)
     if isinstance(value, dict):

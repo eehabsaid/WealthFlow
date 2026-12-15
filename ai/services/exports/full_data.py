@@ -114,11 +114,14 @@ def from_question(message: Any, user: Any, question: str, previous: str) -> str 
 
     try:
         routing = route(strip_export_terms(question), category_lookup=_category_lookup(user), previous=previous)
-        cap = get_capability(routing.request.capability) if routing.status == "ready" and routing.request else None
+        request = routing.request if routing.status == "ready" else None
+        if request is None:
+            return None
+        cap = get_capability(request.capability)
         if cap is None:
             return None
         with export_mode(get_settings().max_rows):
-            return render(cap.executor(user, routing.request)) or None
+            return render(cap.executor(user, request)) or None
     except Exception as exc:   # best effort: the saved answer text is still a correct file
         logger.warning("export replay failed: %s", exc)
         return None

@@ -78,13 +78,14 @@ def evaluate(user, langs, rng) -> list:
                 out += expand(f"whatif_raise:{y}:{pct}", "whatif_raise", rng, langs, [money(total * (100 + pct) / 100)],
                               lambda l, y=y, p=pct: {"year": y, "pct": p}, category="what_if", level="complex", prefix="eval:")
     goals = rows(user, "Goal")
-    for gid, name in (unique_names(goals) if goals is not None else {}).items():
-        g = goals.get(pk=gid)
-        left = dec(g.target_amount) - dec(g.current_saved_amount)
-        extra = next((e for e in EXTRAS if left > 0 and 3 <= math.ceil(left / e) <= 60), None)
-        if extra:
-            out += expand(f"whatif_goal:{gid}:{extra}", "whatif_goal", rng, langs, [math.ceil(left / extra)],
-                          lambda l, n=name, e=extra: {"goal": n, "extra": e}, category="what_if", level="complex", prefix="eval:")
+    if goals is not None:
+        for gid, name in unique_names(goals).items():
+            g = goals.get(pk=gid)
+            left = dec(g.target_amount) - dec(g.current_saved_amount)
+            extra = next((e for e in EXTRAS if left > 0 and 3 <= math.ceil(left / e) <= 60), None)
+            if extra:
+                out += expand(f"whatif_goal:{gid}:{extra}", "whatif_goal", rng, langs, [math.ceil(left / extra)],
+                              lambda l, n=name, e=extra: {"goal": n, "extra": e}, category="what_if", level="complex", prefix="eval:")
     # Salary what-ifs (evaluation): distinct phrasings from the training frames.
     salary = _monthly_salary(user)
     if salary > 0:

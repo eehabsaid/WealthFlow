@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from typing import Any, Dict, Optional
+from datetime import date
+from typing import TYPE_CHECKING, Any, Dict, List, Optional
 
 from core.services.financial_advisor.goal_planning_service import GoalPlanningService
 from core.services.financial_advisor.portfolio_optimizer_service import (
@@ -10,9 +11,27 @@ from core.services.financial_advisor.risk_analysis_service import RiskAnalysisSe
 from core.services.financial_advisor.shared.coverage import coverage_months
 from core.services.financial_advisor.what_if_simulator_service.helpers import _to_float
 
+if TYPE_CHECKING:
+    from django.contrib.auth.models import User
+
+    from core.services.balance.net_worth_service import NetWorthService
+    from core.services.financial_advisor.wealth_growth_forecast_service import (
+        WealthGrowthForecastService,
+    )
+
 
 class ComputationMixin:
     """Engine calls: current values, net-worth series, risk score, cash coverage."""
+
+    # Contract provided by the composed WhatIfSimulatorService (__init__.py);
+    # declared for type checkers only (no runtime effect).
+    if TYPE_CHECKING:
+        owner: User
+        today: date
+        GOLD_SLIDER_MAX_MULTIPLIER: float
+        REINVESTMENT_OPTIONS: List[str]
+        _net_worth_service: NetWorthService
+        _forecast_service: WealthGrowthForecastService
 
     def _current_values(self) -> Dict[str, Any]:
         """Fetch real current portfolio values.  Called once per payload() call."""

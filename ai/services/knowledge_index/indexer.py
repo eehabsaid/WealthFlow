@@ -5,6 +5,7 @@ from __future__ import annotations
 import threading
 import time
 import uuid
+from typing import Any
 
 from ai.services.knowledge_index import config, relations, scan, store
 from ai.services.knowledge_index.parsers import js_acorn, parse, split_words
@@ -79,7 +80,7 @@ def refresh(conn=None, *, full: bool = False) -> dict:
 
 def _refresh(conn, full: bool) -> dict:
     started = time.monotonic()
-    summary = {"rebuilt": False, "recovered": store.get_meta(conn, "state") == "building"}   # a previous run died mid-way
+    summary: dict[str, Any] = {"rebuilt": False, "recovered": store.get_meta(conn, "state") == "building"}   # a previous run died mid-way
     if full or store.get_meta(conn, "version") != str(config.INDEX_VERSION) or store.get_meta(conn, "js_engine") != config.js_engine():
         store.reset(conn)
         summary["rebuilt"] = True

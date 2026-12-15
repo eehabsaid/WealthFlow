@@ -5,14 +5,22 @@ core/services/financial_advisor/portfolio_optimizer_service.py (659 lines).
 """
 from __future__ import annotations
 
-from typing import List
+from typing import TYPE_CHECKING, List
 
 from core.models import BalanceEntry, BankCertificate, _is_certificate_active
 
 from .shared import _to_float
 
+if TYPE_CHECKING:
+    from django.contrib.auth.models import User
+
 
 class ExposureMixin:
+    # Contract provided by the composed PortfolioOptimizerService (__init__.py);
+    # declared for type checkers only (no runtime effect).
+    if TYPE_CHECKING:
+        owner: "User"
+
     def _bank_exposure(self, comp: dict) -> List[dict]:
         from core.services.shared.base_currency import get_user_base_code
 

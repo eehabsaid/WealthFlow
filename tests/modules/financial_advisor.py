@@ -19,6 +19,7 @@ Tests:
 from tests.core.data_generator import get_unique_goal_data
 from tests.core.crud_verifier import CrudVerifier
 from tests.modules.financial_advisor_cash_flow import run_cash_flow_layout_and_projection_checks
+from tests.modules.financial_advisor_overview_checks import run_overview_icon_and_fill_checks
 from tests.modules.financial_advisor_quality import (
     run_cross_tab_checks, run_divider_check, run_page_divider_checks, run_tab_quality_checks,
     run_what_if_checks)
@@ -59,6 +60,8 @@ def test_financial_advisor_module(context, reporter, screenshot_logger):
                 }""")
                 context.page.wait_for_timeout(600)
 
+            if tab_id == "overview":
+                run_overview_icon_and_fill_checks(context, reporter)
             if tab_id == "cash-flow-forecast":
                 context.page.wait_for_timeout(900)
                 res = context.page.evaluate("""() => {

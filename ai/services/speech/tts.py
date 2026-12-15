@@ -88,6 +88,8 @@ def _combine_wav_chunks(chunks):
             ):
                 raise RuntimeError("TTS endpoint returned incompatible WAV audio chunks")
             frames.append(source.readframes(source.getnframes()))
+    if params is None:
+        raise RuntimeError("TTS endpoint returned no audio chunks")
     output = io.BytesIO()
     with wave.open(output, "wb") as target:
         target.setparams(params)

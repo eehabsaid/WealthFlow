@@ -7,13 +7,22 @@ never mutate state other mixins depend on.
 """
 from __future__ import annotations
 
-from typing import Dict, List
+from typing import TYPE_CHECKING, Dict, List
 
 from core.services.financial_advisor import advisor_config
 from core.services.financial_advisor.risk_analysis_service.metrics import RiskMetric, _to_float
 
+if TYPE_CHECKING:
+    from django.contrib.auth.models import User
+    from core.services.financial_advisor.portfolio_optimizer_service import PortfolioOptimizerService
+
 
 class RiskFindingsMixin:
+    # Contract provided by the composed RiskAnalysisService (risk_analysis_core.py);
+    # declared for type checkers only (no runtime effect).
+    if TYPE_CHECKING:
+        owner: User
+        _optimizer_service: PortfolioOptimizerService
     def _generate_findings(self, metrics: Dict[str, RiskMetric], comp: dict, income_sources: List[dict]) -> List[dict]:
         findings = []
         limits = advisor_config.get_dict("RISK_FINDING_SCORES")
@@ -31,7 +40,7 @@ class RiskFindingsMixin:
 
         monthly_expenses = self._optimizer_service._monthly_expense_average()
         liquid_value = _to_float(comp.get("allocation_values", {}).get("type_cash")) + _to_float(comp.get("allocation_values", {}).get("bank_certificates"))
-        months = self._optimizer_service._emergency_fund_months(liquid_value, monthly_expenses)
+        months = self._optimizer_service._emergency_fund_months(liquid_value, monthly_expenses) or 0.0
         if monthly_expenses <= 0:
             findings.append({
                 "severity": "info",

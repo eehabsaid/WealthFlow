@@ -1,7 +1,12 @@
+from typing import TYPE_CHECKING
 from django.conf import settings
 from django.db import models
 
 class Bank(models.Model):
+
+    if TYPE_CHECKING:
+        # Django creates these implicitly; the stubs do not expose them to pyright.
+        id: int
     owner = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
         null=True, blank=True, related_name="banks",

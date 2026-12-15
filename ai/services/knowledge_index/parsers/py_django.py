@@ -9,6 +9,11 @@ from ai.services.knowledge_index.parsers import make_symbol
 _REL = ("ForeignKey", "OneToOneField", "ManyToManyField")
 
 
+def _func_name(func) -> str:
+    """The bare name of a call's func (Name.id / Attribute.attr); '' for any other shape."""
+    return func.id if isinstance(func, ast.Name) else (func.attr if isinstance(func, ast.Attribute) else "")
+
+
 def _is_model(node: ast.ClassDef) -> bool:
     return any(ast.unparse(b).split(".")[-1] in ("Model", "AbstractUser", "TimeStampedModel") or ast.unparse(b).endswith("Mixin")
                for b in node.bases)
@@ -49,7 +54,7 @@ def _view_name(arg) -> str:
 
 def _urls(tree, symbols, refs) -> None:
     for call in (n for n in ast.walk(tree) if isinstance(n, ast.Call) and isinstance(n.func, (ast.Name, ast.Attribute))):
-        fname = call.func.id if isinstance(call.func, ast.Name) else call.func.attr
+        fname = _func_name(call.func)
         if fname not in ("path", "re_path", "include") or not call.args:
             continue
         first = call.args[0]
@@ -71,7 +76,7 @@ def _urls(tree, symbols, refs) -> None:
 
 def _migrations(tree, symbols) -> None:
     for call in (n for n in ast.walk(tree) if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)):
-        op = call.func.attr
+        op = _func_name(call.func)
         if op not in ("CreateModel", "AddField", "AlterField", "RemoveField", "DeleteModel", "RenameField", "RenameModel", "AddIndex"):
             continue
         kw = {k.arg: k.value.value for k in call.keywords if isinstance(k.value, ast.Constant)}

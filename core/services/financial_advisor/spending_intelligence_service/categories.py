@@ -1,14 +1,26 @@
 from decimal import Decimal
+from typing import TYPE_CHECKING, Any, Callable
 
 from django.db.models import Count, Sum
 from django.db.models.functions import Coalesce
 
 from core.models import ExpenseCategory
 
+if TYPE_CHECKING:
+    from django.contrib.auth.models import User
+    from django.db.models import QuerySet
+
 
 class CategoriesMixin:
     """Per-category aggregation, most-frequent category, largest expense,
     and the registered-categories list used for filtering."""
+
+    # Contract provided by the composed SpendingIntelligenceService (service.py);
+    # declared for type checkers only (no runtime effect).
+    if TYPE_CHECKING:
+        owner: User
+        _living_expenses: Callable[[], QuerySet]
+        _to_float: Callable[[Any], float]
 
     def _build_categories(self, total_expenses: float):
         categories = []

@@ -9,12 +9,23 @@ diverge from the forecast. `amount` stays in the certificate's own currency;
 """
 from __future__ import annotations
 
-from typing import List
+from datetime import date
+from typing import TYPE_CHECKING, List
 
 from .event_shape import _in_range, _make
 
+if TYPE_CHECKING:
+    from .liquidity import ForecastSeries
+
 
 class CertificateEventsMixin:
+    # Contract provided by the composed CommitmentsEventsBuilder (events.py);
+    # declared for type checkers only (no runtime effect).
+    if TYPE_CHECKING:
+        start: date
+        end: date
+        series: "ForecastSeries"
+
     def _certificate_events(self) -> List[dict]:
         out: List[dict] = []
         for item in self.series.certificate_items(self.end):

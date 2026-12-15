@@ -21,8 +21,8 @@ def clean_title(title: str) -> str:
     return PART_MARKER.sub("", str(title or "")).strip()
 
 
-def norm(text: str) -> str:
-    return "".join(ch for ch in str(text).lower().replace("&", "and") if ch.isalnum())
+def norm(text: str | None) -> str:
+    return "".join(ch for ch in str(text or "").lower().replace("&", "and") if ch.isalnum())
 
 
 def _without_internals(line: str) -> str:

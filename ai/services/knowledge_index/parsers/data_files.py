@@ -66,7 +66,7 @@ def _markdown(text: str):
     return symbols, []
 
 
-def parse(rel: str, text: str):
+def parse(rel: str, text: str) -> tuple[list[dict], list[dict]]:
     if rel.endswith(".md"):
         return _markdown(text)
     if rel.endswith(".json") and rel.rsplit("/", 1)[-1][:-5] in LANGS:

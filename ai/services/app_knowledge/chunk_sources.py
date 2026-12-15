@@ -128,8 +128,9 @@ def code_chunks() -> list[dict[str, Any]]:
                 chunks.append({"id": f"code:{rel}", "source": "code", "title": name[:-3].replace("_", " "),
                                "location": rel, "text": _clip(doc)})
             for node in tree.body:
-                cdoc = (ast.get_docstring(node) or "").strip() if isinstance(node, ast.ClassDef) else ""
-                if len(cdoc) >= 80:
-                    chunks.append({"id": f"code:{rel}:{node.name}", "source": "code", "title": node.name,
-                                   "location": rel, "text": _clip(cdoc)})
+                if isinstance(node, ast.ClassDef):
+                    cdoc = (ast.get_docstring(node) or "").strip()
+                    if len(cdoc) >= 80:
+                        chunks.append({"id": f"code:{rel}:{node.name}", "source": "code", "title": node.name,
+                                       "location": rel, "text": _clip(cdoc)})
     return chunks

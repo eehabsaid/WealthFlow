@@ -8,12 +8,23 @@ CashFlowForecastService in core.py.
 
 from __future__ import annotations
 
-from typing import Dict
+from typing import TYPE_CHECKING, Dict
 
 from .helpers import to_float
 
+if TYPE_CHECKING:
+    from core.services.balance.net_worth_service import NetWorthService
+    from django.contrib.auth.models import User
+
 
 class RatesMixin:
+    # Contract provided by the composed CashFlowForecastService (core.py);
+    # declared for type checkers only (no runtime effect).
+    if TYPE_CHECKING:
+        owner: "User"
+        _net_worth_service: "NetWorthService"
+        _missing_rates: set[str]
+
     def _rates(self) -> Dict[str, float]:
         comp = self._net_worth_service.portfolio_components()
         raw_rates = comp.get("rates", {})

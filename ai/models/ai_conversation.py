@@ -1,6 +1,13 @@
+from typing import TYPE_CHECKING
+
 from django.db import models
 from django.conf import settings
 from datetime import date, datetime
+
+if TYPE_CHECKING:
+    from django.db.models import RelatedManager
+
+    from ai.models.ai_message import AIMessage
 
 
 def _date_to_iso(value):
@@ -12,6 +19,10 @@ def _date_to_iso(value):
 
 
 class AIConversation(models.Model):
+    if TYPE_CHECKING:
+        # Django creates this reverse manager implicitly (AIMessage.conversation related_name); the stubs do not expose it to pyright.
+        messages: RelatedManager[AIMessage]
+
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,

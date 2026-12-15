@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from typing import Any, Dict
+from datetime import date
+from typing import TYPE_CHECKING, Any, Callable, Dict
 
 from core.services.financial_advisor import advisor_config
 
@@ -9,6 +10,17 @@ from .grid import cash_at_month, month_end_for_index
 
 class SeriesBuilderMixin:
     """Builds the month-by-month forecast series for a given scenario on the 0..N month grid."""
+
+    # Contract provided by the composed WealthGrowthForecastService (service.py) and
+    # its sibling mixins; declared for type checkers only (no runtime effect).
+    if TYPE_CHECKING:
+        today: date
+        MONTHS_AHEAD: int
+        _certificate_mode: Callable[[Dict[str, Any]], str]
+        _certificate_state: Callable[[Dict[str, Any], date, str, float], tuple[float, float]]
+        _gold_monthly_growth_rate: Callable[[Dict[str, Any]], float]
+        _project_gold: Callable[[float, int, float], float]
+        _scenario_gold_rate: Callable[[float, str, Dict[str, Any]], float]
 
     def _fixed_assets_at(self, portfolio: Dict[str, Any], month_end, month_index: int, annual_pct: float) -> float:
         sold = sum(s["value"] for s in portfolio["asset_sales"] if s["date"] <= month_end)

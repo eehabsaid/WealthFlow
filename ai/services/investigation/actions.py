@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+from typing import Any
 
 from ai.integrations.ai_provider.ollama_response import strip_reasoning
 
@@ -12,7 +13,7 @@ _ARG_KEYS = ("arguments", "parameters", "args", "input")
 MAX_CALLS_PER_STEP = 3
 
 
-def strip_think(text: str) -> str:
+def strip_think(text: str | None) -> str:
     """Reasoning-model scratchpad removed from visible text: one implementation, shared with the Ollama provider
     (<think> blocks, closing-tag-only builds, an unclosed block)."""
     return strip_reasoning(str(text or "")) or ""
@@ -39,10 +40,10 @@ def _balanced(text: str, start: int) -> str:
     return ""
 
 
-def _norm_native(call) -> tuple[str, dict]:
+def _norm_native(call: Any) -> tuple[str, dict]:
     if not isinstance(call, dict):
         return "", {}
-    fn = call.get("function") if isinstance(call.get("function"), dict) else {}
+    fn: Any = call.get("function") if isinstance(call.get("function"), dict) else {}
     name = str(fn.get("name") or call.get("name") or "").strip()
     args = fn.get("arguments") if "arguments" in fn else call.get("arguments", {})
     if isinstance(args, str):

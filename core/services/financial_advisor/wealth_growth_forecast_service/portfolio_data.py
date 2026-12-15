@@ -1,14 +1,30 @@
 from __future__ import annotations
 
-from typing import Any, Dict
+from datetime import date
+from typing import TYPE_CHECKING, Any, Callable, Dict, List
 
 from core.models import BankCertificate, FixedAsset
 
 from .utils import _to_float
 
+if TYPE_CHECKING:
+    from django.contrib.auth.models import User
+
+    from core.services.balance.net_worth_service import NetWorthService
+    from core.services.financial_advisor.cash_flow_forecast_service import CashFlowForecastService
+
 
 class PortfolioDataMixin:
     """Gathers current portfolio state used as the baseline for forecasts."""
+
+    # Contract provided by the composed WealthGrowthForecastService (service.py) and
+    # its sibling mixins; declared for type checkers only (no runtime effect).
+    if TYPE_CHECKING:
+        owner: User
+        today: date
+        _net_worth_service: NetWorthService
+        _cash_flow_service: CashFlowForecastService
+        _certificate_rows: Callable[[], List[Dict[str, Any]]]
 
     def _portfolio(self) -> Dict[str, Any]:
         comp = self._net_worth_service.advisor_components()
@@ -44,7 +60,7 @@ class PortfolioDataMixin:
             asset.id: _to_float(asset.current_market_value)
             for asset in FixedAsset.objects.filter(owner=self.owner, id__in=[e.meta["asset_id"] for e in sales])
         }
-        return [{"date": e.event_date, "value": values.get(e.meta["asset_id"], 0.0)} for e in sales]
+        return [{"date": e.event_date, "value": values.get(int(e.meta["asset_id"]), 0.0)} for e in sales]
 
     def _get_active_certs(self):
         if not hasattr(self, "_cached_certs"):

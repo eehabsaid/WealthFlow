@@ -1,7 +1,12 @@
+from typing import TYPE_CHECKING
 from django.db import models
 from .fixed_assets import FixedAsset
 
 class VehicleDetails(models.Model):
+
+    if TYPE_CHECKING:
+        # Django creates these implicitly; the stubs do not expose them to pyright.
+        id: int
     asset = models.OneToOneField(
         FixedAsset,
         on_delete=models.CASCADE,
@@ -68,6 +73,10 @@ class AssetMaintenance(models.Model):
 
 
 class AssetInsurance(models.Model):
+
+    if TYPE_CHECKING:
+        # Django creates these implicitly; the stubs do not expose them to pyright.
+        id: int
     asset = models.ForeignKey(
         FixedAsset,
         on_delete=models.CASCADE,

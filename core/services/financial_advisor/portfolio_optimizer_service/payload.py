@@ -7,12 +7,33 @@ core/services/financial_advisor/portfolio_optimizer_service.py (659 lines).
 """
 from __future__ import annotations
 
+from datetime import date
+from typing import TYPE_CHECKING, Callable, Dict, List
+
 from core.services.financial_advisor.data_presence import has_portfolio_data
 
 from .shared import _to_float
 
+if TYPE_CHECKING:
+    from django.contrib.auth.models import User
+
+    from .payload_metrics import PortfolioContext
+
 
 class PayloadMixin:
+    # Contract provided by the composed PortfolioOptimizerService (__init__.py)
+    # and sibling mixins; declared for type checkers only (no runtime effect).
+    if TYPE_CHECKING:
+        owner: "User"
+        today: date
+        ALLOCATION_LABELS: Dict[str, str]
+        _build_portfolio_context: Callable[[], "PortfolioContext"]
+        _recommendations: Callable[..., List[dict]]
+        _upcoming_certificate_maturity_base: Callable[..., float]
+        _opportunities: Callable[[Dict[str, float], List[dict], dict], List[dict]]
+        _health_label_key: Callable[[float], str]
+        _health_explanation_key: Callable[..., str]
+
     def payload(self) -> dict:
         ctx = self._build_portfolio_context()
 

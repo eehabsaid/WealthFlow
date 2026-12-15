@@ -6,12 +6,16 @@ from __future__ import annotations
 import logging
 import threading
 import time
+from typing import TYPE_CHECKING
 from urllib.parse import urlparse
+
+if TYPE_CHECKING:
+    from playwright.sync_api import ViewportSize
 
 from ai.services.guide_shots.blur import BLUR_JS
 
 logger = logging.getLogger("ai.guide_shots")
-VIEWPORT = {"width": 1366, "height": 800}
+VIEWPORT: ViewportSize = {"width": 1366, "height": 800}
 PAGE_TIMEOUT_MS = 20000
 
 CLICK_TAB_JS = r"""(tab) => {
@@ -61,7 +65,8 @@ def _run(origin: str, cookie: dict, targets: list[dict], blurred: bool, deadline
         browser = p.chromium.launch(args=["--no-sandbox"])
         try:
             ctx = browser.new_context(viewport=VIEWPORT, device_scale_factor=1, locale="en-US")
-            ctx.add_cookies([{**cookie, "domain": host.hostname, "path": "/", "secure": host.scheme == "https", "httpOnly": True}])
+            ctx.add_cookies([{"name": cookie["name"], "value": cookie["value"], "domain": host.hostname, "path": "/",
+                              "secure": host.scheme == "https", "httpOnly": True}])
             page = ctx.new_page()
             page.set_default_timeout(PAGE_TIMEOUT_MS)
             last_route = None

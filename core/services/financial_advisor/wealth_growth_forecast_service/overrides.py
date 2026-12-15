@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any, Dict, List
+from typing import TYPE_CHECKING, Any, Callable, Dict, List
 
 from .cash_deltas import cumulative_cash_deltas
 from .utils import _to_float
@@ -9,6 +9,12 @@ _EXPENSE_EVENT_TYPES = ("expenses", "mortgage_payment")
 
 
 class OverridesMixin:
+    # Contract provided by the composed WealthGrowthForecastService (service.py) and
+    # its sibling mixins; declared for type checkers only (no runtime effect).
+    if TYPE_CHECKING:
+        MONTHS_AHEAD: int
+        _build_series: Callable[[Dict[str, Any], str], Dict[str, Any]]
+        _portfolio: Callable[[], Dict[str, Any]]
     """Applies caller-supplied overrides on the shared month grid, then builds the series.
 
     Supported override keys

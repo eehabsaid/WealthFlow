@@ -10,10 +10,17 @@ method physically lives in.
 
 from __future__ import annotations
 
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 
 class ConversationSignalsMixin:
+    # Contract provided by the composed AIKnowledgeEngine (__init__.py);
+    # declared for type checkers only (no runtime effect).
+    if TYPE_CHECKING:
+        @classmethod
+        def record_knowledge_entry(cls, key: str, title: str, content: str, category: str = "business_rule",
+                                   confidence: float = 1.0, source: str = "manual") -> Any: ...
+
     @classmethod
     def extract_knowledge_from_conversation(
         cls, user: Any, user_query: str, ai_response: str

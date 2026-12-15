@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 from django.core.cache import cache
 
 _TTL_SECONDS = 600
@@ -46,7 +48,7 @@ def stop_voice_stream(user_id: int, turn_id: str, failed: bool = False) -> None:
 
 def finish_voice_stream(user_id: int, turn_id: str, failed: bool = False) -> None:
     key = _key(user_id, turn_id)
-    state = cache.get(key)
+    state: dict[str, Any] = cache.get(key)
     if not isinstance(state, dict):
         state = {"sentences": []}
     state["done"] = True

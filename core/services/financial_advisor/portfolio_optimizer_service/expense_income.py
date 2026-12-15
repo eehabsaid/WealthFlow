@@ -5,8 +5,8 @@ core/services/financial_advisor/portfolio_optimizer_service.py (659 lines).
 """
 from __future__ import annotations
 
-from datetime import timedelta
-from typing import Tuple
+from datetime import date, timedelta
+from typing import TYPE_CHECKING, Tuple
 
 from core.models import BankCertificate, _is_certificate_active
 
@@ -14,8 +14,20 @@ from core.services.financial_advisor.shared import get_expense_baseline
 
 from .shared import _to_float
 
+if TYPE_CHECKING:
+    from core.services.balance.net_worth_service import NetWorthService
+    from django.contrib.auth.models import User
+
 
 class ExpenseIncomeMixin:
+    # Contract provided by the composed PortfolioOptimizerService (__init__.py);
+    # declared for type checkers only (no runtime effect).
+    if TYPE_CHECKING:
+        owner: "User"
+        today: date
+        net_worth: "NetWorthService"
+        _monthly_expenses_override: float | None
+
     def _month_expense_baseline(self) -> Tuple[float, int]:
         baseline = get_expense_baseline(self.owner, self.today)
         return baseline.amount, baseline.months_used

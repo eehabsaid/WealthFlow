@@ -86,7 +86,7 @@ def file_lock(key: str, timeout: float):
                     msvcrt.locking(fh.fileno(), msvcrt.LK_NBLCK, 1)
                 else:
                     import fcntl
-                    fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)  # type: ignore[reportAttributeAccessIssue]  # fcntl is Unix-only; guarded by IS_WINDOWS, Windows typeshed has no fcntl
                 break
             except OSError:
                 if time.monotonic() > deadline:
@@ -158,7 +158,7 @@ def start_time(pid: int) -> float | None:
             ticks = int(fh.read().rsplit(")", 1)[1].split()[19])
         with open("/proc/stat", encoding="utf-8") as fh:
             boot = next(int(line.split()[1]) for line in fh if line.startswith("btime"))
-        return boot + ticks / os.sysconf("SC_CLK_TCK")
+        return boot + ticks / os.sysconf("SC_CLK_TCK")  # type: ignore[reportAttributeAccessIssue]  # os.sysconf is Unix-only; guarded by IS_WINDOWS, Windows typeshed lacks it
     except (OSError, ValueError, StopIteration, IndexError, AttributeError):
         return None
 
@@ -179,7 +179,7 @@ def kill_tree(pid: int, force: bool) -> None:
         return
     import signal
     with contextlib.suppress(ProcessLookupError, PermissionError):
-        os.killpg(os.getpgid(pid), signal.SIGKILL if force else signal.SIGTERM)
+        os.killpg(os.getpgid(pid), signal.SIGKILL if force else signal.SIGTERM)  # type: ignore[reportAttributeAccessIssue]  # killpg/getpgid/SIGKILL are Unix-only; guarded by IS_WINDOWS, Windows typeshed lacks them
 
 
 def log_tail(key: str, lines: int = 12, limit: int = 700) -> str:

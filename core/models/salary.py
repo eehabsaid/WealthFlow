@@ -1,9 +1,14 @@
+from typing import TYPE_CHECKING
 from django.db import models
 from .company import Company
 from .currency import Currency
 from .bank import Bank
 
 class SalaryEntry(models.Model):
+
+    if TYPE_CHECKING:
+        # Django creates these implicitly; the stubs do not expose them to pyright.
+        id: int
     company = models.ForeignKey(
         Company, on_delete=models.CASCADE, related_name="salary_entries"
     )

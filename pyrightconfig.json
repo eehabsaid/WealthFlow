@@ -5,26 +5,6 @@
     "ai/services"
   ],
   "typeCheckingMode": "basic",
-  "reportMissingTypeStubs": "none",
-  "reportUnknownParameterType": "none",
-  "reportUnknownArgumentType": "none",
-  "reportUnknownLambdaType": "none",
-  "reportUnknownVariableType": "none",
-  "reportUnknownMemberType": "none",
-  "reportMissingImports": "none",
-  "reportOptionalMemberAccess": "none",
-  "reportOptionalSubscript": "none",
-  "reportPrivateUsage": "none",
-  "reportAttributeAccessIssue": "none",
-  "reportArgumentType": "none",
-  "reportAssignmentType": "none",
-  "reportCallIssue": "none",
-  "reportGeneralTypeIssues": "none",
-  "reportIncompatibleMethodOverride": "none",
-  "reportConstantRedefinition": "none",
-  "reportOperatorIssue": "none",
-  "reportReturnType": "none",
-  "reportIndexIssue": "none",
-  "reportAbstractUsage": "none",
-  "reportSelfClsParameterName": "none"
+  "venvPath": ".",
+  "venv": "venv"
 }

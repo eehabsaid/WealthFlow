@@ -91,7 +91,7 @@ def _install_pdf_hook() -> None:
 
     if getattr(PDFTextObject, "_wf_arabic_hook", False):
         return
-    original = PDFTextObject._formatText
+    original = PDFTextObject._formatText  # type: ignore[reportAttributeAccessIssue]  # reportlab stubs do not expose the private _formatText hook point
 
     def format_text(self, text):
         if _PDF_ACTIVE.get() and isinstance(text, str):
@@ -100,8 +100,8 @@ def _install_pdf_hook() -> None:
                 text = arabic_text(text, separators=all(ord(c) in glyphs for c in "٫٬٪"))
         return original(self, text)
 
-    PDFTextObject._formatText = format_text
-    PDFTextObject._wf_arabic_hook = True
+    PDFTextObject._formatText = format_text  # type: ignore[reportAttributeAccessIssue]  # deliberate monkeypatch of a reportlab private; not in the stubs
+    PDFTextObject._wf_arabic_hook = True  # type: ignore[reportAttributeAccessIssue]  # our own marker attribute; not in the stubs
 
 
 @contextmanager

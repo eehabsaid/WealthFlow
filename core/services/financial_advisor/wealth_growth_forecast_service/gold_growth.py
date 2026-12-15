@@ -9,7 +9,7 @@ class GoldGrowthMixin:
     """Gold monthly growth: capped, damped and config-driven (a 30-day trend is never extrapolated flat)."""
 
     def _gold_monthly_growth_rate(self, portfolio: Dict[str, Any]) -> float:
-        w30, w90, wma = advisor_config.get("WEALTH_GOLD_TREND_WEIGHTS")
+        w30, w90, wma = advisor_config.get_numbers("WEALTH_GOLD_TREND_WEIGHTS")
         gap_share = advisor_config.get_float("WEALTH_GOLD_MA_GAP_MONTHLY_SHARE")
         return (
             (portfolio["gold_trend_30"] / 100.0) * w30

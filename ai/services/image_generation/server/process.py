@@ -6,6 +6,7 @@ import os
 import shlex
 import shutil
 import subprocess
+from typing import Any
 
 from ai.services.image_generation.server import state
 from ai.services.image_generation.server.errors import ServerError
@@ -66,7 +67,7 @@ def spawn(args: list[str], key: str) -> subprocess.Popen:
     log = open(path, "ab")
     log.write(f"\n=== starting: {' '.join(args)[:400]}\n".encode("utf-8", "replace"))
     log.flush()
-    kwargs = {"creationflags": CREATE_NO_WINDOW | CREATE_NEW_PROCESS_GROUP} if state.IS_WINDOWS else {"start_new_session": True}
+    kwargs: dict[str, Any] = {"creationflags": CREATE_NO_WINDOW | CREATE_NEW_PROCESS_GROUP} if state.IS_WINDOWS else {"start_new_session": True}
     env = {**os.environ, "PYTHONUNBUFFERED": "1", "PYTHONIOENCODING": "utf-8"}
     try:
         return subprocess.Popen(args, cwd=working_dir(args), stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT, env=env, **kwargs)

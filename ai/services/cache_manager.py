@@ -14,6 +14,8 @@ from typing import Any
 class AICacheManager:
     _instance: AICacheManager | None = None
     _lock = threading.Lock()
+    _store: dict[str, dict[str, Any]]
+    _store_lock: threading.Lock
 
     def __new__(cls) -> AICacheManager:
         with cls._lock:

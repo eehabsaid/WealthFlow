@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from datetime import date
-from typing import Any, Dict, List
+from typing import TYPE_CHECKING, Any, Callable, Dict, List
 
 from core.models import _is_certificate_active
 
@@ -12,6 +12,13 @@ from .utils import _to_float
 
 
 class CertificateForecastMixin:
+    # Contract provided by the composed WealthGrowthForecastService (service.py) and
+    # its sibling mixins; declared for type checkers only (no runtime effect).
+    if TYPE_CHECKING:
+        today: date
+        _get_active_certs: Callable[[], Any]
+        _convert_rate: Callable[[str], float]
+
     def _certificate_rows(self) -> List[Dict[str, Any]]:
         """Active certificates still running today, converted to base currency (own annual rate kept)."""
         rows = []

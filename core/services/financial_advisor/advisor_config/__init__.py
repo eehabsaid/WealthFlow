@@ -30,7 +30,11 @@ def _coerce(default: object, raw: str) -> object:
         return _freeze(json.loads(raw))
     if isinstance(default, tuple):
         return tuple(p.strip() for p in raw.split(",") if p.strip())
-    return type(default)(raw)
+    if isinstance(default, int):
+        return int(raw)
+    if isinstance(default, float):
+        return float(raw)
+    return str(raw)
 
 
 def get(name: str) -> object:
@@ -52,6 +56,24 @@ def get_tuple(name: str) -> tuple[str, ...]:
 
 def get_float(name: str) -> float:
     return float(get(name))  # type: ignore[arg-type]
+
+
+def get_ints(name: str) -> tuple[int, ...]:
+    value = get(name)
+    if isinstance(value, (list, tuple)):
+        return tuple(int(x) for x in value)
+    if isinstance(value, (int, float, str)):
+        return (int(value),)
+    return (int(str(value)),)
+
+
+def get_numbers(name: str) -> tuple[float, ...]:
+    value = get(name)
+    if isinstance(value, (list, tuple)):
+        return tuple(float(x) for x in value)
+    if isinstance(value, (int, float)):
+        return (float(value),)
+    return (float(str(value)),)
 
 
 def get_dict(name: str) -> dict:

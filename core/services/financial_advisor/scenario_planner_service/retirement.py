@@ -1,12 +1,23 @@
 from __future__ import annotations
 
-from typing import Any, Dict
+from datetime import date
+from typing import TYPE_CHECKING, Any, Dict
 
 from .config import _to_float
+
+if TYPE_CHECKING:
+    from django.contrib.auth.models import User
 
 
 class RetirementMixin:
     """Provides _compute_retirement_readiness(); mixed into ScenarioPlannerService."""
+
+    # Contract provided by the composed ScenarioPlannerService (__init__.py);
+    # declared for type checkers only (no runtime effect).
+    if TYPE_CHECKING:
+        config: Dict[str, Any]
+        today: date
+        user: User
 
     def _years_to_retirement(self, target_age: int) -> int | None:
         profile = getattr(self.user, "profile", None)

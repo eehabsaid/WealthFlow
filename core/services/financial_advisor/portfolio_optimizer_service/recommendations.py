@@ -5,16 +5,24 @@ and concentration comes from the one shared concentration engine.
 """
 from __future__ import annotations
 
-from typing import Dict, List
+from typing import TYPE_CHECKING, Dict, List
 
 from core.services.financial_advisor import advisor_config
 
 from .shared import _to_float
 
+if TYPE_CHECKING:
+    from .shared import AllocationBand
+
 _PRIORITY_RANK = {"high": 0, "medium": 1, "low": 2, "info": 3}
 
 
 class RecommendationsMixin:
+    # Contract provided by the composed PortfolioOptimizerService (__init__.py);
+    # declared for type checkers only (no runtime effect).
+    if TYPE_CHECKING:
+        RECOMMENDED_BANDS: Dict[str, "AllocationBand"]
+
     def _recommendations(self, percentages: Dict[str, float], emergency_months: float | None,
                          concentration: dict | None = None) -> List[dict]:
         recommendations: List[dict] = []
@@ -52,9 +60,10 @@ class RecommendationsMixin:
         if pct["certificates"] > bands["certificates"].max_pct:
             add("portfolio_optimizer_rec_certificates_too_high", "medium", pct["certificates"])
 
-        exceeded = (concentration or {}).get("exceeded", [])
+        conc = concentration or {}
+        exceeded = conc.get("exceeded", [])
         if exceeded:
-            worst = max((concentration["measures"][name] for name in exceeded), key=lambda m: m["pct"])
+            worst = max((conc["measures"][name] for name in exceeded), key=lambda m: m["pct"])
             add("portfolio_optimizer_rec_concentration_risk", "medium", worst["pct"])
         else:
             add("portfolio_optimizer_rec_no_concentration_risk", "info",

@@ -10,7 +10,7 @@ def build_success_payload(ctx: WhatIfContext) -> dict:
         "parameters": {
             "salary_change_pct": round(ctx.salary_change_pct, 2),
             "expenses_change_pct": round(ctx.expenses_change_pct, 2),
-            "gold_allocation_target_pct": round(ctx.gold_allocation_target_pct, 2),
+            "gold_allocation_target_pct": round(_to_float(ctx.gold_allocation_target_pct), 2),
             "certificate_reinvestment_choice": ctx.certificate_reinvestment_choice,
         },
         "current_values": {

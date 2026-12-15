@@ -1,9 +1,15 @@
+from typing import TYPE_CHECKING
 from django.conf import settings
 from django.db import models
 from ..bank import Bank
 from ..currency import Currency
 
 class BalanceEntry(models.Model):
+
+    if TYPE_CHECKING:
+        # Django creates these implicitly; the stubs do not expose them to pyright.
+        id: int
+        bank_id: int | None
     owner = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
         null=True, blank=True, related_name="balance_entries",

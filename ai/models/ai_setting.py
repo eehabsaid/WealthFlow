@@ -1,4 +1,5 @@
 """AISetting: the AI app's own key/value settings (global row owner=NULL, optional per-user rows)."""
+from typing import TYPE_CHECKING, Any
 from django.conf import settings
 from django.db import models
 
@@ -6,6 +7,11 @@ from ai.constants import AI_USER_SETTING_KEYS, USE_GENERAL_KEY
 
 
 class AISetting(models.Model):
+
+    if TYPE_CHECKING:
+        # Django creates these implicitly; the stubs do not expose them to pyright.
+        id: int
+        owner_id: int | None
     key = models.CharField(max_length=100)
     value = models.TextField()
     description = models.CharField(max_length=300, blank=True)
@@ -19,7 +25,7 @@ class AISetting(models.Model):
         return self.key if self.owner_id is None else f"{self.key} ({self.owner_id})"
 
     @classmethod
-    def get(cls, key, default=None, user=None):
+    def get(cls, key: str, default: Any = None, user: Any = None) -> Any:
         if user is not None and getattr(user, "is_authenticated", False) and not cls._on_general_ai(key, user):
             row = cls.objects.filter(key=key, owner=user).first()
             if row is not None:

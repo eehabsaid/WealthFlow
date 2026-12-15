@@ -10,12 +10,20 @@ as-is); this file moves the original service methods verbatim.
 
 from __future__ import annotations
 
-from typing import Dict
+from typing import TYPE_CHECKING, Dict
 
 from core.services.financial_advisor import advisor_config
 
+if TYPE_CHECKING:
+    from .shared import AllocationBand
+
 
 class ScoringMixin:
+    # Contract provided by the composed PortfolioOptimizerService (__init__.py);
+    # declared for type checkers only (no runtime effect).
+    if TYPE_CHECKING:
+        RECOMMENDED_BANDS: Dict[str, "AllocationBand"]
+
     def _score_range_metric(self, value_pct: float, low: float, high: float) -> float:
         from .calculations import score_range_metric
 
@@ -23,12 +31,12 @@ class ScoringMixin:
 
     def _emergency_fund_months(
         self, liquid_value: float, monthly_expenses: float
-    ) -> float:
+    ) -> float | None:
         from .calculations import emergency_fund_months
 
         return emergency_fund_months(liquid_value, monthly_expenses)
 
-    def _score_emergency_fund(self, months: float) -> float:
+    def _score_emergency_fund(self, months: float | None) -> float:
         from .calculations import score_emergency_fund
 
         return score_emergency_fund(months)
@@ -39,7 +47,7 @@ class ScoringMixin:
         return score_diversification(percentages)
 
     def _health_label_key(self, score: float) -> str:
-        excellent, good, average = advisor_config.get("PORTFOLIO_HEALTH_LEVELS")
+        excellent, good, average = advisor_config.get_numbers("PORTFOLIO_HEALTH_LEVELS")
         if score >= excellent:
             return "portfolio_optimizer_health_excellent"
         if score >= good:

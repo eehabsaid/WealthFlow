@@ -11,19 +11,32 @@ CashFlowForecastService in core.py.
 from __future__ import annotations
 
 import calendar
-from typing import Dict
+from datetime import date
+from typing import TYPE_CHECKING, Dict
 
 from core.models import AssetMortgage, ReminderRule
+from core.services.balance.financial_sync_service import FinancialSyncService
 from core.services.financial_advisor.shared import get_expense_baseline
 
 from .helpers import to_float
 
+if TYPE_CHECKING:
+    from django.contrib.auth.models import User
+
 
 class RecurringMixin:
+    # Contract provided by the composed CashFlowForecastService (core.py);
+    # declared for type checkers only (no runtime effect).
+    if TYPE_CHECKING:
+        owner: "User"
+        today: date
+        _salary_rule: "ReminderRule | None"
+        _financial_sync_service: "FinancialSyncService"
+
     def _monthly_expense_base(self, rates: Dict[str, float]) -> float:
         return get_expense_baseline(self.owner, self.today).amount
 
-    def _monthly_salary_base(self, year: int = None, month: str = None) -> float:
+    def _monthly_salary_base(self, year: int | None = None, month: str | None = None) -> float:
         from core.services.salary.salary_service import get_current_monthly_salary
         return get_current_monthly_salary(self.owner, year=year, month=month)
 

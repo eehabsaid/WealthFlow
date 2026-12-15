@@ -25,11 +25,12 @@ def train(user, langs, rng) -> list:
             out += expand(f"budget_used:{b['id']}", "budget_used", rng, langs, [money(b["spent_base"]), money(b["percent_used"])],
                           lambda l, n=b["name"]: {"budget": n}, category="budgets", level="complex")
     goals = rows(user, "Goal")
-    for gid, name in (unique_names(goals) if goals is not None else {}).items():
-        g = goals.get(pk=gid)
-        left = dec(g.target_amount) - dec(g.current_saved_amount)
-        if left > 0 and dec(g.target_amount) > 0:
-            out += expand(f"goal_left:{gid}", "goal_left", rng, langs, [money(left)], lambda l, n=name: {"goal": n}, category="budgets")
+    if goals is not None:
+        for gid, name in unique_names(goals).items():
+            g = goals.get(pk=gid)
+            left = dec(g.target_amount) - dec(g.current_saved_amount)
+            if left > 0 and dec(g.target_amount) > 0:
+                out += expand(f"goal_left:{gid}", "goal_left", rng, langs, [money(left)], lambda l, n=name: {"goal": n}, category="budgets")
     return out
 
 
@@ -40,9 +41,10 @@ def evaluate(user, langs, rng) -> list:
             out += expand(f"budget_left:{b['id']}", "budget_left", rng, langs, [money(b["remaining_base"])], lambda l, n=b["name"]: {"budget": n},
                           category="budgets", prefix="eval:")
     goals = rows(user, "Goal")
-    for gid, name in (unique_names(goals) if goals is not None else {}).items():
-        g = goals.get(pk=gid)
-        share = percent(g.current_saved_amount, g.target_amount)
-        if share and nonzero([share]) and dec(share) != 100:
-            out += expand(f"goal_pct:{gid}", "goal_pct", rng, langs, [share], lambda l, n=name: {"goal": n}, category="budgets", level="complex", prefix="eval:")
+    if goals is not None:
+        for gid, name in unique_names(goals).items():
+            g = goals.get(pk=gid)
+            share = percent(g.current_saved_amount, g.target_amount)
+            if share and nonzero([share]) and dec(share) != 100:
+                out += expand(f"goal_pct:{gid}", "goal_pct", rng, langs, [share], lambda l, n=name: {"goal": n}, category="budgets", level="complex", prefix="eval:")
     return out

@@ -1,3 +1,4 @@
+from typing import TYPE_CHECKING
 from django.db import models
 from django.conf import settings
 
@@ -7,6 +8,10 @@ class Currency(models.Model):
     platform template — never shown to any user, cloned into every
     new/existing user's own copy (see 00xx_per_user_catalogs migration
     and the signup seeding hook)."""
+
+    if TYPE_CHECKING:
+        # Django creates these implicitly; the stubs do not expose them to pyright.
+        id: int
 
     owner = models.ForeignKey(
         settings.AUTH_USER_MODEL,

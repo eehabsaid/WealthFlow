@@ -27,7 +27,7 @@ class CodebaseIndexer:
 
     @classmethod
     def get_index(
-        self,
+        cls,
         search_term: str = "",
         module_type: str = "",
         class_name: str = "",
@@ -39,7 +39,7 @@ class CodebaseIndexer:
         if not force_refresh and (now - cached_time < _CACHE_TTL_SECONDS) and "index" in _CODEBASE_INDEX_CACHE:
             items = _CODEBASE_INDEX_CACHE["index"]
         else:
-            items = self._scan_core_codebase()
+            items = cls._scan_core_codebase()
             _CODEBASE_INDEX_CACHE["timestamp"] = now
             _CODEBASE_INDEX_CACHE["index"] = items
 
@@ -142,7 +142,7 @@ class CodebaseIndexer:
         return indexed
 
     @staticmethod
-    def _module_entry(tree: ast.AST, rel_path: str, m_type: str) -> dict[str, Any] | None:
+    def _module_entry(tree: ast.Module, rel_path: str, m_type: str) -> dict[str, Any] | None:
         """Function-only modules (e.g. expense_mirror_engine.py) define no class, so they were
         invisible to the class-only index. One entry per module with public functions."""
         if "/migrations/" in rel_path or rel_path.endswith("__init__.py"):

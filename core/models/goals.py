@@ -1,3 +1,4 @@
+from typing import TYPE_CHECKING
 from django.conf import settings
 from django.db import models
 from datetime import date, datetime
@@ -11,6 +12,10 @@ def _date_to_iso(value):
 
 
 class Goal(models.Model):
+
+    if TYPE_CHECKING:
+        # Django creates these implicitly; the stubs do not expose them to pyright.
+        id: int
     PRIORITY_CHOICES = [
         ("High", "High"),
         ("Medium", "Medium"),

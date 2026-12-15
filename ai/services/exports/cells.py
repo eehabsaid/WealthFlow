@@ -47,6 +47,10 @@ def typed_table(block: Block) -> TypedTable:
             header[c] = f"{header[c]} ({units[c]})" if header[c] else units[c]
     rows, bold = [], []
     for r in block.rows:
-        rows.append([parse_number(r[c])[0] if numeric[c] and plain(r[c]) else plain(r[c]) for c in range(width)])
+        values = []
+        for c in range(width):
+            parsed = parse_number(r[c]) if numeric[c] and plain(r[c]) else None
+            values.append(parsed[0] if parsed is not None else plain(r[c]))
+        rows.append(values)
         bold.append(any(is_bold_cell(x) for x in r))
     return TypedTable(header, rows, bold, decimals, numeric)

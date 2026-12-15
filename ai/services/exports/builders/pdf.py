@@ -52,18 +52,26 @@ def _para(text: str, style, rtl: bool, bold_all: bool = False, heading_level: in
     """A paragraph. Right-to-left text is wrapped on its logical words and reordered per line (ai/services/exports/pdf_rtl.py): reordering
     a whole paragraph before ReportLab wraps it shows the lines in reverse order."""
     parts_runs = runs(text) or [(plain(text), False)]
+    if heading_level:
+        if rtl:
+            font, bold = get_arabic_pdf_font()
+            para = HeadingRtl(None, style, runs=parts_runs, faces=(font, bold), bold_all=bold_all)
+        else:
+            para = HeadingLtr(_escaped_markup(parts_runs, bold_all), style)
+        para.level, para.title = heading_level, plain(text)   # the guide outline reads these (builders/pdf_guide.py)
+        return para
     if rtl:
         font, bold = get_arabic_pdf_font()
-        para = (HeadingRtl if heading_level else RtlParagraph)(None, style, runs=parts_runs, faces=(font, bold), bold_all=bold_all)
-    else:
-        parts = []
-        for chunk, is_bold in parts_runs:
-            safe = escape(process_pdf_text(chunk) if any("\u0600" <= ch <= "\u06FF" for ch in chunk) else chunk)
-            parts.append(f"<b>{safe}</b>" if is_bold and not bold_all else safe)
-        para = (HeadingLtr if heading_level else Paragraph)("".join(parts), style)
-    if heading_level:
-        para.level, para.title = heading_level, plain(text)
-    return para
+        return RtlParagraph(None, style, runs=parts_runs, faces=(font, bold), bold_all=bold_all)
+    return Paragraph(_escaped_markup(parts_runs, bold_all), style)
+
+
+def _escaped_markup(parts_runs: list[tuple[str, bool]], bold_all: bool) -> str:
+    parts = []
+    for chunk, is_bold in parts_runs:
+        safe = escape(process_pdf_text(chunk) if any("\u0600" <= ch <= "\u06FF" for ch in chunk) else chunk)
+        parts.append(f"<b>{safe}</b>" if is_bold and not bold_all else safe)
+    return "".join(parts)
 
 
 def _col_widths(block, total: float) -> list[float]:
@@ -107,7 +115,8 @@ def _picture(block, total: float):
 
 def _story(doc: ExportDocument, styles, rtl: bool, page, guide: bool, from_body: bool) -> list:
     """The flowables of the intro (title block + text before the first chapter) or of the body (everything after)."""
-    blocks, story, started = (numbered_guide_blocks(doc) if guide else doc.blocks), [], False
+    blocks, started = (numbered_guide_blocks(doc) if guide else doc.blocks), False
+    story: list = []
     chapters = 0
     if not from_body:
         story = [_para(text, styles[role], rtl) for role, text in intro_lines(doc)]

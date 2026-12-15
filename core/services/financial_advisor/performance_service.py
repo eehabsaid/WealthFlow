@@ -44,7 +44,7 @@ class PerformanceService:
         history_days = advisor_config.get_int("PERFORMANCE_HISTORY_DAYS")
         short_days = advisor_config.get_int("PERFORMANCE_MA_SHORT_DAYS")
         long_days = advisor_config.get_int("PERFORMANCE_MA_LONG_DAYS")
-        trend_days = advisor_config.get("PERFORMANCE_TREND_DAYS")
+        trend_days = advisor_config.get_ints("PERFORMANCE_TREND_DAYS")
         gold_value = float(
             self._net_worth_service.advisor_components().get("gold_value_base", 0.0)
             or 0.0

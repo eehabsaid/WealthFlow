@@ -21,7 +21,7 @@ def visual(text: str) -> str:
         import arabic_reshaper
         from bidi.algorithm import get_display
 
-        return get_display(arabic_reshaper.reshape(text), base_dir="R")
+        return str(get_display(arabic_reshaper.reshape(text), base_dir="R"))   # the bidi stubs type the result StrOrBytes; a str in, a str out
     except Exception:  # noqa: BLE001 - never lose the text
         return text
 

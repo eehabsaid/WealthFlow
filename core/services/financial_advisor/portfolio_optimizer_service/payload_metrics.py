@@ -9,12 +9,19 @@ in scenario_planner_service/ and net_worth_service/).
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Dict, List
+from datetime import date
+from typing import TYPE_CHECKING, Callable, Dict, List
 
 from core.services.financial_advisor import advisor_config
 from core.services.financial_advisor.shared import concentration_report, get_expense_baseline
 
 from .shared import _to_float
+
+if TYPE_CHECKING:
+    from core.services.balance.net_worth_service import NetWorthService
+    from django.contrib.auth.models import User
+
+    from .shared import AllocationBand
 
 
 @dataclass
@@ -51,6 +58,30 @@ class PortfolioContext:
 
 
 class PayloadMetricsMixin:
+    # Contract provided by the composed PortfolioOptimizerService (__init__.py)
+    # and sibling mixins; declared for type checkers only (no runtime effect).
+    if TYPE_CHECKING:
+        owner: "User"
+        today: date
+        net_worth: "NetWorthService"
+        ALLOCATION_LABELS: Dict[str, str]
+        RECOMMENDED_BANDS: Dict[str, "AllocationBand"]
+        _allocation_values: Callable[[dict], Dict[str, float]]
+        _allocation_percentages: Callable[[Dict[str, float], float], Dict[str, float]]
+        _allocation_cards: Callable[[Dict[str, float], Dict[str, float]], List[dict]]
+        _monthly_expense_average: Callable[[], float]
+        _latest_monthly_income: Callable[[], float]
+        _emergency_fund_months: Callable[[float, float], float | None]
+        _score_range_metric: Callable[[float, float, float], float]
+        _score_emergency_fund: Callable[[float | None], float]
+        _score_diversification: Callable[[Dict[str, float]], float]
+        _diversification_rating: Callable[..., str]
+        _bank_exposure: Callable[[dict], List[dict]]
+        _currency_exposure: Callable[[dict], List[dict]]
+        _top_assets: Callable[[dict, float], List[dict]]
+        _largest_balance_entry: Callable[[dict], dict]
+        _highest_appreciating_asset: Callable[[List[dict]], dict]
+
     def _build_portfolio_context(self) -> PortfolioContext:
         comp = self.net_worth.advisor_components()
         net_worth = _to_float(comp.get("net_worth_base"))
@@ -72,7 +103,7 @@ class PayloadMetricsMixin:
         gold_band = self.RECOMMENDED_BANDS["gold"]
 
         liquidity_metric = self._score_range_metric(liquid_pct, *ranges["liquidity"])
-        liq_floor, liq_slope, liq_cap = advisor_config.get("PORTFOLIO_HIGH_LIQUIDITY_SCORE")
+        liq_floor, liq_slope, liq_cap = advisor_config.get_numbers("PORTFOLIO_HIGH_LIQUIDITY_SCORE")
         if liquid_pct > ranges["liquidity"][1] and emergency_months is not None and emergency_months >= target_months:
             liquidity_metric = max(liquidity_metric, liq_floor - min((liquid_pct - ranges["liquidity"][1]) * liq_slope, liq_cap))
         fixed_metric = self._score_range_metric(

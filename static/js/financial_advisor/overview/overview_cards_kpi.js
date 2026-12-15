@@ -78,7 +78,7 @@ function buildOverviewKpiCardsHtml(payload, kpis) {
       <div class="col-12 col-sm-6 col-xl" style="cursor:pointer;" onclick="window.location.hash='#fixed-assets'">
         <div class="overview-card overview-kpi-card h-100">
           <div class="overview-kpi-icon-wrap" style="background:rgba(212, 175, 55, 0.12); color:#d4af37; width: 52px; height: 52px; font-size: 28px;">
-            <i class="bi bi-coin-fill"></i>
+            <i class="bi bi-coin"></i>
           </div>
           <div class="overview-kpi-details">
             <div class="overview-kpi-label" data-i18n="overview_kpi_gold_assets">Gold</div>

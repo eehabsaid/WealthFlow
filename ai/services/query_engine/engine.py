@@ -74,7 +74,7 @@ def answer(user: Any, text: str, *, provider: Any = None, understanding: Any = N
         except Exception as exc:  # slot filling must never break chat
             logger.warning("LLM slot filling failed: %s", exc)
             info["llm_slots"] = f"error:{type(exc).__name__}"
-        if routing.reason == "llm_slots":
+        if routing.reason == "llm_slots" and routing.request is not None:
             info.update({"status": "ready", "capability": routing.capability, "confidence": routing.confidence,
                          "slots": routing.request.to_dict(), "reason": "llm_slots"})
     if routing.status != "ready" or routing.request is None:

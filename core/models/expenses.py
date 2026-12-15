@@ -1,9 +1,14 @@
+from typing import TYPE_CHECKING
 from django.conf import settings
 from django.db import models
 from .currency import Currency
 from .bank import Bank
 
 class ExpenseCategory(models.Model):
+
+    if TYPE_CHECKING:
+        # Django creates these implicitly; the stubs do not expose them to pyright.
+        id: int
     owner = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
         null=True, blank=True, related_name="expense_categories",
@@ -37,6 +42,10 @@ class ExpenseCategory(models.Model):
 
 
 class ExpenseSubcategory(models.Model):
+
+    if TYPE_CHECKING:
+        # Django creates these implicitly; the stubs do not expose them to pyright.
+        id: int
     category = models.ForeignKey(
         ExpenseCategory, on_delete=models.CASCADE, related_name="subcategories"
     )
@@ -73,6 +82,14 @@ EXPENSE_SOURCE_TYPE_CHOICES = [
 
 
 class Expense(models.Model):
+
+    if TYPE_CHECKING:
+        # Django creates these implicitly; the stubs do not expose them to pyright.
+        id: int
+        bank_id: int | None
+        category_id: int | None
+        currency_id: int | None
+        subcategory_id: int | None
     owner = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
         null=True, blank=True, related_name="expenses",

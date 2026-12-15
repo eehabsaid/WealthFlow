@@ -78,7 +78,7 @@ def pick_layout(entries: list, max_entries: int, intro, title, rtl: bool, font: 
         start, end = Mark("start", marks), Mark("end", marks)
         story = [*intro(), start, title(), *contents_flowables(entries, layout, rtl, font, page[0] - 2 * margin), end, PageBreak(), Anchors([e[3] for e in entries])]
         doc = SimpleDocTemplate(BytesIO(), pagesize=page, leftMargin=margin, rightMargin=margin, topMargin=margin, bottomMargin=margin + 6 * mm)
-        doc.afterFlowable = lambda f: f.page_is(doc.page) if isinstance(f, Mark) else None
+        doc.afterFlowable = lambda f: f.page_is(doc.page) if isinstance(f, Mark) else None  # type: ignore[reportAttributeAccessIssue]  # reportlab stubs do not declare the afterFlowable hook on SimpleDocTemplate
         doc.build(story)
         if marks.get("start") == marks.get("end"):
             return layout

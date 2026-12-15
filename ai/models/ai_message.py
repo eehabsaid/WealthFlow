@@ -1,3 +1,4 @@
+from typing import TYPE_CHECKING
 from django.db import models
 from django.utils import timezone
 from datetime import date, datetime
@@ -13,6 +14,10 @@ def _date_to_iso(value):
 
 
 class AIMessage(models.Model):
+
+    if TYPE_CHECKING:
+        # Django creates these implicitly; the stubs do not expose them to pyright.
+        id: int
     ROLE_CHOICES = [
         ("user", "User"),
         ("assistant", "Assistant"),

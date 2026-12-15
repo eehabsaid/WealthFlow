@@ -11,4 +11,7 @@ DEFAULTS: dict[str, object] = {
     "OVERVIEW_SPENDING_DANGER_PCT": 30.0,
     # A mortgage installment is an alert only when it is due within this many days.
     "OVERVIEW_MORTGAGE_DUE_DAYS": 7,
+    # Minimum share of a card's height its content must fill (1.0 = no empty whitespace).
+    # Cards in a row stretch to the tallest; below this share the row shows dead space.
+    "OVERVIEW_CARD_MIN_FILL_SHARE": 0.5,
 }

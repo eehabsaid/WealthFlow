@@ -115,8 +115,11 @@ class LiteralAndCatalogTests(TestCase):
 
     def test_pyright_config_does_not_depend_on_a_machine_specific_venv(self):
         config = json.loads((ROOT / "pyrightconfig.json").read_text(encoding="utf-8"))
-        self.assertNotIn("venvPath", config)
-        self.assertNotIn("venv", config)
+        # Venv resolution must stay RELATIVE (portable across machines). Without
+        # venvPath/venv, pyright resolves imports against user site-packages and
+        # silently ignores the project venv's django-stubs (182 real errors return).
+        self.assertEqual(config.get("venvPath"), ".")
+        self.assertEqual(config.get("venv"), "venv")
 
 
 class FilesAndFrontendGuards(TestCase):

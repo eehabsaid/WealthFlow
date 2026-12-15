@@ -21,8 +21,11 @@ def _sum(user, table, asset_id, field):
 
 
 def train(user, langs, rng) -> list:
-    qs, names, out = *_assets(user), []
+    qs, names = _assets(user)
+    out = []
     for aid, name in names.items():
+        if qs is None:   # the table is not queryable for this user; names is then empty, so the loop never runs
+            continue
         asset = qs.get(pk=aid)
         acq, ren = _sum(user, "AssetAcquisitionCost", aid, "amount_base"), _sum(user, "AssetRenovation", aid, "amount_base")
         if asset.purchase_price is not None and (acq or ren):
@@ -53,8 +56,11 @@ def train(user, langs, rng) -> list:
 
 
 def evaluate(user, langs, rng) -> list:
-    qs, names, out = *_assets(user), []
+    qs, names = _assets(user)
+    out = []
     for aid, name in names.items():
+        if qs is None:   # the table is not queryable for this user; names is then empty, so the loop never runs
+            continue
         asset = qs.get(pk=aid)
         if asset.purchase_price is not None and asset.current_market_value is not None:
             gain = dec(asset.current_market_value) - dec(asset.purchase_price)

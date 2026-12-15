@@ -6,15 +6,24 @@ See __init__.py for the full package layout.
 """
 from __future__ import annotations
 
-from typing import List
+from typing import TYPE_CHECKING, Any, Dict, List
 
 from core.services.financial_advisor.portfolio_optimizer_service import PortfolioOptimizerService
 
 from .config import _to_float
 
+if TYPE_CHECKING:
+    from django.contrib.auth.models import User
+
 
 class InsightsMixin:
     """Provides generate_insights(); mixed into ScenarioPlannerService."""
+
+    # Contract provided by the composed ScenarioPlannerService (__init__.py);
+    # declared for type checkers only (no runtime effect).
+    if TYPE_CHECKING:
+        config: Dict[str, Any]
+        user: User
 
     def generate_insights(self, baseline: dict, scenario_data: dict) -> List[dict]:
         """Generates rule-based financial insights comparing scenario vs baseline.
@@ -57,7 +66,7 @@ class InsightsMixin:
             })
 
         # 3. Gold allocation band check
-        gold_band = PortfolioOptimizerService.RECOMMENDED_BANDS.get("gold")
+        gold_band = PortfolioOptimizerService.RECOMMENDED_BANDS["gold"]
         gold_min = gold_band.min_pct
         scen_gold_pct = _to_float(scenario_data.get("gold_allocation_pct"))
         if 0 < scen_gold_pct < gold_min:

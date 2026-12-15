@@ -1,3 +1,4 @@
+from typing import TYPE_CHECKING
 from django.conf import settings
 from django.db import models
 
@@ -79,6 +80,11 @@ RECURRING_DUE_SOON_DAYS = 7
 class RecurringTransaction(models.Model):
     """A recurring expense (bill, subscription, rent, ...) that is
     auto-posted as a real Expense row once its next_run_date is due."""
+
+    if TYPE_CHECKING:
+        # Django creates these implicitly; the stubs do not expose them to pyright.
+        id: int
+        bank_id: int | None
 
     owner = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE,

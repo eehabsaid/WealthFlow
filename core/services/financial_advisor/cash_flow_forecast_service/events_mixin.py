@@ -13,15 +13,35 @@ from __future__ import annotations
 
 import calendar
 from datetime import date
-from typing import Dict, List
+from typing import TYPE_CHECKING, Callable, Dict, List
 
 from core.models import AssetSale
 
 from .certificate_schedule import build_certificate_schedule
 from .helpers import ForecastEvent, to_float
 
+if TYPE_CHECKING:
+    from core.services.certificate.certificate_interest_service import CertificateInterestService
+    from django.contrib.auth.models import User
+
 
 class EventsMixin:
+    # Contract provided by the composed CashFlowForecastService (core.py) and its
+    # sibling mixins; declared for type checkers only (no runtime effect).
+    if TYPE_CHECKING:
+        owner: "User"
+        today: date
+        timeline_end_date: date
+        _interest_service: "CertificateInterestService"
+        _rates: Callable[[], Dict[str, float]]
+        _convert_base: Callable[[float, str, Dict[str, float]], float]
+        _monthly_expense_base: Callable[[Dict[str, float]], float]
+        _monthly_salary_base: Callable[..., float]
+        _monthly_rental_base: Callable[[], float]
+        _monthly_mortgage_installment_base: Callable[[], float]
+        _mortgage_payment_for_month: Callable[[date, Dict[int, float], float], float]
+        _salary_payment_day: Callable[[int, int], int]
+
     def _add_months(self, base_date: date, months: int) -> date:
         month_index = base_date.month - 1 + months
         year = base_date.year + month_index // 12
@@ -94,7 +114,7 @@ class EventsMixin:
             if fraction <= 0:
                 continue
             # A partial month says so: the screen shows "20 of 31 days" next to the amount.
-            part = {"days_counted": month_end.day - self.today.day, "days_in_month": month_end.day} if in_current_month else {}
+            part: Dict[str, float | int | str] = {"days_counted": month_end.day - self.today.day, "days_in_month": month_end.day} if in_current_month else {}
             if monthly_rental > 0:
                 events.append(ForecastEvent(month_end, "rental_income", monthly_rental * fraction, part))
             if monthly_expense > 0:

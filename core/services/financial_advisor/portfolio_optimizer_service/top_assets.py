@@ -6,14 +6,24 @@ Kept in its own file since it's the single largest method on the service.
 """
 from __future__ import annotations
 
-from typing import Dict, List
+from datetime import date
+from typing import TYPE_CHECKING, Dict, List
 
 from core.models import BankCertificate, FixedAsset, _is_certificate_active
 
 from .shared import _to_float
 
+if TYPE_CHECKING:
+    from django.contrib.auth.models import User
+
 
 class TopAssetsMixin:
+    # Contract provided by the composed PortfolioOptimizerService (__init__.py);
+    # declared for type checkers only (no runtime effect).
+    if TYPE_CHECKING:
+        owner: "User"
+        today: date
+
     def _top_assets(self, comp: dict, total_portfolio: float) -> List[dict]:
         rows: List[dict] = []
         rates = comp.get("rates", {})

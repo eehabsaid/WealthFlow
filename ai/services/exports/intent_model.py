@@ -60,7 +60,8 @@ def _ask(provider: Any, messages: list, max_tokens: int) -> str:
 
     try:
         res = provider.generate(messages, tools=None, temperature=temperature_for("extraction"), max_tokens=max_tokens, reasoning="off", timeout=TIMEOUT_S)
-        return strip_think(res.get("content")).strip() if isinstance(res, dict) and not res.get("error") else ""
+        content = res.get("content") if isinstance(res, dict) and not res.get("error") else ""
+        return strip_think(content or "").strip()
     except Exception:  # noqa: BLE001 - provider down: the word patterns decide
         return ""
 

@@ -1,3 +1,4 @@
+from typing import TYPE_CHECKING
 from django.conf import settings
 from django.db import models
 
@@ -6,6 +7,10 @@ class AIChatBlock(models.Model):
     """Something the assistant shows UNDER an answer: an action card the user must confirm (add / edit / delete a record),
     or a chart computed from the user's own data. Created by tools during the chat, attached to the answer afterwards.
     Per user, never shared. A card can only change data when the user presses the button on it."""
+
+    if TYPE_CHECKING:
+        # Django creates these implicitly; the stubs do not expose them to pyright.
+        id: int
 
     KIND_ACTION = "action"
     KIND_CHART = "chart"

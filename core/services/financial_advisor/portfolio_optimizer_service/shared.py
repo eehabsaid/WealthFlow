@@ -25,8 +25,16 @@ class AllocationBand:
     max_pct: float
 
 
-class _BandsFromConfig:
-    """Class-level attribute that reads advisor_config.PORTFOLIO_BANDS on every access (works on class and instance)."""
+class _BandsFromConfig(Dict[str, AllocationBand]):
+    """Class-level attribute that reads advisor_config.PORTFOLIO_BANDS on every access (works on class and instance).
+
+    Subclasses dict so the class-attribute assignment in the composed service
+    type-checks as Dict[str, AllocationBand] (the mixins' contract) while
+    ``__get__`` still recomputes from config on every attribute access.
+    """
+
+    def __init__(self) -> None:
+        super().__init__()
 
     def __get__(self, instance, owner) -> Dict[str, AllocationBand]:
         from core.services.financial_advisor import advisor_config

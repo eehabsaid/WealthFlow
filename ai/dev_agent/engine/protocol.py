@@ -6,6 +6,7 @@ import json
 import os
 import re
 from dataclasses import dataclass
+from typing import Any
 
 from ai.dev_agent.tools import REGISTRY, specs
 
@@ -47,7 +48,7 @@ QUICK = ("\nQUICK MODE: this is a small task. Look only at what you need (a sear
 @dataclass
 class Action:
     kind: str                 # tool | final | plan | invalid
-    payload: object = None    # tool: (name, args) ; final: text ; plan: dict ; invalid: reason
+    payload: Any = None       # tool: (name, args) ; final: text ; plan: dict ; invalid: reason
 
 
 def platform_note() -> str:

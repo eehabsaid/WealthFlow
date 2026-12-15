@@ -59,7 +59,8 @@ def request_from_json(obj: Any, lang: str) -> QueryRequest | None:
         periods.append((int(p[:4]), int(p[5:7])))
     periods = sorted(set(periods))[:36]
     latest = bool(obj.get("latest"))
-    raw = obj.get("filters") if isinstance(obj.get("filters"), dict) else {}
+    raw_filters = obj.get("filters")
+    raw: dict[str, Any] = raw_filters if isinstance(raw_filters, dict) else {}
     filters: dict[str, Any] = {}
     if "currency" in cap.filters and isinstance(raw.get("currencies"), list):
         codes = [str(c).upper() for c in raw["currencies"] if re.fullmatch(r"[A-Za-z]{3}", str(c))]

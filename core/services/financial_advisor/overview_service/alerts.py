@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import datetime
+from typing import Dict
 
 from core.models import AssetInsurance
 from core.services.financial_advisor import advisor_config
@@ -17,7 +18,7 @@ _SEVERITY_ICONS = {
 def _alert(severity: str, name: str, target_tab: str, params: dict | None = None, icon: str | None = None) -> dict:
     """One alert: text comes only from the i18n keys overview_alert_<name>_title / _desc."""
     default_icon, css_class = _SEVERITY_ICONS[severity]
-    alert = {
+    alert: Dict[str, object] = {
         "severity": severity,
         "icon": icon or default_icon,
         "class": css_class,
@@ -67,14 +68,15 @@ def _upcoming_mortgage(ctx: OverviewContext) -> dict | None:
     return None
 
 
-def _alert_sort_key(alert: dict):
+def _alert_sort_key(alert: Dict[str, object]):
     severity_rank = {"danger": 3, "warning": 2, "info": 1, "success": 0}
-    date_str = str(alert.get("params", {}).get("date", ""))
+    params = alert.get("params")
+    date_str = str(params.get("date", "")) if isinstance(params, dict) else ""
     try:
         due = datetime.date.fromisoformat(date_str)
     except ValueError:
         due = datetime.date(9999, 12, 31)
-    return (-severity_rank.get(alert.get("severity"), 0), due)
+    return (-severity_rank.get(str(alert.get("severity")), 0), due)
 
 
 def build_alerts(ctx: OverviewContext) -> None:

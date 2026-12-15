@@ -6,6 +6,8 @@ are reported and never touched."""
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING, cast
+
 from cryptography.fernet import Fernet
 
 from django.apps import apps
@@ -13,6 +15,16 @@ from django.conf import settings
 
 from ai.models import AISetting
 from ai.services.credential_encryption import ENC_PREFIX, fernet_key_from_secret, get_fernet_key, settings_secret_key
+
+if TYPE_CHECKING:
+    class _CredRow:
+        """Field shape shared by every credential store (AISetting, core.AppSettings). apps.get_model() resolves
+        them at runtime; the stubs only see the base Model, so rows are cast to this shape."""
+        key: str
+        value: str
+        owner_id: int | None
+
+        def save(self, update_fields: list[str] | None = None) -> None: ...
 
 
 def _decrypt(key: bytes, value: str):
@@ -31,7 +43,7 @@ def rekey_all(old_secret: str | None = None, apply: bool = False) -> dict:
         return result
     new_fernet = Fernet(new_key)
     stores = [AISetting] + [apps.get_model(p) for p in getattr(settings, "AI_EXTRA_CREDENTIAL_MODELS", [])]
-    for row in (r for model in stores for r in model.objects.filter(value__startswith=ENC_PREFIX)):
+    for row in (cast("_CredRow", r) for model in stores for r in model.objects.filter(value__startswith=ENC_PREFIX)):
         if _decrypt(new_key, row.value) is not None:
             result["already_current"] += 1
             continue

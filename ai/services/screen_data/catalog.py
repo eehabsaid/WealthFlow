@@ -48,6 +48,8 @@ def _params(view) -> tuple:
     try:
         parts = [inspect.getsource(c) for c in view.__mro__ if c.__module__.startswith(host_module_prefixes())]
         module = inspect.getmodule(view)
+        if module is None:
+            return ()
         parts += [inspect.getsource(f) for _, f in inspect.getmembers(module, inspect.isfunction)
                   if f.__module__ == module.__name__ and "request" in inspect.signature(f).parameters]
     except (OSError, TypeError):
@@ -79,6 +81,8 @@ def _choices(view, name: str) -> tuple:
     """String values the code compares the parameter with (`currency_scope == "total_liquid"`), read from the view's module and
     the core modules it uses: the values a model may pass."""
     module = inspect.getmodule(view)
+    if module is None:
+        return ()
     mods = {module.__name__} | {m.__module__ for _, m in inspect.getmembers(module, lambda o: inspect.isfunction(o) or inspect.isclass(o))
                                 if str(getattr(m, "__module__", "")).startswith(host_module_prefixes())}
     seen: list[str] = []

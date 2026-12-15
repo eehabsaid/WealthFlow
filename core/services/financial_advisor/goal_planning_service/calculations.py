@@ -3,15 +3,28 @@
 from __future__ import annotations
 
 from datetime import date
-from typing import Dict
+from typing import TYPE_CHECKING, Dict
 
 from core.models import Goal
 
 from .context import GoalCalc, _to_float
 
+if TYPE_CHECKING:
+    from django.contrib.auth.models import User
+
+    from core.services.balance.net_worth_service import NetWorthService
+
 
 class GoalCalculationMixin:
     """Rate lookups, status classification, and single-goal calculation."""
+
+    # Contract provided by the composed GoalPlanningService (__init__.py);
+    # declared for type checkers only (no runtime effect).
+    if TYPE_CHECKING:
+        owner: User
+        today: date
+        _net_worth_service: NetWorthService
+        _capacity_override: float | None
 
     def _rates(self) -> Dict[str, float]:
         comp = self._net_worth_service.advisor_components()

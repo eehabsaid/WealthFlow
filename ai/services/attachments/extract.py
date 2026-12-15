@@ -88,10 +88,10 @@ def _xlsx(raw: bytes) -> str:
 
 
 def _pdf(raw: bytes) -> str:
-    import pdfplumber
+    from pypdf import PdfReader
 
-    with pdfplumber.open(io.BytesIO(raw)) as pdf:
-        return "\n\n".join(f"[page {i}]\n{p.extract_text() or ''}" for i, p in enumerate(pdf.pages, 1))
+    reader = PdfReader(io.BytesIO(raw))
+    return "\n\n".join(f"[page {i}]\n{page.extract_text() or ''}" for i, page in enumerate(reader.pages, 1))
 
 
 def _docx(raw: bytes) -> str:

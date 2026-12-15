@@ -18,11 +18,11 @@ MAX_DATASETS = 8
 _S, _O, _A = ({"type": t} for t in ("string", "object", "array"))
 
 
-def generate_file(user: Any, params: dict) -> dict:
+def generate_file(user: Any, params: dict[str, Any]) -> dict:
     cfg = get_settings()
     if not cfg.enabled:
         return {"error": "File generation is switched off in Settings > AI Advisor."}
-    fmt = get_format(params.get("format"))
+    fmt = get_format(params["format"]) if "format" in params else None
     if fmt is None:
         return {"error": f"Unsupported format '{params.get('format')}'", "supported_formats": [f.key for f in all_formats()]}
     specs: list = list(params.get("datasets") or []) if isinstance(params.get("datasets"), list) else ([params["dataset"]] if params.get("dataset") else [])

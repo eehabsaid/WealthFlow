@@ -38,7 +38,8 @@ def apply_edits(user: Any, data: dict, conversation_id: int | None = None) -> li
         title, body = _clean(item.get("title"), TITLE_MAX), _clean(item.get("body"), BODY_MAX)
         if not title or not body:
             continue
-        note = own.get(item.get("id")) if isinstance(item.get("id"), int) else None
+        note_id = item.get("id")
+        note = own.get(note_id) if isinstance(note_id, int) else None
         if note is None:
             note = AIMemoryNote(user=user)
         note.title, note.body = title, body

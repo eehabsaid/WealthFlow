@@ -26,9 +26,9 @@ ERROR_KEYS = (
 
 
 def _row(e: Expense) -> dict:
-    return {"id": e.id, "date": e.date.isoformat(), "amount": str(e.amount), "currency": e.currency.code if e.currency_id else "",
-            "category": e.category.name if e.category_id else "", "subcategory": e.subcategory.name if e.subcategory_id else "",
-            "description": e.description, "payment_method": e.payment_method, "bank": e.bank.name if e.bank_id else ""}
+    return {"id": e.id, "date": e.date.isoformat(), "amount": str(e.amount), "currency": e.currency.code if e.currency else "",
+            "category": e.category.name if e.category else "", "subcategory": e.subcategory.name if e.subcategory else "",
+            "description": e.description, "payment_method": e.payment_method, "bank": e.bank.name if e.bank else ""}
 
 
 def _label(r: dict) -> str:

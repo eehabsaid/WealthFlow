@@ -6,7 +6,7 @@ can never contradict the headline or the priority actions.
 """
 from __future__ import annotations
 
-from typing import Dict, List
+from typing import TYPE_CHECKING, Dict, List
 
 from core.services.financial_advisor import advisor_config
 from core.services.financial_advisor.risk_analysis_service.metrics import RiskMetric
@@ -20,6 +20,11 @@ _ACTIONS = (
 
 
 class RiskWhatIfMixin:
+    # Contract provided by the composed RiskAnalysisService (risk_analysis_core.py);
+    # declared for type checkers only (no runtime effect).
+    if TYPE_CHECKING:
+        WEIGHTS: Dict[str, float]
+
     def _weighted_score(self, scores: Dict[str, float]) -> float:
         return sum(scores[key] * weight for key, weight in self.WEIGHTS.items())
 

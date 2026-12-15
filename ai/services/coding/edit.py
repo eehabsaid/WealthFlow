@@ -9,6 +9,7 @@ import hashlib
 import json
 import os
 import re
+from pathlib import Path
 
 from django.conf import settings
 
@@ -34,7 +35,7 @@ def sha(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def check_path(raw) -> tuple[str, object]:
+def check_path(raw) -> tuple[str, Path]:
     """(repo-relative posix path, absolute Path) of a file that may be edited, or EditError."""
     text = str(raw or "").strip().replace("\\", "/")
     if text.startswith("/") or re.match(r"^[A-Za-z]:", text):

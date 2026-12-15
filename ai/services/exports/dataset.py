@@ -107,7 +107,7 @@ def _totals(columns: list, names: list, rows: list, wanted: list) -> list | None
     return out
 
 
-def dataset_markdown(user: Any, spec: dict, max_rows: int, title: str = "") -> tuple[str, int]:
+def dataset_markdown(user: Any, spec: dict[str, Any], max_rows: int, title: str = "") -> tuple[str, int]:
     """(markdown with a heading and one table, row count). Raises DatasetError with the valid names on a bad spec."""
     if not isinstance(spec, dict):
         raise DatasetError("dataset must be an object: {model, filters, fields, order_by, group_by, aggregate, total_columns, labels, limit}")
@@ -117,7 +117,8 @@ def dataset_markdown(user: Any, spec: dict, max_rows: int, title: str = "") -> t
         raise DatasetError(str(exc)) from exc
     except (FieldError, ValidationError, ValueError, TypeError) as exc:
         raise DatasetError(f"dataset rejected: {str(exc)[:200]}. Check the names with app_data_models.") from exc
-    labels = spec.get("labels") if isinstance(spec.get("labels"), dict) else {}
+    raw_labels = spec.get("labels")
+    labels = raw_labels if isinstance(raw_labels, dict) else {}
     columns = [_label(model, n, labels) for n in names]
     totals = _totals(columns, names, rows, _as_list(spec.get("total_columns")))
     lines = [f"## {title or spec.get('title') or info.name}", "", "| " + " | ".join(cell_text(c) for c in columns) + " |",

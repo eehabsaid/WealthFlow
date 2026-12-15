@@ -7,15 +7,26 @@ limit. See events.py for the shared event shape and kind semantics.
 """
 from __future__ import annotations
 
-from typing import List
+from datetime import date
+from typing import TYPE_CHECKING, List
 
 from core.models import AssetInsurance, AssetRental, AssetSale, RecurringTransaction, VehicleDetails
 from core.services.budgets.recurring_service import _advance
 
 from .event_shape import _in_range, _make, _to_float
 
+if TYPE_CHECKING:
+    from django.contrib.auth.models import User
+
 
 class RenewalEventsMixin:
+    # Contract provided by the composed CommitmentsEventsBuilder (events.py);
+    # declared for type checkers only (no runtime effect).
+    if TYPE_CHECKING:
+        owner: "User"
+        start: date
+        end: date
+
     # Recurring transactions (bills, subscriptions, rent...) — expected outflows.
     def _recurring_events(self) -> List[dict]:
         out: List[dict] = []

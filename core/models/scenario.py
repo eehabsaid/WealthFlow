@@ -1,6 +1,10 @@
+from typing import TYPE_CHECKING
 from django.conf import settings
 from django.db import models
 from datetime import date, datetime
+
+if TYPE_CHECKING:
+    from django.db.models.manager import RelatedManager
 
 
 def _date_to_iso(value):
@@ -12,6 +16,11 @@ def _date_to_iso(value):
 
 
 class Scenario(models.Model):
+
+    if TYPE_CHECKING:
+        # Django creates these implicitly; the stubs do not expose them to pyright.
+        id: int
+        events: "RelatedManager"
     owner = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
         null=True, blank=True, related_name="scenarios",
@@ -38,6 +47,10 @@ class Scenario(models.Model):
 
 
 class ScenarioEvent(models.Model):
+
+    if TYPE_CHECKING:
+        # Django creates these implicitly; the stubs do not expose them to pyright.
+        id: int
     EVENT_TYPES = [
         ("house", "Buy House"),
         ("car", "Buy Car"),
