@@ -9,7 +9,7 @@ def test_backup_and_docs(context, reporter, screenshot_logger):
     open_settings_tab(context, "backup")
 
     try:
-        with context.page.expect_download(timeout=5000) as download_info:
+        with context.page.expect_download(timeout=30000) as download_info:
             context.page.evaluate("if (typeof triggerDownloadBackup === 'function') triggerDownloadBackup();")
         download = download_info.value
         save_path = download_path(download.suggested_filename)

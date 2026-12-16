@@ -11,7 +11,7 @@ FULL_RUN_ORDER = [
     "fixed_assets", "expenses", "budgets", "import_data", "reports", "reminders",
     "financial_advisor", "settings", "translations", "billing", "pwa", "gulf_market", "gold_feed", "legal",
     "account_deletion", "recurring_auto_post", "owner_setup", "design_system", "arabic_digits",
-    "commitments_calendar", "human",
+    "commitments_calendar", "permission_matrix", "human",
 ]
 
 # The human journey = one deep walk + CRUD part, then read-only sweeps of every screen size.

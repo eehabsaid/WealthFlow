@@ -292,7 +292,7 @@
     "steps": [
       "Open Financial Advisor. The strip under the tab bar (Data basis) shows the two numbers every tab shares: your monthly expenses (average of the last 3 full months, one-off asset costs excluded) and your liquid assets (cash, banks and certificates).",
       "Read the top cards: net worth, liquid assets (cash, banks and certificates) with your emergency-fund months, gold holdings with their share of net worth, fixed assets, and your portfolio health score. A spending alert appears only when this month so far already exceeds one usual month, or its pace will. The goals row shows achieved / on track / needs attention / at risk.",
-      "Check the Goals card: total, on track, needs attention and at risk goals, plus the next goal due. These counts match the Goal Planning tab.",
+      "Check the Goals card: the ring shows the overall progress percentage across all your goals — it is not a count of on-track goals — and the rows list achieved, on track, needs attention and at risk goals, plus the next goal due. These counts match the Goal Planning tab.",
       "Look at the Cash Flow card for the 6-month trend, current cash and the next big event, then read the Alerts. Alerts appear only when something needs your attention, for example a certificate maturing soon or a mortgage installment due within days.",
       "Select any card to jump to its detailed tab."
     ]
@@ -349,9 +349,10 @@
     "purpose": "Understand your spending: categories, the monthly trend and what changed.",
     "steps": [
       "Open Spending Intelligence. Figures cover your living costs; one-off asset entries and system entries are shown separately in a note.",
-      "Compare the last two full months. The month in progress is not used, so a partly finished month never looks like a drop.",
+      "Read the monthly trend: completed calendar months are compared as full months, while the running month is marked partial and is never compared as if it were complete.",
+      "The insights area has three states: not enough history (it names how many full months of spending data are needed, from the advisor configuration), stable (enough history but nothing moved), or it lists the actual insights (spending increased, decreased or a category dominates).",
       "Review the top categories and the key findings (largest expense, most frequent category).",
-      "Read the AI insights and recommendations. The Overview alert for spending compares this month so far with your baseline for the same number of days."
+      "Read the AI insights and recommendations. The Overview spending alert appears only when this month so far already exceeds one usual month, or its pace will."
     ]
   },
   "financial-advisor::opportunity-detection": {
@@ -367,7 +368,8 @@
     "steps": [
       "Open Performance and read the gold section: 24K history, moving averages (calendar days, shown only once there is enough history) and 7, 30 and 90 day trends.",
       "A trend or average shows n/a when the history is too short to measure it, never 0.",
-      "Open Currency Analysis: the tabs are your own active currencies, with trend and moving averages for each.",
+      "Open Exchange Rate Performance and Currency Analysis: their currency tabs are the currencies you actually hold or spend (balances, bank certificates, goals, expenses and your salary currency), ranked by your exposure in the base currency, largest first. Your base currency is never one of the tabs.",
+      "If you hold no foreign currency at all, both cards say so instead of pretending history; while only a current snapshot exists, the chart shows the current rate and the badge reads Snapshot view.",
       "Read the exposure impact: how much your gold holding gained or lost over each period."
     ]
   },
@@ -828,11 +830,12 @@
     ]
   },
   "settings-categories": {
-    "purpose": "Manage the taxonomy of your spending by creating and organizing expense categories.",
+    "purpose": "Manage the taxonomy of your spending: add, edit and delete expense categories and their subcategories. Expense Categories moved here from the old Expenses Reports menu: it is the Categories tab in Settings, shown after Languages and before Companies. The permission is unchanged — the same expense-categories page permission that opened the old sidebar page now opens this tab, and old #expense-categories links redirect here.",
     "steps": [
-      "Open Settings and select the Categories tab.",
-      "Review your active list of categories.",
-      "Reorganize or edit categories as needed."
+      "Open Settings and select the Categories tab (Settings order: Languages, Categories, Companies).",
+      "Add, edit or delete categories; subcategories always follow their parent category.",
+      "Categories and subcategories feed the Expense, Budget and Import forms and the AI expense card.",
+      "Access is unchanged: the expense-categories permission gates this tab, and old #expense-categories links redirect here permanently."
     ]
   },
   "settings-categories::add_category": {

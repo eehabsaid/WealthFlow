@@ -63,6 +63,11 @@ function route() {
   _activeRoute = hash;
   localStorage.setItem("wf_last_route", hash);
 
+  // Initial load with an empty URL hash: make the URL reflect the route that
+  // actually rendered. replaceState adds no history entry and fires no
+  // hashchange, so this cannot loop.
+  if (!requested) history.replaceState(null, "", `#${hash}`);
+
   // Highlight active nav item
   document.querySelectorAll(".nav-item").forEach((el) => {
     const routeKey = el.dataset.route;

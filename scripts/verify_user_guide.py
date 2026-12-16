@@ -45,8 +45,9 @@ tabs = [
     "Backup & Restore", "Documentation", "AI Advisor", "Legal Text",
     "My AI Settings",
 ]
-tabs_ok = all(t in html for t in tabs)
-print(f"  20 settings tabs: {'ALL PRESENT' if tabs_ok else 'MISSING: ' + str([t for t in tabs if t not in tabs])}")
+html_unescaped = html.replace("&amp;", "&")
+tabs_ok = all(t in html_unescaped for t in tabs)
+print(f"  20 settings tabs: {'ALL PRESENT' if tabs_ok else 'MISSING: ' + str([t for t in tabs if t not in html_unescaped])}")
 
 # Offline check: no external URLs
 ext_urls = re.findall(r'(?:src|href)\s*=\s*["\']https?://', html)

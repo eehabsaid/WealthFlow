@@ -83,12 +83,15 @@ PART = [
         "Expense Categories",
         1,
         "Define the categories used to classify expenses. Each category has a name, an icon (emoji), "
-        "and is scoped to your user account.",
+        "and is scoped to your user account. Expense Categories now lives inside Settings: it is the "
+        "Categories tab, opened from Settings > Categories (Settings > Languages > Categories > Companies) "
+        "and protected by the same Expense Categories permission as before.",
         steps=[
-            "Click Expense Categories in the sidebar.",
+            "Open Settings, then open the Categories tab (after Languages, before Companies).",
             "Click Add Category and enter a name and choose an icon.",
             "Edit or delete categories as needed.",
             "Categories are available as dropdown options in the Expense and Budget forms.",
+            "Old links to #expense-categories redirect to the Categories tab.",
         ],
         notes=[
             "Default categories are seeded on first login (Food, Transport, Utilities, Rent, Entertainment, Health, Shopping, Other).",

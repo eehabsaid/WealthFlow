@@ -36,6 +36,7 @@ from tests.modules.owner_setup import test_owner_setup_module
 from tests.modules.design_system import test_design_system_module
 from tests.modules.arabic_digits import test_arabic_digits_module
 from tests.modules.commitments_calendar import test_commitments_calendar_module
+from tests.modules.permission_matrix import test_permission_matrix_module
 from tests.human import test_human_journey
 
 MODULE_DISPATCH = {
@@ -65,6 +66,7 @@ MODULE_DISPATCH = {
     "design_system": test_design_system_module,
     "arabic_digits": test_arabic_digits_module,
     "commitments_calendar": test_commitments_calendar_module,
+    "permission_matrix": test_permission_matrix_module,
     "human": test_human_journey,
 }
 
