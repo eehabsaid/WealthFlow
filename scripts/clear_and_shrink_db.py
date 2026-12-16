@@ -15,6 +15,7 @@ with connection.cursor() as cursor:
     cursor.execute('DELETE FROM "axes_accesslog"')
     cursor.execute('DELETE FROM "core_aiattachment"')
     cursor.execute('DELETE FROM "django_session"')
+    cursor.execute('DELETE FROM "core_documentationexecution"')
 print("Access log, AI attachments and sessions deleted.")
 
 # Compact SQLite database
