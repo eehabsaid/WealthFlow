@@ -55,7 +55,7 @@ function attachPerformanceEventListeners(container) {
   if (currAnalysisTabs) {
     currAnalysisTabs.querySelectorAll("button").forEach((btn) => {
       btn.addEventListener("click", (e) => {
-        _selectedCurrency = e.target.getAttribute("data-curr") || "USD";
+        _selectedCurrency = e.target.getAttribute("data-curr") || "";
         renderPerformanceView(container);
       });
     });

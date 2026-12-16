@@ -95,7 +95,7 @@ async function saveCategory(catId) {
   if (res.ok) {
     closeModal();
     showToast("Category saved ✓", "success");
-    renderExpenseCategories();
+    renderExpenseCategoriesSettings();
   } else showToast("Error", "error");
 }
 
@@ -111,7 +111,7 @@ async function deleteCategory(id) {
   if (!confirm("Delete this category and all its subcategories?")) return;
   await fetch(`/api/expense-categories/${id}/`, { method: "DELETE" });
   showToast("Deleted");
-  renderExpenseCategories();
+  renderExpenseCategoriesSettings();
 }
 
 async function saveSubcategory(subId) {

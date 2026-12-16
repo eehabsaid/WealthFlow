@@ -8,7 +8,7 @@ import re
 
 SCREENS = (
     "dashboard", "financial-advisor", "employment", "balance", "bank-certificates", "fixed-assets",
-    "exchange-rates", "gold-price", "expenses", "expense-categories", "budgets", "reports", "advanced-reports",
+    "exchange-rates", "gold-price", "expenses", "settings-categories", "budgets", "reports", "advanced-reports",
 )
 # Visible words made only of digits and punctuation (identifiers such as 24K hold letters and are allowed).
 _WESTERN_WORDS = """() => (document.querySelector('#main-content')?.innerText || '').split(/\\s+/)

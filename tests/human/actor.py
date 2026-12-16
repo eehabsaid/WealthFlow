@@ -31,6 +31,22 @@ class Human:
         if toggle.count():
             self.click(toggle)
 
+    def expand_collapsed_tables(self):
+        """Read the whole list the way a person does: unfold every folded table in the page.
+        A long table folds its extra rows behind a 'show all rows' button; the journey presses
+        it, and keeps pressing while the page still folds rows (late renders re-fold)."""
+        for _ in range(20):
+            pending = self.page.locator('#main-content .wf-table-toggle-btn:not([data-showing="true"]):visible')
+            if pending.count():
+                for i in range(pending.count()):
+                    pending.nth(i).click()
+                self.page.wait_for_timeout(250)
+            else:
+                self.page.wait_for_timeout(250)
+                if self.page.locator("#main-content table tbody tr").count():
+                    break
+        self.settle()
+
     def type(self, selector, text):
         field = self.page.locator(selector)
         field.click()

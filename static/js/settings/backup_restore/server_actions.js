@@ -1,3 +1,13 @@
+// The success callback lands seconds after the request (building the archive takes
+// a while). If the visitor switched settings tabs meanwhile, re-rendering now would
+// clobber the tab they are looking at, so refresh only while this tab is still open.
+function refreshBackupListIfStillOpen() {
+  if (window.location.hash.includes("settings-backuprestore")) {
+    return renderBackupRestoreSettings();
+  }
+  return Promise.resolve();
+}
+
 async function createServerBackup() {
   showLoader();
   try {
@@ -9,7 +19,7 @@ async function createServerBackup() {
 
     if (data.success) {
       showAlert(t("backup_success", "Backup created successfully!"), "success");
-      await renderBackupRestoreSettings(); // Refresh list
+      await refreshBackupListIfStillOpen(); // Refresh list
     } else {
       showAlert(data.error || "Backup creation failed", "danger");
     }
@@ -70,7 +80,7 @@ async function deleteServerBackup(filename) {
 
     if (data.success) {
       showAlert("Backup deleted successfully", "success");
-      await renderBackupRestoreSettings(); // Refresh list
+      await refreshBackupListIfStillOpen(); // Refresh list
     } else {
       showAlert(data.error || "Deletion failed", "danger");
     }

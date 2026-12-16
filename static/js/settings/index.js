@@ -65,6 +65,7 @@ async function renderSettings(route) {
 
   const renderers = {
     languages: renderLanguageSettings,
+    categories: renderExpenseCategoriesSettings,
     companies: renderCompanySettings,
     currency: renderCurrencySettings,
     users: renderUserSettings,

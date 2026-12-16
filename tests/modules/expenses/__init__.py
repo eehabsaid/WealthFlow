@@ -27,7 +27,7 @@ def test_expenses_module(context, reporter, screenshot_logger):
     reporter.pages_visited.add("Expenses & Reports")
 
     # Sweep tabs
-    tabs = ["expenses-list", "expense-categories", "expense-subcategories", "reports-summary"]
+    tabs = ["expenses-list", "settings-categories", "expense-subcategories", "reports-summary"]
     for t in tabs:
         context.page.evaluate(f"if (typeof switchTab === 'function') switchTab('{t}');")
         context.page.wait_for_timeout(500)

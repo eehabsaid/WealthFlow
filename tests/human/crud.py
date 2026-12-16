@@ -85,7 +85,16 @@ def run_crud(session, name, spec):
         problems += _expect_text(session, spec, record_id, edited, "update")
         session.human.close_dialog()
         spec["go"](session)
-        if AWKWARD not in session.human.page.locator("#main-content").inner_text() and spec.get("listed", True):
+        # A long list folds its extra rows; a person presses "show all rows" before reading it,
+        # and waits for the list to arrive before judging it empty.
+        session.human.expand_collapsed_tables()
+        listed = False
+        for _ in range(20):
+            if AWKWARD in session.human.page.locator("#main-content").inner_text():
+                listed = True
+                break
+            session.human.page.wait_for_timeout(250)
+        if not listed and spec.get("listed", True):
             problems.append("the list does not show the text as typed")
         remove = f"#main-content [onclick^='{spec['deleter']}({record_id})'], #main-content [onclick^='{spec['deleter']}({record_id},']"
         session.human.reveal(session.human.page.locator(remove).first)

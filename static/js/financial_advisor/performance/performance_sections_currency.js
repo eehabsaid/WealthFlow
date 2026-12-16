@@ -25,6 +25,35 @@ function buildCurrencyChartAnalysisRow(ctx) {
     currTrend30,
     currTrend90,
   } = ctx;
+  if (!currencyCodes.length) {
+    // No foreign-currency exposure at all: say so instead of pretending history.
+    const empty = `
+      <div class="d-flex flex-column justify-content-center align-items-center h-100 py-5" style="color:var(--text-secondary); min-height:260px;">
+        <i class="bi bi-cash-coin fs-1 mb-2"></i>
+        <p class="m-0 small text-center" data-i18n="performance_no_currency_exposure"></p>
+      </div>`;
+    return `
+        <div class="row g-4">
+          <div class="col-12 col-lg-8">
+            <div class="card border-0 p-3 h-100 d-flex flex-column" style="background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:12px;">
+              <div class="d-flex align-items-center gap-2 mb-3">
+                <span class="badge rounded-circle bg-primary d-inline-flex justify-content-center align-items-center" style="width:24px; height:24px; font-size:12px;">4</span>
+                <h6 class="m-0 fw-bold" style="color:var(--text-primary);" data-i18n="performance_exchange_rate_chart_title">Exchange Rate Performance</h6>
+              </div>
+              ${empty}
+            </div>
+          </div>
+          <div class="col-12 col-lg-4">
+            <div class="card border-0 p-3 h-100 d-flex flex-column" style="background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:12px;">
+              <div class="d-flex align-items-center mb-3">
+                <span class="badge rounded-circle bg-primary me-2 d-inline-flex justify-content-center align-items-center" style="width:24px; height:24px; font-size:12px;">5</span>
+                <h6 class="m-0 fw-bold" style="color:var(--text-primary);" data-i18n="performance_currency_analysis_title">Currency Analysis</h6>
+              </div>
+              ${empty}
+            </div>
+          </div>
+        </div>`;
+  }
   return `
         <!-- 4 & 5: Main Row 2 - Currency Chart & Analysis -->
         <div class="row g-4">

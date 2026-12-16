@@ -69,10 +69,12 @@ class SpendingIntelligenceService(CategoriesMixin, MonthlyComparisonMixin, Insig
 
         # 6. Monthly comparison (overall and by category)
         months, by_category = self._monthly_comparison()
-        insufficient_history = len(months) < 3
+        full_months = self._full_months(months)
+        months_needed = advisor_config.get_int("SPENDING_MIN_MONTHS_FOR_INSIGHTS")
+        insufficient_history = len(full_months) < months_needed
 
         # 7. AI Insights & Recommendations
-        insights = self._build_insights(months, categories)
+        insights = self._build_insights(months, categories, by_category)
         recommendations = self._build_recommendations(months, categories)
 
         total_transactions = self._living_expenses().count()
@@ -86,6 +88,8 @@ class SpendingIntelligenceService(CategoriesMixin, MonthlyComparisonMixin, Insig
             "total_transactions": total_transactions,
             "avg_transactions_per_month": round(avg_transactions_per_month, 1),
             "months_history": len(months),
+            "insights_state": self._insights_state(insufficient_history, insights),
+            "insufficient_months_needed": months_needed,
             "categories": categories,
             "registered_categories": registered_categories,
             "has_uncategorized": has_uncategorized,

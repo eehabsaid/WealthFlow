@@ -31,7 +31,7 @@ def _accounts_tab(session):
 
 def _specs():
     return {
-        "expense category": dict(go=_page("expense-categories"), table="core_expensecategory",
+        "expense category": dict(go=_settings("settings-categories"), table="core_expensecategory",
             opener="showCategoryModal", saver="saveCategory", deleter="deleteCategory", texts=[("#catName", "name")]),
         "budget": dict(go=_page("budgets"), table="core_budget", opener="showBudgetModal", json_opener=True,
             saver="saveBudget", deleter="deleteBudget", texts=[("#bName", "name")], fills=[("#bAmount", "1234.56")]),

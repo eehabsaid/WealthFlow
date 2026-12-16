@@ -11,16 +11,16 @@ function buildOverviewRow4Html(params) {
       <!-- Portfolio Allocation -->
       <div class="col-12 col-lg-4">
         <div class="overview-card d-flex flex-column justify-content-between h-100">
-          <div>
+          <div style="flex:1 1 auto; display:flex; flex-direction:column;">
             <div class="overview-card-title">
               <span>
                 <i class="bi bi-pie-chart-fill text-primary me-2"></i>
                 <span data-i18n="overview_portfolio_title">Portfolio Allocation</span>
               </span>
             </div>
-            <div class="overview-summary-body" style="padding-bottom: 0;">
+            <div class="overview-summary-body" style="padding-bottom: 0; flex:1 1 auto; display:flex; flex-direction:column; justify-content:center;">
               <div class="d-flex align-items-center justify-content-between gap-2" style="margin-bottom: 8px;">
-                <div class="overview-donut-wrap" style="width: 88px; height: 88px; flex-shrink:0;">
+                <div class="overview-donut-wrap" style="width: 112px; height: 112px; flex-shrink:0;">
                   <canvas id="overviewPortfolioDonutChart"></canvas>
                 </div>
                 <div style="flex: 1; min-width: 0;">
@@ -41,7 +41,7 @@ function buildOverviewRow4Html(params) {
       <!-- Risk Profile -->
       <div class="col-12 col-lg-4">
         <div class="overview-card d-flex flex-column justify-content-between h-100">
-          <div>
+          <div style="flex:1 1 auto; display:flex; flex-direction:column;">
             <div class="overview-card-title">
               <span>
                 <i class="bi bi-shield-fill-check text-info me-2"></i>
@@ -102,7 +102,7 @@ function buildOverviewRow4Html(params) {
                 <div class="overview-score-ring" style="background:${goalRing}; margin:0;">
                   <div class="overview-score-center" style="display:flex; flex-direction:column; align-items:center; justify-content:center;">
                     <div class="overview-score-value" style="font-size:24px;">${faPct(goalProgressPct)}</div>
-                    <div style="font-size:10px; color:var(--text-secondary); margin-top:2px;" data-i18n="goal_planning_on_track_goals">On Track</div>
+                    <div style="font-size:10px; color:var(--text-secondary); margin-top:2px;" data-i18n="overview_goal_ring_overall_progress">Overall progress</div>
                   </div>
                 </div>
               </div>

@@ -11,7 +11,10 @@ from core.services.financial_advisor.performance_gold_market import (
     GoldMarketView,
     gold_market_payload,
 )
-from core.services.financial_advisor.performance_currency_tabs import currency_tabs
+from core.services.financial_advisor.performance_currency_tabs import (
+    currency_tabs,
+    user_currency_exposure,
+)
 from core.services.financial_advisor.performance_series import calendar_moving_average, period_impact, trend_pct
 from core.services.shared.base_currency import (
     base_rates,
@@ -34,10 +37,6 @@ class PerformanceService:
         self._exchange_rate_history_service = (
             exchange_rate_history_service or ExchangeRateHistoryService()
         )
-
-    @staticmethod
-    def _currency_tabs(live_rates: Dict[str, Any], base_code: str, gulf: bool) -> List[str]:
-        return currency_tabs(live_rates, base_code, gulf)
 
     def payload(self) -> Dict[str, Any]:
 
@@ -103,8 +102,10 @@ class PerformanceService:
         # itself would be a flat line of 1, so it is never offered as a tab.
         base_code = get_user_base_code(self.owner)
         live_rates = base_rates(self.owner)
-        # The user's own active currencies (never a hardcoded list), base excluded.
-        currencies = self._currency_tabs(live_rates, base_code, gold_view.gulf)
+        # The tabs come from the user's OWN exposure (balances, certificates, goals,
+        # expenses, salary), ranked by base-currency value - never from the global
+        # rate table, which lists every currency the feed happens to know.
+        currencies = currency_tabs(user_currency_exposure(self.owner), base_code)
         start_date = self.today - timedelta(days=history_days)
         rate_history_available = False
         currencies_data: Dict[str, Dict[str, Any]] = {}

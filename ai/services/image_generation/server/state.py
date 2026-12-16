@@ -10,6 +10,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import time
 from urllib.parse import urlparse
 
@@ -17,7 +18,9 @@ from django.conf import settings
 
 from ai.services.image_generation.server.errors import ServerError
 
-IS_WINDOWS = os.name == "nt"
+# Direct sys.platform comparisons (not this alias) are what pyright narrows for
+# platform-specific imports and attribute access, so every guard below inlines it.
+IS_WINDOWS = sys.platform == "win32"
 LOG_MAX_BYTES = 2 * 1024 * 1024
 
 
@@ -80,13 +83,13 @@ def file_lock(key: str, timeout: float):
     try:
         while True:
             try:
-                if IS_WINDOWS:
+                if sys.platform == "win32":
                     import msvcrt
                     fh.seek(0)
                     msvcrt.locking(fh.fileno(), msvcrt.LK_NBLCK, 1)
                 else:
                     import fcntl
-                    fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)  # type: ignore[reportAttributeAccessIssue]  # fcntl is Unix-only; guarded by IS_WINDOWS, Windows typeshed has no fcntl
+                    fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
                 break
             except OSError:
                 if time.monotonic() > deadline:
@@ -95,7 +98,7 @@ def file_lock(key: str, timeout: float):
         yield
     finally:
         try:
-            if IS_WINDOWS:
+            if sys.platform == "win32":
                 import msvcrt
                 fh.seek(0)
                 msvcrt.locking(fh.fileno(), msvcrt.LK_UNLCK, 1)
@@ -106,6 +109,8 @@ def file_lock(key: str, timeout: float):
 
 def _open_process(pid: int):
     """Windows: a query-only handle to the process (None when it does not exist). Close it with kernel32.CloseHandle."""
+    if sys.platform != "win32":
+        raise ServerError("Windows process handles are only available on Windows.")
     import ctypes
     from ctypes import wintypes
     kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
@@ -116,7 +121,7 @@ def _open_process(pid: int):
 
 
 def pid_alive(pid: int) -> bool:
-    if IS_WINDOWS:
+    if sys.platform == "win32":
         import ctypes
         from ctypes import wintypes
         kernel32, handle = _open_process(pid)
@@ -143,7 +148,7 @@ def pid_alive(pid: int) -> bool:
 def start_time(pid: int) -> float | None:
     """When the process started (seconds since epoch), or None if it cannot be read. Used so a recycled PID is never killed."""
     try:
-        if IS_WINDOWS:
+        if sys.platform == "win32":
             import ctypes
             from ctypes import wintypes
             kernel32, handle = _open_process(pid)
@@ -158,7 +163,7 @@ def start_time(pid: int) -> float | None:
             ticks = int(fh.read().rsplit(")", 1)[1].split()[19])
         with open("/proc/stat", encoding="utf-8") as fh:
             boot = next(int(line.split()[1]) for line in fh if line.startswith("btime"))
-        return boot + ticks / os.sysconf("SC_CLK_TCK")  # type: ignore[reportAttributeAccessIssue]  # os.sysconf is Unix-only; guarded by IS_WINDOWS, Windows typeshed lacks it
+        return boot + ticks / os.sysconf("SC_CLK_TCK")
     except (OSError, ValueError, StopIteration, IndexError, AttributeError):
         return None
 
@@ -173,13 +178,13 @@ def is_same_process(state: dict) -> bool:
 
 
 def kill_tree(pid: int, force: bool) -> None:
-    if IS_WINDOWS:
+    if sys.platform == "win32":
         subprocess.run(["taskkill", "/PID", str(pid), "/T"] + (["/F"] if force else []), capture_output=True, check=False,
                        creationflags=0x08000000)
         return
     import signal
     with contextlib.suppress(ProcessLookupError, PermissionError):
-        os.killpg(os.getpgid(pid), signal.SIGKILL if force else signal.SIGTERM)  # type: ignore[reportAttributeAccessIssue]  # killpg/getpgid/SIGKILL are Unix-only; guarded by IS_WINDOWS, Windows typeshed lacks them
+        os.killpg(os.getpgid(pid), signal.SIGKILL if force else signal.SIGTERM)
 
 
 def log_tail(key: str, lines: int = 12, limit: int = 700) -> str:

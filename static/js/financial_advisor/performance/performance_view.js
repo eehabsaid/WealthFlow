@@ -11,8 +11,10 @@ function renderPerformanceView(container) {
   const currencies = _performanceData.currencies || {};
   const currData = currencies.data || {};
   const hasCurrHistory = currencies.rate_history_available;
-  const currencyCodes = currencies.codes || ["USD", "EUR", "SAR"];
-  if (!currencyCodes.includes(_selectedCurrency)) _selectedCurrency = currencyCodes[0];
+  // Never invent a currency list client-side: the server derives the tabs from the
+  // user's own exposure and may legitimately send an empty list.
+  const currencyCodes = currencies.codes || [];
+  if (!currencyCodes.includes(_selectedCurrency)) _selectedCurrency = currencyCodes[0] || "";
 
   const goldTrend7 = gold.trend_7d ?? null;
   const goldTrend30 = gold.trend_30d ?? null;

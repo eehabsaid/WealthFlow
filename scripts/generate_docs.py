@@ -1,6 +1,7 @@
 import os
 import sys
 import shutil
+import time
 import argparse
 from datetime import datetime
 
@@ -50,8 +51,15 @@ def disposable_db_setup():
 def disposable_db_cleanup():
     for suffix in ("", "-wal", "-shm"):
         path = os.path.join(BASE_DIR, DISPOSABLE_DB + suffix)
-        if os.path.exists(path):
-            os.remove(path)
+        # Windows releases the file handle of the stopped server a moment late:
+        # retry briefly instead of crashing the whole run on WinError 32.
+        for _ in range(10):
+            try:
+                if os.path.exists(path):
+                    os.remove(path)
+                break
+            except OSError:
+                time.sleep(1)
 
 
 def mask_identity_on_disposable_db(username):

@@ -17,6 +17,7 @@ const SETTINGS_TAB_MAP = {
   propertyvaluation: "propertyvaluation",
   "settings-dashboard": "dashboard",
   languages: "languages",
+  categories: "categories",
   backuprestore: "backuprestore",
   documentation: "documentation",
   aiadvisor: "aiadvisor",
@@ -32,6 +33,15 @@ const SETTINGS_TABS = [
     fallback: "Languages",
     route: "settings-languages",
     key: "settings_languages",
+  },
+  {
+    // Access key stays "expense-categories": the existing page permission gates
+    // this tab exactly as it gated the old sidebar page.
+    id: "categories",
+    i18n: "settings_categories",
+    fallback: "Categories",
+    route: "settings-categories",
+    key: "expense-categories",
   },
   {
     id: "companies",

@@ -5,23 +5,17 @@
 function buildSidebarExpensesReportsNavHtml(
   showWelcomeOnly,
   canExpenses,
-  canExpenseCategories,
   canBudgets,
   canImportData,
   canReports,
   canAdvancedReports
 ) {
-  return `${!showWelcomeOnly && (canExpenses || canExpenseCategories || canBudgets || canImportData || canReports || canAdvancedReports) ? '<div style="border-top:1px solid var(--border-color);margin:10px 0"></div>' : ""}
+  return `${!showWelcomeOnly && (canExpenses || canBudgets || canImportData || canReports || canAdvancedReports) ? '<div style="border-top:1px solid var(--border-color);margin:10px 0"></div>' : ""}
 
             <!-- Expenses & Reports section -->
             ${
               !showWelcomeOnly &&
-              (canExpenses ||
-                canExpenseCategories ||
-                canBudgets ||
-                canImportData ||
-                canReports ||
-                canAdvancedReports)
+              (canExpenses || canBudgets || canImportData || canReports || canAdvancedReports)
                 ? `
             <div class="nav-section-header" onclick="toggleSection(this)"
                  style="cursor:pointer;padding:10px;display:flex;justify-content:space-between">
@@ -35,15 +29,6 @@ function buildSidebarExpensesReportsNavHtml(
                 <button class="nav-item" data-route="expenses" onclick="navigate('expenses')">
                     <i class="bi bi-receipt"></i>
                     <span data-i18n="nav_expenses">Expenses</span>
-                </button>`
-                    : ""
-                }
-                ${
-                  canExpenseCategories
-                    ? `
-                <button class="nav-item" data-route="expense-categories" onclick="navigate('expense-categories')">
-                    <i class="bi bi-tag"></i>
-                    <span data-i18n="nav_expense_categories">Categories</span>
                 </button>`
                     : ""
                 }

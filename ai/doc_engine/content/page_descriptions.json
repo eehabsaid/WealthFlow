@@ -827,15 +827,15 @@
       "Save the transaction."
     ]
   },
-  "expense-categories": {
+  "settings-categories": {
     "purpose": "Manage the taxonomy of your spending by creating and organizing expense categories.",
     "steps": [
-      "Navigate to Expense Categories.",
+      "Open Settings and select the Categories tab.",
       "Review your active list of categories.",
       "Reorganize or edit categories as needed."
     ]
   },
-  "expense-categories::add_category": {
+  "settings-categories::add_category": {
     "purpose": "Create a new top-level expense category.",
     "steps": [
       "Click Add Category.",
@@ -843,7 +843,7 @@
       "Save the new category."
     ]
   },
-  "expense-categories::add_subcategory": {
+  "settings-categories::add_subcategory": {
     "purpose": "Create a nested subcategory for more granular expense tracking.",
     "steps": [
       "Click Add Subcategory under a parent.",

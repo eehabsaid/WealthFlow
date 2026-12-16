@@ -32,12 +32,42 @@ class SpendingTests(TestCase):
         self.assertEqual(payload["asset_system_entries"]["by_type"][0]["source_type"], "asset_renovation")
 
     def test_insights_compare_the_last_two_full_months_not_the_running_month(self):
+        self._add(date(2026, 9, 5), 1000)
         self._add(date(2026, 10, 5), 1000)
         self._add(date(2026, 11, 5), 2000)
         self._add(date(2026, 12, 2), 10)  # the running month is tiny so far: must not read as a 99% drop
-        keys = [i["key"] for i in SpendingIntelligenceService(self.user, today=TODAY).payload()["ai_insights"]]
+        payload = SpendingIntelligenceService(self.user, today=TODAY).payload()
+        keys = [i["key"] for i in payload["ai_insights"]]
         self.assertIn("spending_intelligence_insight_increased", keys)
         self.assertNotIn("spending_intelligence_insight_decreased", keys)
+        self.assertEqual(payload["insights_state"], "has_insights")
+        self.assertFalse(payload["monthly_comparison"]["insufficient_history"])
+
+    def test_insufficient_history_state_reports_how_many_months_are_needed(self):
+        self._add(date(2026, 10, 5), 1000)
+        self._add(date(2026, 11, 5), 2000)
+        payload = SpendingIntelligenceService(self.user, today=TODAY).payload()
+        self.assertEqual(payload["insights_state"], "insufficient_history")
+        self.assertEqual(payload["ai_insights"], [])
+        self.assertEqual(payload["insufficient_months_needed"], 3)
+        self.assertTrue(payload["monthly_comparison"]["insufficient_history"])
+
+    def test_flat_months_report_a_stable_state_not_an_empty_one(self):
+        for month in (9, 10, 11):
+            self._add(date(2026, month, 5), 1000)
+        payload = SpendingIntelligenceService(self.user, today=TODAY).payload()
+        keys = [i["key"] for i in payload["ai_insights"]]
+        self.assertEqual(payload["insights_state"], "stable")
+        self.assertIn("spending_intelligence_insight_mom_stable", keys)
+        self.assertIn("spending_intelligence_insight_avg_tx", keys)
+
+    def test_running_month_is_flagged_partial_in_the_monthly_comparison(self):
+        self._add(date(2026, 10, 5), 1000)
+        self._add(date(2026, 11, 5), 1000)
+        self._add(date(2026, 12, 5), 1000)
+        months = SpendingIntelligenceService(self.user, today=TODAY).payload()["monthly_comparison"]["months"]
+        self.assertEqual([(m["year"], m["month"], m["partial"]) for m in months],
+                         [(2026, 10, False), (2026, 11, False), (2026, 12, True)])
 
     def _spending_alerts(self, spent: float, baseline: float, today: date):
         service = SimpleNamespace(owner=self.user, today=today)

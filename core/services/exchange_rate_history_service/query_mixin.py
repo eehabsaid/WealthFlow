@@ -110,11 +110,16 @@ class QueryMixin:
             days = sorted(num or den)
             return [RebasedRate(d, Decimal("1").quantize(six)) for d in days], 0
 
-        if code == pivot and not num:
-            days = sorted(den)
+        # The pivot against itself is 1 by definition. Rows archived while some
+        # OTHER currency was the pivot carry that old currency's semantics, so the
+        # pivot's own rows must never be read as rates: they are rebuilt as 1 here.
+        # (This also covers the partial-pivot-history case, e.g. three stale EGP
+        # rows left over from an October pivot flip.)
+        if code == pivot:
+            days = sorted(den) if den else sorted(num)
             num = {d: Decimal("1") for d in days}
-        elif base == pivot and not den:
-            days = sorted(num)
+        elif base == pivot:
+            days = sorted(num) if num else sorted(den)
             den = {d: Decimal("1") for d in days}
         else:
             days = sorted(num)

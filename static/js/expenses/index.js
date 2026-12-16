@@ -14,7 +14,6 @@
 // re-exports functions already defined by the files above onto window.
 
 window.renderExpenses = renderExpenses;
-window.renderExpenseCategories = renderExpenseCategories;
 window.showExpenseModal = showExpenseModal;
 window.showReadonlyExpenseModal = showReadonlyExpenseModal;
 window.saveExpense = saveExpense;

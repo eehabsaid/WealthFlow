@@ -9,7 +9,7 @@
 let _performanceData = null;
 let _goldTimeframe = "30D";
 let _currencyTimeframe = "30D";
-let _selectedCurrency = "USD";
+let _selectedCurrency = "";
 let _goldChartInstance = null;
 let _currencyChartInstance = null;
 

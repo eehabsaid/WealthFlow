@@ -20,14 +20,14 @@ function buildOverviewRow3Html(params) {
       <!-- Cash Flow Summary -->
       <div class="col-12 col-lg-4">
         <div class="overview-card d-flex flex-column justify-content-between h-100">
-          <div>
+          <div style="flex:1 1 auto; display:flex; flex-direction:column;">
             <div class="overview-card-title">
               <span>
                 <i class="bi bi-arrow-down-up text-primary me-2"></i>
                 <span data-i18n="overview_cash_flow_title">Cash Flow Summary</span>
               </span>
             </div>
-            <div class="overview-summary-body">
+            <div class="overview-summary-body" style="flex:1 1 auto; display:flex; flex-direction:column; justify-content:center;">
               <div class="overview-summary-stats">
                 <div class="overview-stat-row">
                   <div class="overview-stat-label" style="color: var(--text-secondary);" data-i18n="overview_cash_flow_current">Current Cash Balance</div>
@@ -61,14 +61,14 @@ function buildOverviewRow3Html(params) {
       <!-- Wealth Growth Summary -->
       <div class="col-12 col-lg-4">
         <div class="overview-card d-flex flex-column justify-content-between h-100">
-          <div>
+          <div style="flex:1 1 auto; display:flex; flex-direction:column;">
             <div class="overview-card-title">
               <span>
                 <i class="bi bi-graph-up-arrow text-success me-2"></i>
                 <span data-i18n="overview_wealth_growth_title">Wealth Growth Summary</span>
               </span>
             </div>
-            <div class="overview-summary-body">
+            <div class="overview-summary-body" style="flex:1 1 auto; display:flex; flex-direction:column; justify-content:center;">
               <div class="overview-summary-stats">
                 <div class="overview-stat-row">
                   <div class="overview-stat-label" style="color: var(--text-secondary);" data-i18n="overview_wealth_growth_1y">Projected 1-Year Net Worth</div>

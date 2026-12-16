@@ -346,7 +346,7 @@
     ]
   },
   {
-    "route": "expense-categories",
+    "route": "settings-categories",
     "title": "Categories",
     "nested_navigation": [
       {

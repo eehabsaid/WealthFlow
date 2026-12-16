@@ -49,7 +49,8 @@ function routeAllowed(hash) {
   if (hash === "expenses") {
     return canAccessAny(["expenses"]);
   }
-  if (hash === "expense-categories") {
+  if (hash === "settings-categories") {
+    // The Categories tab moved into Settings but keeps its own access key.
     return canAccessAny(["expense-categories"]);
   }
   if (hash === "budgets") {
@@ -98,7 +99,7 @@ function getFirstAllowedRoute() {
     "exchange-rates",
     "gold-price",
     "expenses",
-    "expense-categories",
+    "settings-categories",
     "budgets",
     "import-data",
     "reports",
@@ -130,7 +131,7 @@ function permissionToRoute(pageKey) {
   if (pageKey === "exchange_rates" || pageKey === "currencies") return "exchange-rates";
   if (pageKey === "gold_price") return "gold-price";
   if (pageKey === "expenses") return "expenses";
-  if (pageKey === "expense-categories") return "expense-categories";
+  if (pageKey === "expense-categories") return "settings-categories";
   if (pageKey === "budgets") return "budgets";
   if (pageKey === "import_data") return "import-data";
   if (pageKey === "reports") return "reports";

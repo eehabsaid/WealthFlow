@@ -45,6 +45,13 @@ function route() {
     return;
   }
 
+  // The Categories page moved into Settings > Categories; the old hash stays
+  // alive as a permanent redirect (bookmarks, crawler indexes, old documents).
+  if (hash === "expense-categories") {
+    navigate("settings-categories");
+    return;
+  }
+
   if (!routeAllowed(hash)) {
     const fallback = getFirstAllowedRoute();
     if (hash !== fallback) {

@@ -5,12 +5,12 @@
 
 function buildOverviewRiskBodyHtml(risk) {
   if (!risk || !risk.has_data) {
-    return `<div class="overview-summary-body" style="min-height: auto;">
+    return `<div class="overview-summary-body" style="min-height: auto; flex:1 1 auto; display:flex; flex-direction:column; justify-content:center;">
       <div class="overview-empty-state" data-i18n="overview_risk_no_data"></div>
     </div>`;
   }
   const score = Math.max(0, Math.min(100, Number(risk.score || 0)));
-  return `<div class="overview-summary-body" style="min-height: auto;">
+  return `<div class="overview-summary-body" style="min-height: auto; flex:1 1 auto; display:flex; flex-direction:column; justify-content:center;">
       <div class="overview-summary-stats mb-2">
         <div class="overview-stat-row">
           <div class="overview-stat-label" style="color: var(--text-secondary);" data-i18n="overview_risk_level"></div>

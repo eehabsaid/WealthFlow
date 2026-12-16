@@ -111,6 +111,9 @@ _DEFAULTS: dict[str, object] = {
     # How many one-off events the "Largest one-off events" list shows.
     "CASHFLOW_LARGEST_EVENTS_COUNT": 5,
     # ── Spending intelligence ────────────────────────────────────────────
+    # Completed calendar months needed before monthly insights are claimed; below it the
+    # payload reports the explicit insufficient_history state (and says how many are needed).
+    "SPENDING_MIN_MONTHS_FOR_INSIGHTS": 3,
     # A full month versus the previous full month: change above this % is reported as an increase or decrease.
     "SPENDING_CHANGE_INSIGHT_PCT": 15.0,
     # One category above this share of living costs is reported as dominating.

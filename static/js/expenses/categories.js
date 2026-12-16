@@ -60,41 +60,6 @@ function renderCategoryTable(cats, total) {
     </table>`;
 }
 
-async function renderExpenseCategories() {
-  const mc = document.getElementById("main-content");
-  mc.innerHTML = loadingHTML
-    ? loadingHTML()
-    : '<div class="spinner-overlay"><div class="spinner-border text-primary"></div></div>';
-  const res = await fetch("/api/expense-categories/");
-  const data = await res.json();
-  window._expCategories = data.categories || [];
-  mc.innerHTML = `
-    <div class="page-header">
-      <div><div class="page-title"><i class="bi bi-tags"></i> <span data-i18n="expense_categories">Expense Categories</span></div></div>
-      <button class="btn-primary-custom" onclick="showCategoryModal(null)">
-        <i class="bi bi-plus-lg"></i> <span data-i18n="add_category">Add Category</span>
-      </button>
-    </div>
-    <div class="expense-filters mb-3">
-      <div style="position:relative;flex:1;min-width:180px">
-        <i class="bi bi-search" style="position:absolute;inset-inline-start:10px;top:50%;transform:translateY(-50%);color:var(--text-muted)"></i>
-        <input type="text" id="catSearch" class="form-control form-control-sm"
-               placeholder="Search categories or subcategories..." data-i18n-placeholder="category_search_placeholder"
-               style="padding-inline-start:32px" oninput="applyCategoryFilters()">
-      </div>
-      <select id="catUsage" class="form-select form-select-sm" onchange="applyCategoryFilters()"
-              aria-label="Usage" style="width:auto">
-        <option value="" data-i18n="usage_all">All</option>
-        <option value="used" data-i18n="usage_in_use">In use</option>
-        <option value="unused" data-i18n="usage_unused">Unused</option>
-      </select>
-      <span id="categoryCount" style="align-self:center;font-size:12px;color:var(--text-muted)"></span>
-    </div>
-    <div class="table-container" id="categoryTableWrap"></div>`;
-  renderCategoryTable(data.categories || [], data.total || (data.categories || []).length);
-  applyTranslations();
-}
-
 let _catFilterTimer = null;
 function applyCategoryFilters() {
   clearTimeout(_catFilterTimer);

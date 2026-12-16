@@ -31,10 +31,15 @@ class ExchangeRateArchiveTest(TestCase):
     def test_archive_inserts_rows_into_history(self):
         from core.models import ExchangeRateHistory
         from core.services.exchange_rate_history_service import ExchangeRateHistoryService
+        from core.services.shared.currency_conversion_service import get_rate_pivot_code
 
         inserted = ExchangeRateHistoryService().archive_current_rates()
-        self.assertEqual(inserted, 2)
-        self.assertEqual(ExchangeRateHistory.objects.count(), 2)
+        # Two live rows plus the synthetic pivot row: the live table never holds
+        # the pivot (a pivot is 1 against itself), so the archive adds it.
+        self.assertEqual(inserted, 3)
+        self.assertEqual(ExchangeRateHistory.objects.count(), 3)
+        pivot_row = ExchangeRateHistory.objects.get(currency_code=get_rate_pivot_code())
+        self.assertEqual(pivot_row.mid_rate, Decimal("1"))
 
     def test_archive_snapshot_date_derived_from_fetched_at(self):
         """snapshot_date must come from ExchangeRate.fetched_at, not today."""
@@ -68,7 +73,7 @@ class ExchangeRateArchiveTest(TestCase):
         # Second call — same date, same mid_rate: should not insert again
         inserted_second = svc.archive_current_rates()
         self.assertEqual(inserted_second, 0)
-        self.assertEqual(ExchangeRateHistory.objects.count(), 2)
+        self.assertEqual(ExchangeRateHistory.objects.count(), 3)
 
     def test_archive_archives_daily_snapshot_regardless_of_mid_rate_change(self):
         """One snapshot per currency per day is archived regardless of rate changes."""
@@ -76,18 +81,18 @@ class ExchangeRateArchiveTest(TestCase):
         from core.services.exchange_rate_history_service import ExchangeRateHistoryService
 
         svc = ExchangeRateHistoryService()
-        # First archive — both inserted
+        # First archive — both live rows plus the synthetic pivot row
         svc.archive_current_rates()
-        self.assertEqual(ExchangeRateHistory.objects.count(), 2)
+        self.assertEqual(ExchangeRateHistory.objects.count(), 3)
 
         # Update fetched_at to simulate a new day
         tomorrow = timezone.now() + timedelta(days=1)
         ExchangeRate.objects.all().update(fetched_at=tomorrow)
 
-        # Second archive on a new day — both inserted even though rates did not change
+        # Second archive on a new day — inserted even though rates did not change
         inserted = svc.archive_current_rates()
-        self.assertEqual(inserted, 2)
-        self.assertEqual(ExchangeRateHistory.objects.count(), 4)
+        self.assertEqual(inserted, 3)
+        self.assertEqual(ExchangeRateHistory.objects.count(), 6)
 
     def test_archive_failure_does_not_raise(self):
         """

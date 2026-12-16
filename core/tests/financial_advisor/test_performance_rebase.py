@@ -8,7 +8,7 @@ from django.contrib.auth import get_user_model
 from django.test import Client, TestCase
 from django.utils import timezone
 
-from core.models import AppSettings, ExchangeRateHistory
+from core.models import AppSettings, BalanceEntry, Currency, ExchangeRateHistory
 from core.services.exchange_rate_history_service import ExchangeRateHistoryService
 from core.services.financial_advisor.performance_service import PerformanceService
 
@@ -109,14 +109,18 @@ class PerformancePayloadBaseTests(TestCase):
                 mid_rate=Decimal(rate),
             )
 
-    def _payload(self, username, base):
+    def _payload(self, username, base, holdings=None):
         user = User.objects.create_user(username=username, password="pw12345")
         user.profile.preferred_currency = base
         user.profile.save()
+        for code, amount in (holdings or {}).items():
+            cur, _ = Currency.objects.get_or_create(owner=user, code=code, defaults={"name": code})
+            BalanceEntry.objects.create(owner=user, title="Hold", currency=cur, amount=amount)
         return PerformanceService(user, today=TODAY).payload()["currencies"]
 
     def test_pivot_base_user_sees_the_same_three_tabs_and_raw_values(self):
-        cur = self._payload("egp_viewer", "EGP")
+        cur = self._payload("egp_viewer", "EGP", {"USD": 100, "EUR": 100, "AED": 100, "SAR": 100})
+        # Exposure order (base currency value): EUR 5800 > USD 5000 > AED 1360 > SAR 1333.
         self.assertEqual(cur["codes"], ["EUR", "USD", "AED"])
         self.assertEqual(cur["base_code"], "EGP")
         self.assertEqual(cur["data"]["USD"]["current_rate"], 50.0)
@@ -125,7 +129,7 @@ class PerformancePayloadBaseTests(TestCase):
         )
 
     def test_sar_base_user_sees_usd_in_sar_and_aed_replaces_the_base_tab(self):
-        cur = self._payload("sar_viewer", "SAR")
+        cur = self._payload("sar_viewer", "SAR", {"USD": 100, "EUR": 100, "AED": 100})
         # Gulf-market users have no EGP anywhere: AED fills the base's slot.
         self.assertEqual(cur["codes"], ["EUR", "USD", "AED"])
         self.assertAlmostEqual(cur["data"]["USD"]["current_rate"], 3.75, places=2)
@@ -133,10 +137,22 @@ class PerformancePayloadBaseTests(TestCase):
         self.assertAlmostEqual(cur["data"]["AED"]["current_rate"], 1.02, places=2)
         self.assertNotIn("EGP", cur["codes"])
 
+    def test_tabs_follow_the_viewer_s_own_exposure_not_the_rate_table(self):
+        # The global rate table holds four currencies; a viewer holding only EUR
+        # must see one tab, not the feed's list.
+        cur = self._payload("eur_viewer", "EGP", {"EUR": 10})
+        self.assertEqual(cur["codes"], ["EUR"])
+
+    def test_a_viewer_with_no_foreign_exposure_gets_empty_tabs(self):
+        cur = self._payload("empty_viewer", "EGP")
+        self.assertEqual(cur["codes"], [])
+
     def test_payload_endpoint_returns_rebased_values_over_http(self):
         user = User.objects.create_user(username="sar_http", password="pw12345")
         user.profile.preferred_currency = "SAR"
         user.profile.save()
+        cur, _ = Currency.objects.get_or_create(owner=user, code="USD", defaults={"name": "USD"})
+        BalanceEntry.objects.create(owner=user, title="Hold", currency=cur, amount=100)
         client = Client()
         client.force_login(user)
         res = client.get("/api/financial-advisor/performance/")

@@ -131,6 +131,7 @@ class DiscoveryMixin:
         "approve", "reject", "cancel", "promote", "finetune", "fine-tune",
         "generate", "scan", "sync", "export", "download", "print",
         "runbenchmark", "run_benchmark", "sendemail", "send_email",
+        "serverbackup",
     ]
 
     # Buttons are only considered candidates for auto-discovery if they

@@ -23,6 +23,23 @@ def test_backup_and_docs(context, reporter, screenshot_logger):
     except Exception as ex:
         reporter.add_step("Backup Archive Download", "Settings", "FAIL", f"Exception: {ex}")
 
+    # 5b. Server-backup creation refreshes its list only while that tab is still open:
+    # create one, move to another tab before the success callback lands, and the
+    # callback must not re-render the backup list over the tab the visitor is on.
+    open_settings_tab(context, "backup")
+    try:
+        context.page.evaluate("if (typeof createServerBackup === 'function') createServerBackup();")
+        context.goto_route("#settings-documentation")
+        context.page.wait_for_timeout(5000)
+        body = context.page.inner_text("#settingsContent")
+        clobbered = "Create & Download Backup" in body
+        reporter.add_step("Server backup refresh does not clobber another tab", "Settings",
+                         "PASS" if not clobbered else "FAIL",
+                         "Delayed success callback left the Documentation tab alone." if not clobbered else
+                         "Backup list overwrote the Documentation tab body.")
+    except Exception as ex:
+        reporter.add_step("Server backup refresh does not clobber another tab", "Settings", "FAIL", f"Exception: {ex}")
+
     # 6. Documentation Engine Generation
     open_settings_tab(context, "documentation")
 

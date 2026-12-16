@@ -14,4 +14,8 @@ DEFAULTS: dict[str, object] = {
     # Minimum share of a card's height its content must fill (1.0 = no empty whitespace).
     # Cards in a row stretch to the tallest; below this share the row shows dead space.
     "OVERVIEW_CARD_MIN_FILL_SHARE": 0.5,
+    # Maximum share of a card's height allowed as one internal dead gap between two
+    # stacked blocks. Catches cards whose content is pinned top/bottom with a hole
+    # between them (the span-based fill share cannot see that hole).
+    "OVERVIEW_CARD_MAX_INTERNAL_GAP_SHARE": 0.25,
 }

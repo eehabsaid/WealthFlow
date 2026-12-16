@@ -93,11 +93,6 @@ const ROUTES = {
   "exchange-rates": { key: "nav_exchange_rates", add: false, fn: () => renderExchangeRates() },
   "gold-price": { key: "nav_gold_price", add: false, fn: () => renderGoldPrice() },
   expenses: { key: "nav_expenses", add: false, fn: () => renderExpenses() },
-  "expense-categories": {
-    key: "nav_expense_categories",
-    add: false,
-    fn: () => renderExpenseCategories(),
-  },
   budgets: { key: "nav_budgets", add: true, fn: () => renderBudgets() },
   "import-data": { key: "nav_import_data", add: false, fn: () => renderImportData() },
   reports: { key: "nav_expenses_report", add: false, fn: () => renderReports() },

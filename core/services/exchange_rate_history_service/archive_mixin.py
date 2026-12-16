@@ -38,11 +38,31 @@ class ArchiveMixin:
 
     def _archive_current_rates_inner(self) -> int:
         from core.models import ExchangeRate, ExchangeRateHistory
+        from core.services.shared.currency_conversion_service import get_rate_pivot_code
 
         current_rates = list(ExchangeRate.objects.all())
         if not current_rates:
             logger.debug("archive_current_rates: core_exchangerate is empty, skipping.")
             return 0
+
+        # The refresh deletes the pivot currency from the live table (a pivot is 1
+        # against itself), so the pivot would otherwise never enter the history and
+        # base-currency viewers would see holes in their rebased series. Archive it
+        # as a synthetic 1.0 row on the same snapshot date as the live rows.
+        pivot = get_rate_pivot_code()
+        if not any(str(r.currency_code or "").strip().upper() == pivot for r in current_rates):
+            first = current_rates[0]
+            current_rates.append(
+                ExchangeRate(
+                    currency_code=pivot,
+                    currency_name=pivot,
+                    buy_rate=Decimal("1"),
+                    sell_rate=Decimal("1"),
+                    mid_rate=Decimal("1"),
+                    source=first.source or "open.er-api.com",
+                    fetched_at=first.fetched_at,
+                )
+            )
 
         # Collect snapshot dates to check existing entries in DB
         snap_dates = {

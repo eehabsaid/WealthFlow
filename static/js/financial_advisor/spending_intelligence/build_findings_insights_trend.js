@@ -6,6 +6,10 @@
 
 function buildSpendingFindingsInsightsTrendHtml(ctx) {
   const { payload, keyFindings, aiInsights, recommendedActions } = ctx;
+  // The backend states the history state explicitly; the "not enough history"
+  // message must only appear in the insufficient_history state, never as a
+  // side effect of a quiet month.
+  const insightsState = payload?.insights_state || "insufficient_history";
   // 4. Key Findings
   let findingsHtml = _buildKeyFindingsHtml(keyFindings);
 
@@ -30,11 +34,18 @@ function buildSpendingFindingsInsightsTrendHtml(ctx) {
           </div>
         `;
     });
+  } else if (insightsState === "insufficient_history") {
+    aiHtml += `
+      <div style="font-size:14px; color:rgba(123,147,201,0.6); line-height:1.6; text-align:center;">
+        <i class="bi bi-stars mb-3" style="font-size:28px; display:block; opacity:0.5;"></i>
+        <span data-i18n-key="spending_intelligence_insufficient_history" data-i18n-params='${JSON.stringify({ needed: payload?.insufficient_months_needed ?? "" })}'></span>
+      </div>
+    `;
   } else {
     aiHtml += `
       <div style="font-size:14px; color:rgba(123,147,201,0.6); line-height:1.6; text-align:center;">
         <i class="bi bi-stars mb-3" style="font-size:28px; display:block; opacity:0.5;"></i>
-        <span data-i18n="spending_intelligence_ai_insufficient"></span>
+        <span data-i18n="spending_intelligence_no_history"></span>
       </div>
     `;
   }
@@ -95,7 +106,7 @@ function buildSpendingFindingsInsightsTrendHtml(ctx) {
     recHtml += `
       <div style="font-size:14px; color:rgba(123,147,201,0.6); line-height:1.6; text-align:center;">
         <i class="bi bi-check-circle mb-3" style="font-size:28px; display:block; opacity:0.5;"></i>
-        <span data-i18n="spending_intelligence_ai_insufficient"></span>
+        <span data-i18n="spending_intelligence_no_history"></span>
       </div>
     `;
   }
