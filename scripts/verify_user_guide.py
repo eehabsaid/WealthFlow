@@ -26,19 +26,19 @@ print(f"  All TOC links resolve: {'YES' if not missing else 'NO: ' + str(missing
 badges = html.count("sysadmin-warning")
 print(f"  Sysadmin badges: {badges}")
 
-# 16 main pages
+# 15 main pages (Expense Categories is now a Settings tab)
 main_pages = [
     "Dashboard", "WealthFlow AI", "Financial Advisor", "Employment",
     "Balance", "Bank Certificates", "Fixed Assets", "Exchange Rates",
-    "Gold Price", "Expenses", "Expense Categories", "Budgets",
+    "Gold Price", "Expenses", "Budgets",
     "Import Data", "Reports", "Advanced Reports",
 ]
 mp_ok = all(p in html for p in main_pages)
-print(f"  16 main pages:   {'ALL PRESENT' if mp_ok else 'MISSING: ' + str([p for p in main_pages if p not in html])}")
+print(f"  15 main pages:   {'ALL PRESENT' if mp_ok else 'MISSING: ' + str([p for p in main_pages if p not in html])}")
 
-# 20 settings tabs
+# 21 settings tabs (Expense Categories sits after Languages)
 tabs = [
-    "Languages", "Companies", "Banks", "Currency", "Users",
+    "Languages", "Expense Categories", "Companies", "Banks", "Currency", "Users",
     "Roles", "Billing Plans", "Email Templates", "Translations",
     "Translation Coverage", "Reminders", "Certificate Status",
     "Gold Settings", "Property Valuation", "Dashboard (Settings)",
@@ -47,7 +47,15 @@ tabs = [
 ]
 html_unescaped = html.replace("&amp;", "&")
 tabs_ok = all(t in html_unescaped for t in tabs)
-print(f"  20 settings tabs: {'ALL PRESENT' if tabs_ok else 'MISSING: ' + str([t for t in tabs if t not in html_unescaped])}")
+print(f"  21 settings tabs: {'ALL PRESENT' if tabs_ok else 'MISSING: ' + str([t for t in tabs if t not in html_unescaped])}")
+
+# Expense Categories ordering: a Settings tab between Languages and Companies
+order_positions = []
+for slug in ("languages", "expense-categories", "companies"):
+    m = re.search(rf'<section id="sec-\d+-{slug}"', html)
+    order_positions.append(m.start() if m else -1)
+order_ok = all(p != -1 for p in order_positions) and order_positions == sorted(order_positions)
+print(f"  Expense Categories order: {'Languages < Categories < Companies' if order_ok else 'WRONG ORDER: ' + str(order_positions)}")
 
 # Offline check: no external URLs
 ext_urls = re.findall(r'(?:src|href)\s*=\s*["\']https?://', html)
@@ -98,13 +106,13 @@ if footer_p:
             break
 print(f"  Page number:     {'YES' if has_page_field else 'NO'}")
 
-# 16 main pages in DOCX
+# 15 main pages in DOCX
 mp_ok_docx = all(any(p.text.find(mp) != -1 for p in numbered) for mp in main_pages)
-print(f"  16 main pages:   {'ALL PRESENT' if mp_ok_docx else 'CHECK MANUALLY'}")
+print(f"  15 main pages:   {'ALL PRESENT' if mp_ok_docx else 'CHECK MANUALLY'}")
 
-# 20 settings tabs in DOCX
+# 21 settings tabs in DOCX
 tabs_ok_docx = all(any(p.text.find(t) != -1 for p in numbered) for t in tabs)
-print(f"  20 settings tabs: {'ALL PRESENT' if tabs_ok_docx else 'CHECK MANUALLY'}")
+print(f"  21 settings tabs: {'ALL PRESENT' if tabs_ok_docx else 'CHECK MANUALLY'}")
 
 # Title heading
 has_title = any(p.style.name == "Title" for p in d.paragraphs)

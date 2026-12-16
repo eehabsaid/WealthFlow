@@ -126,6 +126,29 @@
       "Use Add Language to add one, or the edit button on a row to change it."
     ]
   },
+  "settings::settings-categories": {
+    "purpose": "Define the categories used to classify expenses. Each category has a name and an icon (emoji), and is scoped to your user account. Expense Categories is the second Settings tab (after Languages, before Companies).",
+    "steps": [
+      "Open Settings > Expense Categories.",
+      "Click Add Category and enter a name and choose an icon.",
+      "Edit or delete categories as needed.",
+      "Categories are available as dropdown options in the Expense and Budget forms."
+    ]
+  },
+  "settings::settings-categories::add_category": {
+    "purpose": "Create a new expense category: the modal asks for a name and an icon (emoji).",
+    "steps": [
+      "Open Settings > Expense Categories and click Add Category.",
+      "Enter the name, choose an icon, and save; the category becomes available in the Expense and Budget forms."
+    ]
+  },
+  "settings::settings-categories::add_subcategory": {
+    "purpose": "Manage one category's subcategories: rename, delete, or add new ones.",
+    "steps": [
+      "Open Settings > Expense Categories and click the subcategory (manage) button on a category row.",
+      "Edit a subcategory name and press its save button, delete it with the trash button, or type a new subcategory name and press Add."
+    ]
+  },
   "settings::settings-companies": {
     "purpose": "Manage the companies (employers) that pay you, and the payroll set-up of each one. Each active company becomes a tab on the Employment page.",
     "steps": [

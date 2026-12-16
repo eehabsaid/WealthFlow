@@ -2,10 +2,10 @@ from ..common import _sec
 
 PART = [
     _sec(
-        "19",
+        "18",
         "Settings Overview",
         1,
-        "The Settings area contains 20 tabs, each managing a distinct domain. Access to each tab is "
+        "The Settings area contains 21 tabs, each managing a distinct domain. Access to each tab is "
         "controlled by your role's permission keys. Five tabs are sysadmin-only and cannot be granted "
         "to any role: Users, Roles, Billing Plans, AI Advisor, and Legal Text.",
         steps=[
@@ -21,7 +21,7 @@ PART = [
         ],
     ),
     _sec(
-        "20",
+        "19",
         "Languages",
         1,
         "Manage the list of languages available in the application and set the default language for new users. "
@@ -35,6 +35,26 @@ PART = [
         notes=[
             "Translation files are JSON-based and loaded per-language at runtime.",
             "Disabling a language removes it from the language switcher for all users.",
+        ],
+    ),
+    _sec(
+        "20",
+        "Expense Categories",
+        1,
+        "Define the categories used to classify expenses. Each category has a name, an icon (emoji), "
+        "and is scoped to your user account. Expense Categories now lives inside Settings: it is the "
+        "Expense Categories tab, opened from Settings > Expense Categories (Settings > Languages > Expense Categories > Companies) "
+        "and protected by the same Expense Categories permission as before.",
+        steps=[
+            "Open Settings, then open the Expense Categories tab (after Languages, before Companies).",
+            "Click Add Category and enter a name and choose an icon.",
+            "Edit or delete categories as needed.",
+            "Categories are available as dropdown options in the Expense and Budget forms.",
+            "Old links to #expense-categories redirect to the Expense Categories tab.",
+        ],
+        notes=[
+            "Default categories are seeded on first login (Food, Transport, Utilities, Rent, Entertainment, Health, Shopping, Other).",
+            "Deleting a category does not delete existing expenses; they retain a reference to the deleted category name.",
         ],
     ),
     _sec(

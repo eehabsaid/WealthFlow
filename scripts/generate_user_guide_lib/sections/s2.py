@@ -80,26 +80,6 @@ PART = [
     ),
     _sec(
         "14",
-        "Expense Categories",
-        1,
-        "Define the categories used to classify expenses. Each category has a name, an icon (emoji), "
-        "and is scoped to your user account. Expense Categories now lives inside Settings: it is the "
-        "Expense Categories tab, opened from Settings > Expense Categories (Settings > Languages > Expense Categories > Companies) "
-        "and protected by the same Expense Categories permission as before.",
-        steps=[
-            "Open Settings, then open the Expense Categories tab (after Languages, before Companies).",
-            "Click Add Category and enter a name and choose an icon.",
-            "Edit or delete categories as needed.",
-            "Categories are available as dropdown options in the Expense and Budget forms.",
-            "Old links to #expense-categories redirect to the Expense Categories tab.",
-        ],
-        notes=[
-            "Default categories are seeded on first login (Food, Transport, Utilities, Rent, Entertainment, Health, Shopping, Other).",
-            "Deleting a category does not delete existing expenses; they retain a reference to the deleted category name.",
-        ],
-    ),
-    _sec(
-        "15",
         "Budgets",
         1,
         "Set monthly or yearly spending limits per category. Budgets show a progress bar (spent vs limit), "
@@ -123,7 +103,7 @@ PART = [
         ],
     ),
     _sec(
-        "16",
+        "15",
         "Import Data",
         1,
         "Bulk-import expenses from a CSV or Excel file. The import wizard lets you map columns "
@@ -143,7 +123,7 @@ PART = [
         ],
     ),
     _sec(
-        "17",
+        "16",
         "Reports",
         1,
         "Generate income-vs-expenses analysis reports for a month, a year, or a custom date range. "
@@ -161,7 +141,7 @@ PART = [
         ],
     ),
     _sec(
-        "18",
+        "17",
         "Advanced Reports",
         1,
         "Deep-dive analytics across four domains: Salary, Company, Balance, and Certificates. "
