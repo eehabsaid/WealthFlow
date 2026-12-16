@@ -347,7 +347,7 @@
   },
   {
     "route": "settings-categories",
-    "title": "Categories",
+    "title": "Expense Categories",
     "nested_navigation": [
       {
         "name": "Add Category",

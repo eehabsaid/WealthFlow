@@ -39,7 +39,7 @@ const SETTINGS_TABS = [
     // this tab exactly as it gated the old sidebar page.
     id: "categories",
     i18n: "settings_categories",
-    fallback: "Categories",
+    fallback: "Expense Categories",
     route: "settings-categories",
     key: "expense-categories",
   },

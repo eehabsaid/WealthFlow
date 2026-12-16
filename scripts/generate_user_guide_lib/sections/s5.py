@@ -76,7 +76,7 @@ PART = [
         "Complete matrix of all permission keys, the roles that include them, and the pages/tabs they unlock. "
         "Use this reference to understand exactly what each role can access.",
         steps=[
-            "Review the main-app page permissions (16 pages): Dashboard, WealthFlow AI, Financial Advisor, Employment, Balance, Bank Certificates, Fixed Assets, Exchange Rates, Gold Price, Expenses, Expense Categories (opens the Categories tab inside Settings, after Languages and before Companies), Budgets, Import Data, Reports, Advanced Reports, Settings.",
+            "Review the main-app page permissions (16 pages): Dashboard, WealthFlow AI, Financial Advisor, Employment, Balance, Bank Certificates, Fixed Assets, Exchange Rates, Gold Price, Expenses, Expense Categories (opens the Expense Categories tab inside Settings, after Languages and before Companies), Budgets, Import Data, Reports, Advanced Reports, Settings.",
             "Review the settings-tab permissions (20 tabs): Languages, Companies, Banks, Currency, Users, Roles, Billing Plans, Email Templates, Translations, Translation Coverage, Reminders, Certificate Status, Gold Settings, Property Valuation, Dashboard, Backup & Restore, Documentation, AI Advisor, Legal Text, My AI Settings.",
             "Identify the five sysadmin-only tabs: Users, Roles, Billing Plans, AI Advisor, Legal Text.",
             "Check the Member role's default keys to understand what a new user can access.",

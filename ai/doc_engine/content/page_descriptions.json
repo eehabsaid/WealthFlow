@@ -830,9 +830,9 @@
     ]
   },
   "settings-categories": {
-    "purpose": "Manage the taxonomy of your spending: add, edit and delete expense categories and their subcategories. Expense Categories moved here from the old Expenses Reports menu: it is the Categories tab in Settings, shown after Languages and before Companies. The permission is unchanged — the same expense-categories page permission that opened the old sidebar page now opens this tab, and old #expense-categories links redirect here.",
+    "purpose": "Manage the taxonomy of your spending: add, edit and delete expense categories and their subcategories. Expense Categories moved here from the old Expenses Reports menu: it is the Expense Categories tab in Settings, shown after Languages and before Companies. The permission is unchanged — the same expense-categories page permission that opened the old sidebar page now opens this tab, and old #expense-categories links redirect here.",
     "steps": [
-      "Open Settings and select the Categories tab (Settings order: Languages, Categories, Companies).",
+      "Open Settings and select the Expense Categories tab (Settings order: Languages, Expense Categories, Companies).",
       "Add, edit or delete categories; subcategories always follow their parent category.",
       "Categories and subcategories feed the Expense, Budget and Import forms and the AI expense card.",
       "Access is unchanged: the expense-categories permission gates this tab, and old #expense-categories links redirect here permanently."

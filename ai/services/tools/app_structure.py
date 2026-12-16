@@ -104,7 +104,7 @@ def _crawl_live_pages_with_playwright(
                 ("exchange-rates", "Exchange Rates"),
                 ("gold-price", "Gold Price"),
                 ("expenses", "Expenses"),
-                ("settings-categories", "Categories"),
+                ("settings-categories", "Expense Categories"),
                 ("reports", "Reports"),
                 ("advanced-reports", "Advanced Reports"),
                 ("settings", "Settings"),
