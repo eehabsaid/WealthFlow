@@ -10,7 +10,7 @@
   background: transparent;
   border: 1px solid transparent;
   border-radius: 6px;
-  color: var(--bs-secondary-color, #6c757d);
+  color: var(--bs-secondary-color);
   cursor: pointer;
   font-size: 0.85rem;
   line-height: 1;
@@ -18,27 +18,27 @@
 }
 
 .ai-ws-fb-btn:hover {
-  border-color: var(--bs-border-color, #dee2e6);
+  border-color: var(--bs-border-color);
 }
 
 .ai-ws-fb-up.active {
-  color: var(--bs-success, #198754);
-  border-color: var(--bs-success, #198754);
+  color: var(--bs-success);
+  border-color: var(--bs-success);
 }
 
 .ai-ws-fb-down.active {
-  color: var(--bs-danger, #dc3545);
-  border-color: var(--bs-danger, #dc3545);
+  color: var(--bs-danger);
+  border-color: var(--bs-danger);
 }
 
 .ai-ws-fb-error {
-  color: var(--bs-danger, #dc3545);
+  color: var(--bs-danger);
   font-size: 0.75rem;
   margin-inline-start: 0.4rem;
 }
 
 /* Copy response button */
 .ai-ws-copy-btn.active {
-  color: var(--bs-primary, #0d6efd);
-  border-color: var(--bs-primary, #0d6efd);
+  color: var(--bs-primary);
+  border-color: var(--bs-primary);
 }

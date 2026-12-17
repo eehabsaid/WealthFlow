@@ -13,11 +13,15 @@ function drawIncomeExpenseChart(income, expense) {
         {
           data: [income, expense, Math.max(0, income - expense)],
           backgroundColor: [
-            "rgba(16, 185, 129, 0.8)",
-            "rgba(244, 63, 94, 0.8)",
-            "rgba(99, 102, 241, 0.8)",
+            "rgb(var(--pal-green-39), 0.8)",
+            "rgb(var(--pal-rose-60), 0.8)",
+            "rgb(var(--pal-indigo-67), 0.8)",
           ],
-          borderColor: ["#10b981", "#f43f5e", "#6366f1"],
+          borderColor: [
+            "rgb(var(--pal-green-39))",
+            "rgb(var(--pal-rose-60))",
+            "rgb(var(--pal-indigo-67))",
+          ],
           borderWidth: 1.5,
           borderRadius: 8,
         },
@@ -35,16 +39,16 @@ function drawIncomeExpenseChart(income, expense) {
       },
       scales: {
         x: {
-          ticks: { color: "#94a3b8", font: { family: "Inter, sans-serif" } },
+          ticks: { color: "rgb(var(--pal-slate-65))", font: { family: "Inter, sans-serif" } },
           grid: { display: false },
         },
         y: {
           ticks: {
-            color: "#94a3b8",
+            color: "rgb(var(--pal-slate-65))",
             font: { family: "Inter, sans-serif" },
             callback: (v) => fmt(v),
           },
-          grid: { color: "rgba(148, 163, 184, 0.12)" },
+          grid: { color: "rgb(var(--pal-slate-65), 0.12)" },
         },
       },
     },
@@ -109,19 +113,21 @@ function drawTrendChart(monthly) {
         {
           label: "Expenses",
           data: monthly.map((m) => m.total),
-          borderColor: "#f43f5e",
-          backgroundColor: "rgba(244, 63, 94, 0.08)",
+          borderColor: "rgb(var(--pal-rose-60))",
+          backgroundColor: "rgb(var(--pal-rose-60), 0.08)",
           fill: true,
           tension: 0.4,
           pointRadius: 4,
-          pointBackgroundColor: "#f43f5e",
+          pointBackgroundColor: "rgb(var(--pal-rose-60))",
         },
       ],
     },
     options: {
       responsive: true,
       plugins: {
-        legend: { labels: { color: "#94a3b8", font: { family: "Inter, sans-serif" } } },
+        legend: {
+          labels: { color: "rgb(var(--pal-slate-65))", font: { family: "Inter, sans-serif" } },
+        },
         tooltip: {
           callbacks: { label: (ctx) => " " + fmt(ctx.parsed.y) + " " + baseCurrencyCode() },
           padding: 10,
@@ -130,16 +136,16 @@ function drawTrendChart(monthly) {
       },
       scales: {
         x: {
-          ticks: { color: "#94a3b8", font: { family: "Inter, sans-serif" } },
+          ticks: { color: "rgb(var(--pal-slate-65))", font: { family: "Inter, sans-serif" } },
           grid: { display: false },
         },
         y: {
           ticks: {
-            color: "#94a3b8",
+            color: "rgb(var(--pal-slate-65))",
             font: { family: "Inter, sans-serif" },
             callback: (v) => fmt(v),
           },
-          grid: { color: "rgba(148, 163, 184, 0.12)" },
+          grid: { color: "rgb(var(--pal-slate-65), 0.12)" },
         },
       },
     },

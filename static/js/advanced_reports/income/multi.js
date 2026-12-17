@@ -4,8 +4,8 @@
 
 // One distinct colour per selected year: the first two match Period A / B, the rest spread around the colour wheel.
 function _incomeYearColor(i) {
-  if (i === 0) return "#5aa2ff";
-  if (i === 1) return "#ffb86b";
+  if (i === 0) return "rgb(var(--pal-blue-68))";
+  if (i === 1) return "rgb(var(--pal-orange-71))";
   return `hsl(${Math.round((i * 137.5 + 40) % 360)} 68% 58%)`;
 }
 

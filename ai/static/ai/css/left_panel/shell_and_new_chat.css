@@ -51,11 +51,11 @@
     background var(--transition-fast),
     transform var(--transition-fast),
     box-shadow var(--transition-fast);
-  box-shadow: 0 2px 8px rgb(26 110 245 / 25%);
+  box-shadow: 0 2px 8px rgb(var(--pal-blue-53), 0.25);
 }
 
 .ai-ws-new-chat-btn:hover {
   background: var(--accent-hover);
   transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgb(26 110 245 / 35%);
+  box-shadow: 0 4px 14px rgb(var(--pal-blue-53), 0.35);
 }

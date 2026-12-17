@@ -21,7 +21,7 @@ function renderFixedAssetsDashboard(assets) {
   }
 
   const metrics = getFixedAssetsDashboardMetrics(assetsArray);
-  const gainColor = metrics.totalGain >= 0 ? "#17a34a" : "#ef4444";
+  const gainColor = metrics.totalGain >= 0 ? "rgb(var(--pal-green-36))" : "rgb(var(--pal-red-60))";
 
   container.innerHTML = `
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:20px;">

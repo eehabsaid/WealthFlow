@@ -10,8 +10,8 @@
   justify-content: space-between;
   align-items: flex-start;
   gap: 8px;
-  border: 1px solid rgb(123 147 201 / 22%);
-  background: rgb(17 29 61 / 90%);
+  border: 1px solid rgb(var(--pal-slate-64), 0.22);
+  background: rgb(var(--pal-navy-15), 0.9);
   border-radius: 10px;
   padding: 9px 10px;
 }
@@ -27,8 +27,8 @@
 .goal-recommendation-item {
   align-items: flex-start;
   gap: 12px;
-  border-color: rgb(96 165 250 / 24%);
-  background: rgb(10 24 58 / 72%);
+  border-color: rgb(var(--pal-blue-68-b), 0.24);
+  background: rgb(var(--pal-navy-13-b), 0.72);
   padding: 12px;
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 4%);
   transition:
@@ -40,8 +40,8 @@
 .goal-insight-item:hover,
 .goal-recommendation-item:hover {
   transform: translateY(-1px);
-  border-color: rgb(96 165 250 / 42%);
-  background: rgb(12 30 70 / 82%);
+  border-color: rgb(var(--pal-blue-68-b), 0.42);
+  background: rgb(var(--pal-navy-16), 0.82);
 }
 
 .goal-insight-icon,
@@ -52,10 +52,10 @@
   width: 30px;
   height: 30px;
   flex: 0 0 30px;
-  border: 1px solid rgb(96 165 250 / 28%);
+  border: 1px solid rgb(var(--pal-blue-68-b), 0.28);
   border-radius: 8px;
-  background: rgb(59 130 246 / 12%);
-  color: #8fc0ff;
+  background: rgb(var(--pal-blue-60), 0.12);
+  color: rgb(var(--pal-blue-78));
   font-size: 14px;
 }
 
@@ -90,35 +90,35 @@
 
 .portfolio-badge-high {
   color: #fff;
-  border-color: rgb(255 124 149 / 50%);
-  background: rgb(255 77 109 / 14%);
+  border-color: rgb(var(--pal-rose-74), 0.5);
+  background: rgb(var(--pal-rose-65), 0.14);
 }
 
 .portfolio-badge-medium {
-  color: #f3c846;
-  border-color: rgb(243 200 70 / 50%);
-  background: rgb(243 200 70 / 12%);
+  color: rgb(var(--pal-yellow-61));
+  border-color: rgb(var(--pal-yellow-61), 0.5);
+  background: rgb(var(--pal-yellow-61), 0.12);
 }
 
 .portfolio-badge-low {
-  color: #6bb7ff;
-  border-color: rgb(107 183 255 / 45%);
-  background: rgb(107 183 255 / 12%);
+  color: rgb(var(--pal-blue-71));
+  border-color: rgb(var(--pal-blue-71), 0.45);
+  background: rgb(var(--pal-blue-71), 0.12);
 }
 
 .portfolio-badge-info {
-  color: #6b7f99;
-  border-color: rgb(107 127 153 / 45%);
-  background: rgb(107 127 153 / 10%);
+  color: rgb(var(--pal-slate-51));
+  border-color: rgb(var(--pal-slate-51), 0.45);
+  background: rgb(var(--pal-slate-51), 0.1);
 }
 
 .portfolio-gain-up {
-  color: #50d890 !important;
+  color: rgb(var(--pal-green-58)) !important;
   font-weight: 700;
 }
 
 .portfolio-gain-down {
-  color: #ff7c95 !important;
+  color: rgb(var(--pal-rose-74)) !important;
   font-weight: 700;
 }
 
@@ -143,15 +143,15 @@
 }
 
 .portfolio-warning {
-  color: #ffb3c2;
-  border: 1px solid rgb(255 124 149 / 45%);
-  background: rgb(255 77 109 / 15%);
+  color: rgb(var(--pal-rose-85));
+  border: 1px solid rgb(var(--pal-rose-74), 0.45);
+  background: rgb(var(--pal-rose-65), 0.15);
 }
 
 .portfolio-healthy {
-  color: #9bf0c5;
-  border: 1px solid rgb(80 216 144 / 45%);
-  background: rgb(80 216 144 / 14%);
+  color: rgb(var(--pal-green-77));
+  border: 1px solid rgb(var(--pal-green-58), 0.45);
+  background: rgb(var(--pal-green-58), 0.14);
 }
 
 .portfolio-baseline-row {

@@ -128,7 +128,7 @@
 #sidebar .nav-item.active {
   background: var(--accent-light);
   color: var(--accent-primary);
-  border-color: rgb(99 102 241 / 25%);
+  border-color: rgb(var(--pal-indigo-67), 0.25);
   font-weight: 600;
 }
 

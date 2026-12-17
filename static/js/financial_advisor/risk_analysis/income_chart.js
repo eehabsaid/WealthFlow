@@ -14,10 +14,10 @@ window.RA.drawIncomeStabilityChart = function (payload) {
   const labels = sources.map((s) => (typeof t === "function" ? t(s.label_key, s.id) : s.id));
   const data = sources.map((s) => s.percentage);
   const bgColors = sources.map((s) =>
-    s.id === "salary" ? "rgba(52, 199, 89, 0.8)" : "rgba(0, 122, 255, 0.8)"
+    s.id === "salary" ? "rgb(var(--pal-green-49-b), 0.8)" : "rgb(var(--pal-blue-50), 0.8)"
   );
   const borderColors = sources.map((s) =>
-    s.id === "salary" ? "rgb(52, 199, 89)" : "rgb(0, 122, 255)"
+    s.id === "salary" ? "rgb(var(--pal-green-49-b))" : "rgb(var(--pal-blue-50))"
   );
   const isRtl = typeof _pageDirection === "function" ? _pageDirection() === "rtl" : false;
 
@@ -43,16 +43,10 @@ window.RA.drawIncomeStabilityChart = function (payload) {
       plugins: {
         legend: { display: false },
         tooltip: {
-          backgroundColor:
-            typeof _themeColor === "function" ? _themeColor("--bg-secondary", "#fff") : "#fff",
-          titleColor:
-            typeof _themeColor === "function" ? _themeColor("--text-primary", "#333") : "#333",
-          bodyColor:
-            typeof _themeColor === "function" ? _themeColor("--text-primary", "#333") : "#333",
-          borderColor:
-            typeof _themeColor === "function"
-              ? _themeColor("--border-color", "#e2e8f0")
-              : "#e2e8f0",
+          backgroundColor: "var(--bg-secondary)",
+          titleColor: "var(--text-primary)",
+          bodyColor: "var(--text-primary)",
+          borderColor: "var(--border-color)",
           borderWidth: 1,
           callbacks: {
             label: function (context) {

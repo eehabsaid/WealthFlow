@@ -15,11 +15,16 @@ window.RA.buildRiskAnalysisFragments = function ({
   incomeStability,
 }) {
   const healthScore = faNumOrNull(health.score);
-  const healthRing = `conic-gradient(#34c759 ${Math.max(0, Math.min(100, healthScore))}%, rgba(123,147,201,0.20) 0)`;
+  const healthRing = `conic-gradient(rgb(var(--pal-green-49-b)) ${Math.max(0, Math.min(100, healthScore))}%, rgb(var(--pal-slate-64), 0.2) 0)`;
 
   const riskScore = faNumOrNull(score.score);
-  const riskColor = riskScore > 66 ? "#ff3b30" : riskScore > 33 ? "#ff9500" : "#34c759";
-  const riskRing = `conic-gradient(${riskColor} ${Math.max(0, Math.min(100, riskScore))}%, rgba(123,147,201,0.20) 0)`;
+  const riskColor =
+    riskScore > 66
+      ? "rgb(var(--pal-red-59))"
+      : riskScore > 33
+        ? "rgb(var(--pal-amber-50))"
+        : "rgb(var(--pal-green-49-b))";
+  const riskRing = `conic-gradient(${riskColor} ${Math.max(0, Math.min(100, riskScore))}%, rgb(var(--pal-slate-64), 0.2) 0)`;
 
   const breakdownHtml = breakdown
     .map((item) => {
@@ -30,7 +35,11 @@ window.RA.buildRiskAnalysisFragments = function ({
             ? "portfolio-badge-medium"
             : "portfolio-badge-low";
       const barColor =
-        item.level === "high" ? "#ff3b30" : item.level === "moderate" ? "#ff9500" : "#34c759";
+        item.level === "high"
+          ? "rgb(var(--pal-red-59))"
+          : item.level === "moderate"
+            ? "rgb(var(--pal-amber-50))"
+            : "rgb(var(--pal-green-49-b))";
       const paramsStr = JSON.stringify(item.reason_params || {})
         .replace(/'/g, "&apos;")
         .replace(/"/g, "&quot;");
@@ -44,7 +53,7 @@ window.RA.buildRiskAnalysisFragments = function ({
           
           <div style="flex:1; padding:0 10px;">
             <!-- FIX: Added border and background fallback so empty track stays perfectly visible -->
-            <div class="progress" style="height: 10px; background: rgba(148, 163, 184, 0.15); border: 1px solid rgba(148, 163, 184, 0.1);">
+            <div class="progress" style="height: 10px; background: rgb(var(--pal-slate-65), 0.15); border: 1px solid rgb(var(--pal-slate-65), 0.1);">
               <div class="progress-bar" role="progressbar" style="width: ${item.score}%; background:${barColor};" aria-valuenow="${item.score}" aria-valuemin="0" aria-valuemax="100"></div>
             </div>
           </div>
@@ -76,7 +85,7 @@ window.RA.buildRiskAnalysisFragments = function ({
       return `
     <div class="d-flex mb-3 align-items-start">
       <div class="me-3 mt-1">
-        <i class="bi ${item.severity === "high" ? "bi-exclamation-triangle-fill" : item.severity === "medium" ? "bi-exclamation-circle-fill" : item.severity === "low" ? "bi-check-circle-fill" : "bi-info-circle-fill"}" style="font-size:1.5rem;color:${item.severity === "high" ? "#ff3b30" : item.severity === "medium" ? "#ff9500" : item.severity === "low" ? "#34c759" : "#007aff"};"></i>
+        <i class="bi ${item.severity === "high" ? "bi-exclamation-triangle-fill" : item.severity === "medium" ? "bi-exclamation-circle-fill" : item.severity === "low" ? "bi-check-circle-fill" : "bi-info-circle-fill"}" style="font-size:1.5rem;color:${item.severity === "high" ? "rgb(var(--pal-red-59))" : item.severity === "medium" ? "rgb(var(--pal-amber-50))" : item.severity === "low" ? "rgb(var(--pal-green-49-b))" : "rgb(var(--pal-blue-50))"};"></i>
       </div>
       <div>
         <div style="font-weight:bold; color:var(--text-primary); font-size: 1.15em;" data-i18n-key="${item.title_key}" data-i18n-params="${paramsStr}"></div>
@@ -92,8 +101,8 @@ window.RA.buildRiskAnalysisFragments = function ({
       (item) => `
     <div class="d-flex align-items-center mb-3 p-3 rounded" style="background:var(--bg-secondary); border:1px solid var(--border-color);">
       <div class="me-3" style="min-width: 90px; text-align: end;" dir="ltr">
-        <span class="fs-5" style="font-weight:bold; color:${item.impact_pct >= 0 ? "#34c759" : "#ff6b6b"};">${item.impact_pct >= 0 ? "+" : ""}${fmtPct(item.impact_pct)}</span>
-        <div style="font-size:0.75em; color:${item.impact_amount >= 0 ? "#34c759" : "#ff6b6b"};">${item.impact_amount >= 0 ? "+" : ""}${fmt(item.impact_amount)}</div>
+        <span class="fs-5" style="font-weight:bold; color:${item.impact_pct >= 0 ? "rgb(var(--pal-green-49-b))" : "rgb(var(--pal-red-71))"};">${item.impact_pct >= 0 ? "+" : ""}${fmtPct(item.impact_pct)}</span>
+        <div style="font-size:0.75em; color:${item.impact_amount >= 0 ? "rgb(var(--pal-green-49-b))" : "rgb(var(--pal-red-71))"};">${item.impact_amount >= 0 ? "+" : ""}${fmt(item.impact_amount)}</div>
       </div>
       <div style="flex:3; padding:0 15px; border-inline-start: 1px solid var(--border-color);">
         <div style="font-weight:bold; color:var(--text-primary); font-size: 1.15em; margin-bottom: 4px;" data-i18n="${item.title_key}"></div>
@@ -131,7 +140,7 @@ window.RA.buildRiskAnalysisFragments = function ({
       (item) => `
     <div class="d-flex mb-3 p-3 rounded align-items-start" style="background:var(--bg-secondary); border:1px solid var(--border-color);">
       <div class="me-3 mt-1">
-        <div style="width:32px;height:32px;border-radius:50%;background:${item.priority_num === 1 ? "#ff3b30" : item.priority_num === 2 ? "#ff9500" : "#007aff"};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:0.9rem;">${item.priority_num}</div>
+        <div style="width:32px;height:32px;border-radius:50%;background:${item.priority_num === 1 ? "rgb(var(--pal-red-59))" : item.priority_num === 2 ? "rgb(var(--pal-amber-50))" : "rgb(var(--pal-blue-50))"};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:0.9rem;">${item.priority_num}</div>
       </div>
       <div style="flex:1;">
         <h6 style="color:var(--text-primary); font-weight:bold; margin-bottom: 5px;" data-i18n="${item.title_key}"></h6>
@@ -143,7 +152,7 @@ window.RA.buildRiskAnalysisFragments = function ({
           <span class="portfolio-severity-badge ${item.difficulty === "Easy" ? "portfolio-badge-low" : item.difficulty === "Medium" ? "portfolio-badge-medium" : "portfolio-badge-high"}">
             <i class="bi bi-tools me-1"></i> <span data-i18n="risk_analysis_actions_col_diff"></span>: <span data-i18n="${item.difficulty_key}"></span>
           </span>
-          <div class="ms-auto" style="font-weight:bold; color:#34c759; font-size:0.9em;">
+          <div class="ms-auto" style="font-weight:bold; color:rgb(var(--pal-green-49-b)); font-size:0.9em;">
             <i class="bi bi-graph-down-arrow me-1"></i> -${item.improvement} pts
           </div>
         </div>
@@ -158,7 +167,7 @@ window.RA.buildRiskAnalysisFragments = function ({
     .map(
       (s) => `
     <div class="d-flex justify-content-between mb-2">
-      <div style="color:var(--text-primary);"><i class="bi bi-circle-fill me-2" style="font-size:0.5em;color:${s.id === "salary" ? "#34c759" : "#007aff"};"></i><span data-i18n="${s.label_key}"></span></div>
+      <div style="color:var(--text-primary);"><i class="bi bi-circle-fill me-2" style="font-size:0.5em;color:${s.id === "salary" ? "rgb(var(--pal-green-49-b))" : "rgb(var(--pal-blue-50))"};"></i><span data-i18n="${s.label_key}"></span></div>
       <div style="font-weight:bold; color:var(--text-primary);">${fmtPct(s.percentage)}</div>
     </div>
   `

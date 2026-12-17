@@ -46,7 +46,7 @@ function _renderGoalAffordPlanSection(summary, goals) {
     coverage >= 100
       ? "var(--accent-green)"
       : coverage >= 50
-        ? "var(--accent-warning, #f59e0b)"
+        ? "rgb(var(--pal-amber-50-b))"
         : "var(--accent-red)";
   return `
     <div class="card border-0 mb-3" id="goal_afford_plan" style="background:var(--bg-secondary); border:1px solid var(--border-color);">
@@ -75,7 +75,7 @@ function _renderGoalAffordPlanSection(summary, goals) {
           <div class="d-flex justify-content-between small mb-1" style="color:var(--text-secondary);">
             <span data-i18n="goal_planning_afford_coverage"></span><span dir="ltr">${faPct(Math.round(coverage))}</span>
           </div>
-          <div style="background:rgba(123,147,201,0.15); height:8px; border-radius:4px; overflow:hidden;">
+          <div style="background:rgb(var(--pal-slate-64), 0.15); height:8px; border-radius:4px; overflow:hidden;">
             <div style="width:${coverage}%; height:100%; background:${barColor};"></div>
           </div>
         </div>

@@ -14,7 +14,7 @@ function _buildPortfolioOptimizerFragments(payload) {
   const cards = (allocation.cards || []).filter((card) => card.key !== "banks");
 
   const scoreValue = faNumOrNull(health.score);
-  const scoreRing = `conic-gradient(#34c759 ${Math.max(0, Math.min(100, scoreValue))}%, rgba(123,147,201,0.20) 0)`;
+  const scoreRing = `conic-gradient(rgb(var(--pal-green-49-b)) ${Math.max(0, Math.min(100, scoreValue))}%, rgb(var(--pal-slate-64), 0.2) 0)`;
 
   const allocationCardsHtml = cards
     .map(

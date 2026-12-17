@@ -64,6 +64,7 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                "core.context_processors_theme.themes",
             ],
         },
     },
@@ -160,6 +161,7 @@ AI_FEATURE_GATE = "core.ai_pack.host.feature_gate"
 AI_BASE_CURRENCY = "core.ai_pack.host.base_currency"
 AI_DEFAULT_CURRENCY = "core.ai_pack.host.default_currency"
 AI_EXCHANGE_RATE = "core.ai_pack.host.exchange_rate"
+AI_THEME_MODE = "core.ai_pack.host.theme_mode"
 AI_LEGACY_SETTINGS_MODEL = "core.AppSettings"          # ai_* / speech_* / image_gen_* rows are copied once into AISetting
 AI_EXTRA_CREDENTIAL_MODELS = ["core.AppSettings"]      # also re-keyed by `manage.py rekey_ai_keys` (Paymob secrets)
 AI_LEGACY_APP_LABEL = "core"                           # ContentType rows of the AI models used to live here

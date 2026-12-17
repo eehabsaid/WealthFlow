@@ -22,12 +22,12 @@ function drawFixedAssetsAnalyticsCharts(metrics, snapshot) {
       {
         label: t("roi", "ROI"),
         data: performanceRows.map((row) => row.roi),
-        color: "#1a6ef5",
+        color: "rgb(var(--pal-blue-53))",
       },
       {
         label: t("annual_return", "Annual Return"),
         data: performanceRows.map((row) => row.annualReturn),
-        color: "#10b981",
+        color: "rgb(var(--pal-green-39))",
       },
     ]
   );

@@ -3,6 +3,7 @@ import json
 import threading
 from django.http import JsonResponse
 from django.views import View
+from core.services.themes import get_theme_registry
 from core.validators.json_body import parse_json_body
 from core.views.auth_views import PermissionRequiredMixin
 from core.views.settings.documentation.documentation_constants import (
@@ -48,7 +49,7 @@ class CaptureScreenshotsView(PermissionRequiredMixin, View):
 
             themes = [theme_opt]
             if theme_opt == "ALL":
-                themes = ["dark", "light"]
+                themes = [theme["id"] for theme in get_theme_registry()]
 
             devices = [device_opt]
             if category_opt == "ALL":

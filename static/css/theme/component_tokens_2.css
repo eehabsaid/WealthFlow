@@ -1,0 +1,144 @@
+/* Component rules driven by theme tokens (values live in static/css/themes/*.css). */
+
+@container style(--theme-mode: light) {
+  :root .portfolio-table tbody tr:nth-child(even) {
+    background: var(--t-portfolio-table-tbody-tr-nth-child-even-background);
+  }
+
+  :root .portfolio-gain-up {
+    color: var(--t-portfolio-gain-up-color) !important;
+  }
+
+  :root .portfolio-gain-down {
+    color: var(--t-portfolio-gain-down-color) !important;
+  }
+
+  :root .portfolio-warning {
+    color: var(--t-portfolio-warning-color);
+    border-color: var(--t-portfolio-warning-border-color);
+    background: var(--t-portfolio-warning-background);
+  }
+
+  :root .portfolio-healthy {
+    color: var(--t-portfolio-healthy-color);
+    border-color: var(--t-portfolio-healthy-border-color);
+    background: var(--t-portfolio-healthy-background);
+  }
+
+  :root .portfolio-empty-state {
+    color: var(--t-portfolio-empty-state-color);
+  }
+
+  :root .portfolio-badge-high {
+    color: var(--t-portfolio-badge-high-color);
+    border-color: var(--t-portfolio-badge-high-border-color);
+    background: var(--t-portfolio-badge-high-background);
+  }
+
+  :root .portfolio-badge-medium {
+    color: var(--t-portfolio-badge-medium-color);
+    border-color: var(--t-portfolio-badge-medium-border-color);
+    background: var(--t-portfolio-badge-medium-background);
+  }
+
+  :root .portfolio-badge-low {
+    color: var(--t-portfolio-badge-low-color);
+    border-color: var(--t-portfolio-badge-low-border-color);
+    background: var(--t-portfolio-badge-low-background);
+  }
+
+  :root .portfolio-badge-info {
+    color: var(--t-portfolio-badge-info-color);
+    border-color: var(--t-portfolio-badge-info-border-color);
+    background: var(--t-portfolio-badge-info-background);
+  }
+
+  :root .goal-kpi-card,
+  :root .goal-card {
+    background: var(--t-goal-kpi-card-background);
+    border-color: var(--t-goal-kpi-card-border-color);
+  }
+
+  :root .goal-milestone-item {
+    background: var(--t-goal-milestone-item-background);
+    border-color: var(--t-goal-milestone-item-border-color);
+  }
+
+  :root .goal-toolbar .form-control,
+  :root .goal-toolbar .form-select {
+    background: var(--t-goal-toolbar-form-control-background);
+    border-color: var(--t-goal-kpi-card-border-color);
+  }
+
+  :root .goal-planning-hero {
+    background: var(--t-goal-planning-hero-background);
+    border-color: var(--t-goal-planning-hero-border-color);
+  }
+
+  :root .goal-planning-header h4,
+  :root .goal-card-title,
+  :root .goal-card-meta strong,
+  :root .goal-progress-label,
+  :root .goal-kpi-card strong,
+  :root .goal-milestone-title {
+    color: var(--t-goal-planning-header-h4-color);
+  }
+
+  :root .goal-planning-header p,
+  :root .goal-kpi-card span,
+  :root .goal-milestone-meta,
+  :root .goal-milestone-side small {
+    color: var(--t-goal-planning-header-p-color);
+  }
+
+  :root .goal-card-sub,
+  :root .goal-card-meta,
+  :root .goal-toolbar .form-control::placeholder {
+    color: var(--t-goal-card-sub-color);
+  }
+
+  :root .goal-kpi-card .goal-kpi-icon {
+    border-color: var(--t-goal-kpi-card-goal-kpi-icon-border-color);
+    background: var(--t-goal-kpi-card-goal-kpi-icon-background);
+    color: var(--t-goal-kpi-card-goal-kpi-icon-color);
+  }
+
+  :root .goal-card-meta-strong strong {
+    color: var(--t-goal-card-meta-strong-strong-color);
+  }
+
+  :root .goal-progress-track {
+    background: var(--t-goal-progress-track-background);
+  }
+
+  :root .goal-editor-modal .goal-editor-surface {
+    background: var(--t-goal-editor-modal-goal-editor-surface-background) !important;
+    box-shadow: var(--t-goal-editor-modal-goal-editor-surface-box-shadow);
+  }
+
+  :root .goal-editor-modal .goal-editor-header,
+  :root .goal-editor-modal .goal-editor-footer {
+    background: var(--t-goal-editor-modal-goal-editor-header-background);
+  }
+
+  :root .goal-editor-modal .form-control,
+  :root .goal-editor-modal .form-select,
+  :root .goal-editor-modal textarea {
+    background: var(--t-goal-editor-modal-form-control-background) !important;
+    border-color: var(--t-goal-editor-modal-form-control-border-color) !important;
+    color: var(--t-goal-editor-modal-form-control-color) !important;
+  }
+
+  :root .goal-editor-modal .modal-title {
+    color: var(--t-goal-editor-modal-modal-title-color) !important;
+  }
+
+  :root .goal-editor-modal .form-label {
+    color: var(--t-goal-editor-modal-form-label-color) !important;
+  }
+
+  :root .goal-editor-modal .form-control::placeholder,
+  :root .goal-editor-modal textarea::placeholder {
+    color: var(--t-goal-editor-modal-form-control-placeholder-color) !important;
+  }
+}

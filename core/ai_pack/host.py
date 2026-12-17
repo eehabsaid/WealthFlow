@@ -34,3 +34,8 @@ def default_currency():
 def exchange_rate(from_code, to_code):
     from core.services.shared.currency_conversion_service import CurrencyConversionService
     return CurrencyConversionService.calculate_exchange_rate(from_code, to_code)
+
+
+def theme_mode(theme_id):
+    from core.services.themes import theme_mode as registry_theme_mode
+    return registry_theme_mode(theme_id)

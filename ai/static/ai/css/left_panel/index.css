@@ -7,6 +7,6 @@
    - future_cards.css       Future-section disabled placeholder cards
    ═══════════════════════════════════════════════════════════════════ */
 
-@import url("shell_and_new_chat.css");
-@import url("conversation_list.css");
+@import url("shell_and_new_chat.css?v=1797400000");
+@import url("conversation_list.css?v=1797400000");
 @import url("future_cards.css");

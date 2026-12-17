@@ -37,7 +37,7 @@ function _renderMonthlyTrendBars(payload, selectedCatId = "all") {
 
   if (monthlyComparison.insufficient_history) {
     html += `
-      <div style="background:rgba(123,147,201,0.05); border:1px solid rgba(123,147,201,0.1); border-radius:8px; padding:16px; font-size:13px; color:var(--text-secondary); margin-bottom:32px; line-height:1.6; text-align:center;">
+      <div style="background:rgb(var(--pal-slate-64), 0.05); border:1px solid rgb(var(--pal-slate-64), 0.1); border-radius:8px; padding:16px; font-size:13px; color:var(--text-secondary); margin-bottom:32px; line-height:1.6; text-align:center;">
         <i class="bi bi-info-circle me-1" style="font-size:16px;"></i> <span data-i18n-key="spending_intelligence_insufficient_history" data-i18n-params='${JSON.stringify({ needed: payload?.insufficient_months_needed ?? "" })}'></span>
       </div>
     `;
@@ -68,7 +68,7 @@ function _renderMonthlyTrendBars(payload, selectedCatId = "all") {
           diffHtml = `
             <div style="text-align:center;">
               <div style="font-size:12px; color:${color}; font-weight:700;" title="${_escapeHtml(t("spending_intelligence_change_from_previous_month"))}">${icon} ${faPct(Math.abs(diffPct))}</div>
-              <div style="font-size:10px; color:rgba(123,147,201,0.7); margin-top:2px;" data-i18n="spending_intelligence_compared_prev"></div>
+              <div style="font-size:10px; color:rgb(var(--pal-slate-64), 0.7); margin-top:2px;" data-i18n="spending_intelligence_compared_prev"></div>
             </div>
           `;
         }
@@ -84,11 +84,11 @@ function _renderMonthlyTrendBars(payload, selectedCatId = "all") {
              ${diffHtml}
           </div>
           <div style="width:100%; height:160px; display:flex; align-items:flex-end; margin-top:8px; margin-bottom:16px;">
-            <div style="width:100%; height:${heightPct}%; background:var(--bs-primary, #0d6efd); border-radius:8px 8px 0 0; transition:height 0.6s cubic-bezier(0.4, 0, 0.2, 1);${m.partial ? " opacity:0.55;" : ""}"></div>
+            <div style="width:100%; height:${heightPct}%; background:var(--bs-primary); border-radius:8px 8px 0 0; transition:height 0.6s cubic-bezier(0.4, 0, 0.2, 1);${m.partial ? " opacity:0.55;" : ""}"></div>
           </div>
-          <div style="font-size:13px; font-weight:600; color:rgba(123,147,201,0.8); margin-bottom:4px; text-align:center;">${monthName} ${m.year}${partialBadge}</div>
+          <div style="font-size:13px; font-weight:600; color:rgb(var(--pal-slate-64), 0.8); margin-bottom:4px; text-align:center;">${monthName} ${m.year}${partialBadge}</div>
           <div style="font-size:15px; font-weight:800; color:var(--text-primary); text-align:center; margin-bottom:2px;">${fmt(Number(m.total_base).toFixed(2))}</div>
-          <div style="font-size:11px; color:rgba(123,147,201,0.6); text-align:center;">${m.count} <span data-i18n="spending_intelligence_tx"></span></div>
+          <div style="font-size:11px; color:rgb(var(--pal-slate-64), 0.6); text-align:center;">${m.count} <span data-i18n="spending_intelligence_tx"></span></div>
         </div>
       `;
     });

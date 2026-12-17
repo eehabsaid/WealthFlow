@@ -50,10 +50,10 @@ function renderBalanceTransfers(data) {
         return `
                 <tr>
                     <td>${formatDate(tr.transfer_date)}</td>
-                    <td><span style="background:rgba(26,110,245,.15);color:var(--accent-primary);padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700">${typeLabel}</span></td>
+                    <td><span style="background:rgb(var(--pal-blue-53), 0.15);color:var(--accent-primary);padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700">${typeLabel}</span></td>
                     <td>${fromLabel}</td>
                     <td>${toLabel}</td>
-                    <td><span style="background:rgba(26,110,245,.15);color:var(--accent-primary);padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700">${tr.currency_flag || "💱"} ${tr.currency_code}</span></td>
+                    <td><span style="background:rgb(var(--pal-blue-53), 0.15);color:var(--accent-primary);padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700">${tr.currency_flag || "💱"} ${tr.currency_code}</span></td>
                     <td class="text-end amt-positive num-fmt" data-value="${tr.amount}">${fmt(tr.amount)}</td>
                     <td class="text-end amt-negative num-fmt" data-value="${tr.fee}">${fmt(tr.fee)}</td>
                     <td class="text-truncate" style="max-width: 150px;" title="${wfEsc(tr.notes)}">${wfEsc(tr.notes || "-")}</td>

@@ -18,16 +18,16 @@
                               ai-mobile-fix.css, loaded last as before)
    ═══════════════════════════════════════════════════════════════════ */
 
-@import url("workspace_header.css");
-@import url("left_panel/index.css");
-@import url("center_empty_state.css");
-@import url("message_bubbles.css");
-@import url("message_feedback.css");
-@import url("ai_file_card.css");
+@import url("workspace_header.css?v=1797400000");
+@import url("left_panel/index.css?v=1797400000");
+@import url("center_empty_state.css?v=1797400000");
+@import url("message_bubbles.css?v=1797400000");
+@import url("message_feedback.css?v=1797400000");
+@import url("ai_file_card.css?v=1797400000");
 @import url("code_tables_badges.css");
 @import url("input_area.css");
-@import url("speech_controls.css");
+@import url("speech_controls.css?v=1797400000");
 @import url("agent_mode.css");
-@import url("responsive_misc.css");
+@import url("responsive_misc.css?v=1797400000");
 @import url("mobile_fixes/index.css");
-@import url("blocks.css");
+@import url("blocks.css?v=1797400000");

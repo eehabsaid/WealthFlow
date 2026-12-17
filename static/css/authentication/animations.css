@@ -15,11 +15,11 @@
 @keyframes pulse-glow {
   0%,
   100% {
-    box-shadow: 0 0 20px rgb(26 110 245 / 25%);
+    box-shadow: 0 0 20px rgb(var(--pal-blue-53), 0.25);
   }
 
   50% {
-    box-shadow: 0 0 35px rgb(26 110 245 / 45%);
+    box-shadow: 0 0 35px rgb(var(--pal-blue-53), 0.45);
   }
 }
 

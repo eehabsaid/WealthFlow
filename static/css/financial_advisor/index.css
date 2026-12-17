@@ -6,9 +6,9 @@
  *   scenario_and_theme.css   — Scenario Planner extensions + dark-theme fixes
  *   commitments_calendar.css — Commitments Calendar: highlighted "today" box
  */
-@import url("overview_dashboard/index.css");
-@import url("kpi_and_summaries/index.css");
-@import url("scenario_and_theme.css");
+@import url("overview_dashboard/index.css?v=1797400000");
+@import url("kpi_and_summaries/index.css?v=1797400000");
+@import url("scenario_and_theme.css?v=1797400000");
 @import url("commitments_calendar.css");
 @import url("cash_flow_page.css");
 @import url("data_basis.css");

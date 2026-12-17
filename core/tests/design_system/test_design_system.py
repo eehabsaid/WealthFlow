@@ -9,9 +9,9 @@ from django.test import SimpleTestCase
 STATIC = Path(settings.BASE_DIR) / "static"
 DESIGN = STATIC / "css" / "design"
 REQUIRED_TOKENS = [
-    "--positive",
-    "--negative",
-    "--warning",
+    "--accent-emerald",
+    "--accent-rose",
+    "--accent-amber",
     "--info",
     "--focus-ring-color",
     "--chart-grid",
@@ -27,13 +27,13 @@ class DesignSystemFilesTests(SimpleTestCase):
         for css in DESIGN.glob("*.css"):
             self.assertLessEqual(len(_read(css).splitlines()), 200, css.name)
 
-    def test_tokens_defined_for_dark_and_light(self):
-        text = _read(DESIGN / "tokens.css")
-        light_at = text.index('[data-theme="light"] {')
-        dark_part, light_part = text[:light_at], text[light_at:]
-        for token in REQUIRED_TOKENS:
-            self.assertRegex(dark_part, rf"{re.escape(token)}\s*:", f"dark missing {token}")
-            self.assertRegex(light_part, rf"{re.escape(token)}\s*:", f"light missing {token}")
+    def test_tokens_defined_in_every_theme(self):
+        themes = sorted((STATIC / "css" / "themes").glob("*.css"))
+        self.assertGreaterEqual(len(themes), 2)
+        for theme in themes:
+            text = _read(theme)
+            for token in REQUIRED_TOKENS:
+                self.assertRegex(text, rf"{re.escape(token)}\s*:", f"{theme.name} missing {token}")
 
     def test_no_raw_hex_outside_tokens_file(self):
         for css in DESIGN.glob("*.css"):
@@ -61,8 +61,9 @@ class DesignScriptTests(SimpleTestCase):
 
     def test_helpers_exposed(self):
         js = _read(STATIC / "js/app/design_tokens.js")
-        for name in ("cssVar", "chartPalette", "chartTheme", "readableChartColor", "isLightTheme"):
+        for name in ("chartPalette", "chartTheme", "readableChartColor", "isLightTheme"):
             self.assertIn(f"function {name}(", js)
+        self.assertIn("window.cssVar", _read(STATIC / "js/theme/theme_colors.js"))
 
     def test_money_formatter_and_language_refresh(self):
         self.assertIn("function fmtMoney(", _read(STATIC / "js/app/formatting.js"))

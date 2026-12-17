@@ -1,6 +1,6 @@
 {% load static %}
 <!doctype html>
-<html lang="{{ lang_code|default:'en' }}" class="legal-html">
+<html lang="{{ lang_code|default:'en' }}" class="legal-html" data-theme="{{ default_theme.id }}" data-bs-theme="{{ default_theme.mode }}">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -10,6 +10,7 @@
     <link href="{% static 'css/authentication/auth/index.css' %}" rel="stylesheet" />
     <link href="{% static 'css/authentication/forms.css' %}" rel="stylesheet" />
     <link href="{% static 'css/authentication/legal.css' %}" rel="stylesheet" />
+    {% include "partials/theme_head.html" %}
   </head>
   <body class="auth-page legal-page">
     <main class="auth-card legal-card" id="legalMain" data-legal-overridden="{{ overridden|yesno:'true,false' }}">
@@ -20,7 +21,7 @@
           <option value="fr">Français</option>
           <option value="de">Deutsch</option>
         </select>
-        <button class="icon-btn" id="theme-toggle" type="button" onclick="WFAuth.toggleTheme()" aria-label="Toggle theme">🌙</button>
+        <button class="icon-btn" id="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
       </div>
       <h1 {{ title_attr }}>{{ title }}</h1>
       <p class="legal-meta">
@@ -43,7 +44,6 @@
       </div>
     </main>
     <script src="{% static 'js/authentication/shared/csrf_lang.js' %}"></script>
-    <script src="{% static 'js/authentication/shared/theme.js' %}"></script>
     <script src="{% static 'js/authentication/shared/ui_helpers.js' %}"></script>
     <script src="{% static 'js/authentication/shared/bootstrap.js' %}"></script>
     <script src="{% static 'js/authentication/legal_lang.js' %}"></script>

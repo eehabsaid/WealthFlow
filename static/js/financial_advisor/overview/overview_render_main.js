@@ -49,9 +49,9 @@ function _renderOverview(payload) {
   let healthColor = "var(--accent-green)";
   if (healthScore < 60) healthColor = "var(--accent-red)";
   else if (healthScore < 75) healthColor = "var(--accent-yellow)";
-  else if (healthScore < 90) healthColor = "#2d7fff"; // Good (standard blue)
+  else if (healthScore < 90) healthColor = "rgb(var(--pal-blue-59))"; // Good (standard blue)
 
-  const healthRing = `conic-gradient(${healthColor} ${healthScore}%, rgba(123,147,201,0.12) 0)`;
+  const healthRing = `conic-gradient(${healthColor} ${healthScore}%, rgb(var(--pal-slate-64), 0.12) 0)`;
 
   // Legend highlight calculation
   const rangeExcellentActive = healthScore >= 90;
@@ -84,7 +84,7 @@ function _renderOverview(payload) {
   const allocationRowsHtml = buildOverviewAllocationRowsHtml(portfolio);
 
   const goalProgressPct = Math.round(goals.progress_pct || 0);
-  const goalRing = `conic-gradient(var(--accent-primary) ${goalProgressPct}%, rgba(123,147,201,0.12) 0)`;
+  const goalRing = `conic-gradient(var(--accent-primary) ${goalProgressPct}%, rgb(var(--pal-slate-64), 0.12) 0)`;
 
   // Localized date formatting
   const monthName = t(asOf.month_key, asOf.month_key);

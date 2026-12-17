@@ -34,7 +34,7 @@ function renderBalanceCreditCardPayment(data) {
             <tr>
                 <td>${formatDate(cp.payment_date)}</td>
                 <td>${wfEsc(cp.bank_name || "-")}</td>
-                <td><span style="background:rgba(220,53,69,.15);color:#dc3545;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700">${cp.payment_method}</span></td>
+                <td><span style="background:rgb(var(--pal-red-54), 0.15);color:rgb(var(--pal-red-54));padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700">${cp.payment_method}</span></td>
                 <td>${cp.card_label || "-"}</td>
                 <td class="text-end amt-negative num-fmt" data-value="${cp.amount_base}">${fmt(cp.amount_base)}</td>
                 <td class="text-truncate" style="max-width: 150px;" title="${wfEsc(cp.notes)}">${wfEsc(cp.notes || "-")}</td>

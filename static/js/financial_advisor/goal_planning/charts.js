@@ -10,8 +10,8 @@ function _drawGoalTypeChart(payload) {
 
   const direction = _pageDirection();
   const isRTL = direction === "rtl";
-  const primaryText = _themeColor("--text-primary", "#e8f0fe");
-  const gridColor = "rgba(123, 147, 201, 0.16)";
+  const primaryText = "var(--text-primary)";
+  const gridColor = "rgb(var(--pal-slate-64), 0.16)";
 
   const items = payload?.distribution?.by_type || [];
   const labels = items.map((item) => item.label || t("goal_planning_not_available"));
@@ -24,9 +24,16 @@ function _drawGoalTypeChart(payload) {
       datasets: [
         {
           data: values,
-          borderColor: "rgba(13, 21, 48, 0.9)",
+          borderColor: "rgb(var(--pal-navy-12), 0.9)",
           borderWidth: 2,
-          backgroundColor: ["#4f8ff7", "#50d890", "#f3c846", "#8c7cf0", "#ff7c95", "#5da9ff"],
+          backgroundColor: [
+            "rgb(var(--pal-blue-64))",
+            "rgb(var(--pal-green-58))",
+            "rgb(var(--pal-yellow-61))",
+            "rgb(var(--pal-violet-71))",
+            "rgb(var(--pal-rose-74))",
+            "rgb(var(--pal-blue-68-c))",
+          ],
         },
       ],
     },
@@ -54,7 +61,7 @@ function _drawGoalTypeChart(payload) {
           textDirection: direction,
           titleColor: primaryText,
           bodyColor: primaryText,
-          backgroundColor: "rgba(13, 21, 48, 0.96)",
+          backgroundColor: "rgb(var(--pal-navy-12), 0.96)",
           borderColor: gridColor,
           borderWidth: 1,
           callbacks: {

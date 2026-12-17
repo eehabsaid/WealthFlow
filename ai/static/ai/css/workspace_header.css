@@ -90,8 +90,8 @@
 }
 
 .ai-ws-stat-chip.online {
-  border-color: rgb(0 214 143 / 30%);
-  background: rgb(0 214 143 / 8%);
+  border-color: rgb(var(--pal-green-42), 0.3);
+  background: rgb(var(--pal-green-42), 0.08);
 }
 
 .ai-ws-stat-chip.online i {

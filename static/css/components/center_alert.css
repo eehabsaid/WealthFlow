@@ -10,7 +10,7 @@
   align-items: center;
   justify-content: center;
   padding: 16px;
-  background: rgb(6 10 22 / 55%);
+  background: rgb(var(--pal-navy-05), 0.55);
   z-index: 10050;
   animation: center-alert-fade-in 0.15s ease-out;
 }
@@ -20,10 +20,11 @@
   max-width: 460px;
   max-height: calc(100vh - 32px);
   overflow-y: auto;
-  border: 1px solid rgb(123 147 201 / 26%);
+  border: 1px solid rgb(var(--pal-slate-64), 0.26);
   border-radius: 14px;
   background:
-    linear-gradient(160deg, rgb(26 110 245 / 12%), rgb(17 29 61 / 96%)), var(--bg-tertiary);
+    linear-gradient(160deg, rgb(var(--pal-blue-53), 0.12), rgb(var(--pal-navy-15), 0.96)),
+    var(--bg-tertiary);
   color: var(--text-primary);
   box-shadow: 0 18px 46px rgb(0 0 0 / 32%);
   display: flex;

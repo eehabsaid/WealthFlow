@@ -127,11 +127,11 @@ async function pollDocStatus() {
         if (activeProcessType === "CAPTURE") {
           document.getElementById("capStatus").textContent = rawStatus;
           document.getElementById("capStatus").style.color =
-            rawStatus === "COMPLETED" ? "var(--accent-primary)" : "#ff6b6b";
+            rawStatus === "COMPLETED" ? "var(--accent-primary)" : "rgb(var(--pal-red-71))";
         } else if (activeProcessType === "GENERATION") {
           document.getElementById("genStatus").textContent = rawStatus;
           document.getElementById("genStatus").style.color =
-            rawStatus === "COMPLETED" ? "var(--accent-primary)" : "#ff6b6b";
+            rawStatus === "COMPLETED" ? "var(--accent-primary)" : "rgb(var(--pal-red-71))";
         }
       }
 

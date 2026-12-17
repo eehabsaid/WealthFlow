@@ -10,6 +10,7 @@ default that needs nothing from the host. See ai/INSTALL.md.
   AI_BASE_CURRENCY    callable(user) -> str         default: "USD"
   AI_DEFAULT_CURRENCY callable() -> str             default: "USD"
   AI_EXCHANGE_RATE    callable(from_code, to_code) -> float|None   default: no conversion
+  AI_THEME_MODE       callable(theme_id) -> "dark"|"light"          default: "light" for id "light", else "dark"
 """
 import logging
 from functools import wraps
@@ -78,3 +79,10 @@ def exchange_rate(from_code, to_code):
     """Rate to multiply an amount in from_code by to get to_code, or None when unknown."""
     hook = _hook("AI_EXCHANGE_RATE")
     return hook(from_code, to_code) if hook else None
+
+
+def theme_mode(theme_id) -> str:
+    hook = _hook("AI_THEME_MODE")
+    if hook:
+        return hook(theme_id)
+    return "light" if str(theme_id).lower() == "light" else "dark"

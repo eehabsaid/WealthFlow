@@ -46,8 +46,8 @@ function _buildKeyFindingsHtml(keyFindings) {
       avg: `<b>${fmt(Number(catAvg).toFixed(2))}</b>`,
     };
     findingsHtml += `
-      <div style="background:rgba(13,110,253,0.05); border:1px solid rgba(13,110,253,0.15); border-radius:8px; padding:20px; display:flex; gap:16px; align-items:flex-start;">
-        <i class="bi bi-info-circle-fill" style="color:#0d6efd; font-size:18px; margin-top:2px;"></i>
+      <div style="background:rgb(var(--pal-blue-52), 0.05); border:1px solid rgb(var(--pal-blue-52), 0.15); border-radius:8px; padding:20px; display:flex; gap:16px; align-items:flex-start;">
+        <i class="bi bi-info-circle-fill" style="color:rgb(var(--pal-blue-52)); font-size:18px; margin-top:2px;"></i>
         <div style="font-size:14px; color:var(--text-primary); line-height:1.6;">
           <span data-i18n-html-key="spending_intelligence_kf_frequent" data-i18n-params='${JSON.stringify(paramsObj).replace(/'/g, "&apos;")}'></span>
         </div>
@@ -62,8 +62,8 @@ function _buildKeyFindingsHtml(keyFindings) {
     if (le.description) {
       const paramsObj = { amount: amtStr, description: le.description, date: dateHtml };
       findingsHtml += `
-          <div style="background:rgba(255,193,7,0.08); border:1px solid rgba(255,193,7,0.3); border-radius:8px; padding:20px; display:flex; gap:16px; align-items:flex-start;">
-            <i class="bi bi-exclamation-triangle-fill" style="color:#e0a800; font-size:18px; margin-top:2px;"></i>
+          <div style="background:rgb(var(--pal-yellow-51), 0.08); border:1px solid rgb(var(--pal-yellow-51), 0.3); border-radius:8px; padding:20px; display:flex; gap:16px; align-items:flex-start;">
+            <i class="bi bi-exclamation-triangle-fill" style="color:rgb(var(--pal-yellow-44)); font-size:18px; margin-top:2px;"></i>
             <div style="font-size:14px; color:var(--text-primary); line-height:1.6;">
               <span data-i18n-html-key="spending_intelligence_kf_largest_with_desc" data-i18n-params='${JSON.stringify(paramsObj).replace(/'/g, "&apos;")}'></span>
             </div>
@@ -72,8 +72,8 @@ function _buildKeyFindingsHtml(keyFindings) {
     } else {
       const paramsObj = { amount: amtStr, date: dateHtml };
       findingsHtml += `
-          <div style="background:rgba(255,193,7,0.08); border:1px solid rgba(255,193,7,0.3); border-radius:8px; padding:20px; display:flex; gap:16px; align-items:flex-start;">
-            <i class="bi bi-exclamation-triangle-fill" style="color:#e0a800; font-size:18px; margin-top:2px;"></i>
+          <div style="background:rgb(var(--pal-yellow-51), 0.08); border:1px solid rgb(var(--pal-yellow-51), 0.3); border-radius:8px; padding:20px; display:flex; gap:16px; align-items:flex-start;">
+            <i class="bi bi-exclamation-triangle-fill" style="color:rgb(var(--pal-yellow-44)); font-size:18px; margin-top:2px;"></i>
             <div style="font-size:14px; color:var(--text-primary); line-height:1.6;">
               <span data-i18n-html-key="spending_intelligence_kf_largest_no_desc" data-i18n-params='${JSON.stringify(paramsObj).replace(/'/g, "&apos;")}'></span>
             </div>
@@ -84,7 +84,7 @@ function _buildKeyFindingsHtml(keyFindings) {
 
   if (!keyFindings.most_frequent && !keyFindings.largest_expense) {
     findingsHtml += `
-        <div style="font-size:14px; color:rgba(123,147,201,0.6); line-height:1.6; text-align:center; padding:24px 0;">
+        <div style="font-size:14px; color:rgb(var(--pal-slate-64), 0.6); line-height:1.6; text-align:center; padding:24px 0;">
           <i class="bi bi-info-circle mb-3" style="font-size:28px; display:block;"></i>
           <span data-i18n="spending_intelligence_no_history"></span>
         </div>

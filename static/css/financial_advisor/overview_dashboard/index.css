@@ -6,5 +6,5 @@
    - ai_summary_and_alerts.css AI summary layout, alerts list, badge colors
    ═══════════════════════════════════════════════════════════════════ */
 
-@import url("card_and_score.css");
-@import url("ai_summary_and_alerts.css");
+@import url("card_and_score.css?v=1797400000");
+@import url("ai_summary_and_alerts.css?v=1797400000");

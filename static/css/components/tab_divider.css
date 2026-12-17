@@ -3,14 +3,6 @@
  * The stops reproduce the line the Portfolio tab used to show (eight faint
  * card highlights stacked on the page panel), now drawn once.
  */
-:root {
-  --tab-divider-rgb: 255 255 255;
-}
-
-[data-theme="light"] {
-  --tab-divider-rgb: 100 116 139;
-}
-
 .wf-tabs-shell,
 div:has(> .employment-section-label + .wf-tabs-shell) {
   position: relative;

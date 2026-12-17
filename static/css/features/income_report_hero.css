@@ -31,11 +31,11 @@
 }
 
 .income-kpi-hero .income-pa {
-  color: #d6e6ff;
+  color: rgb(var(--pal-blue-92));
 }
 
 .income-kpi-hero .income-pb {
-  color: #ffd9a8;
+  color: rgb(var(--pal-amber-83));
 }
 
 .income-kpi-hero .income-delta {
@@ -43,11 +43,11 @@
 }
 
 .income-kpi-hero .income-delta.up {
-  color: #b7f7d4;
+  color: rgb(var(--pal-green-84));
 }
 
 .income-kpi-hero .income-delta.down {
-  color: #ffd0d6;
+  color: rgb(var(--pal-red-91));
 }
 
 .income-kpis {
@@ -117,7 +117,7 @@
 
 .income-hero-stat small {
   font-size: 11px;
-  color: #ffd9a8;
+  color: rgb(var(--pal-amber-83));
   font-variant-numeric: tabular-nums;
 }
 
@@ -126,11 +126,11 @@
 }
 
 .income-kpi-hero .income-neg {
-  color: #ffd0d6;
+  color: rgb(var(--pal-red-91));
 }
 
 .income-neg {
-  color: var(--accent-rose, #ff4d6d);
+  color: var(--accent-rose);
 }
 
 .income-ydot {

@@ -37,11 +37,11 @@ function _renderOverviewError() {
 function _categoryColor(key) {
   const colors = {
     cash: "var(--accent-green)",
-    certificates: "#8c7cf0",
+    certificates: "rgb(var(--pal-violet-71))",
     gold: "var(--accent-yellow)",
-    real_estate: "#3ddc84",
-    vehicles: "#5da9ff",
-    other_assets: "#b178ff",
+    real_estate: "rgb(var(--pal-green-55))",
+    vehicles: "rgb(var(--pal-blue-68-c))",
+    other_assets: "rgb(var(--pal-violet-74))",
   };
   return colors[key] || "var(--accent-primary)";
 }

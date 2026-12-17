@@ -25,10 +25,8 @@ window.RA.drawRiskRadarChart = function (payload) {
       window._riskRadarChart.update();
     }
   });
-  const textPrimary =
-    typeof _themeColor === "function" ? _themeColor("--text-primary", "#333") : "#333";
-  const gridColor =
-    typeof _themeColor === "function" ? _themeColor("--border-color", "#e2e8f0") : "#e2e8f0";
+  const textPrimary = "var(--text-primary)";
+  const gridColor = "var(--border-color)";
   const isRtl = typeof _pageDirection === "function" ? _pageDirection() === "rtl" : false;
 
   if (window._riskRadarChart) {
@@ -44,12 +42,12 @@ window.RA.drawRiskRadarChart = function (payload) {
           label:
             typeof t === "function" ? t("risk_analysis_risk_score", "Risk Score") : "Risk Score",
           data: radarData.values,
-          backgroundColor: "rgba(255, 149, 0, 0.2)",
-          borderColor: "rgba(255, 149, 0, 1)",
-          pointBackgroundColor: "rgba(255, 149, 0, 1)",
+          backgroundColor: "rgb(var(--pal-amber-50), 0.2)",
+          borderColor: "rgb(var(--pal-amber-50))",
+          pointBackgroundColor: "rgb(var(--pal-amber-50))",
           pointBorderColor: "#fff",
           pointHoverBackgroundColor: "#fff",
-          pointHoverBorderColor: "rgba(255, 149, 0, 1)",
+          pointHoverBorderColor: "rgb(var(--pal-amber-50))",
           borderWidth: 2,
         },
       ],
@@ -63,13 +61,12 @@ window.RA.drawRiskRadarChart = function (payload) {
           angleLines: { color: gridColor },
           grid: { color: gridColor },
           pointLabels: {
-            color: "#888",
+            color: "rgb(var(--pal-gray-53))",
             font: { size: narrow ? 9 : 11, family: "system-ui, -apple-system, sans-serif" },
           },
           ticks: {
             backdropColor: "transparent",
-            color:
-              typeof _themeColor === "function" ? _themeColor("--text-secondary", "#666") : "#666",
+            color: "var(--text-secondary)",
             stepSize: 20,
             min: 0,
             max: 100,
@@ -80,8 +77,7 @@ window.RA.drawRiskRadarChart = function (payload) {
       plugins: {
         legend: { display: false },
         tooltip: {
-          backgroundColor:
-            typeof _themeColor === "function" ? _themeColor("--bg-secondary", "#fff") : "#fff",
+          backgroundColor: "var(--bg-secondary)",
           titleColor: textPrimary,
           bodyColor: textPrimary,
           borderColor: gridColor,

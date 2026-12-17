@@ -47,5 +47,5 @@
 }
 
 .wf-account-warning {
-  color: var(--danger, #dc3545) !important;
+  color: rgb(var(--pal-red-54)) !important;
 }

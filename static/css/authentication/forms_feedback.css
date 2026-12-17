@@ -32,7 +32,7 @@
 
 /* Caps Lock Warning */
 .caps-lock-warning {
-  color: #f59e0b;
+  color: rgb(var(--pal-amber-50-b));
   font-size: 10.5px;
   margin-top: 4px;
   display: flex;

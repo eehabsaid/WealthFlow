@@ -175,8 +175,8 @@
 }
 
 .wf-gateway-badge-test {
-  background: color-mix(in srgb, var(--accent-orange, #e0a030) 18%, transparent);
-  color: var(--accent-orange, #e0a030);
+  background: color-mix(in srgb, rgb(var(--pal-amber-53)) 18%, transparent);
+  color: rgb(var(--pal-amber-53));
 }
 
 .wf-gateway-badge-live {

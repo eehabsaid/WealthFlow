@@ -50,19 +50,19 @@ function _renderOpportunityDetection(payload) {
         display: inline-block;
       }
       .opp-badge-high {
-        background: rgba(255, 59, 48, 0.15);
+        background: rgb(var(--pal-red-59), 0.15);
         color: var(--accent-red);
       }
       .opp-badge-medium {
-        background: rgba(255, 149, 0, 0.15);
+        background: rgb(var(--pal-amber-50), 0.15);
         color: var(--accent-yellow);
       }
       .opp-badge-low {
-        background: rgba(52, 199, 89, 0.15);
+        background: rgb(var(--pal-green-49-b), 0.15);
         color: var(--accent-green);
       }
       .opp-badge-info {
-        background: rgba(14, 165, 233, 0.15);
+        background: rgb(var(--pal-sky-48), 0.15);
         color: var(--accent-primary);
       }
       .opp-signals-box {

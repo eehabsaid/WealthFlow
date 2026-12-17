@@ -1,6 +1,6 @@
 .fi-emphasis-gold {
-  border-color: rgb(255 209 102 / 45%);
-  background: rgb(255 209 102 / 12%);
+  border-color: rgb(var(--pal-amber-70), 0.45);
+  background: rgb(var(--pal-amber-70), 0.12);
 }
 
 .asset-detail-header {
@@ -27,7 +27,7 @@
 }
 
 .asset-type-badge {
-  background: rgb(26 110 245 / 14%);
+  background: rgb(var(--pal-blue-53), 0.14);
   color: var(--accent-primary);
   font-weight: 600;
   padding: 0.55rem 0.9rem;
@@ -74,7 +74,7 @@
 
 .asset-detail-tabs .nav-link.active {
   color: var(--text-primary);
-  background: rgb(26 110 245 / 16%);
+  background: rgb(var(--pal-blue-53), 0.16);
   border-color: var(--accent-primary);
 }
 
@@ -139,11 +139,11 @@
 .asset-photo-thumbnail:hover,
 .asset-photo-thumbnail.active {
   transform: translateY(-1px);
-  border-color: rgb(26 110 245 / 50%);
+  border-color: rgb(var(--pal-blue-53), 0.5);
 }
 
 .asset-renovation-summary {
-  background: rgb(26 110 245 / 8%);
+  background: rgb(var(--pal-blue-53), 0.08);
 }
 
 .asset-detail-tabs {

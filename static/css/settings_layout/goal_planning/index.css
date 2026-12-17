@@ -7,6 +7,6 @@
    - milestones_and_status.css Milestone list/items, panel head, status badges
    ═══════════════════════════════════════════════════════════════════ */
 
-@import url("hero_and_toolbar.css");
-@import url("progress_and_chart.css");
-@import url("milestones_and_status.css");
+@import url("hero_and_toolbar.css?v=1797400000");
+@import url("progress_and_chart.css?v=1797400000");
+@import url("milestones_and_status.css?v=1797400000");

@@ -8,7 +8,7 @@ async function startCapture() {
   let lang = document.getElementById("docLang").value;
   if (lang === "current") lang = localStorage.getItem("language") || "en";
   let theme = document.getElementById("docTheme").value;
-  if (theme === "current") theme = localStorage.getItem("theme") || "dark";
+  if (theme === "current") theme = window.WFTheme.currentTheme().id;
   const category = document.getElementById("docDeviceCat").value;
   const deviceType = document.getElementById("docDeviceType").value;
 

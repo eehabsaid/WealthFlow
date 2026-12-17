@@ -15,9 +15,9 @@ const COMMITMENTS_SOURCE_KEYS = {
 };
 
 function _commitmentsEventColor(event) {
-  if (event.category === "income") return "var(--success-color, #2ecc71)";
-  if (event.category === "expense") return "var(--danger-color, #e74c3c)";
-  return "var(--warning-color, #f39c12)"; // renewal
+  if (event.category === "income") return "rgb(var(--pal-green-49))";
+  if (event.category === "expense") return "rgb(var(--pal-red-57))";
+  return "rgb(var(--pal-amber-51))"; // renewal
 }
 
 function _commitmentsEventLabel(event) {
@@ -42,8 +42,8 @@ function _commitmentsAmountText(event) {
 
 function _commitmentsKindBadge(event) {
   const map = {
-    actual: ["commitments_kind_actual", "var(--success-color, #2ecc71)"],
-    expected: ["commitments_kind_expected", "var(--info-color, #3498db)"],
+    actual: ["commitments_kind_actual", "rgb(var(--pal-green-49))"],
+    expected: ["commitments_kind_expected", "rgb(var(--pal-sky-53))"],
     informational: ["commitments_kind_informational", "var(--text-secondary)"],
   };
   const [key, color] = map[event.kind] || map.informational;

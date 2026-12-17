@@ -8,9 +8,9 @@ async function _renderCertReport() {
 
   const bucketLabels = {
     overdue: { key: "overdue", color: "var(--accent-danger)" },
-    "30_days": { key: "within_30_days", color: "#f59e0b" },
-    "90_days": { key: "within_90_days", color: "#1a6ef5" },
-    "180_days": { key: "within_180_days", color: "#10b981" },
+    "30_days": { key: "within_30_days", color: "rgb(var(--pal-amber-50-b))" },
+    "90_days": { key: "within_90_days", color: "rgb(var(--pal-blue-53))" },
+    "180_days": { key: "within_180_days", color: "rgb(var(--pal-green-39))" },
     later: { key: "beyond_180_days", color: "var(--text-muted)" },
   };
 
@@ -75,7 +75,11 @@ async function _renderCertReport() {
         </div>`;
 
   _drawBarChart("certCfChart", months, [
-    { label: t("maturing_amount", "Maturing Amount"), data: amounts, color: "#1a6ef5" },
+    {
+      label: t("maturing_amount", "Maturing Amount"),
+      data: amounts,
+      color: "rgb(var(--pal-blue-53))",
+    },
   ]);
   applyTranslations();
 }

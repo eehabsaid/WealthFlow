@@ -9,6 +9,7 @@ import json
 import os
 
 from tests.core.cdn_fallback import install_cdn_fallback
+from tests.core.themes import theme_mode
 
 
 def e2e_base_url():
@@ -43,7 +44,7 @@ class TestContext:
         vp = self.viewports.get(self.device, self.viewports["desktop"])
         is_mobile = (self.device == "mobile")
         
-        color_scheme = "dark" if self.theme == "dark" else "light"
+        color_scheme = theme_mode(self.theme)
 
         self.browser = self.playwright.chromium.launch(
             headless=not self.headed,
@@ -60,7 +61,6 @@ class TestContext:
         self.context.add_init_script(f"""
             try {{
                 localStorage.setItem('theme', '{self.theme}');
-                document.documentElement.setAttribute('data-bs-theme', '{self.theme}');
             }} catch(e) {{}}
         """)
 
@@ -141,16 +141,13 @@ class TestContext:
         self.page.wait_for_timeout(800)
 
     def set_theme(self, theme="dark"):
-        """Switches UI Theme ('dark' or 'light')."""
+        """Switches the UI to any registered theme id."""
         self.theme = theme
         self.page.evaluate("""(th) => {
             try {
                 localStorage.setItem('theme', th);
-                document.documentElement.setAttribute('data-bs-theme', th);
-                if (typeof toggleTheme === 'function') {
-                    const current = document.documentElement.getAttribute('data-bs-theme') || 'dark';
-                    if (current !== th) toggleTheme();
-                }
+                WFTheme.applyTheme(th);
+                window.dispatchEvent(new CustomEvent('themeChanged'));
             } catch(e) {}
         }""", theme)
         self.page.wait_for_timeout(500)

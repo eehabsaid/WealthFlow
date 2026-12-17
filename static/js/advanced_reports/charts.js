@@ -7,7 +7,7 @@ function _drawBarChart(canvasId, labels, datasets) {
     const formattedDatasets = datasets.map((ds) => ({
       label: ds.label,
       data: ds.data,
-      backgroundColor: ds.color + "cc",
+      backgroundColor: themeColorAlpha(ds.color, 0.8),
       borderColor: ds.color,
       borderRadius: 4,
       borderWidth: 1,
@@ -27,10 +27,16 @@ function _drawBarChart(canvasId, labels, datasets) {
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        plugins: { legend: { labels: { color: "#94a3b8", boxWidth: 12 } } },
+        plugins: { legend: { labels: { color: "rgb(var(--pal-slate-65))", boxWidth: 12 } } },
         scales: {
-          x: { ticks: { color: "#64748b" }, grid: { color: "#1e293b" } },
-          y: { ticks: { color: "#64748b" }, grid: { color: "#1e293b" } },
+          x: {
+            ticks: { color: "rgb(var(--pal-slate-47))" },
+            grid: { color: "rgb(var(--pal-navy-17))" },
+          },
+          y: {
+            ticks: { color: "rgb(var(--pal-slate-47))" },
+            grid: { color: "rgb(var(--pal-navy-17))" },
+          },
         },
       },
     });
@@ -41,7 +47,15 @@ function _drawPieChart(canvasId, labels, data) {
   setTimeout(() => {
     const ctx = document.getElementById(canvasId);
     if (!ctx || !window.Chart) return;
-    const colors = ["#1a6ef5", "#10b981", "#f59e0b", "#ef4444", "#8b5cf6", "#06b6d4", "#ec4899"];
+    const colors = [
+      "rgb(var(--pal-blue-53))",
+      "rgb(var(--pal-green-39))",
+      "rgb(var(--pal-amber-50-b))",
+      "rgb(var(--pal-red-60))",
+      "rgb(var(--pal-violet-66))",
+      "rgb(var(--pal-cyan-43))",
+      "rgb(var(--pal-pink-60))",
+    ];
     if (ctx._chart) {
       ctx._chart.data.labels = labels;
       ctx._chart.data.datasets[0].data = data;
@@ -59,7 +73,10 @@ function _drawPieChart(canvasId, labels, data) {
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-          legend: { position: "right", labels: { color: "#94a3b8", boxWidth: 12, padding: 12 } },
+          legend: {
+            position: "right",
+            labels: { color: "rgb(var(--pal-slate-65))", boxWidth: 12, padding: 12 },
+          },
         },
       },
     });

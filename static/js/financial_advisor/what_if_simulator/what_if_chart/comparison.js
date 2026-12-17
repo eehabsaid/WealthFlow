@@ -12,45 +12,45 @@ function _buildComparisonRowsHtml(data) {
   const nwDeltaVal = faNumOrNull(delta.net_worth_12m);
   const nwFav = delta.net_worth_12m_favorable;
   const nwBadgeBg = nwFav
-    ? "rgba(34,197,94,0.15)"
+    ? "rgb(var(--pal-green-45-b), 0.15)"
     : nwDeltaVal === 0
-      ? "rgba(108,117,125,0.15)"
-      : "rgba(239,68,68,0.15)";
+      ? "rgb(var(--pal-gray-46), 0.15)"
+      : "rgb(var(--pal-red-60), 0.15)";
   const nwBadgeColor = nwFav
-    ? "var(--accent-green, #22c55e)"
+    ? "var(--accent-green)"
     : nwDeltaVal === 0
-      ? "var(--text-muted, #9ca3af)"
-      : "var(--accent-red, #ef4444)";
+      ? "var(--text-muted)"
+      : "var(--accent-red)";
 
   const riskBase = faNumOrNull(base.risk_score);
   const riskAdj = faNumOrNull(adj.risk_score);
   const riskDeltaVal = faNumOrNull(delta.risk_score);
   const riskFav = delta.risk_score_favorable;
   const riskBadgeBg = riskFav
-    ? "rgba(34,197,94,0.15)"
+    ? "rgb(var(--pal-green-45-b), 0.15)"
     : riskDeltaVal === 0
-      ? "rgba(108,117,125,0.15)"
-      : "rgba(239,68,68,0.15)";
+      ? "rgb(var(--pal-gray-46), 0.15)"
+      : "rgb(var(--pal-red-60), 0.15)";
   const riskBadgeColor = riskFav
-    ? "var(--accent-green, #22c55e)"
+    ? "var(--accent-green)"
     : riskDeltaVal === 0
-      ? "var(--text-muted, #9ca3af)"
-      : "var(--accent-red, #ef4444)";
+      ? "var(--text-muted)"
+      : "var(--accent-red)";
 
   const covBase = base.cash_coverage_months;
   const covAdj = adj.cash_coverage_months;
   const covDeltaVal = delta.cash_coverage_months;
   const covFav = delta.cash_coverage_favorable;
   const covBadgeBg = covFav
-    ? "rgba(34,197,94,0.15)"
+    ? "rgb(var(--pal-green-45-b), 0.15)"
     : covDeltaVal === 0 || covDeltaVal === null
-      ? "rgba(108,117,125,0.15)"
-      : "rgba(239,68,68,0.15)";
+      ? "rgb(var(--pal-gray-46), 0.15)"
+      : "rgb(var(--pal-red-60), 0.15)";
   const covBadgeColor = covFav
-    ? "var(--accent-green, #22c55e)"
+    ? "var(--accent-green)"
     : covDeltaVal === 0 || covDeltaVal === null
-      ? "var(--text-muted, #9ca3af)"
-      : "var(--accent-red, #ef4444)";
+      ? "var(--text-muted)"
+      : "var(--accent-red)";
 
   return `
     <div class="d-flex flex-column gap-3">

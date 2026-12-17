@@ -119,7 +119,7 @@
       ctx.moveTo(snappedX, topY);
       ctx.lineTo(snappedX, bottomY);
       ctx.lineWidth = 1;
-      ctx.strokeStyle = "rgba(123,147,201,0.55)";
+      ctx.strokeStyle = "rgb(var(--pal-slate-64), 0.55)";
       ctx.setLineDash([]);
       ctx.stroke();
 
@@ -130,14 +130,14 @@
         const pt = meta.data[idx];
         if (!pt) return;
 
-        const color = ds.borderColor || "#7b93c9";
+        const color = ds.borderColor || "rgb(var(--pal-slate-64))";
         // Use the first dataset's color for the outer ring stroke
         const outerColor = color;
 
         // Outer filled ring
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, 7, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(10,20,46,0.85)";
+        ctx.fillStyle = "rgb(var(--pal-navy-11), 0.85)";
         ctx.fill();
         ctx.lineWidth = 2.5;
         ctx.strokeStyle = outerColor;

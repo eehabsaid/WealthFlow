@@ -50,12 +50,12 @@
 .ai-ws-conv-item.active {
   background: var(--accent-light);
   color: var(--text-primary);
-  border-color: rgb(26 110 245 / 30%);
+  border-color: rgb(var(--pal-blue-53), 0.3);
   border-left: 3px solid var(--accent-primary);
 }
 
 [dir="rtl"] .ai-ws-conv-item.active {
-  border-left: 1px solid rgb(26 110 245 / 30%);
+  border-left: 1px solid rgb(var(--pal-blue-53), 0.3);
   border-right: 3px solid var(--accent-primary);
 }
 

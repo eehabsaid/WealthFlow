@@ -16,7 +16,7 @@ function showProfileModal() {
                       border:3px solid var(--border-color)">`
     : `<div id="avatarPreview"
                style="width:90px;height:90px;border-radius:50%;
-                      background:linear-gradient(135deg,var(--accent-primary),#0f45c8);
+                      background:linear-gradient(135deg,var(--accent-primary),rgb(var(--pal-blue-42)));
                       display:inline-flex;align-items:center;justify-content:center;
                       font-size:36px;font-weight:700;color:#fff;
                       border:3px solid var(--border-color)">

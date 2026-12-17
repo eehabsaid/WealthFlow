@@ -1,0 +1,413 @@
+/* Dark Blue theme. One file = one theme: every token the app uses lives here. */
+[data-theme="dark"] {
+  --theme-mode: dark;
+  --theme-icon: "🌙";
+  --theme-order: 1;
+
+  color-scheme: dark;
+
+  --bg-primary: #0a0f1e;
+  --bg-secondary: #0d1530;
+  --bg-tertiary: #111d3d;
+  --bg-glass: rgb(13 21 48 / 85%);
+  --bg-card: rgb(13 21 48 / 78%);
+  --bg-card-hover: #16264f;
+
+  --border-color: #1e3a6e;
+  --border-strong: #2d56a3;
+  --border-glow: rgb(26 110 245 / 40%);
+
+  --accent-primary: #1a6ef5;
+  --accent-hover: #2d7fff;
+  --accent-light: rgb(26 110 245 / 16%);
+  --accent-glow: rgb(26 110 245 / 30%);
+
+  --accent-emerald: #00d68f;
+  --accent-green: #00d68f;
+  --accent-emerald-light: rgb(0 214 143 / 14%);
+
+  --accent-amber: #ffd166;
+  --accent-yellow: #ffd166;
+  --accent-amber-light: rgb(255 209 102 / 14%);
+
+  --accent-rose: #ff4d6d;
+  --accent-red: #ff4d6d;
+  --accent-rose-light: rgb(255 77 109 / 14%);
+
+  --accent-cyan: #00b4d8;
+  --accent-purple: #7209b7;
+
+  --text-primary: #e8f0fe;
+  --text-secondary: #7b93c9;
+  --text-muted: #4a6399;
+  --text-inverse: #fff;
+
+  --shadow-sm: 0 2px 4px 0 rgb(0 0 0 / 25%);
+  --shadow-md: 0 4px 14px -2px rgb(0 0 0 / 35%);
+  --shadow-lg: 0 12px 36px -4px rgb(0 0 0 / 45%);
+  --shadow-card: 0 10px 30px -8px rgb(0 0 0 / 40%);
+
+  --info: #38bdf8;
+  --info-soft: rgb(56 189 248 / 14%);
+  --focus-ring-color: #5b9bff;
+
+  --chart-1: #3b82f6;
+  --chart-2: #10b981;
+  --chart-3: #f59e0b;
+  --chart-4: #f43f5e;
+  --chart-5: #a78bfa;
+  --chart-6: #22d3ee;
+  --chart-7: #fb923c;
+  --chart-8: #84cc16;
+  --chart-grid: rgb(30 58 110 / 27%);
+
+  --bs-primary-rgb: 26, 110, 245;
+  --bs-success-rgb: 0, 214, 143;
+  --bs-danger-rgb: 255, 77, 109;
+  --bs-warning-rgb: 255, 209, 102;
+  --bs-info-rgb: 56, 189, 248;
+
+  --tab-divider-rgb: 255 255 255;
+
+  /* Component tokens */
+  --t-body-background: var(--bg-primary);
+  --t-body-color: var(--text-primary);
+  --t-wf-tab-color: #7b93c9;
+  --t-wf-tab-hover-color: var(--text-primary);
+  --t-wf-tab-hover-background: #111d3d;
+  --t-wf-tab-active-color: var(--accent-primary);
+  --t-wf-tab-active-border-bottom-color: var(--accent-primary);
+  --t-wf-more-menu-background: #1a254a;
+  --t-wf-more-menu-border-color: #334155;
+  --t-wf-more-menu-box-shadow: 0px 10px 40px 0px rgb(0 0 0 / 20%);
+  --t-portfolio-card-background: linear-gradient(
+    160deg,
+    rgb(26 110 245 / 16%),
+    rgb(13 21 48 / 78%)
+  );
+  --t-portfolio-card-border-color: var(--border-color);
+  --t-portfolio-card-box-shadow: 0px 10px 30px -8px rgb(0 0 0 / 40%);
+  --t-portfolio-optimizer-header-h4-color: var(--text-primary);
+  --t-portfolio-optimizer-header-p-color: var(--text-secondary);
+  --t-portfolio-optimizer-date-background: #111d3d;
+  --t-portfolio-optimizer-date-border-color: var(--border-color);
+  --t-portfolio-optimizer-date-strong-color: var(--text-primary);
+  --t-portfolio-score-ring-after-background: var(--bg-secondary);
+  --t-portfolio-score-ring-after-border-color: var(--border-color);
+  --t-portfolio-score-label-color: var(--accent-emerald);
+  --t-portfolio-score-footnote-color: #7b93c9;
+  --t-portfolio-allocation-card-background: #111d3d;
+  --t-portfolio-allocation-card-border-color: var(--border-color);
+  --t-portfolio-allocation-card-box-shadow: none;
+  --t-portfolio-rec-item-background: rgb(17 29 61 / 90%);
+  --t-portfolio-rec-item-border-color: rgb(123 147 201 / 22%);
+  --t-goal-insights-card-border-color: #2d56a3;
+  --t-goal-insights-card-background: linear-gradient(
+    160deg,
+    rgb(26 110 245 / 16%),
+    rgb(13 21 48 / 78%) 60%
+  );
+  --t-goal-insights-card-box-shadow: 0px 12px 36px -4px rgb(0 0 0 / 45%);
+  --t-goal-insight-item-border-color: rgb(96 165 250 / 24%);
+  --t-goal-insight-item-background: rgb(10 24 58 / 72%);
+  --t-goal-insight-item-box-shadow: 0px 1px 0px 0px inset rgb(255 255 255 / 4%);
+  --t-goal-insight-icon-border-color: rgb(96 165 250 / 28%);
+  --t-goal-insight-icon-background: rgb(59 130 246 / 12%);
+  --t-goal-insight-icon-color: #8fc0ff;
+  --t-portfolio-table-color: var(--bs-emphasis-color);
+  --t-portfolio-table-border-color: var(--bs-border-color);
+  --t-portfolio-table-th-color: #4a6399;
+  --t-portfolio-table-th-border-color: #4a6399 #4a6399 #1e3a6e #4a6399;
+  --t-portfolio-table-th-background: var(--bg-tertiary);
+  --t-portfolio-table-td-color: var(--text-primary);
+  --t-portfolio-table-td-border-color: #e8f0fe #e8f0fe #1e3a6e #e8f0fe;
+  --t-portfolio-table-tbody-tr-background: rgb(0 0 0 / 0%);
+  --t-portfolio-table-tbody-tr-nth-child-even-background: rgb(0 0 0 / 0%);
+  --t-portfolio-gain-up-color: #50d890;
+  --t-portfolio-gain-down-color: #ff7c95;
+  --t-portfolio-warning-color: #ffb3c2;
+  --t-portfolio-warning-border-color: rgb(255 124 149 / 45%);
+  --t-portfolio-warning-background: rgb(255 77 109 / 15%);
+  --t-portfolio-healthy-color: #9bf0c5;
+  --t-portfolio-healthy-border-color: rgb(80 216 144 / 45%);
+  --t-portfolio-healthy-background: rgb(80 216 144 / 14%);
+  --t-portfolio-empty-state-color: #7b93c9;
+  --t-portfolio-badge-high-color: #fff;
+  --t-portfolio-badge-high-border-color: rgb(255 124 149 / 50%);
+  --t-portfolio-badge-high-background: rgb(255 77 109 / 14%);
+  --t-portfolio-badge-medium-color: #f3c846;
+  --t-portfolio-badge-medium-border-color: rgb(243 200 70 / 50%);
+  --t-portfolio-badge-medium-background: rgb(243 200 70 / 12%);
+  --t-portfolio-badge-low-color: #6bb7ff;
+  --t-portfolio-badge-low-border-color: rgb(107 183 255 / 45%);
+  --t-portfolio-badge-low-background: rgb(107 183 255 / 12%);
+  --t-portfolio-badge-info-color: #6b7f99;
+  --t-portfolio-badge-info-border-color: rgb(107 127 153 / 45%);
+  --t-portfolio-badge-info-background: rgb(107 127 153 / 10%);
+  --t-goal-kpi-card-background: rgb(13 21 48 / 78%);
+  --t-goal-milestone-item-background: linear-gradient(rgb(22 39 83 / 82%), rgb(13 28 66 / 94%));
+  --t-goal-toolbar-form-control-background: #111d3d;
+  --t-goal-kpi-card-border-color: var(--border-color);
+  --t-goal-milestone-item-border-color: rgb(82 129 227 / 32%);
+  --t-goal-planning-hero-background: radial-gradient(
+    120% 120% at 20% 0%,
+    rgb(26 110 245 / 22%) 0%,
+    rgb(8 17 42 / 92%) 45%,
+    rgb(5 12 30 / 95%) 100%
+  );
+  --t-goal-planning-hero-border-color: rgb(56 109 220 / 45%);
+  --t-goal-planning-header-h4-color: var(--text-primary);
+  --t-goal-planning-header-p-color: #7b93c9;
+  --t-goal-card-sub-color: #e8f0fe;
+  --t-goal-kpi-card-goal-kpi-icon-border-color: #1e3a6e;
+  --t-goal-kpi-card-goal-kpi-icon-background: rgb(26 110 245 / 16%);
+  --t-goal-kpi-card-goal-kpi-icon-color: var(--accent-primary);
+  --t-goal-card-meta-strong-strong-color: var(--text-primary);
+  --t-goal-progress-track-background: rgb(123 147 201 / 18%);
+  --t-goal-editor-modal-goal-editor-surface-background: var(--bg-secondary);
+  --t-goal-editor-modal-goal-editor-surface-box-shadow: 0px 12px 36px -4px rgb(0 0 0 / 45%);
+  --t-goal-editor-modal-goal-editor-header-background: #111d3d;
+  --t-goal-editor-modal-form-control-background: #111d3d;
+  --t-goal-editor-modal-form-control-border-color: var(--border-color);
+  --t-goal-editor-modal-form-control-color: var(--text-primary);
+  --t-goal-editor-modal-modal-title-color: var(--text-primary);
+  --t-goal-editor-modal-form-label-color: #7b93c9;
+  --t-goal-editor-modal-form-control-placeholder-color: #e8f0fe;
+  --t-modal-content-background: var(--bg-secondary);
+  --t-modal-content-color: var(--text-primary);
+  --t-modal-content-border-color: var(--border-color);
+  --t-modal-content-box-shadow: 0px 12px 36px -4px rgb(0 0 0 / 45%);
+  --t-modal-header-border-color: #e8f0fe #e8f0fe #1e3a6e #e8f0fe;
+  --t-modal-footer-border-color: #1e3a6e #e8f0fe #e8f0fe #e8f0fe;
+  --t-dropdown-menu-background: #212529;
+  --t-dropdown-menu-border: 1px solid rgb(255 255 255 / 15%);
+  --t-dropdown-menu-box-shadow: none;
+  --t-dropdown-item-color: var(--text-primary);
+  --t-dropdown-item-hover-background: rgb(0 0 0 / 0%);
+  --t-dropdown-item-hover-color: var(--text-primary);
+  --t-form-control-background: #111d3d;
+  --t-form-control-color: var(--text-primary);
+  --t-form-control-border-color: #1e3a6e;
+  --t-form-control-placeholder-color: #e8f0fe;
+  --t-btn-close-white-filter: none;
+  --t-toast-border-color: rgb(255 255 255 / 15%);
+  --t-toast-background: rgb(33 37 41 / 85%);
+  --t-toast-color: var(--text-primary);
+  --t-toast-box-shadow: 0px 8px 16px 0px rgb(0 0 0 / 15%);
+  --t-topbar-background: rgb(13 21 48 / 88%);
+  --t-topbar-border-bottom: 1px solid rgb(92 140 230 / 24%);
+  --t-topbar-btn-icon-color: #7b93c9;
+  --t-topbar-button-color: #fff;
+  --t-topbar-span-color: var(--text-primary);
+  --t-breadcrumb-color: var(--text-secondary);
+  --t-langbtn-color: var(--text-primary);
+  --t-btn-primary-custom-color: var(--text-inverse);
+  --t-addentrybtn-color: #e8f0fe;
+  --t-sidebar-background: linear-gradient(180deg, #101726 0%, #0a0f1e 100%);
+  --t-sidebar-border-right: 1px solid rgb(92 140 230 / 24%);
+  --t-sidebar-box-shadow: 10px 0 30px rgb(0 0 0 / 45%);
+  --t-sidebar-nav-item-color: var(--text-secondary);
+  --t-sidebar-nav-item-i-not-chevron-icon-color: var(--text-secondary);
+  --t-sidebar-nav-item-i-not-chevron-icon-background: var(--bg-tertiary);
+  --t-sidebar-nav-item-hover-background: #111d3d;
+  --t-sidebar-nav-item-hover-color: #e8f0fe;
+  --t-sidebar-nav-item-hover-border-color: #1e3a6e;
+  --t-sidebar-nav-item-active-background: rgb(26 110 245 / 16%);
+  --t-sidebar-nav-item-active-color: var(--accent-primary);
+  --t-sidebar-nav-item-active-border-color: rgb(99 102 241 / 25%);
+  --t-sidebar-nav-item-active-i-not-chevron-icon-color: var(--text-inverse);
+  --t-sidebar-nav-item-active-i-not-chevron-icon-background: var(--accent-primary);
+  --t-sidebar-separator-border-top-color: var(--border-color);
+  --t-sidebar-brand-border-bottom-color: var(--border-color);
+  --t-nav-section-header-color: var(--text-muted);
+  --t-wf-dp-trigger-background: #111d3d;
+  --t-wf-dp-trigger-border-color: #1e3a6e;
+  --t-wf-dp-trigger-color: #e8f0fe;
+  --t-wf-dp-trigger-hover-border-color: #2d56a3;
+  --t-wf-dp-trigger-hover-background: #0d1530;
+  --t-wf-dp-trigger-focus-border-color: var(--accent-primary);
+  --t-wf-dp-trigger-focus-background: #0d1530;
+  --t-wf-dp-trigger-wf-dp-placeholder-color: #4a6399;
+  --t-wf-dp-trigger-wf-dp-value-color: #e8f0fe;
+  --t-wf-dp-popup-background: #0d1530;
+  --t-wf-dp-popup-border-color: #2d56a3;
+  --t-wf-dp-popup-box-shadow: 0px 12px 36px -4px rgb(0 0 0 / 45%);
+  --t-wf-dp-month-year-color: #e8f0fe;
+  --t-wf-dp-month-year-hover-not-disabled-background: rgb(26 110 245 / 16%);
+  --t-wf-dp-month-year-hover-not-disabled-color: #1a6ef5;
+  --t-wf-dp-month-hover-background: rgb(26 110 245 / 16%);
+  --t-wf-dp-month-hover-color: #1a6ef5;
+  --t-wf-dp-month-today-color: #1a6ef5;
+  --t-wf-dp-nav-btn-color: #7b93c9;
+  --t-wf-dp-nav-btn-hover-background: rgb(26 110 245 / 16%);
+  --t-wf-dp-nav-btn-hover-color: #1a6ef5;
+  --t-wf-dp-weekday-color: #4a6399;
+  --t-wf-dp-day-hover-not-disabled-wf-dp-day-empty-background: rgb(26 110 245 / 16%);
+  --t-wf-dp-day-hover-not-disabled-wf-dp-day-empty-color: #1a6ef5;
+  --t-wf-dp-day-today-color: #1a6ef5;
+  --t-wf-dp-day-today-after-background: #1a6ef5;
+  --t-wf-dp-footer-border-top-color: #1e3a6e;
+  --t-wf-dp-btn-cancel-color: #7b93c9;
+  --t-wf-dp-btn-cancel-border-color: #1e3a6e;
+  --t-wf-dp-btn-cancel-hover-background: #111d3d;
+  --t-wf-dp-btn-cancel-hover-color: #e8f0fe;
+  --t-wf-dp-btn-cancel-hover-border-color: #2d56a3;
+  --t-wf-dp-btn-clear-hover-background: rgb(255 77 109 / 14%);
+  --t-wf-dp-btn-clear-hover-color: #ff4d6d;
+  --t-wf-dp-btn-clear-hover-border-color: #ff4d6d;
+
+  /* Other component tokens */
+  --sp-event-card-active-bg: transparent;
+  --calendar-icon-filter: invert(0.8);
+  --overview-opp-hover-bg: var(--bg-primary);
+  --overview-card-shadow: 0 4px 12px rgb(0 0 0 / 5%);
+  --overview-footer-hover-color: #fff;
+  --carat-ink-mix: 100%;
+
+  /* Login, signup and legal pages */
+  --wf-auth-bg-primary: #070d1f;
+  --wf-auth-bg-secondary: rgb(12 20 40 / 85%);
+  --wf-auth-bg-tertiary: #101c38;
+  --wf-auth-border: rgb(26 52 96 / 60%);
+  --wf-auth-border-hover: rgb(26 110 245 / 50%);
+  --wf-auth-accent: #1a6ef5;
+  --wf-auth-accent-hover: #3381ff;
+  --wf-auth-accent-glow: rgb(26 110 245 / 35%);
+  --wf-auth-text-primary: #dce8ff;
+  --wf-auth-text-secondary: #7b97cc;
+  --wf-auth-text-muted: #4e6a9c;
+  --wf-auth-red: #ff4d6d;
+  --wf-auth-red-bg: rgb(255 77 109 / 12%);
+  --wf-auth-red-border: rgb(255 77 109 / 35%);
+  --wf-auth-green: #00d68f;
+  --wf-auth-green-bg: rgb(0 214 143 / 12%);
+  --wf-auth-green-border: rgb(0 214 143 / 35%);
+  --wf-auth-shadow: 0 20px 60px rgb(0 0 0 / 60%);
+
+  /* State tokens */
+  --t-state-goal-milestone-item-hover-border-color: rgb(96 165 250 / 46%);
+  --t-state-goal-insight-item-hover-background: rgb(12 30 70 / 82%);
+  --t-state-goal-insight-item-hover-border-color: rgb(96 165 250 / 42%);
+  --t-state-wf-dropdown-item-active-hover-background: rgb(26 110 245 / 16%);
+  --t-state-wf-dp-trigger-focus-visible-border-color: #1a6ef5;
+  --t-state-wf-dp-trigger-focus-visible-background: #0d1530;
+  --t-state-wf-dp-day-selected-wf-dp-day-today-after-background: rgb(255 255 255 / 70%);
+  --t-state-topbar-btn-icon-hover-color: #e8f0fe;
+  --t-state-overview-card-hover-box-shadow: 0px 8px 24px 0px rgb(26 110 245 / 15%);
+
+  /* Palette: colours that do not change with the theme (r, g, b). */
+  --pal-amber-50: 255, 149, 0;
+  --pal-amber-50-b: 245, 158, 11;
+  --pal-amber-51: 243, 156, 18;
+  --pal-amber-53: 224, 160, 48;
+  --pal-amber-55: 245, 166, 35;
+  --pal-amber-70: 255, 209, 102;
+  --pal-amber-83: 255, 217, 168;
+  --pal-blue-21: 22, 39, 83;
+  --pal-blue-27: 30, 58, 110;
+  --pal-blue-42: 15, 69, 200;
+  --pal-blue-50: 0, 122, 255;
+  --pal-blue-52: 13, 110, 253;
+  --pal-blue-53: 26, 110, 245;
+  --pal-blue-53-b: 37, 99, 235;
+  --pal-blue-54: 56, 109, 220;
+  --pal-blue-59: 45, 127, 255;
+  --pal-blue-60: 59, 130, 246;
+  --pal-blue-61: 82, 129, 227;
+  --pal-blue-64: 79, 143, 247;
+  --pal-blue-65: 79, 140, 255;
+  --pal-blue-68: 90, 162, 255;
+  --pal-blue-68-b: 96, 165, 250;
+  --pal-blue-68-c: 93, 169, 255;
+  --pal-blue-71: 107, 183, 255;
+  --pal-blue-78: 143, 192, 255;
+  --pal-blue-92: 214, 230, 255;
+  --pal-blue-95: 232, 240, 254;
+  --pal-cyan-42: 0, 180, 216;
+  --pal-cyan-43: 6, 182, 212;
+  --pal-cyan-50: 13, 202, 240;
+  --pal-gray-20: 51, 51, 51;
+  --pal-gray-40: 102, 102, 102;
+  --pal-gray-46: 108, 117, 125;
+  --pal-gray-50: 128, 128, 128;
+  --pal-gray-53: 136, 136, 136;
+  --pal-gray-65: 161, 161, 170;
+  --pal-gray-65-b: 156, 163, 175;
+  --pal-gray-71: 173, 181, 189;
+  --pal-green-31: 25, 135, 84;
+  --pal-green-33: 0, 168, 107;
+  --pal-green-36: 23, 163, 74;
+  --pal-green-39: 16, 185, 129;
+  --pal-green-42: 0, 214, 143;
+  --pal-green-45: 0, 230, 118;
+  --pal-green-45-b: 34, 197, 94;
+  --pal-green-46: 32, 201, 151;
+  --pal-green-49: 46, 204, 113;
+  --pal-green-49-b: 52, 199, 89;
+  --pal-green-55: 61, 220, 132;
+  --pal-green-58: 80, 216, 144;
+  --pal-green-77: 155, 240, 197;
+  --pal-green-84: 183, 247, 212;
+  --pal-indigo-59: 79, 70, 229;
+  --pal-indigo-67: 99, 102, 241;
+  --pal-navy-05: 6, 10, 22;
+  --pal-navy-06: 3, 10, 28;
+  --pal-navy-07: 5, 12, 30;
+  --pal-navy-08: 10, 15, 30;
+  --pal-navy-10: 8, 17, 42;
+  --pal-navy-11: 10, 20, 46;
+  --pal-navy-11-b: 15, 23, 42;
+  --pal-navy-12: 13, 21, 48;
+  --pal-navy-13: 11, 20, 55;
+  --pal-navy-13-b: 10, 24, 58;
+  --pal-navy-15: 17, 29, 61;
+  --pal-navy-15-b: 13, 28, 66;
+  --pal-navy-16: 12, 30, 70;
+  --pal-navy-17: 30, 41, 59;
+  --pal-navy-20: 26, 37, 74;
+  --pal-orange-44: 217, 119, 6;
+  --pal-orange-54: 253, 126, 20;
+  --pal-orange-71: 255, 184, 107;
+  --pal-pink-52: 214, 51, 132;
+  --pal-pink-60: 236, 72, 153;
+  --pal-purple-38: 114, 9, 183;
+  --pal-purple-65: 168, 85, 247;
+  --pal-red-54: 220, 53, 69;
+  --pal-red-57: 231, 76, 60;
+  --pal-red-59: 255, 59, 48;
+  --pal-red-60: 239, 68, 68;
+  --pal-red-71: 255, 107, 107;
+  --pal-red-91: 255, 208, 214;
+  --pal-rose-60: 244, 63, 94;
+  --pal-rose-65: 255, 77, 109;
+  --pal-rose-74: 255, 124, 149;
+  --pal-rose-85: 255, 179, 194;
+  --pal-sky-48: 14, 165, 233;
+  --pal-sky-53: 52, 152, 219;
+  --pal-slate-27: 51, 65, 85;
+  --pal-slate-47: 100, 116, 139;
+  --pal-slate-51: 107, 127, 153;
+  --pal-slate-60: 138, 148, 166;
+  --pal-slate-64: 123, 147, 201;
+  --pal-slate-65: 148, 163, 184;
+  --pal-slate-74: 159, 179, 217;
+  --pal-slate-89: 222, 226, 230;
+  --pal-slate-91: 229, 231, 235;
+  --pal-slate-91-b: 226, 232, 240;
+  --pal-slate-98: 248, 249, 250;
+  --pal-slate-98-b: 248, 250, 252;
+  --pal-violet-51: 102, 16, 242;
+  --pal-violet-51-b: 111, 66, 193;
+  --pal-violet-58: 124, 58, 237;
+  --pal-violet-66: 139, 92, 246;
+  --pal-violet-71: 140, 124, 240;
+  --pal-violet-71-b: 160, 124, 240;
+  --pal-violet-74: 177, 120, 255;
+  --pal-yellow-38: 196, 154, 0;
+  --pal-yellow-44: 224, 168, 0;
+  --pal-yellow-45: 232, 176, 0;
+  --pal-yellow-51: 255, 193, 7;
+  --pal-yellow-52: 212, 175, 55;
+  --pal-yellow-53: 245, 197, 24;
+  --pal-yellow-61: 243, 200, 70;
+}

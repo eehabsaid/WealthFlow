@@ -129,7 +129,7 @@ async function showCompanyModal(companyId) {
                 </div>
 
                 <div class="col-12 mt-3">
-                    <div class="alert alert-info py-2 px-3 d-flex align-items-center" style="font-size: 13px; gap: 8px; border: 1px solid rgba(13, 110, 253, 0.25); background: rgba(13, 110, 253, 0.05); color: var(--text-primary);">
+                    <div class="alert alert-info py-2 px-3 d-flex align-items-center" style="font-size: 13px; gap: 8px; border: 1px solid rgb(var(--pal-blue-52), 0.25); background: rgb(var(--pal-blue-52), 0.05); color: var(--text-primary);">
                         <i class="bi bi-info-circle-fill text-primary" style="font-size: 16px;"></i>
                         <span>
                             <strong>Important:</strong> Current Monthly Salary is used to generate salary entries for future months. Existing entries are not affected by changes. Payment Day applies when marking salary as paid.

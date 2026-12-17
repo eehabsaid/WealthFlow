@@ -10,9 +10,9 @@ function _drawWealthGrowthChart(data) {
 
   const direction = _pageDirection();
   const isRTL = direction === "rtl";
-  const primaryText = _themeColor("--text-primary", "#e8f0fe");
-  const secondaryText = _themeColor("--text-secondary", "#7b93c9");
-  const gridColor = "rgba(123, 147, 201, 0.16)";
+  const primaryText = "var(--text-primary)";
+  const secondaryText = "var(--text-secondary)";
+  const gridColor = "rgb(var(--pal-slate-64), 0.16)";
 
   canvas.setAttribute("dir", direction);
   canvas.style.direction = direction;
@@ -42,8 +42,8 @@ function _drawWealthGrowthChart(data) {
         {
           label: t("wealth_growth_scenario_conservative", "Conservative"),
           data: conservative,
-          borderColor: "#6c757d",
-          backgroundColor: "rgba(108,117,125,0.12)",
+          borderColor: "rgb(var(--pal-gray-46))",
+          backgroundColor: "rgb(var(--pal-gray-46), 0.12)",
           tension: 0.3,
           pointRadius: 2,
           borderWidth: 2,
@@ -51,8 +51,8 @@ function _drawWealthGrowthChart(data) {
         {
           label: t("wealth_growth_scenario_expected", "Expected"),
           data: expected,
-          borderColor: "#1a6ef5",
-          backgroundColor: "rgba(26,110,245,0.12)",
+          borderColor: "rgb(var(--pal-blue-53))",
+          backgroundColor: "rgb(var(--pal-blue-53), 0.12)",
           tension: 0.3,
           pointRadius: 2,
           borderWidth: 2,
@@ -60,8 +60,8 @@ function _drawWealthGrowthChart(data) {
         {
           label: t("wealth_growth_scenario_optimistic", "Optimistic"),
           data: optimistic,
-          borderColor: "#20c997",
-          backgroundColor: "rgba(32,201,151,0.12)",
+          borderColor: "rgb(var(--pal-green-46))",
+          backgroundColor: "rgb(var(--pal-green-46), 0.12)",
           tension: 0.3,
           pointRadius: 2,
           borderWidth: 2,
@@ -88,7 +88,7 @@ function _drawWealthGrowthChart(data) {
           textDirection: direction,
           titleColor: primaryText,
           bodyColor: primaryText,
-          backgroundColor: "rgba(13, 21, 48, 0.96)",
+          backgroundColor: "rgb(var(--pal-navy-12), 0.96)",
           borderColor: gridColor,
           borderWidth: 1,
           callbacks: {

@@ -120,7 +120,7 @@ async function _aiCopyResponse(button) {
     if (errorEl) {
       errorEl.textContent = _aiT("ai_ws_copy_ok", "Copied!");
       errorEl.hidden = false;
-      errorEl.style.color = "var(--bs-success, #198754)";
+      errorEl.style.color = "var(--bs-success)";
     }
     setTimeout(() => {
       button.setAttribute("title", originalTitle);
@@ -136,7 +136,7 @@ async function _aiCopyResponse(button) {
     if (errorEl) {
       errorEl.textContent = _aiT("ai_ws_copy_error", "Copy failed");
       errorEl.hidden = false;
-      errorEl.style.color = "var(--bs-danger, #dc3545)";
+      errorEl.style.color = "var(--bs-danger)";
     }
     setTimeout(() => {
       button.setAttribute("title", originalTitle);

@@ -1,0 +1,17 @@
+/* Shared aliases: derived from each theme's own tokens, so they never need editing per theme. */
+:root,
+[data-theme] {
+  --positive: var(--accent-emerald);
+  --negative: var(--accent-rose);
+  --warning: var(--accent-amber);
+  --positive-soft: var(--accent-emerald-light);
+  --negative-soft: var(--accent-rose-light);
+  --warning-soft: var(--accent-amber-light);
+
+  --bs-primary: var(--accent-primary);
+  --bs-success: var(--positive);
+  --bs-danger: var(--negative);
+  --bs-warning: var(--warning);
+  --bs-info: var(--info);
+  --bs-border-color: var(--border-color);
+}

@@ -8,7 +8,7 @@
  * Parts are ordered fragments of a single original block; load in this
  * order to preserve source cascade order.
  */
-@import url("executive_sections_1.css");
-@import url("executive_sections_2.css");
-@import url("executive_sections_3.css");
+@import url("executive_sections_1.css?v=1797400000");
+@import url("executive_sections_2.css?v=1797400000");
+@import url("executive_sections_3.css?v=1797400000");
 @import url("amounts_and_pills.css");

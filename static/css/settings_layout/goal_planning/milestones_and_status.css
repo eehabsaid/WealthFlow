@@ -7,8 +7,12 @@
 }
 
 .goal-milestone-item {
-  border: 1px solid rgb(82 129 227 / 32%);
-  background: linear-gradient(180deg, rgb(22 39 83 / 82%), rgb(13 28 66 / 94%));
+  border: 1px solid rgb(var(--pal-blue-61), 0.32);
+  background: linear-gradient(
+    180deg,
+    rgb(var(--pal-blue-21), 0.82),
+    rgb(var(--pal-navy-15-b), 0.94)
+  );
   border-radius: 10px;
   padding: 10px 11px;
   display: flex;
@@ -22,8 +26,8 @@
 
 .goal-milestone-item:hover {
   transform: translateY(-1px);
-  border-color: rgb(96 165 250 / 46%);
-  box-shadow: 0 12px 24px rgb(3 10 28 / 16%);
+  border-color: rgb(var(--pal-blue-68-b), 0.46);
+  box-shadow: 0 12px 24px rgb(var(--pal-navy-06), 0.16);
 }
 
 .goal-milestone-title {
@@ -65,19 +69,19 @@
 }
 
 .goal-status-achieved {
-  color: #9bf0c5;
-  border-color: rgb(80 216 144 / 45%);
-  background: rgb(80 216 144 / 14%);
+  color: rgb(var(--pal-green-77));
+  border-color: rgb(var(--pal-green-58), 0.45);
+  background: rgb(var(--pal-green-58), 0.14);
 }
 
 .goal-status-on-track {
-  color: #6bb7ff;
-  border-color: rgb(107 183 255 / 45%);
-  background: rgb(107 183 255 / 12%);
+  color: rgb(var(--pal-blue-71));
+  border-color: rgb(var(--pal-blue-71), 0.45);
+  background: rgb(var(--pal-blue-71), 0.12);
 }
 
 .goal-status-watch {
-  color: #f3c846;
-  border-color: rgb(243 200 70 / 50%);
-  background: rgb(243 200 70 / 12%);
+  color: rgb(var(--pal-yellow-61));
+  border-color: rgb(var(--pal-yellow-61), 0.5);
+  background: rgb(var(--pal-yellow-61), 0.12);
 }

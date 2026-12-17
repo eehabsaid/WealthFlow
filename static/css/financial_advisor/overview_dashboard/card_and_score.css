@@ -3,9 +3,9 @@
 
 .goal-status-risk,
 .goal-status-critical {
-  color: #ff7c95;
-  border-color: rgb(255 124 149 / 50%);
-  background: rgb(255 77 109 / 14%);
+  color: rgb(var(--pal-rose-74));
+  border-color: rgb(var(--pal-rose-74), 0.5);
+  background: rgb(var(--pal-rose-65), 0.14);
 }
 
 /* ── Financial Advisor Overview Custom Dashboard Styles ── */
@@ -26,7 +26,7 @@
 .overview-card:hover {
   transform: translateY(-2px);
   border-color: var(--accent-primary);
-  box-shadow: 0 8px 24px rgb(26 110 245 / 15%);
+  box-shadow: 0 8px 24px rgb(var(--pal-blue-53), 0.15);
 }
 
 .overview-card-title {

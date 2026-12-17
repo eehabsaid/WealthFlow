@@ -11,7 +11,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const select = document.getElementById("authLanguageSelect");
   const current = localStorage.getItem(LANG_STORAGE_KEY) || document.documentElement.lang || "en";
   window.WFAuth.syncCsrfInputs();
-  window.WFAuth.initThemeToggle();
 
   document.querySelectorAll('form[method="post"], form[method="POST"]').forEach((form) => {
     form.addEventListener("submit", () => {

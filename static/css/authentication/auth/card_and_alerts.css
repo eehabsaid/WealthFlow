@@ -38,7 +38,11 @@
 .auth-logo .logo-icon {
   width: 44px;
   height: 44px;
-  background: linear-gradient(135deg, rgb(37 99 235 / 15%), rgb(124 58 237 / 15%));
+  background: linear-gradient(
+    135deg,
+    rgb(var(--pal-blue-53-b), 0.15),
+    rgb(var(--pal-violet-58), 0.15)
+  );
   border: 1px solid var(--wf-auth-border);
   border-radius: 12px;
   display: inline-flex;

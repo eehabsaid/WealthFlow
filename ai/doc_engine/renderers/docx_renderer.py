@@ -4,6 +4,7 @@ figures. See this package's __init__.py for the sibling list."""
 import os
 import logging
 
+from ai.host import theme_mode
 from ai.services.exports.arabic_digits import localize_docx
 from docx import Document
 from docx.shared import Inches, RGBColor
@@ -34,7 +35,7 @@ class DocxRenderer:
 
     def render(self, flat_model, out_path, context):
         doc = Document()
-        is_dark = context.get('theme', '').lower() == 'dark'
+        is_dark = theme_mode(context.get('theme', '')) == 'dark'
         if is_dark:
             # Set background color
             background = OxmlElement('w:background')

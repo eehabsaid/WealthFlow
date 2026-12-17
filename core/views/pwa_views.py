@@ -13,8 +13,9 @@ from django.shortcuts import render
 from django.templatetags.static import static
 from django.views.decorators.http import require_GET
 
-PWA_CACHE_VERSION = "v13"
-PWA_THEME_COLOR = "#0a0f1e"
+from core.services.themes import theme_context
+
+PWA_CACHE_VERSION = "v14"
 OFFLINE_URL = "/offline/"
 
 # Same-origin static files pre-cached at install so the shell opens offline.
@@ -24,11 +25,17 @@ PWA_PRECACHE_STATIC = (
     "images/favicon.ico",
     "js/pwa/offline.js",
     "i18n/en.json",
+    "js/theme/theme.js",
 )
+
+
+def _theme_color():
+    return theme_context()["default_theme"]["theme_color"]
 
 
 @require_GET
 def manifest_view(request):
+    theme_color = _theme_color()
     icons = [
         {"src": static("images/pwa/icon-192.png"), "sizes": "192x192", "type": "image/png", "purpose": "any"},
         {"src": static("images/pwa/icon-512.png"), "sizes": "512x512", "type": "image/png", "purpose": "any"},
@@ -42,8 +49,8 @@ def manifest_view(request):
         "scope": "/",
         "display": "standalone",
         "orientation": "any",
-        "background_color": PWA_THEME_COLOR,
-        "theme_color": PWA_THEME_COLOR,
+        "background_color": theme_color,
+        "theme_color": theme_color,
         "categories": ["finance", "productivity"],
         "icons": icons,
     }
@@ -54,9 +61,10 @@ def manifest_view(request):
 
 @require_GET
 def service_worker_view(request):
+    precache = [static(p) for p in PWA_PRECACHE_STATIC] + [theme["url"] for theme in theme_context()["themes"]]
     context = {
         "cache_version": PWA_CACHE_VERSION,
-        "precache_json": json.dumps([static(p) for p in PWA_PRECACHE_STATIC] + [OFFLINE_URL]),
+        "precache_json": json.dumps(precache + [OFFLINE_URL]),
         "offline_url": OFFLINE_URL,
     }
     response = render(request, "pwa/service-worker.js", context, content_type="application/javascript")
@@ -67,4 +75,4 @@ def service_worker_view(request):
 
 @require_GET
 def offline_view(request):
-    return render(request, "pwa/offline.html", {"theme_color": PWA_THEME_COLOR})
+    return render(request, "pwa/offline.html")

@@ -1,0 +1,34 @@
+/* Hover and focus states that must keep their own colours. */
+
+@container style(--theme-mode: light) {
+  :root .goal-milestone-item:hover {
+    border-color: var(--t-state-goal-milestone-item-hover-border-color);
+  }
+
+  :root .goal-insight-item:hover,
+  :root .goal-recommendation-item:hover {
+    background: var(--t-state-goal-insight-item-hover-background);
+    border-color: var(--t-state-goal-insight-item-hover-border-color);
+  }
+
+  :root .wf-dropdown-item.active:hover {
+    background: var(--t-state-wf-dropdown-item-active-hover-background);
+  }
+
+  :root .wf-dp-trigger:focus-visible {
+    border-color: var(--t-state-wf-dp-trigger-focus-visible-border-color);
+    background: var(--t-state-wf-dp-trigger-focus-visible-background);
+  }
+
+  :root .wf-dp-day-selected.wf-dp-day-today::after {
+    background: var(--t-state-wf-dp-day-selected-wf-dp-day-today-after-background);
+  }
+
+  :root #topbar .btn-icon:hover {
+    color: var(--t-state-topbar-btn-icon-hover-color) !important;
+  }
+
+  :root .overview-card:hover {
+    box-shadow: var(--t-state-overview-card-hover-box-shadow);
+  }
+}

@@ -25,7 +25,7 @@ function buildOverviewRiskBodyHtml(risk) {
           <div class="overview-stat-value fw-bold" style="color: var(--text-primary);">${score}/100</div>
         </div>
       </div>
-      <div style="background:rgba(123,147,201,0.12); height:6px; border-radius:3px; overflow:hidden; margin: 8px 0 12px 0;">
+      <div style="background:rgb(var(--pal-slate-64), 0.12); height:6px; border-radius:3px; overflow:hidden; margin: 8px 0 12px 0;">
         <div style="width:${score}%; height:100%; background:var(--accent-primary); border-radius:3px;"></div>
       </div>
     </div>`;

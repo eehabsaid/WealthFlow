@@ -16,7 +16,7 @@ function _incomeDrawCompare(D, c1, c2) {
       label: lab,
       data: months.map((m) => byMonthSrc(D, period, m)),
       borderColor: col,
-      backgroundColor: col + "33",
+      backgroundColor: themeColorAlpha(col, 0.2),
       fill: true,
       tension: 0.35,
       pointRadius: 3,

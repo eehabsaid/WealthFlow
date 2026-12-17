@@ -109,7 +109,7 @@ window.SP.buildScenarioRailHtml = function () {
       const eventCount = (sc.events || []).length;
 
       return `
-        <div class="card p-2 border-0 ${isActive ? "border-primary" : ""}" style="background:${isActive ? "rgba(26,110,245,0.12)" : "var(--bg-tertiary)"}; border:1px solid ${isActive ? "var(--accent-primary)" : "var(--border-color)"}; border-radius:8px; cursor:pointer;" data-scenario-id="${sc.id}">
+        <div class="card p-2 border-0 ${isActive ? "border-primary" : ""}" style="background:${isActive ? "rgb(var(--pal-blue-53), 0.12)" : "var(--bg-tertiary)"}; border:1px solid ${isActive ? "var(--accent-primary)" : "var(--border-color)"}; border-radius:8px; cursor:pointer;" data-scenario-id="${sc.id}">
           <div class="d-flex align-items-center justify-content-between">
             <div class="d-flex align-items-center gap-2">
               <input type="checkbox" class="form-check-input sp-cmp-check" data-id="${sc.id}" ${isChecked ? "checked" : ""} data-i18n-title="scenario_planner_include_in_comparison">

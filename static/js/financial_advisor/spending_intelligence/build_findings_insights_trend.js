@@ -24,9 +24,9 @@ function buildSpendingFindingsInsightsTrendHtml(ctx) {
   if (aiInsights.length > 0) {
     aiInsights.forEach((insight) => {
       aiHtml += `
-          <div style="display:flex; gap:16px; align-items:flex-start; padding-bottom:16px; border-bottom:1px solid rgba(123,147,201,0.1);">
-            <div style="background:rgba(111, 66, 193, 0.1); width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-                <i class="bi bi-stars" style="color:var(--bs-purple, #6f42c1); font-size:14px;"></i>
+          <div style="display:flex; gap:16px; align-items:flex-start; padding-bottom:16px; border-bottom:1px solid rgb(var(--pal-slate-64), 0.1);">
+            <div style="background:rgb(var(--pal-violet-51-b), 0.1); width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <i class="bi bi-stars" style="color:var(--bs-purple); font-size:14px;"></i>
             </div>
             <div style="font-size:14px; color:var(--text-primary); line-height:1.6; margin-top:4px;">
               <span data-i18n-key="${insight.key}" data-i18n-params='${JSON.stringify(insight.params).replace(/'/g, "&apos;")}'></span>
@@ -36,14 +36,14 @@ function buildSpendingFindingsInsightsTrendHtml(ctx) {
     });
   } else if (insightsState === "insufficient_history") {
     aiHtml += `
-      <div style="font-size:14px; color:rgba(123,147,201,0.6); line-height:1.6; text-align:center;">
+      <div style="font-size:14px; color:rgb(var(--pal-slate-64), 0.6); line-height:1.6; text-align:center;">
         <i class="bi bi-stars mb-3" style="font-size:28px; display:block; opacity:0.5;"></i>
         <span data-i18n-key="spending_intelligence_insufficient_history" data-i18n-params='${JSON.stringify({ needed: payload?.insufficient_months_needed ?? "" })}'></span>
       </div>
     `;
   } else {
     aiHtml += `
-      <div style="font-size:14px; color:rgba(123,147,201,0.6); line-height:1.6; text-align:center;">
+      <div style="font-size:14px; color:rgb(var(--pal-slate-64), 0.6); line-height:1.6; text-align:center;">
         <i class="bi bi-stars mb-3" style="font-size:28px; display:block; opacity:0.5;"></i>
         <span data-i18n="spending_intelligence_no_history"></span>
       </div>
@@ -88,10 +88,10 @@ function buildSpendingFindingsInsightsTrendHtml(ctx) {
       const priorityBadge = getPriorityBadgeHtml(rec.priority || "Low");
 
       recHtml += `
-          <div style="display:flex; flex-direction:column; gap:8px; padding-bottom:16px; border-bottom:1px solid rgba(123,147,201,0.1);">
+          <div style="display:flex; flex-direction:column; gap:8px; padding-bottom:16px; border-bottom:1px solid rgb(var(--pal-slate-64), 0.1);">
             <div class="d-flex justify-content-between align-items-center">
                 <div style="display:flex; gap:12px; align-items:center;">
-                    <i class="bi bi-check-circle-fill" style="color:var(--bs-success, #198754); font-size:16px;"></i>
+                    <i class="bi bi-check-circle-fill" style="color:var(--bs-success); font-size:16px;"></i>
                     <span style="font-size:12px; font-weight:700; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.5px;"><span data-i18n="spending_action_item"></span></span>
                 </div>
                 ${priorityBadge}
@@ -104,7 +104,7 @@ function buildSpendingFindingsInsightsTrendHtml(ctx) {
     });
   } else {
     recHtml += `
-      <div style="font-size:14px; color:rgba(123,147,201,0.6); line-height:1.6; text-align:center;">
+      <div style="font-size:14px; color:rgb(var(--pal-slate-64), 0.6); line-height:1.6; text-align:center;">
         <i class="bi bi-check-circle mb-3" style="font-size:28px; display:block; opacity:0.5;"></i>
         <span data-i18n="spending_intelligence_no_history"></span>
       </div>

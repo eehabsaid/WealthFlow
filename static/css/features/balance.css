@@ -120,7 +120,7 @@
 }
 
 #bal-pane-currency_exchange .data-table th {
-  color: var(--text-secondary, #94a3b8) !important;
+  color: var(--text-secondary) !important;
   font-weight: 700;
   font-size: 11.5px;
   letter-spacing: 0.03em;
@@ -129,13 +129,13 @@
 
 #bal-pane-currency_exchange .form-control,
 #bal-pane-currency_exchange .form-select {
-  background-color: var(--bg-tertiary, #1e293b) !important;
-  color: var(--text-primary, #f8fafc) !important;
-  border: 1px solid var(--border-color, rgb(148 163 184 / 25%)) !important;
+  background-color: var(--bg-tertiary) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-color) !important;
 }
 
 #bal-pane-currency_exchange .form-control::placeholder {
-  color: var(--text-secondary, #94a3b8) !important;
+  color: var(--text-secondary) !important;
   opacity: 0.75 !important;
 }
 

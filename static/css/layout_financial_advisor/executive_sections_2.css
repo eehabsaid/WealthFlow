@@ -3,18 +3,18 @@
 }
 
 .fi-emphasis-neutral {
-  border-color: rgb(123 147 201 / 45%);
-  background: rgb(123 147 201 / 10%);
+  border-color: rgb(var(--pal-slate-64), 0.45);
+  background: rgb(var(--pal-slate-64), 0.1);
 }
 
 .fi-emphasis-primary {
-  border-color: rgb(26 110 245 / 45%);
-  background: rgb(26 110 245 / 14%);
+  border-color: rgb(var(--pal-blue-53), 0.45);
+  background: rgb(var(--pal-blue-53), 0.14);
 }
 
 .fi-emphasis-health {
-  border-color: rgb(0 214 143 / 35%);
-  background: rgb(0 214 143 / 12%);
+  border-color: rgb(var(--pal-green-42), 0.35);
+  background: rgb(var(--pal-green-42), 0.12);
 }
 
 .fi-metric-grid {
@@ -29,7 +29,7 @@
   justify-content: space-between;
   gap: 14px;
   padding: 2px 0 10px;
-  border-bottom: 1px dashed rgb(123 147 201 / 22%);
+  border-bottom: 1px dashed rgb(var(--pal-slate-64), 0.22);
 }
 
 .fi-metric-row:last-child {

@@ -29,10 +29,6 @@
   outline-offset: -2px;
 }
 
-[data-theme="light"] .wf-dp-month {
-  color: #0f172a;
-}
-
 .wf-dp-month:hover {
   background: var(--accent-light);
   color: var(--accent-primary);
@@ -108,11 +104,6 @@
   opacity: 0.3;
   cursor: not-allowed;
   pointer-events: none;
-}
-
-/* Light theme base color must appear before :hover:not() to satisfy specificity order */
-[data-theme="light"] .wf-dp-day {
-  color: #0f172a;
 }
 
 .wf-dp-day:hover:not(:disabled, .wf-dp-day-empty) {

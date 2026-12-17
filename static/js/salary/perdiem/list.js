@@ -132,7 +132,7 @@ function filterPerDiems() {
   const displayAmount = filterVal === "ALL" ? "—" : fmt(sumAmount);
 
   tfoot.innerHTML = `
-        <tr style="font-weight:bold; background: rgba(13, 110, 253, 0.05)">
+        <tr style="font-weight:bold; background: rgb(var(--pal-blue-52), 0.05)">
             <td colspan="2" data-i18n="totals">Totals</td>
             <td class="text-end">${displayAmount}</td>
             <td class="text-end amt-positive">${fmt(sumBase)}</td>

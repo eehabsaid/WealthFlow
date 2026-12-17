@@ -139,11 +139,6 @@ function _destroyChart(canvasId) {
   if (existing) existing.destroy();
 }
 
-function _themeColor(variableName, fallback) {
-  const value = getComputedStyle(document.documentElement).getPropertyValue(variableName).trim();
-  return value || fallback;
-}
-
 function _pageDirection() {
   const htmlDir = (document.documentElement.getAttribute("dir") || "ltr").toLowerCase();
   return htmlDir === "rtl" ? "rtl" : "ltr";

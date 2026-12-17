@@ -98,25 +98,6 @@ class RunMixin:
                 }});
                 localStorage.setItem('theme', cfg.theme);
                 localStorage.setItem('lang', cfg.language);
-                // Guard: add_init_script can fire before document.documentElement
-                // is guaranteed available (e.g. very early in a fresh navigation,
-                // on about:blank before the real page has committed). Without this
-                // guard, this fires a real, reproducible "Cannot read properties
-                // of null (reading 'removeAttribute')" error on every single page
-                // navigation during capture.
-                function _applyThemeAttr() {{
-                    if (!document.documentElement) return;
-                    if (cfg.theme === 'light') {{
-                        document.documentElement.setAttribute('data-theme', 'light');
-                    }} else {{
-                        document.documentElement.removeAttribute('data-theme');
-                    }}
-                }}
-                if (document.documentElement) {{
-                    _applyThemeAttr();
-                }} else {{
-                    document.addEventListener('DOMContentLoaded', _applyThemeAttr, {{ once: true }});
-                }}
             """
             page.add_init_script(script=init_js)
 

@@ -50,8 +50,8 @@ html.legal-html::-webkit-scrollbar {
 }
 
 .legal-draft {
-  background: rgb(245 158 11 / 12%);
-  border: 1px solid rgb(245 158 11 / 45%);
+  background: rgb(var(--pal-amber-50-b), 0.12);
+  border: 1px solid rgb(var(--pal-amber-50-b), 0.45);
   border-radius: 10px;
   color: var(--wf-auth-text-primary, inherit);
   font-size: 13px;

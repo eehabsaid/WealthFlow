@@ -43,7 +43,7 @@
 /* ── Prompt Library Modern Styling ─────────────────────────────────────── */
 .ai-ws-active-card {
   transition: all 0.2s ease-in-out;
-  border-color: var(--bs-primary-border-subtle, rgb(13 110 253 / 30%)) !important;
+  border-color: var(--bs-primary-border-subtle) !important;
 }
 
 .ai-ws-future-card.ai-ws-active-card {
@@ -59,7 +59,7 @@
 }
 
 .prompt-lib-toolbar {
-  background-color: var(--bs-tertiary-bg, rgb(255 255 255 / 5%));
+  background-color: var(--bs-tertiary-bg);
   border-bottom: 1px solid var(--bs-border-color);
 }
 
@@ -68,7 +68,7 @@
 }
 
 .prompt-lib-item:hover {
-  background-color: var(--bs-tertiary-bg, rgb(255 255 255 / 8%));
+  background-color: var(--bs-tertiary-bg);
 }
 
 .prompt-lib-cat-badge {

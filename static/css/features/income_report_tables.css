@@ -111,11 +111,11 @@ tr.income-grand td {
 }
 
 .income-d-up {
-  color: var(--accent-emerald, #00d68f);
+  color: var(--accent-emerald);
 }
 
 .income-d-down {
-  color: var(--accent-rose, #ff4d6d);
+  color: var(--accent-rose);
 }
 
 .income-badge {

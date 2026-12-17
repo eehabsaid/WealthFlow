@@ -13,11 +13,9 @@ function _renderWhatIfChart(payload) {
 
   const direction = typeof _pageDirection === "function" ? _pageDirection() : "ltr";
   const isRTL = direction === "rtl";
-  const primaryText =
-    typeof _themeColor === "function" ? _themeColor("--text-primary", "#e8f0fe") : "#e8f0fe";
-  const secondaryText =
-    typeof _themeColor === "function" ? _themeColor("--text-secondary", "#7b93c9") : "#7b93c9";
-  const gridColor = "rgba(123, 147, 201, 0.16)";
+  const primaryText = "var(--text-primary)";
+  const secondaryText = "var(--text-secondary)";
+  const gridColor = "rgb(var(--pal-slate-64), 0.16)";
 
   canvas.setAttribute("dir", direction);
   canvas.style.direction = direction;
@@ -46,8 +44,8 @@ function _renderWhatIfChart(payload) {
         {
           label: baselineLabel,
           data: baseSeries,
-          borderColor: "rgba(108, 117, 125, 0.8)",
-          backgroundColor: "rgba(108, 117, 125, 0.05)",
+          borderColor: "rgb(var(--pal-gray-46), 0.8)",
+          backgroundColor: "rgb(var(--pal-gray-46), 0.05)",
           borderDash: [5, 5],
           borderWidth: 2,
           tension: 0.3,
@@ -57,8 +55,8 @@ function _renderWhatIfChart(payload) {
         {
           label: adjustedLabel,
           data: adjSeries,
-          borderColor: "rgba(32, 201, 151, 1)",
-          backgroundColor: "rgba(32, 201, 151, 0.12)",
+          borderColor: "rgb(var(--pal-green-46))",
+          backgroundColor: "rgb(var(--pal-green-46), 0.12)",
           borderWidth: 2.5,
           tension: 0.3,
           pointRadius: 4,
@@ -93,7 +91,7 @@ function _renderWhatIfChart(payload) {
           textDirection: direction,
           titleColor: primaryText,
           bodyColor: primaryText,
-          backgroundColor: "rgba(13, 21, 48, 0.96)",
+          backgroundColor: "rgb(var(--pal-navy-12), 0.96)",
           borderColor: gridColor,
           borderWidth: 1,
           padding: 12,

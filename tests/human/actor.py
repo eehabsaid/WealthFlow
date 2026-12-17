@@ -1,5 +1,6 @@
 """What a person can do: type, click, pick from a list, open menus."""
 
+from tests.core.themes import theme_ids
 from playwright.sync_api import Error as PlaywrightError
 
 IDLE_MS = 8000
@@ -86,8 +87,9 @@ class Human:
         self.settle(700)
 
     def theme(self, name):
-        current = self.page.locator("html").get_attribute("data-theme") or "dark"
-        if current != name:
+        for _ in range(len(theme_ids())):
+            if self.page.locator("html").get_attribute("data-theme") == name:
+                return
             self.click(self.page.locator("#themeToggleBtn"))
 
     def close_dialog(self):

@@ -3,18 +3,15 @@
 // ── Income Analytics — Chart.js charts (off / yoy / mom) ──
 
 function _incomeThemeColors() {
-  const el = document.querySelector(".income-page") || document.documentElement;
-  const cs = getComputedStyle(el);
-  const v = (n) => cs.getPropertyValue(n).trim();
   return {
-    grid: v("--border-color"),
-    tick: v("--text-secondary"),
-    legend: v("--text-primary"),
-    seg: v("--bg-card"),
-    seriesA: v("--inc-series-a") || "#5aa2ff",
-    seriesB: v("--inc-series-b") || "#ffb86b",
-    up: v("--accent-emerald") || "#00d68f",
-    down: v("--accent-rose") || "#ff4d6d",
+    grid: "var(--border-color)",
+    tick: "var(--text-secondary)",
+    legend: "var(--text-primary)",
+    seg: "var(--bg-card)",
+    seriesA: "var(--inc-series-a)",
+    seriesB: "var(--inc-series-b)",
+    up: "var(--accent-emerald)",
+    down: "var(--accent-rose)",
   };
 }
 
@@ -133,7 +130,7 @@ function _incomeDrawOff(D, c1, c2) {
             borderRadius: 4,
             maxBarThickness: 38,
           }))
-          .concat(_incomeExpenseSets(D, months, [["A", "", "#ef4444"]])),
+          .concat(_incomeExpenseSets(D, months, [["A", "", "rgb(var(--pal-red-60))"]])),
       },
       options: _incomeChartBaseOpts(true, false),
     })

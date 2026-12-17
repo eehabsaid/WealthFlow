@@ -1,6 +1,6 @@
 .ai-act-card,
 .ai-chart-card {
-  border: 1px solid var(--bs-border-color, #dee2e6);
+  border: 1px solid var(--bs-border-color);
   border-radius: 0.5rem;
   padding: 0.6rem 0.8rem;
   margin: 0.5rem 0;
@@ -16,7 +16,7 @@
 .ai-act-rows th {
   font-weight: 500;
   padding-inline-end: 0.8rem;
-  color: var(--bs-secondary-color, #6c757d);
+  color: var(--bs-secondary-color);
 }
 
 .ai-act-foot {
@@ -27,11 +27,11 @@
 }
 
 .ai-act-status-confirmed {
-  color: #198754;
+  color: rgb(var(--pal-green-31));
 }
 
 .ai-act-status-failed {
-  color: #dc3545;
+  color: rgb(var(--pal-red-54));
 }
 
 .ai-chart-pie {
@@ -69,7 +69,7 @@
 }
 
 .ai-attach-chip {
-  border: 1px solid var(--bs-border-color, #dee2e6);
+  border: 1px solid var(--bs-border-color);
   border-radius: 1rem;
   padding: 0.1rem 0.6rem;
   font-size: 0.8rem;
@@ -82,7 +82,7 @@
 
 .ai-insight-item {
   padding: 0.35rem 0.6rem;
-  border: 1px solid var(--bs-border-color, #dee2e6);
+  border: 1px solid var(--bs-border-color);
   border-radius: 0.5rem;
   margin-bottom: 0.3rem;
   font-size: 0.9rem;
@@ -116,7 +116,7 @@
   max-width: 100%;
   height: auto;
   border-radius: 0.5rem;
-  border: 1px solid var(--bs-border-color, #dee2e6);
+  border: 1px solid var(--bs-border-color);
 }
 
 .ai-gen-image figcaption {
@@ -135,5 +135,5 @@
   max-height: 120px;
   margin: 0.25rem 0.25rem 0 0;
   border-radius: 0.4rem;
-  border: 1px solid var(--bs-border-color, #dee2e6);
+  border: 1px solid var(--bs-border-color);
 }

@@ -1,5 +1,6 @@
 """HtmlRenderer: converts the generated markdown into a themed, standalone
 HTML document. See this package's __init__.py for the sibling list."""
+from ai.host import theme_mode
 from ai.services.exports.arabic_digits import arabic_html
 
 
@@ -13,7 +14,7 @@ class HtmlRenderer:
         import markdown
         html_content = markdown.markdown(md_text, extensions=['tables', 'fenced_code', 'toc'])
         
-        is_dark = context.get('theme', '').lower() == 'dark'
+        is_dark = theme_mode(context.get('theme', '')) == 'dark'
         
         if is_dark:
             bg_color = "#121212"

@@ -33,7 +33,7 @@ function buildSpendingCategoryDonutHtml(ctx) {
 
     categoryHtml += `
       <div class="si-cat-row d-flex align-items-start ${mbClass}" tabindex="0">
-        <div style="width:40px; height:40px; border-radius:10px; background:rgba(123,147,201,0.05); border:1px solid rgba(123,147,201,0.1); display:flex; align-items:center; justify-content:center; font-size:20px; color:var(--text-primary); margin-right:20px;">
+        <div style="width:40px; height:40px; border-radius:10px; background:rgb(var(--pal-slate-64), 0.05); border:1px solid rgb(var(--pal-slate-64), 0.1); display:flex; align-items:center; justify-content:center; font-size:20px; color:var(--text-primary); margin-right:20px;">
           <i class="bi ${biIcon}"></i>
         </div>
         <div class="flex-grow-1">
@@ -41,7 +41,7 @@ function buildSpendingCategoryDonutHtml(ctx) {
             <span style="font-weight:700; font-size:15px; color:var(--text-primary);"><bdi dir="auto">${wfEsc(cat.name)}</bdi></span>
             <span style="font-weight:800; font-size:15px; color:var(--text-primary); text-align:right;">${fmt(Number(cat.amount_base).toFixed(2))} ${baseCurrencyCode()}</span>
           </div>
-          <div style="width:100%; height:6px; background:rgba(123,147,201,0.1); border-radius:3px; margin-bottom:10px; overflow:hidden;">
+          <div style="width:100%; height:6px; background:rgb(var(--pal-slate-64), 0.1); border-radius:3px; margin-bottom:10px; overflow:hidden;">
             <div class="cat-progress-bar" style="height:100%; width:0%; background:${barColor}; border-radius:3px; transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);" data-target-width="${cat.percentage}%"></div>
           </div>
           <div class="d-flex justify-content-between align-items-center">
@@ -71,16 +71,16 @@ function buildSpendingCategoryDonutHtml(ctx) {
 
   // Custom legend (2 columns)
   const colors = [
-    "#0d6efd",
-    "#198754",
-    "#ffc107",
-    "#dc3545",
-    "#6f42c1",
-    "#0dcaf0",
-    "#fd7e14",
-    "#20c997",
-    "#6610f2",
-    "#d63384",
+    "rgb(var(--pal-blue-52))",
+    "rgb(var(--pal-green-31))",
+    "rgb(var(--pal-yellow-51))",
+    "rgb(var(--pal-red-54))",
+    "rgb(var(--pal-violet-51-b))",
+    "rgb(var(--pal-cyan-50))",
+    "rgb(var(--pal-orange-54))",
+    "rgb(var(--pal-green-46))",
+    "rgb(var(--pal-violet-51))",
+    "rgb(var(--pal-pink-52))",
   ];
   catLabels.forEach((label, idx) => {
     if (idx > 7) return;
@@ -103,7 +103,7 @@ function buildSpendingCategoryDonutHtml(ctx) {
         <div class="col-6 col-sm-6 mb-3">
           <div style="display:flex; justify-content:space-between; align-items:center; font-size:14px; font-weight:500; color:var(--text-primary);" tabindex="0">
             <div style="display:flex; align-items:center; overflow:hidden;">
-              <div style="min-width:12px; height:12px; border-radius:50%; background:#adb5bd; margin-right:10px;"></div>
+              <div style="min-width:12px; height:12px; border-radius:50%; background:rgb(var(--pal-gray-71)); margin-right:10px;"></div>
               <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Others</span>
             </div>
           </div>

@@ -26,13 +26,13 @@
 
 .ai-ws-voice-btn.is-recording {
   color: #fff;
-  background: var(--bs-danger, #dc3545);
-  border-color: var(--bs-danger, #dc3545);
+  background: var(--bs-danger);
+  border-color: var(--bs-danger);
   animation: wf-voice-pulse 1.2s ease-in-out infinite;
 }
 
 .ai-ws-voice-btn.is-speaking {
-  color: var(--text-inverse, #fff);
+  color: var(--text-inverse);
   background: var(--accent-primary);
   border-color: var(--accent-primary);
 }
@@ -93,7 +93,7 @@
 }
 
 .wf-wave[data-mode="recording"] .wf-wave-bars i {
-  background: var(--bs-danger, #dc3545);
+  background: var(--bs-danger);
 }
 
 .wf-wave[data-mode="processing"] .wf-wave-bars i {
@@ -115,11 +115,11 @@
 @keyframes wf-voice-pulse {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgb(220 53 69 / 45%);
+    box-shadow: 0 0 0 0 rgb(var(--pal-red-54), 0.45);
   }
 
   50% {
-    box-shadow: 0 0 0 6px rgb(220 53 69 / 0%);
+    box-shadow: 0 0 0 6px rgb(var(--pal-red-54), 0);
   }
 }
 

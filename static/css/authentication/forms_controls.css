@@ -100,7 +100,7 @@
 /* Submit Button - Enhanced Hover Lift & Glow */
 .btn-submit {
   width: 100%;
-  background: linear-gradient(135deg, var(--wf-auth-accent), #7c3aed);
+  background: linear-gradient(135deg, var(--wf-auth-accent), rgb(var(--pal-violet-58)));
   color: #fff;
   border: none;
   border-radius: 8px;
@@ -118,7 +118,7 @@
 }
 
 .btn-submit:hover {
-  background: linear-gradient(135deg, var(--wf-auth-accent-hover), #8b5cf6);
+  background: linear-gradient(135deg, var(--wf-auth-accent-hover), rgb(var(--pal-violet-66)));
   box-shadow: 0 6px 20px var(--wf-auth-accent-glow);
   transform: translateY(-2px);
 }

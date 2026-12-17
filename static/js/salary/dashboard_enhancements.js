@@ -33,7 +33,7 @@ async function _renderDashboardEnhancements() {
                         ${(parseFloat(c.amount) || 0).toLocaleString(getNumberLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </td>
                     <td>
-                        <span style="color:${c.days_left <= 7 ? "var(--accent-danger)" : c.days_left <= 30 ? "#f59e0b" : "var(--accent-green)"};font-weight:700">
+                        <span style="color:${c.days_left <= 7 ? "var(--accent-danger)" : c.days_left <= 30 ? "rgb(var(--pal-amber-50-b))" : "var(--accent-green)"};font-weight:700">
                             ${c.days_left}d
                         </span>
                     </td>

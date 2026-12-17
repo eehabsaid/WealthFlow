@@ -10,7 +10,7 @@ function buildRiskWhatIfScoreHtml(item) {
       <span class="badge bg-success" data-i18n="risk_analysis_whatif_already_met"></span>
     </div>`;
   }
-  const color = item.change > 0 ? "#ff6b6b" : "#34c759";
+  const color = item.change > 0 ? "rgb(var(--pal-red-71))" : "rgb(var(--pal-green-49-b))";
   const sign = item.change > 0 ? "+" : "";
   return `<div class="p-2 rounded" style="background:var(--bg-primary);">
       <div class="mb-1" style="color:var(--text-primary); font-size:0.85em;" data-i18n="risk_analysis_score_label"></div>

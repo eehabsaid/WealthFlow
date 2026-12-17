@@ -21,14 +21,12 @@ function buildPerformanceChart({ canvasId, label, timeseries, valueKey, labelKey
   const maShortSeries = timeseries.map((item) => item.ma_short ?? null);
   const maLongSeries = timeseries.map((item) => item.ma_long ?? null);
 
-  const textColor =
-    getComputedStyle(document.documentElement).getPropertyValue("--text-secondary").trim() ||
-    "#a1a1aa";
+  const textColor = "var(--text-secondary)";
 
   const ctx = canvas.getContext("2d");
   const gradient = ctx.createLinearGradient(0, 0, 0, 260);
-  gradient.addColorStop(0, mainColor.replace("1)", "0.25)"));
-  gradient.addColorStop(1, mainColor.replace("1)", "0.0)"));
+  gradient.addColorStop(0, themeColorAlpha(mainColor, 0.25));
+  gradient.addColorStop(1, themeColorAlpha(mainColor, 0));
 
   return new Chart(canvas, {
     type: "line",
@@ -49,7 +47,7 @@ function buildPerformanceChart({ canvasId, label, timeseries, valueKey, labelKey
         {
           label: "MA Short (7D)",
           data: maShortSeries,
-          borderColor: "rgba(245, 158, 11, 0.9)",
+          borderColor: "rgb(var(--pal-amber-50-b), 0.9)",
           borderWidth: 1.5,
           borderDash: [5, 5],
           pointRadius: 0,
@@ -58,7 +56,7 @@ function buildPerformanceChart({ canvasId, label, timeseries, valueKey, labelKey
         {
           label: "MA Long (30D)",
           data: maLongSeries,
-          borderColor: "rgba(6, 182, 212, 0.9)",
+          borderColor: "rgb(var(--pal-cyan-43), 0.9)",
           borderWidth: 1.5,
           borderDash: [3, 3],
           pointRadius: 0,
@@ -79,9 +77,9 @@ function buildPerformanceChart({ canvasId, label, timeseries, valueKey, labelKey
         },
         tooltip: {
           padding: 10,
-          backgroundColor: "rgba(15, 23, 42, 0.9)",
-          titleColor: "#f8fafc",
-          bodyColor: "#f8fafc",
+          backgroundColor: "rgb(var(--pal-navy-11-b), 0.9)",
+          titleColor: "rgb(var(--pal-slate-98-b))",
+          bodyColor: "rgb(var(--pal-slate-98-b))",
           borderColor: "rgba(255, 255, 255, 0.1)",
           borderWidth: 1,
           callbacks: {
@@ -129,7 +127,7 @@ function renderGoldChart(goldObj, goldTimeframe) {
     timeseries: filtered,
     valueKey: "carat_24k",
     labelKey: "date",
-    mainColor: "rgba(139, 92, 246, 1)",
+    mainColor: "rgb(var(--pal-violet-66))",
   });
 }
 
@@ -142,7 +140,7 @@ function renderCurrencyChart(currObj, currencyTimeframe, selectedCurrency) {
     timeseries: filtered,
     valueKey: "mid_rate",
     labelKey: "date",
-    mainColor: "rgba(139, 92, 246, 1)",
+    mainColor: "rgb(var(--pal-violet-66))",
   });
 }
 

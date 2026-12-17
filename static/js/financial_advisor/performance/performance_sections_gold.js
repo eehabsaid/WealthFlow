@@ -132,7 +132,7 @@ function buildGoldChartExposureRow(ctx) {
                     <div class="fs-5 fw-bold ${(impact7d ?? 0) >= 0 ? "text-success" : "text-danger"}">
                       ${impact7d === null ? _perfNa() : formatImpactBase(impact7d)}
                     </div>
-                    <div class="rounded p-2" style="background:${(impact7d ?? 0) >= 0 ? "rgba(34, 197, 94, 0.15)" : "rgba(239, 68, 68, 0.15)"};">
+                    <div class="rounded p-2" style="background:${(impact7d ?? 0) >= 0 ? "rgb(var(--pal-green-45-b), 0.15)" : "rgb(var(--pal-red-60), 0.15)"};">
                       <i class="bi ${(impact7d ?? 0) >= 0 ? "bi-arrow-up-right text-success" : "bi-arrow-down-right text-danger"} fs-5"></i>
                     </div>
                   </div>
@@ -145,7 +145,7 @@ function buildGoldChartExposureRow(ctx) {
                     <div class="fs-5 fw-bold ${(impact30d ?? 0) >= 0 ? "text-success" : "text-danger"}">
                       ${impact30d === null ? _perfNa() : formatImpactBase(impact30d)}
                     </div>
-                    <div class="rounded p-2" style="background:${(impact30d ?? 0) >= 0 ? "rgba(34, 197, 94, 0.15)" : "rgba(239, 68, 68, 0.15)"};">
+                    <div class="rounded p-2" style="background:${(impact30d ?? 0) >= 0 ? "rgb(var(--pal-green-45-b), 0.15)" : "rgb(var(--pal-red-60), 0.15)"};">
                       <i class="bi ${(impact30d ?? 0) >= 0 ? "bi-arrow-up-right text-success" : "bi-arrow-down-right text-danger"} fs-5"></i>
                     </div>
                   </div>

@@ -32,7 +32,12 @@ async function renderTranslationCoverage() {
     return { lang, translated, missing, empty, coverage };
   });
 
-  const barColor = (pct) => (pct >= 95 ? "#198754" : pct >= 80 ? "#fd7e14" : "#dc3545");
+  const barColor = (pct) =>
+    pct >= 95
+      ? "rgb(var(--pal-green-31))"
+      : pct >= 80
+        ? "rgb(var(--pal-orange-54))"
+        : "rgb(var(--pal-red-54))";
 
   const cards = stats
     .map(
@@ -43,7 +48,7 @@ async function renderTranslationCoverage() {
                 <strong>${s.lang.toUpperCase()}</strong>
                 <strong>${s.coverage}%</strong>
             </div>
-            <div style="height:18px;background:#e5e7eb;border-radius:20px;overflow:hidden;margin-bottom:10px">
+            <div style="height:18px;background:rgb(var(--pal-slate-91));border-radius:20px;overflow:hidden;margin-bottom:10px">
                 <div style="width:${s.coverage}%;height:100%;background:${barColor(s.coverage)};transition:width .4s"></div>
             </div>
             <div style="font-size:12px;color:var(--text-secondary)">${s.translated} / ${allKeys.length}</div>
@@ -57,12 +62,12 @@ async function renderTranslationCoverage() {
         <tr>
             <td><strong>${s.lang.toUpperCase()}</strong></td>
             <td>${allKeys.length}</td>
-            <td style="color:#198754;font-weight:600">${s.translated}</td>
-            <td style="color:#fd7e14;font-weight:600">${s.empty}</td>
-            <td style="color:#dc3545;font-weight:600">${s.missing}</td>
+            <td style="color:rgb(var(--pal-green-31));font-weight:600">${s.translated}</td>
+            <td style="color:rgb(var(--pal-orange-54));font-weight:600">${s.empty}</td>
+            <td style="color:rgb(var(--pal-red-54));font-weight:600">${s.missing}</td>
             <td>
                 <div style="display:flex;align-items:center;gap:10px">
-                    <div style="width:180px;height:14px;background:#e5e7eb;border-radius:20px;overflow:hidden">
+                    <div style="width:180px;height:14px;background:rgb(var(--pal-slate-91));border-radius:20px;overflow:hidden">
                         <div style="width:${s.coverage}%;height:100%;background:${barColor(s.coverage)}"></div>
                     </div>
                     <strong>${s.coverage}%</strong>
@@ -118,14 +123,14 @@ async function showMissingTranslationsReport() {
                 <div style="display:flex;justify-content:space-between;margin-bottom:10px">
                     <strong>${lang.toUpperCase()}</strong>
                     <span>
-                        <span data-i18n="report_missing">Missing</span>: <strong style="color:#dc3545">${missing.length}</strong>
-                        | <span data-i18n="report_empty">Empty</span>: <strong style="color:#fd7e14">${empty.length}</strong>
+                        <span data-i18n="report_missing">Missing</span>: <strong style="color:rgb(var(--pal-red-54))">${missing.length}</strong>
+                        | <span data-i18n="report_empty">Empty</span>: <strong style="color:rgb(var(--pal-orange-54))">${empty.length}</strong>
                     </span>
                 </div>
                 ${
                   missing.length
                     ? `<div style="margin-bottom:8px">
-                    <div style="font-weight:600;color:#dc3545;margin-bottom:4px" data-i18n="report_missing_keys">Missing Keys</div>
+                    <div style="font-weight:600;color:rgb(var(--pal-red-54));margin-bottom:4px" data-i18n="report_missing_keys">Missing Keys</div>
                     <textarea class="form-control" rows="5" readonly>${missing.join("\n")}</textarea>
                 </div>`
                     : ""
@@ -133,12 +138,12 @@ async function showMissingTranslationsReport() {
                 ${
                   empty.length
                     ? `<div>
-                    <div style="font-weight:600;color:#fd7e14;margin-bottom:4px" data-i18n="report_empty_keys">Empty Keys</div>
+                    <div style="font-weight:600;color:rgb(var(--pal-orange-54));margin-bottom:4px" data-i18n="report_empty_keys">Empty Keys</div>
                     <textarea class="form-control" rows="5" readonly>${empty.join("\n")}</textarea>
                 </div>`
                     : ""
                 }
-                ${!missing.length && !empty.length ? `<div style="color:#198754;font-weight:600">✓ <span data-i18n="report_complete">Complete</span></div>` : ""}
+                ${!missing.length && !empty.length ? `<div style="color:rgb(var(--pal-green-31));font-weight:600">✓ <span data-i18n="report_complete">Complete</span></div>` : ""}
             </div>`;
     })
     .join("");

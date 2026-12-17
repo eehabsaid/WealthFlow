@@ -7,7 +7,7 @@ function _renderSidebarFooter(sidebar) {
                style="width:36px;height:36px;border-radius:50%;object-fit:cover;
                       border:2px solid var(--border-color);flex-shrink:0">`
     : `<div style="width:36px;height:36px;border-radius:50%;
-                       background:linear-gradient(135deg,var(--accent-primary),#0f45c8);
+                       background:linear-gradient(135deg,var(--accent-primary),rgb(var(--pal-blue-42)));
                        display:flex;align-items:center;justify-content:center;
                        font-size:15px;font-weight:700;color:#fff;flex-shrink:0">
                ${uName.charAt(0).toUpperCase()}
@@ -44,10 +44,10 @@ function _renderSidebarFooter(sidebar) {
         </div>
         <button onclick="window.doLogout && window.doLogout()"
                 style="width:100%;display:flex;align-items:center;gap:9px;padding:8px 12px;
-                       border:none;background:none;color:var(--accent-red,#ff4d6d);cursor:pointer;
+                       border:none;background:none;color:var(--accent-red);cursor:pointer;
                        border-radius:8px;font-size:13.5px;font-weight:600;
                        transition:background .15s;margin-top:2px"
-                onmouseenter="this.style.background='rgba(255,77,109,0.1)'"
+                onmouseenter="this.style.background='rgb(var(--pal-rose-65), 0.1)'"
                 onmouseleave="this.style.background='none'">
             <i class="bi bi-box-arrow-left" style="font-size:16px"></i>
             <span class="nav-text" data-i18n="nav_logout">Logout</span>

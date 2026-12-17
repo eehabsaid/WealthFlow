@@ -28,7 +28,7 @@ async function scrapePropertyRates(baselineOnly = false) {
         if (liveSuccess) {
           badge.innerHTML = `<span style="color:var(--accent-green)"><i class="bi bi-check-circle-fill"></i> ${scrapeCountText("scrape_badge_live", "Aqarmap live — {n} districts", data.districts)}</span>`;
         } else {
-          badge.innerHTML = `<span style="color:var(--accent-yellow,#f5a623)"><i class="bi bi-exclamation-triangle-fill"></i> ${scrapeCountText("scrape_badge_baseline", "Scrape failed — baseline used ({n} districts)", data.districts)}</span>`;
+          badge.innerHTML = `<span style="color:var(--accent-yellow)"><i class="bi bi-exclamation-triangle-fill"></i> ${scrapeCountText("scrape_badge_baseline", "Scrape failed — baseline used ({n} districts)", data.districts)}</span>`;
         }
       }
       showToast(

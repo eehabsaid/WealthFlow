@@ -79,7 +79,7 @@ async function _renderSalaryReport(selectedYear = "", selectedCompany = "") {
         if (typeof applyTranslations === 'function') applyTranslations();
       ">
         <div class="card-body text-center" style="padding:12px;">
-          <span style="color:var(--bs-primary, #0d6efd); font-weight:600; font-size:14px;" data-i18n-key="show_all_rows" data-i18n-params='{"count": ${by_year.length}}'></span>
+          <span style="color:var(--bs-primary); font-weight:600; font-size:14px;" data-i18n-key="show_all_rows" data-i18n-params='{"count": ${by_year.length}}'></span>
         </div>
       </div>
     `
@@ -136,9 +136,9 @@ async function _renderSalaryReport(selectedYear = "", selectedCompany = "") {
         </div>`;
 
   _drawBarChart("salaryTrendChart", years, [
-    { label: t("paid", "Paid"), data: paid, color: "#1a6ef5" },
-    { label: t("bonus", "Bonus"), data: bonus, color: "#10b981" },
-    { label: t("expected", "Net"), data: exp, color: "#f59e0b" },
+    { label: t("paid", "Paid"), data: paid, color: "rgb(var(--pal-blue-53))" },
+    { label: t("bonus", "Bonus"), data: bonus, color: "rgb(var(--pal-green-39))" },
+    { label: t("expected", "Net"), data: exp, color: "rgb(var(--pal-amber-50-b))" },
   ]);
   applyTranslations();
 }

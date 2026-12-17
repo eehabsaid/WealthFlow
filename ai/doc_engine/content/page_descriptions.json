@@ -256,7 +256,7 @@
     "purpose": "Capture screenshots of the app and generate the User, Admin and Technical guides from them.",
     "steps": [
       "Open Settings > Documentation.",
-      "Under Screenshot Capture choose the Language, Theme and Device Category, then click Capture Screenshots; the Capture Progress shows the page and step being captured, and Cancel stops it.",
+      "Under Screenshot Capture choose the Language, the Theme (Current, any theme in the list or All Themes; a new theme file appears here by itself) and Device Category, then click Capture Screenshots; the Capture Progress shows the page and step being captured, and Cancel stops it.",
       "Under Documentation Generation click Generate All Documents to build the User Guide, Admin Guide and Technical Guide from the existing screenshots.",
       "Use Open Screenshot Folder and Generated Folder to find the files, and Execution History to see earlier runs."
     ]

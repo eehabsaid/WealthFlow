@@ -20,15 +20,14 @@ function renderPerformanceView(container) {
   const goldTrend30 = gold.trend_30d ?? null;
   const goldTrend7Icon = (goldTrend7 ?? 0) >= 0 ? "bi-arrow-up-right" : "bi-arrow-down-right";
   const goldTrend7BadgeBg =
-    (goldTrend7 ?? 0) >= 0 ? "rgba(34, 197, 94, 0.15)" : "rgba(239, 68, 68, 0.15)";
-  const goldTrend7BadgeColor =
-    (goldTrend7 ?? 0) >= 0 ? "var(--accent-green, #22c55e)" : "var(--accent-red, #ef4444)";
+    (goldTrend7 ?? 0) >= 0 ? "rgb(var(--pal-green-45-b), 0.15)" : "rgb(var(--pal-red-60), 0.15)";
+  const goldTrend7BadgeColor = (goldTrend7 ?? 0) >= 0 ? "var(--accent-green)" : "var(--accent-red)";
 
   const goldTrend30Icon = (goldTrend30 ?? 0) >= 0 ? "bi-arrow-up-right" : "bi-arrow-down-right";
   const goldTrend30BadgeBg =
-    (goldTrend30 ?? 0) >= 0 ? "rgba(34, 197, 94, 0.15)" : "rgba(239, 68, 68, 0.15)";
+    (goldTrend30 ?? 0) >= 0 ? "rgb(var(--pal-green-45-b), 0.15)" : "rgb(var(--pal-red-60), 0.15)";
   const goldTrend30BadgeColor =
-    (goldTrend30 ?? 0) >= 0 ? "var(--accent-green, #22c55e)" : "var(--accent-red, #ef4444)";
+    (goldTrend30 ?? 0) >= 0 ? "var(--accent-green)" : "var(--accent-red)";
 
   const exposure = gold.exposure || {};
   const impact7d = exposure.impact_7d ?? null;

@@ -19,7 +19,7 @@ function _buildCashFlowTimelineHtml(timeline) {
           );
           const maturityBadgeHtml = hasCertificateMaturity
             ? `
-          <span style="background:rgba(0, 168, 107, 0.15); color:#00e676; padding:2px 8px; border-radius:12px; font-size:11px; margin-left:8px; font-weight:600;" data-i18n="cash_flow_event_certificate_maturity"></span>
+          <span style="background:rgb(var(--pal-green-33), 0.15); color:rgb(var(--pal-green-45)); padding:2px 8px; border-radius:12px; font-size:11px; margin-left:8px; font-weight:600;" data-i18n="cash_flow_event_certificate_maturity"></span>
         `
             : "";
 
@@ -116,7 +116,7 @@ function _buildCashFlowTimelineHtml(timeline) {
       if (typeof applyTranslations === 'function') applyTranslations();
     ">
       <div class="card-body text-center" style="padding:12px;">
-        <span style="color:var(--bs-primary, #0d6efd); font-weight:600; font-size:14px;" data-i18n-key="cash_flow_show_all_months" data-i18n-params='{"count": ${timeline.length}}'></span>
+        <span style="color:var(--bs-primary); font-weight:600; font-size:14px;" data-i18n-key="cash_flow_show_all_months" data-i18n-params='{"count": ${timeline.length}}'></span>
       </div>
     </div>
   `

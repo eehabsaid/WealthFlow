@@ -71,25 +71,25 @@
 .exp-method-cash {
   color: var(--accent-green);
   background: var(--accent-emerald-light);
-  border-color: rgb(0 214 143 / 25%);
+  border-color: rgb(var(--pal-green-42), 0.25);
 }
 
 .exp-method-card {
   color: var(--accent-primary);
   background: var(--accent-light);
-  border-color: rgb(26 110 245 / 25%);
+  border-color: rgb(var(--pal-blue-53), 0.25);
 }
 
 .exp-method-bank {
   color: var(--accent-cyan);
-  background: rgb(0 180 216 / 14%);
-  border-color: rgb(0 180 216 / 25%);
+  background: rgb(var(--pal-cyan-42), 0.14);
+  border-color: rgb(var(--pal-cyan-42), 0.25);
 }
 
 .exp-method-bank-transfer {
   color: var(--accent-purple);
-  background: rgb(114 9 183 / 14%);
-  border-color: rgb(114 9 183 / 25%);
+  background: rgb(var(--pal-purple-38), 0.14);
+  border-color: rgb(var(--pal-purple-38), 0.25);
 }
 
 /* Amount: tabular numerals, currency code muted */

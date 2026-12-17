@@ -7,6 +7,15 @@
 let docHistorySortCol = "date";
 let docHistorySortAsc = false;
 
+function documentationThemeOptionsHtml() {
+  return window.WFTheme.themes
+    .map(
+      (theme) =>
+        `<option value="${theme.id}" data-i18n="theme_name_${theme.id}">${theme.id}</option>`
+    )
+    .join("");
+}
+
 function buildDocumentationSettingsLayoutHtml() {
   return `
         <div class="row g-4">
@@ -28,8 +37,7 @@ function buildDocumentationSettingsLayoutHtml() {
                         <label class="form-label" style="color:var(--text-primary); font-weight:500;" data-i18n="doc_engine_theme">Theme</label>
                         <select id="docTheme" class="form-select" style="background:var(--bg-primary); color:var(--text-primary); border:1px solid var(--border-color);">
                             <option value="current" data-i18n="doc_theme_current">Current Theme</option>
-                            <option value="dark" data-i18n="doc_theme_dark">Dark</option>
-                            <option value="light" data-i18n="doc_theme_light">Light</option>
+                            ${documentationThemeOptionsHtml()}
                             <option value="ALL" data-i18n="doc_theme_all">All Themes</option>
                         </select>
                     </div>

@@ -6,7 +6,7 @@
 
 const AIChart = (() => {
   const esc = (t) => (typeof _escapeHtml === "function" ? _escapeHtml(t) : String(t));
-  const COLORS = ["#0d6efd", "#198754", "#fd7e14", "#6f42c1", "#dc3545", "#20c997"];
+  const COLORS = ["rgb(var(--pal-blue-52))", "rgb(var(--pal-green-31))", "rgb(var(--pal-orange-54))", "rgb(var(--pal-violet-51-b))", "rgb(var(--pal-red-54))", "rgb(var(--pal-green-46))"];
   const W = 520;
   const H = 220;
   const PAD = { l: 52, r: 12, t: 12, b: 40 };

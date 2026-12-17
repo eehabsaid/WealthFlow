@@ -37,7 +37,7 @@ function _renderCommitmentsRiskPanel(analysis) {
   const incompleteHtml = incomplete
     ? _commitmentsReasonRow(
         "bi-info-circle",
-        "var(--info-color, #3498db)",
+        "rgb(var(--pal-sky-53))",
         _commitmentsFillParams(t("commitments_risk_incomplete"), {
           count: analysis.unconverted_count || 0,
           currencies: (analysis.unconverted_currencies || []).join(", "),
@@ -51,7 +51,7 @@ function _renderCommitmentsRiskPanel(analysis) {
           .map((r) =>
             _commitmentsReasonRow(
               "bi-exclamation-circle",
-              "var(--warning-color, #f39c12)",
+              "rgb(var(--pal-amber-51))",
               _commitmentsFillParams(t(r.key), r.params),
               "var(--text-primary)"
             )
@@ -59,7 +59,7 @@ function _renderCommitmentsRiskPanel(analysis) {
           .join("")
       : _commitmentsReasonRow(
           "bi-check-circle",
-          "var(--success-color, #2ecc71)",
+          "rgb(var(--pal-green-49))",
           t("commitments_risk_clear"),
           "var(--text-secondary)"
         );

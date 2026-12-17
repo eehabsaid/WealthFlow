@@ -139,7 +139,7 @@ function _incomeDrawMulti(D, c1, c2) {
         labels: asc.map((s) => String(s.year)),
         datasets: [
           bar(t("income_total", "Total income"), "total", tc.up),
-          bar(t("income_expenses_kpi", "Expenses"), "expense", "#ef4444"),
+          bar(t("income_expenses_kpi", "Expenses"), "expense", "rgb(var(--pal-red-60))"),
           {
             type: "line",
             label: `${t("income_total_saving", "Total saving")} →`,

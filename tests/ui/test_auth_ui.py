@@ -13,6 +13,8 @@ Run with:
 import allure
 import pytest
 
+from tests.core.themes import theme_ids
+
 LOGIN_URL = "/accounts/login/"
 SIGNUP_URL = "/accounts/signup/"
 FORGOT_PASSWORD_URL = "/accounts/forgot-password/"
@@ -64,7 +66,7 @@ class TestAuthUI:
         )
 
     @allure.story("Login page")
-    @allure.title("Theme toggle switches the page's data-theme attribute")
+    @allure.title("Theme toggle cycles through every registered theme")
     @allure.severity(allure.severity_level.NORMAL)
     def test_theme_toggle_switches_theme(self, page, base_url):
         with allure.step(f"Navigate to {LOGIN_URL}"):
@@ -75,17 +77,16 @@ class TestAuthUI:
             theme_before = _current_theme(page)
             allure.attach(str(theme_before), name="theme-before", attachment_type=allure.attachment_type.TEXT)
 
-        with allure.step("Click the theme toggle button"):
-            page.locator(THEME_TOGGLE_SELECTOR).click()
-            page.wait_for_timeout(500)
+        seen = [theme_before]
+        with allure.step("Click the theme toggle once per registered theme"):
+            for _ in theme_ids():
+                page.locator(THEME_TOGGLE_SELECTOR).click()
+                page.wait_for_timeout(300)
+                seen.append(_current_theme(page))
+            allure.attach(", ".join(seen), name="themes-visited", attachment_type=allure.attachment_type.TEXT)
 
-        with allure.step("Record theme after toggling"):
-            theme_after = _current_theme(page)
-            allure.attach(str(theme_after), name="theme-after", attachment_type=allure.attachment_type.TEXT)
-
-        assert theme_after != theme_before, (
-            f"Theme toggle had no effect: data-theme stayed '{theme_before}'"
-        )
+        assert set(seen) == set(theme_ids()), f"Toggle did not visit every theme: {seen}"
+        assert seen[-1] == theme_before, "Toggle did not come back to the first theme after a full cycle"
 
     @allure.story("Signup page")
     @allure.title("Signup card renders with the expected width")

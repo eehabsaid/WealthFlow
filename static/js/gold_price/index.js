@@ -46,7 +46,7 @@ async function renderGoldPrice() {
         .map(
           ([key, meta]) => `
                 <div class="col-6 col-md-3">
-                    <div class="kpi-card" style="--kpi-accent:${wfEsc(meta.color)};--kpi-bg:rgba(255,209,102,0.08);text-align:center;border-color:${wfEsc(meta.color)}44">
+                    <div class="kpi-card" style="--kpi-accent:${wfEsc(meta.color)};--kpi-bg:rgb(var(--pal-amber-70), 0.08);text-align:center;border-color:color-mix(in srgb, ${wfEsc(meta.color)} 26.7%, transparent)">
                         <div style="font-size:28px;margin-bottom:4px">🥇</div>
                         <div class="kpi-label carat-ink" style="--carat:${wfEsc(meta.color)};color:${wfEsc(meta.color)}">${meta.label_en} — ${wfEsc(meta.label)}</div>
                         <div style="font-size:10px;color:var(--text-muted);margin-bottom:2px" ${isSpot ? spotAttrs("gold_currency_per_gram") : 'data-i18n="egp_per_gram"'}>${egpPerGramText}</div>

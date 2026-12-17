@@ -3,43 +3,6 @@
   --font-family-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
   --font-family-body: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 
-  /* Color Palette (Dark Blue Theme Base Tokens) */
-  --bg-primary: #0a0f1e; /* Deep Midnight Dark Blue */
-  --bg-secondary: #0d1530; /* Rich Dark Royal Blue Surface */
-  --bg-tertiary: #111d3d; /* Medium Dark Blue Container */
-  --bg-glass: rgb(13 21 48 / 85%);
-  --bg-card: rgb(13 21 48 / 78%);
-  --bg-card-hover: #16264f;
-
-  --border-color: #1e3a6e;
-  --border-strong: #2d56a3;
-  --border-glow: rgb(26 110 245 / 40%);
-
-  --accent-primary: #1a6ef5; /* Vibrant WealthFlow Blue */
-  --accent-hover: #2d7fff;
-  --accent-light: rgb(26 110 245 / 16%);
-  --accent-glow: rgb(26 110 245 / 30%);
-
-  --accent-emerald: #00d68f;
-  --accent-green: #00d68f;
-  --accent-emerald-light: rgb(0 214 143 / 14%);
-
-  --accent-amber: #ffd166;
-  --accent-yellow: #ffd166;
-  --accent-amber-light: rgb(255 209 102 / 14%);
-
-  --accent-rose: #ff4d6d;
-  --accent-red: #ff4d6d;
-  --accent-rose-light: rgb(255 77 109 / 14%);
-
-  --accent-cyan: #00b4d8;
-  --accent-purple: #7209b7;
-
-  --text-primary: #e8f0fe; /* Ice Blue Tinted White */
-  --text-secondary: #7b93c9; /* Periwinkle Muted Blue */
-  --text-muted: #4a6399; /* Slate Blue Muted */
-  --text-inverse: #fff;
-
   --sidebar-width: 250px;
 
   /* Layout & Geometry */
@@ -49,12 +12,6 @@
   --radius-lg: 16px;
   --radius-xl: 24px;
   --radius-full: 9999px;
-
-  /* Elevation Shadows */
-  --shadow-sm: 0 2px 4px 0 rgb(0 0 0 / 25%);
-  --shadow-md: 0 4px 14px -2px rgb(0 0 0 / 35%);
-  --shadow-lg: 0 12px 36px -4px rgb(0 0 0 / 45%);
-  --shadow-card: 0 10px 30px -8px rgb(0 0 0 / 40%);
 
   /* Animation Easings */
   --ease-out-smooth: cubic-bezier(0.16, 1, 0.3, 1);

@@ -115,7 +115,7 @@
   padding: 6px 10px;
   border-radius: 999px;
   border: 1px solid var(--border-color);
-  background: rgb(26 110 245 / 10%);
+  background: rgb(var(--pal-blue-53), 0.1);
   color: var(--text-primary);
   font-size: 12px;
   font-weight: 700;

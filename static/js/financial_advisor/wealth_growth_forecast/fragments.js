@@ -23,7 +23,7 @@ function _buildWealthGrowthFragments(payload) {
       const card = scenarioCards[key] || {};
       return `
       <div class="col-12 col-md-4">
-        <div class="asset-summary-card h-100" style="background:var(--bg-tertiary); border-color:rgba(26,110,245,0.25); box-shadow:0 0 0 1px rgba(255,255,255,0.02) inset;">
+        <div class="asset-summary-card h-100" style="background:var(--bg-tertiary); border-color:rgb(var(--pal-blue-53), 0.25); box-shadow:0 0 0 1px rgba(255,255,255,0.02) inset;">
           <div class="asset-summary-label" style="color:var(--text-primary); font-weight:700;" data-i18n="${_scenarioTitle(key)}"></div>
           <div style="color:var(--text-primary); font-size:12px; margin-bottom:8px; opacity:0.9;" data-i18n="wealth_growth_scenario_label"></div>
           <div class="asset-summary-value" style="font-size:1.5rem; color:var(--text-primary);">${faMoney(card.forecast)}</div>
@@ -45,7 +45,7 @@ function _buildWealthGrowthFragments(payload) {
       const item = breakdown[key] || {};
       return `
       <div class="col-12 col-md-6 col-xl-3">
-        <div class="asset-summary-card h-100" style="background:var(--bg-tertiary); border-color:rgba(26,110,245,0.18); box-shadow:0 0 0 1px rgba(255,255,255,0.02) inset;">
+        <div class="asset-summary-card h-100" style="background:var(--bg-tertiary); border-color:rgb(var(--pal-blue-53), 0.18); box-shadow:0 0 0 1px rgba(255,255,255,0.02) inset;">
           <div class="asset-summary-label" style="color:var(--text-primary); font-weight:700;" data-i18n="${_wealthComponentTitle(key)}"></div>
           <div style="display:grid;gap:6px;">
             <div style="color:var(--text-primary);"><span style="font-weight:600;" data-i18n="wealth_growth_current"></span>: ${faMoney(item.current)}</div>
@@ -57,19 +57,19 @@ function _buildWealthGrowthFragments(payload) {
                 const pct = item.growth_pct || 0;
                 if (pct > 0) {
                   return (
-                    '<span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:6px;background:rgba(32,201,151,0.15);color:#20c997;font-size:12px;font-weight:600;"><i class="bi bi-arrow-up-short" style="margin-inline-end:2px;font-size:14px;"></i>+' +
+                    '<span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:6px;background:rgb(var(--pal-green-46), 0.15);color:rgb(var(--pal-green-46));font-size:12px;font-weight:600;"><i class="bi bi-arrow-up-short" style="margin-inline-end:2px;font-size:14px;"></i>+' +
                     fmtPct(pct) +
                     "</span>"
                   );
                 } else if (pct < 0) {
                   return (
-                    '<span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:6px;background:rgba(220,53,69,0.15);color:#dc3545;font-size:12px;font-weight:600;"><i class="bi bi-arrow-down-short" style="margin-inline-end:2px;font-size:14px;"></i>' +
+                    '<span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:6px;background:rgb(var(--pal-red-54), 0.15);color:rgb(var(--pal-red-54));font-size:12px;font-weight:600;"><i class="bi bi-arrow-down-short" style="margin-inline-end:2px;font-size:14px;"></i>' +
                     fmtPct(pct) +
                     "</span>"
                   );
                 } else {
                   return (
-                    '<span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:6px;background:rgba(108,117,125,0.15);color:#adb5bd;font-size:12px;font-weight:600;"><i class="bi bi-dash" style="margin-inline-end:2px;font-size:14px;"></i>' +
+                    '<span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:6px;background:rgb(var(--pal-gray-46), 0.15);color:rgb(var(--pal-gray-71));font-size:12px;font-weight:600;"><i class="bi bi-dash" style="margin-inline-end:2px;font-size:14px;"></i>' +
                     fmtPct(pct) +
                     "</span>"
                   );

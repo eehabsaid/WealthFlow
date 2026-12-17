@@ -34,17 +34,17 @@ document.addEventListener("DOMContentLoaded", () => {
     score = Math.min(score, 100);
 
     let labelKey = "auth_str_weak";
-    let color = "#ff4d6d";
+    let color = "rgb(var(--pal-rose-65))";
 
     if (score >= 85) {
       labelKey = "auth_str_very_strong";
-      color = "#8b5cf6";
+      color = "rgb(var(--pal-violet-66))";
     } else if (score >= 65) {
       labelKey = "auth_str_strong";
-      color = "#00d68f";
+      color = "rgb(var(--pal-green-42))";
     } else if (score >= 40) {
       labelKey = "auth_str_medium";
-      color = "#f59e0b";
+      color = "rgb(var(--pal-amber-50-b))";
     }
 
     return { score, labelKey, color };

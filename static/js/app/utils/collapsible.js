@@ -53,7 +53,7 @@ function initCollapsibleTables() {
     ].join(";");
 
     const span = document.createElement("span");
-    span.style.cssText = "color:var(--accent-primary,#0d6efd);font-weight:600;font-size:14px;";
+    span.style.cssText = "color:var(--accent-primary);font-weight:600;font-size:14px;";
     _fillLabel(span, "show_all_rows", allRows.length);
     btn.appendChild(span);
 

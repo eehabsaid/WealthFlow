@@ -4,11 +4,11 @@
 
 (function () {
   const COLOR_PALETTE = [
-    { border: "rgba(26, 110, 245, 1)", bg: "rgba(26, 110, 245, 0.12)" }, // Blue / Primary
-    { border: "rgba(255, 209, 102, 1)", bg: "rgba(255, 209, 102, 0.12)" }, // Yellow
-    { border: "rgba(255, 77, 109, 1)", bg: "rgba(255, 77, 109, 0.12)" }, // Red
-    { border: "rgba(0, 214, 143, 1)", bg: "rgba(0, 214, 143, 0.12)" }, // Green
-    { border: "rgba(168, 85, 247, 1)", bg: "rgba(168, 85, 247, 0.12)" }, // Purple
+    { border: "rgb(var(--pal-blue-53))", bg: "rgb(var(--pal-blue-53), 0.12)" }, // Blue / Primary
+    { border: "rgb(var(--pal-amber-70))", bg: "rgb(var(--pal-amber-70), 0.12)" }, // Yellow
+    { border: "rgb(var(--pal-rose-65))", bg: "rgb(var(--pal-rose-65), 0.12)" }, // Red
+    { border: "rgb(var(--pal-green-42))", bg: "rgb(var(--pal-green-42), 0.12)" }, // Green
+    { border: "rgb(var(--pal-purple-65))", bg: "rgb(var(--pal-purple-65), 0.12)" }, // Purple
   ];
 
   function _renderScenarioPlannerChart(payload) {
@@ -24,11 +24,9 @@
 
     const direction = typeof _pageDirection === "function" ? _pageDirection() : "ltr";
     const isRTL = direction === "rtl";
-    const primaryText =
-      typeof _themeColor === "function" ? _themeColor("--text-primary", "#e8f0fe") : "#e8f0fe";
-    const secondaryText =
-      typeof _themeColor === "function" ? _themeColor("--text-secondary", "#7b93c9") : "#7b93c9";
-    const gridColor = "rgba(123, 147, 201, 0.16)";
+    const primaryText = "var(--text-primary)";
+    const secondaryText = "var(--text-secondary)";
+    const gridColor = "rgb(var(--pal-slate-64), 0.16)";
 
     canvas.setAttribute("dir", direction);
     canvas.style.direction = direction;
@@ -52,8 +50,8 @@
     datasets.push({
       label: baselineLabel,
       data: basePoints,
-      borderColor: "rgba(123, 147, 201, 0.8)",
-      backgroundColor: "rgba(123, 147, 201, 0.05)",
+      borderColor: "rgb(var(--pal-slate-64), 0.8)",
+      backgroundColor: "rgb(var(--pal-slate-64), 0.05)",
       borderDash: [5, 5],
       borderWidth: 2,
       tension: 0.3,
@@ -112,7 +110,7 @@
             textDirection: direction,
             titleColor: primaryText,
             bodyColor: primaryText,
-            backgroundColor: "rgba(13, 21, 48, 0.96)",
+            backgroundColor: "rgb(var(--pal-navy-12), 0.96)",
             borderColor: gridColor,
             borderWidth: 1,
             padding: 12,

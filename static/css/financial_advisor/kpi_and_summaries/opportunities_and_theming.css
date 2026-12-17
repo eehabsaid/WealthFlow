@@ -20,7 +20,7 @@
 }
 
 .overview-opp-item:hover {
-  background: var(--bg-primary);
+  background: var(--overview-opp-hover-bg);
   border-color: var(--border-color);
 }
 
@@ -78,17 +78,13 @@
 }
 
 /* Theming compatibility adjustments */
-[data-theme="light"] .overview-card {
-  box-shadow: 0 4px 12px rgb(13 27 62 / 4%);
+.overview-card {
+  box-shadow: var(--overview-card-shadow);
 }
 
-[data-theme="light"] .overview-opp-item:hover {
-  background: var(--bg-tertiary);
-}
-
-[data-theme="light"] .overview-ai-footer button:hover,
-[data-theme="light"] .overview-btn-footer button:hover {
-  color: #fff !important;
+.overview-ai-footer button:hover,
+.overview-btn-footer button:hover {
+  color: var(--overview-footer-hover-color) !important;
 }
 
 /* Header stacks and responsiveness */

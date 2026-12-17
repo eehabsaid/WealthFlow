@@ -54,7 +54,7 @@ function buildOverviewRow1Html(ctx) {
                 <span style="color:var(--text-primary);">${rangeExcellentActive ? "✔ " : ""}<span data-i18n="overview_legend_excellent">Excellent (90-100)</span></span>
               </div>
               <div class="d-flex align-items-center mb-1" style="opacity: ${rangeGoodActive ? "1" : "0.45"}; font-weight: ${rangeGoodActive ? "700" : "normal"};">
-                <span class="d-inline-block rounded-circle me-2" style="width:8px; height:8px; background:#2d7fff; flex-shrink:0;"></span>
+                <span class="d-inline-block rounded-circle me-2" style="width:8px; height:8px; background:rgb(var(--pal-blue-59)); flex-shrink:0;"></span>
                 <span style="color:var(--text-primary);">${rangeGoodActive ? "✔ " : ""}<span data-i18n="overview_legend_good">Good (75-89)</span></span>
               </div>
               <div class="d-flex align-items-center mb-1" style="opacity: ${rangeAverageActive ? "1" : "0.45"}; font-weight: ${rangeAverageActive ? "700" : "normal"};">

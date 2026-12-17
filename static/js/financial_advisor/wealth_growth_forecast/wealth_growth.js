@@ -87,31 +87,31 @@ function _renderWealthGrowthForecast(payload) {
         <div style="color:var(--text-primary); font-weight:700; margin-bottom:12px;" data-i18n="wealth_growth_summary_title"></div>
         <div class="row g-3">
           <div class="col-12 col-md-6 col-xl-4">
-            <div class="asset-summary-card h-100" style="background:var(--bg-tertiary); border-color:rgba(26,110,245,0.18);">
+            <div class="asset-summary-card h-100" style="background:var(--bg-tertiary); border-color:rgb(var(--pal-blue-53), 0.18);">
               <div class="asset-summary-label" style="color:var(--text-primary); font-weight:700;" data-i18n="wealth_growth_expected_increase"></div>
               <div class="asset-summary-value" style="font-size:1.5rem; color:var(--text-primary);">${faMoney(summary.expected_net_worth_increase)}</div>
             </div>
           </div>
           <div class="col-12 col-md-6 col-xl-4">
-            <div class="asset-summary-card h-100" style="background:var(--bg-tertiary); border-color:rgba(26,110,245,0.18);">
+            <div class="asset-summary-card h-100" style="background:var(--bg-tertiary); border-color:rgb(var(--pal-blue-53), 0.18);">
               <div class="asset-summary-label" style="color:var(--text-primary); font-weight:700;" data-i18n="wealth_growth_expected_growth_pct"></div>
               <div class="asset-summary-value" style="font-size:1.5rem; color:var(--text-primary);">${faPct(summary.expected_growth_pct)}</div>
             </div>
           </div>
           <div class="col-12 col-md-6 col-xl-4">
-            <div class="asset-summary-card h-100" style="background:var(--bg-tertiary); border-color:rgba(26,110,245,0.18);">
+            <div class="asset-summary-card h-100" style="background:var(--bg-tertiary); border-color:rgb(var(--pal-blue-53), 0.18);">
               <div class="asset-summary-label" style="color:var(--text-primary); font-weight:700;" data-i18n="wealth_growth_monthly_increase"></div>
               <div class="asset-summary-value" style="font-size:1.5rem; color:var(--text-primary);">${faMoney(summary.estimated_monthly_wealth_increase)}</div>
             </div>
           </div>
           <div class="col-12 col-md-6 col-xl-6">
-            <div class="asset-summary-card h-100" style="background:var(--bg-tertiary); border-color:rgba(26,110,245,0.18);">
+            <div class="asset-summary-card h-100" style="background:var(--bg-tertiary); border-color:rgb(var(--pal-blue-53), 0.18);">
               <div class="asset-summary-label" style="color:var(--text-primary); font-weight:700;" data-i18n="wealth_growth_largest_appreciating_asset"></div>
               <div class="asset-summary-value" style="font-size:1.35rem; color:var(--text-primary);" data-i18n="${_wealthComponentTitle(summary.largest_appreciating_asset?.key || "none")}"></div>
             </div>
           </div>
           <div class="col-12 col-md-6 col-xl-6">
-            <div class="asset-summary-card h-100" style="background:var(--bg-tertiary); border-color:rgba(26,110,245,0.18);">
+            <div class="asset-summary-card h-100" style="background:var(--bg-tertiary); border-color:rgb(var(--pal-blue-53), 0.18);">
               <div class="asset-summary-label" style="color:var(--text-primary); font-weight:700;" data-i18n="wealth_growth_fastest_growing_category"></div>
               <div class="asset-summary-value" style="font-size:1.35rem; color:var(--text-primary);" data-i18n="${_wealthComponentTitle(summary.fastest_growing_asset_category?.key || "none")}"></div>
             </div>

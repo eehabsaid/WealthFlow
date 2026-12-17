@@ -9,8 +9,8 @@
   border-color: var(--accent-primary) !important;
 }
 
-[data-theme="light"] .sp-event-type-card.border-primary {
-  background-color: rgb(26 110 245 / 8%) !important;
+.sp-event-type-card.border-primary {
+  background-color: var(--sp-event-card-active-bg) !important;
 }
 
 /* ── Custom Cash Projection: dark-theme calendar icon fix ──
@@ -20,19 +20,11 @@
    complete modern fix (covers the native picker's own text/background,
    not just the calendar icon) for broader browser coverage. */
 #custom_projection_date {
-  color-scheme: dark;
+  color-scheme: inherit;
 }
 
 #custom_projection_date::-webkit-calendar-picker-indicator {
-  filter: invert(0.8);
-}
-
-[data-theme="light"] #custom_projection_date {
-  color-scheme: light;
-}
-
-[data-theme="light"] #custom_projection_date::-webkit-calendar-picker-indicator {
-  filter: none;
+  filter: var(--calendar-icon-filter);
 }
 
 /* Readable in both themes: never the fixed light-on-dark "text-light" colour. */

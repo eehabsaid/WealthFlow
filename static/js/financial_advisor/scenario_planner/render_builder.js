@@ -54,7 +54,7 @@ window.SP.buildBuilderPaneHtml = function () {
               return `
             <div class="col">
               <div class="p-3 text-center rounded border sp-event-type-card ${isSelected ? "border-primary bg-primary bg-opacity-15 shadow-sm" : ""}" style="cursor:pointer; background:var(--bg-tertiary); height:110px; display:flex; flex-direction:column; justify-content:center; align-items:center;" data-event-type="${item.event_type}">
-                <div class="rounded-circle d-flex align-items-center justify-content-center mb-2" style="width:36px; height:36px; background:rgba(26,110,245,0.15);">
+                <div class="rounded-circle d-flex align-items-center justify-content-center mb-2" style="width:36px; height:36px; background:rgb(var(--pal-blue-53), 0.15);">
                   <i class="bi ${wfEsc(item.icon)} text-primary fs-5"></i>
                 </div>
                 <div class="fw-bold extra-small text-truncate w-100" style="color:var(--text-primary);" data-i18n="${item.label_key}">${item.event_type}</div>

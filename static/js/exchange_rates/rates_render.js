@@ -146,7 +146,7 @@ async function renderExchangeRates() {
             : `
                 <div class="row g-3 mb-4">${featuredCards}</div>
 
-                <div style="background:var(--accent-blue-dim);border:1px solid rgba(26,110,245,0.3);border-radius:10px;padding:12px 18px;margin-bottom:20px;font-size:13px;color:var(--text-secondary)">
+                <div style="background:var(--accent-blue-dim);border:1px solid rgb(var(--pal-blue-53), 0.3);border-radius:10px;padding:12px 18px;margin-bottom:20px;font-size:13px;color:var(--text-secondary)">
                     <i class="bi bi-info-circle" style="color:var(--accent-primary)"></i>
                     <strong data-i18n="rates_vs_base">${ratesVsText}</strong>
                     <span data-i18n="rate_disclaimer">${disclaimerText}</span>

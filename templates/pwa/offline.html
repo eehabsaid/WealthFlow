@@ -1,20 +1,21 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="{{ default_theme.id }}" data-bs-theme="{{ default_theme.mode }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="{{ theme_color }}">
+    <meta name="theme-color" content="{{ default_theme.theme_color }}">
     <title>WealthFlow</title>
+    {% include "partials/theme_styles.html" %}
     <style>
         body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-               background: #0a0f1e; color: #e8f0fe; font-family: system-ui, sans-serif; text-align: center; }
+               background: var(--bg-primary); color: var(--text-primary); font-family: system-ui, sans-serif; text-align: center; }
         main { padding: 24px; max-width: 360px; }
         img { width: 96px; height: 96px; border-radius: 22px; }
         h1 { font-size: 1.4rem; margin: 20px 0 8px; }
-        p { color: #9fb3d9; line-height: 1.5; }
+        p { color: rgb(var(--pal-slate-74)); line-height: 1.5; }
         button { margin-top: 16px; padding: 10px 24px; border: 0; border-radius: 8px;
-                 background: #1a6ef5; color: #fff; font-size: 1rem; }
+                 background: var(--accent-primary); color: #fff; font-size: 1rem; }
     </style>
 </head>
 <body>

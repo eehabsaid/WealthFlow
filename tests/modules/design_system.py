@@ -1,6 +1,6 @@
 """
 WealthFlow QA Module — Design system (tokens, money formatting, chart contrast).
-Checks in the real browser, in BOTH themes, on Dashboard / Balance / Financial Advisor:
+Checks in the real browser, in EVERY registered theme, on Dashboard / Balance / Financial Advisor:
  1. Semantic + chart tokens resolve to real colours.
  2. Money figures use tabular numerals.
  3. Balance and Advisor money KPIs show exactly 2 decimals (rates/percentages are exempt).
@@ -10,6 +10,8 @@ NOTE: tests/core/test_context.py registers ONE global dialog handler; do not add
 """
 
 import re
+
+from tests.core.themes import theme_ids, theme_mode
 
 TOKENS_JS = """() => {
     const s = getComputedStyle(document.documentElement);
@@ -36,7 +38,8 @@ def _step(reporter, shots, page, name, ok, detail, tab="check"):
 def _set_theme(page, theme):
     """Use the app's own toggle (the shared set_theme helper only sets data-bs-theme, never data-theme)."""
     page.evaluate(
-        "(th) => { if ((th === 'light') !== isLightTheme()) toggleTheme(); }",
+        "(th) => { localStorage.setItem('theme', th); WFTheme.applyTheme(th); "
+        "window.dispatchEvent(new CustomEvent('themeChanged')); }",
         theme,
     )
     page.wait_for_timeout(600)
@@ -60,7 +63,7 @@ def _check_theme(context, reporter, shots, theme):
     _step(reporter, shots, page, f"KPI values use tabular numerals ({theme})", "tabular-nums" in tab, f"font-variant-numeric={tab}", f"numerals_{theme}")
 
     c = page.evaluate(CONTRAST_JS)
-    ok = c["theme"] == theme and ((_lum(c["dark"]) >= 0.12) if theme == "dark" else (_lum(c["light"]) <= 0.7))
+    ok = c["theme"] == theme and ((_lum(c["dark"]) >= 0.12) if theme_mode(theme) == "dark" else (_lum(c["light"]) <= 0.7))
     _step(reporter, shots, page, f"Near-invisible data colours are lifted ({theme})", ok, str(c), f"contrast_{theme}")
 
     panels = len(page.query_selector_all(".surface-panel"))
@@ -112,7 +115,7 @@ def _check_mobile_overflow(context, reporter, shots):
 def test_design_system_module(context, reporter, screenshot_logger):
     reporter.pages_visited.add("Design System")
     try:
-        for theme in ("dark", "light"):
+        for theme in theme_ids():
             reporter.tabs_visited.add(f"Design System -> {theme}")
             _check_theme(context, reporter, screenshot_logger, theme)
         reporter.tabs_visited.add("Design System -> money")

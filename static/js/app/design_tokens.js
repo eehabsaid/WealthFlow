@@ -1,30 +1,24 @@
 "use strict";
 
 // Design-system helpers (script-global). Charts and inline styles read the
-// semantic CSS tokens instead of hardcoding hex values, so both themes stay
-// consistent. Tokens live in static/css/design/tokens.css.
-
-function cssVar(name, fallback) {
-  const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-  return v || fallback || "";
-}
+// semantic CSS tokens (static/css/themes/) instead of hardcoding colours.
 
 function isLightTheme() {
-  return document.documentElement.getAttribute("data-theme") === "light";
+  return window.WFTheme.currentTheme().mode === "light";
 }
 
 function chartPalette() {
   const out = [];
-  for (let i = 1; i <= 8; i++) out.push(cssVar(`--chart-${i}`, "#4f46e5"));
+  for (let i = 1; i <= 8; i++) out.push(`var(--chart-${i})`);
   return out;
 }
 
 // Axis/legend/grid colors for Chart.js, following the active theme.
 function chartTheme() {
   return {
-    text: cssVar("--text-secondary", "#7b93c9"),
-    grid: cssVar("--chart-grid", "rgb(30 58 110 / 27%)"),
-    border: cssVar("--border-color", "#1e3a6e"),
+    text: "var(--text-secondary)",
+    grid: "var(--chart-grid)",
+    border: "var(--border-color)",
   };
 }
 

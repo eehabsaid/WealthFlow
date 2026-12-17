@@ -35,9 +35,9 @@ function _renderWhatIfView(pane) {
           font-size: 12px;
           font-weight: 600;
           border-radius: 6px;
-          background: var(--bg-tertiary, #1e293b);
-          color: var(--text-primary, #f8fafc);
-          border: 1px solid var(--border-color, rgba(255, 255, 255, 0.15));
+          background: var(--bg-tertiary);
+          color: var(--text-primary);
+          border: 1px solid var(--border-color);
           box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
           white-space: nowrap;
         }
@@ -49,12 +49,12 @@ function _renderWhatIfView(pane) {
           transform: translateX(-50%);
           border-width: 5px;
           border-style: solid;
-          border-color: var(--border-color, rgba(255, 255, 255, 0.15)) transparent transparent transparent;
+          border-color: var(--border-color) transparent transparent transparent;
         }
       </style>
       <div class="container-fluid p-0">
         <!-- Error Banner (Hidden by default) -->
-        <div id="whatif-error-banner" class="alert alert-warning py-2 mb-3 d-none" style="background:rgba(245,158,11,0.15); border:1px solid rgba(245,158,11,0.3); color:var(--text-primary);">
+        <div id="whatif-error-banner" class="alert alert-warning py-2 mb-3 d-none" style="background:rgb(var(--pal-amber-50-b), 0.15); border:1px solid rgb(var(--pal-amber-50-b), 0.3); color:var(--text-primary);">
           <i class="bi bi-exclamation-triangle-fill me-2 text-warning"></i>
           <span data-i18n="whatif_error_recalc">Recalculation failed. Displaying previous valid results.</span>
         </div>

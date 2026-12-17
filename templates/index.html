@@ -1,12 +1,12 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="{{ default_theme.id }}" data-bs-theme="{{ default_theme.mode }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>WealthFlow</title>
     <link rel="manifest" href="/manifest.webmanifest">
-    <meta name="theme-color" content="#0a0f1e">
+    <meta name="theme-color" content="{{ default_theme.theme_color }}">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="WealthFlow">
@@ -16,8 +16,9 @@
     <link href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
     <link href="{% static 'vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}"/>
-    <link href="{% static 'css/main/index.css' %}?v=1797250000" rel="stylesheet">
-    <link href="{% static 'ai/css/index.css' %}?v=1793512900" rel="stylesheet">
+    <link href="{% static 'css/main/index.css' %}?v=1797400000" rel="stylesheet">
+    <link href="{% static 'ai/css/index.css' %}?v=1797400000" rel="stylesheet">
+    {% include "partials/theme_head.html" %}
 </head>
 <body>
 

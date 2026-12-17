@@ -11,8 +11,8 @@ function _drawPortfolioAllocationChart(payload) {
 
   const direction = _pageDirection();
   const isRTL = direction === "rtl";
-  const primaryText = _themeColor("--text-primary", "#e8f0fe");
-  const gridColor = "rgba(123, 147, 201, 0.16)";
+  const primaryText = "var(--text-primary)";
+  const gridColor = "rgb(var(--pal-slate-64), 0.16)";
 
   const labels = (payload?.allocation_chart?.labels || []).map((labelKey) => t(labelKey, labelKey));
   const values = payload?.allocation_chart?.values || [];
@@ -24,16 +24,16 @@ function _drawPortfolioAllocationChart(payload) {
       datasets: [
         {
           data: values,
-          borderColor: "rgba(13, 21, 48, 0.9)",
+          borderColor: "rgb(var(--pal-navy-12), 0.9)",
           borderWidth: 2,
           backgroundColor: [
-            "#50d890",
-            "#4f8ff7",
-            "#8c7cf0",
-            "#f3c846",
-            "#3ddc84",
-            "#5da9ff",
-            "#b178ff",
+            "rgb(var(--pal-green-58))",
+            "rgb(var(--pal-blue-64))",
+            "rgb(var(--pal-violet-71))",
+            "rgb(var(--pal-yellow-61))",
+            "rgb(var(--pal-green-55))",
+            "rgb(var(--pal-blue-68-c))",
+            "rgb(var(--pal-violet-74))",
           ],
         },
       ],
@@ -60,7 +60,7 @@ function _drawPortfolioAllocationChart(payload) {
           textDirection: direction,
           titleColor: primaryText,
           bodyColor: primaryText,
-          backgroundColor: "rgba(13, 21, 48, 0.96)",
+          backgroundColor: "rgb(var(--pal-navy-12), 0.96)",
           borderColor: gridColor,
           borderWidth: 1,
           callbacks: {

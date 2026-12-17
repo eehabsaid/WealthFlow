@@ -17,8 +17,8 @@
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
-  border: 1px solid rgb(26 110 245 / 35%);
-  background: rgb(26 110 245 / 12%);
+  border: 1px solid rgb(var(--pal-blue-53), 0.35);
+  background: rgb(var(--pal-blue-53), 0.12);
   border-inline-start: 3px solid var(--accent-primary);
   border-radius: 10px;
   padding: 11px 12px;
@@ -90,19 +90,19 @@
 }
 
 .fi-status-badge.fi-positive {
-  background: rgb(0 214 143 / 12%);
+  background: rgb(var(--pal-green-42), 0.12);
 }
 
 .fi-status-badge.fi-warning {
-  background: rgb(255 209 102 / 14%);
+  background: rgb(var(--pal-amber-70), 0.14);
 }
 
 .fi-status-badge.fi-negative {
-  background: rgb(255 77 109 / 12%);
+  background: rgb(var(--pal-rose-65), 0.12);
 }
 
 .fi-status-badge.fi-neutral {
-  background: rgb(123 147 201 / 12%);
+  background: rgb(var(--pal-slate-64), 0.12);
 }
 
 .fi-list-compact {

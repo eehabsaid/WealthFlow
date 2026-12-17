@@ -1,0 +1,135 @@
+/* Component rules driven by theme tokens (values live in static/css/themes/*.css). */
+
+@container style(--theme-mode: light) {
+  :root body {
+    background: var(--t-body-background);
+    color: var(--t-body-color);
+  }
+
+  :root .wf-tab,
+  :root .wf-dropdown-item {
+    color: var(--t-wf-tab-color);
+  }
+
+  :root .wf-tab:hover,
+  :root .wf-dropdown-item:hover {
+    color: var(--t-wf-tab-hover-color);
+    background: var(--t-wf-tab-hover-background);
+  }
+
+  :root .wf-tab.active,
+  :root .wf-dropdown-item.active {
+    color: var(--t-wf-tab-active-color);
+    border-bottom-color: var(--t-wf-tab-active-border-bottom-color);
+  }
+
+  :root .wf-more-menu {
+    background: var(--t-wf-more-menu-background);
+    border-color: var(--t-wf-more-menu-border-color);
+    box-shadow: var(--t-wf-more-menu-box-shadow);
+  }
+
+  :root .portfolio-card {
+    background: var(--t-portfolio-card-background);
+    border-color: var(--t-portfolio-card-border-color);
+    box-shadow: var(--t-portfolio-card-box-shadow);
+  }
+
+  :root .portfolio-optimizer-header h4 {
+    color: var(--t-portfolio-optimizer-header-h4-color);
+  }
+
+  :root .portfolio-optimizer-header p,
+  :root .portfolio-optimizer-date,
+  :root .portfolio-chart-footnote,
+  :root .portfolio-baseline-row,
+  :root .portfolio-opp-impact,
+  :root .portfolio-kv-row {
+    color: var(--t-portfolio-optimizer-header-p-color);
+  }
+
+  :root .portfolio-optimizer-date {
+    background: var(--t-portfolio-optimizer-date-background);
+    border-color: var(--t-portfolio-optimizer-date-border-color);
+  }
+
+  :root .portfolio-optimizer-date strong,
+  :root .portfolio-card-title,
+  :root .portfolio-score-center,
+  :root .portfolio-allocation-value,
+  :root .portfolio-allocation-pct,
+  :root .portfolio-rec-text,
+  :root .portfolio-opp-title,
+  :root .portfolio-kv-row strong,
+  :root .portfolio-baseline-row strong {
+    color: var(--t-portfolio-optimizer-date-strong-color);
+  }
+
+  :root .portfolio-score-ring::after {
+    background: var(--t-portfolio-score-ring-after-background);
+    border-color: var(--t-portfolio-score-ring-after-border-color);
+  }
+
+  :root .portfolio-score-label {
+    color: var(--t-portfolio-score-label-color);
+  }
+
+  :root .portfolio-score-footnote,
+  :root .portfolio-allocation-title,
+  :root .portfolio-allocation-range {
+    color: var(--t-portfolio-score-footnote-color);
+  }
+
+  :root .portfolio-allocation-card {
+    background: var(--t-portfolio-allocation-card-background);
+    border-color: var(--t-portfolio-allocation-card-border-color);
+    box-shadow: var(--t-portfolio-allocation-card-box-shadow);
+  }
+
+  :root .portfolio-rec-item,
+  :root .portfolio-opp-item {
+    background: var(--t-portfolio-rec-item-background);
+    border-color: var(--t-portfolio-rec-item-border-color);
+  }
+
+  :root .goal-insights-card,
+  :root .goal-recommendations-card {
+    border-color: var(--t-goal-insights-card-border-color);
+    background: var(--t-goal-insights-card-background);
+    box-shadow: var(--t-goal-insights-card-box-shadow);
+  }
+
+  :root .goal-insight-item,
+  :root .goal-recommendation-item {
+    border-color: var(--t-goal-insight-item-border-color);
+    background: var(--t-goal-insight-item-background);
+    box-shadow: var(--t-goal-insight-item-box-shadow);
+  }
+
+  :root .goal-insight-icon,
+  :root .goal-rec-icon {
+    border-color: var(--t-goal-insight-icon-border-color);
+    background: var(--t-goal-insight-icon-background);
+    color: var(--t-goal-insight-icon-color);
+  }
+
+  :root .portfolio-table {
+    --bs-table-color: var(--t-portfolio-table-color);
+    --bs-table-border-color: var(--t-portfolio-table-border-color);
+  }
+
+  :root .portfolio-table th {
+    color: var(--t-portfolio-table-th-color);
+    border-color: var(--t-portfolio-table-th-border-color);
+    background: var(--t-portfolio-table-th-background);
+  }
+
+  :root .portfolio-table td {
+    color: var(--t-portfolio-table-td-color);
+    border-color: var(--t-portfolio-table-td-border-color);
+  }
+
+  :root .portfolio-table tbody tr {
+    background: var(--t-portfolio-table-tbody-tr-background);
+  }
+}

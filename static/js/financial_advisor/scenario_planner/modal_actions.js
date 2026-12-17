@@ -11,7 +11,7 @@ window.SP.getOrCreateNewScenarioModal = function () {
     modalEl.setAttribute("aria-hidden", "true");
     modalEl.innerHTML = `
         <div class="modal-dialog modal-dialog-centered">
-          <div class="modal-content border-secondary scenario-text-primary" style="background-color: var(--si-card-bg, #1e293b);">
+          <div class="modal-content border-secondary scenario-text-primary" style="background-color: rgb(var(--pal-navy-17));">
             <div class="modal-header border-secondary">
               <h5 class="modal-title" data-i18n-key="scenario_planner_new_modal_title">Create New Scenario</h5>
               <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>

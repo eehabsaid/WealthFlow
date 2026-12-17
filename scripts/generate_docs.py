@@ -145,7 +145,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Generate Documentation Screenshots")
     parser.add_argument("--lang", default="en", help="Language")
     parser.add_argument(
-        "--theme", default="dark", choices=["dark", "light"], help="Theme"
+        "--theme", default="dark", help="Theme id (the file name of a theme in static/css/themes)"
     )
     parser.add_argument(
         "--device", default=None, help="Device to emulate (e.g., 'iPhone 13')"

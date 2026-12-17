@@ -14,8 +14,12 @@ class TabDividerStyleTests(SimpleTestCase):
         self.assertIn(".wf-tabs-shell::before", self._read("components", "tab_divider.css"))
         self.assertIn("components/tab_divider.css", self._read("main", "index.css"))
 
-    def test_light_theme_has_its_own_colour(self):
-        self.assertIn('[data-theme="light"]', self._read("components", "tab_divider.css"))
+    def test_every_theme_sets_its_own_divider_colour(self):
+        themes = sorted((Path(settings.BASE_DIR) / "static" / "css" / "themes").glob("*.css"))
+        self.assertGreaterEqual(len(themes), 2)
+        for theme in themes:
+            self.assertIn("--tab-divider-rgb:", theme.read_text(encoding="utf-8"), theme.name)
+        self.assertNotIn("data-theme", self._read("components", "tab_divider.css"))
 
     def test_year_row_gets_no_line(self):
         css = self._read("components", "tab_divider.css")

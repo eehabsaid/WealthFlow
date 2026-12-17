@@ -22,22 +22,21 @@ function drawFixedAssetsDashboardCharts(metrics) {
     {
       label: t("total_purchase_value"),
       data: metrics.growthSeries.purchaseValues,
-      color: "#1a6ef5",
+      color: "rgb(var(--pal-blue-53))",
     },
     {
       label: t("current_market_value"),
       data: metrics.growthSeries.currentValues,
-      color: "#10b981",
+      color: "rgb(var(--pal-green-39))",
     },
   ]);
 }
 
 function getFixedAssetsChartTheme() {
-  const styles = getComputedStyle(document.documentElement);
   return {
-    textPrimary: styles.getPropertyValue("--text-primary").trim() || "#e2e8f0",
-    textSecondary: styles.getPropertyValue("--text-secondary").trim() || "#94a3b8",
-    borderColor: styles.getPropertyValue("--border-color").trim() || "#1e293b",
+    textPrimary: "var(--text-primary)",
+    textSecondary: "var(--text-secondary)",
+    borderColor: "var(--border-color)",
   };
 }
 
@@ -57,13 +56,13 @@ function drawFixedAssetsDoughnutChart(canvasId, labels, data) {
           {
             data,
             backgroundColor: [
-              "#1a6ef5",
-              "#10b981",
-              "#f59e0b",
-              "#ef4444",
-              "#8b5cf6",
-              "#06b6d4",
-              "#ec4899",
+              "rgb(var(--pal-blue-53))",
+              "rgb(var(--pal-green-39))",
+              "rgb(var(--pal-amber-50-b))",
+              "rgb(var(--pal-red-60))",
+              "rgb(var(--pal-violet-66))",
+              "rgb(var(--pal-cyan-43))",
+              "rgb(var(--pal-pink-60))",
             ].slice(0, data.length),
             borderWidth: 0,
           },
@@ -102,7 +101,7 @@ function drawFixedAssetsBarChart(canvasId, labels, datasets) {
         datasets: datasets.map((dataset) => ({
           label: dataset.label,
           data: dataset.data,
-          backgroundColor: `${dataset.color}cc`,
+          backgroundColor: themeColorAlpha(dataset.color, 0.8),
           borderColor: dataset.color,
           borderWidth: 1,
           borderRadius: 4,
@@ -150,7 +149,7 @@ function drawFixedAssetsLineChart(canvasId, labels, datasets) {
           label: dataset.label,
           data: dataset.data,
           borderColor: dataset.color,
-          backgroundColor: `${dataset.color}33`,
+          backgroundColor: themeColorAlpha(dataset.color, 0.2),
           borderWidth: 2,
           fill: false,
           tension: 0.25,

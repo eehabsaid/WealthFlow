@@ -55,7 +55,7 @@ function showValidationDialog(title, errors) {
         </div>
         <div class="modal-body">
             <p style="color:var(--text-primary);">${translatedMissingPrereqs}</p>
-            <ul style="color:#ff6b6b; font-weight:500;">
+            <ul style="color:rgb(var(--pal-red-71)); font-weight:500;">
                 ${errorItems}
             </ul>
         </div>

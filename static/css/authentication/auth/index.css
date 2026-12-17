@@ -5,6 +5,6 @@
  *   card_and_alerts.css   — glassmorphism card container, alert banners, footer/divider
  *   controls_and_forms.css — language/theme toggle, form section divider, checkboxes
  */
-@import url("core_theme.css");
-@import url("card_and_alerts.css");
+@import url("core_theme.css?v=1797400000");
+@import url("card_and_alerts.css?v=1797400000");
 @import url("controls_and_forms.css");

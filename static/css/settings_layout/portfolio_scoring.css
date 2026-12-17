@@ -111,30 +111,30 @@
 }
 
 .portfolio-status-good {
-  border-color: rgb(80 216 144 / 50%);
+  border-color: rgb(var(--pal-green-58), 0.5);
 }
 
 .portfolio-status-warning {
-  border-color: rgb(243 200 70 / 50%);
+  border-color: rgb(var(--pal-yellow-61), 0.5);
 }
 
 .portfolio-status-danger {
-  border-color: rgb(255 77 109 / 50%);
+  border-color: rgb(var(--pal-rose-65), 0.5);
 }
 
 .portfolio-allocation-status.portfolio-status-good,
 .portfolio-kv-row .portfolio-status-good {
-  color: #50d890;
+  color: rgb(var(--pal-green-58));
 }
 
 .portfolio-allocation-status.portfolio-status-warning,
 .portfolio-kv-row .portfolio-status-warning {
-  color: #f3c846;
+  color: rgb(var(--pal-yellow-61));
 }
 
 .portfolio-allocation-status.portfolio-status-danger,
 .portfolio-kv-row .portfolio-status-danger {
-  color: #ff7c95;
+  color: rgb(var(--pal-rose-74));
 }
 
 .portfolio-kv-list {
@@ -146,7 +146,7 @@
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  border-bottom: 1px dashed rgb(123 147 201 / 25%);
+  border-bottom: 1px dashed rgb(var(--pal-slate-64), 0.25);
   padding-bottom: 6px;
   color: var(--text-secondary);
   font-size: 12px;
