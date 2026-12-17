@@ -31,6 +31,7 @@ from e2e_modules import FULL_RUN_ORDER
 
 from playwright.sync_api import sync_playwright
 from tests.core.test_context import TestContext
+from tests.core.themes import theme_ids
 from tests.core.reporter import QAReporter
 from tests.core.screenshot_logger import ScreenshotLogger
 
@@ -40,7 +41,7 @@ def main():
     parser.add_argument("--module", default="all", choices=["all", *FULL_RUN_ORDER])
     parser.add_argument("--page", default=None)
     parser.add_argument("--lang", default="en", choices=["en", "ar", "fr", "de"])
-    parser.add_argument("--theme", default="dark", choices=["dark", "light"])
+    parser.add_argument("--theme", default="dark", choices=theme_ids())
     parser.add_argument("--device", default="desktop", choices=["desktop", "tablet", "mobile"])
     parser.add_argument("--headed", action="store_true", default=False, help="Run browser in visual headed mode (for local debugging on a machine with a display)")
     parser.add_argument("--headless", action="store_true", default=False, help="Run browser in headless mode (default)")

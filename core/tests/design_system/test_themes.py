@@ -69,6 +69,13 @@ class ThemeRegistryTests(SimpleTestCase):
     def test_default_theme_exists(self):
         self.assertIn("dark", {t["id"] for t in get_theme_registry()})
 
+    def test_midnight_is_between_dark_and_light(self):
+        ids = [t["id"] for t in get_theme_registry()]
+        self.assertIn("midnight", ids)
+        self.assertLess(ids.index("dark"), ids.index("midnight"))
+        self.assertLess(ids.index("midnight"), ids.index("light"))
+        self.assertEqual(theme_mode("midnight"), "dark")
+
     def test_every_theme_declares_mode_icon_and_order(self):
         for theme in get_theme_registry():
             self.assertIn(theme["mode"], ("dark", "light"), theme["id"])

@@ -1,6 +1,6 @@
 """
 UI tests for the WealthFlow authentication pages (Login, Signup, Forgot
-Password), covering layout, the dark/light theme toggle and the live
+Password), covering layout, the registered-theme toggle and the live
 password-strength indicator.
 
 Converted from the ad-hoc `scripts/test_auth_ui.py` smoke script into a real
@@ -87,6 +87,9 @@ class TestAuthUI:
 
         assert set(seen) == set(theme_ids()), f"Toggle did not visit every theme: {seen}"
         assert seen[-1] == theme_before, "Toggle did not come back to the first theme after a full cycle"
+        start = theme_ids().index(theme_before)
+        expected = [theme_ids()[(start + step) % len(theme_ids())] for step in range(len(theme_ids()) + 1)]
+        assert seen == expected, f"Toggle order {seen} does not match the registry order {expected}"
 
     @allure.story("Signup page")
     @allure.title("Signup card renders with the expected width")

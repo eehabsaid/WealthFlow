@@ -7,7 +7,7 @@ PART = [
         1,
         "WealthFlow is a single-tenant personal-finance platform built with Django and vanilla JavaScript. "
         "It tracks multi-currency liquid cash, bank balances, high-yield bank certificates, physical gold, "
-        "real estate, vehicles, salary income, and expenses. The UI uses Bootstrap 5 with dark/light themes "
+        "real estate, vehicles, salary income, and expenses. The UI uses Bootstrap 5 with multiple color themes "
         "and supports Arabic, English, French, and German via JSON-based i18n. This guide walks through every "
         "page, feature, and setting in the order you will encounter them.",
         steps=[
@@ -49,7 +49,7 @@ PART = [
         "modals, toast notifications, and right-to-left (RTL) / Arabic layout support.",
         steps=[
             "Use the left sidebar to navigate between main-app pages (Dashboard, WealthFlow AI, Financial Advisor, etc.).",
-            "The top bar shows the current page title, a language switcher, a theme toggle (light/dark), and your user avatar with an account menu.",
+            "The top bar shows the current page title, a language switcher, a theme toggle that cycles through the available themes (Dark, Midnight, Light), and your user avatar with an account menu.",
             "On screens narrower than 768 px the sidebar collapses into a hamburger menu; tap the icon to open it.",
             "Click any date input to open the custom date picker; it supports month/year navigation and locale-aware labels.",
             "Modals (dialog boxes) appear over the page for add/edit forms; press Escape or click the backdrop to close.",

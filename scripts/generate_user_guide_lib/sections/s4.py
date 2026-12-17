@@ -159,7 +159,7 @@ PART = [
         steps=[
             "Go to Settings → Documentation.",
             "Select the guide type: User, Admin, or Technical.",
-            "Select the language and theme (light/dark).",
+            "Select the language and theme (Dark, Midnight or Light).",
             "Click Generate to run the documentation engine.",
             "Download the generated file (HTML, PDF, DOCX, or Markdown).",
             "View the generation history and validation results.",

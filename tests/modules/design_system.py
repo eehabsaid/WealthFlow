@@ -99,6 +99,21 @@ def _check_money(context, reporter, shots):
     _step(reporter, shots, page, "Advisor overview has no unfilled placeholders", not raw, f"found={raw}", "advisor_placeholders")
 
 
+def _check_theme_cycle(context, reporter, shots):
+    page = context.page
+    context.goto_route("#dashboard")
+    _set_theme(page, "dark")
+    page.wait_for_timeout(400)
+    visited = [page.evaluate("() => document.documentElement.getAttribute('data-theme')")]
+    for _ in theme_ids():
+        page.locator("#themeToggleBtn").click()
+        page.wait_for_timeout(350)
+        visited.append(page.evaluate("() => document.documentElement.getAttribute('data-theme')"))
+    ids = theme_ids()
+    expected = [ids[i % len(ids)] for i in range(len(ids) + 1)]
+    _step(reporter, shots, page, "Theme toggle cycles every theme in registry order", visited == expected, f"visited={visited} expected={expected}", "theme_cycle")
+
+
 def _check_mobile_overflow(context, reporter, shots):
     page = context.page
     page.set_viewport_size({"width": 390, "height": 844})
@@ -118,6 +133,8 @@ def test_design_system_module(context, reporter, screenshot_logger):
         for theme in theme_ids():
             reporter.tabs_visited.add(f"Design System -> {theme}")
             _check_theme(context, reporter, screenshot_logger, theme)
+        reporter.tabs_visited.add("Design System -> theme cycle")
+        _check_theme_cycle(context, reporter, screenshot_logger)
         reporter.tabs_visited.add("Design System -> money")
         _check_money(context, reporter, screenshot_logger)
         reporter.tabs_visited.add("Design System -> mobile")

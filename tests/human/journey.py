@@ -10,6 +10,7 @@ import subprocess
 import sys
 
 from tests.core.test_context import e2e_base_url
+from tests.core.themes import theme_ids
 from tests.human.account import create_tester
 from tests.human.session import Session
 from tests.human.specs import run_all_crud
@@ -17,7 +18,7 @@ from tests.human.store import ROOT
 from tests.human.sweep import check, sweep_pages
 
 LANGUAGES = ("en", "ar", "fr", "de")
-THEMES = ("dark", "light")
+THEMES = tuple(theme_ids())
 # name: (width, height, touch phone/tablet)
 VIEWPORTS = {
     "small-phone": (360, 740, True),
