@@ -3,14 +3,13 @@
 import os
 import sqlite3
 
+from wealthflow.db_guard import disposable_database_path
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
 def db_path():
-    name = os.environ.get("WEALTHFLOW_DB_NAME", "")
-    if not name or os.path.basename(name) == "db.sqlite3":
-        raise RuntimeError("The human journey writes data: run it through scripts/run_full_e2e.py (disposable copy only).")
-    return os.path.join(ROOT, name)
+    return disposable_database_path("The human journey (it writes data: run it through scripts/run_full_e2e.py)")
 
 
 def rows(sql, params=()):

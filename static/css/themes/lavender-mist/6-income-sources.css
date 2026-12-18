@@ -1,0 +1,12 @@
+/* Lavender Mist theme: income source colours (charts, cards, exports). */
+[data-theme="lavender-mist"] {
+  --income-salary: #73558f;
+  --income-bonus: #059669;
+  --income-perdiem: #3b6fc4;
+  --income-cert: #d97706;
+  --income-bank: #0891b2;
+  --income-rent: #db2777;
+  --income-manual: #6b6079;
+  --income-sale: #ea580c;
+  --income-expense: #dc2626;
+}

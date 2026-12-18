@@ -31,7 +31,7 @@ class GenerateDocsDisposableDbTests(unittest.TestCase):
         fake_qs.update.return_value = 1
         fake_model = mock.Mock()
         fake_model.objects.filter.return_value = fake_qs
-        with mock.patch.dict(os.environ, {"WEALTHFLOW_DB_NAME": "db_docs_run.sqlite3"}):
+        with mock.patch.dict(os.environ, {"WEALTHFLOW_DB_NAME": "db_docs_run.sqlite3"}), mock.patch.object(generate_docs, "assert_connected_to_disposable"):
             with mock.patch("django.setup", autospec=True) as setup:
                 with mock.patch("django.contrib.auth.get_user_model", return_value=fake_model), mock.patch("django.apps.apps.get_model") as get_model:
                     generate_docs.mask_identity_on_disposable_db("eehab_said")

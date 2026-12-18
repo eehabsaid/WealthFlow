@@ -9,6 +9,10 @@ os.environ['DJANGO_SETTINGS_MODULE'] = 'wealthflow.settings'
 import django
 django.setup()
 
+from wealthflow.db_guard import guard_script
+
+guard_script("Currency exchange E2E scenarios")   # never on the development database
+
 from decimal import Decimal
 from django.contrib.auth.models import User
 from core.models import BalanceEntry, CurrencyExchange, Currency
@@ -16,19 +20,25 @@ from core.services.shared.currency_conversion_service import CurrencyConversionS
 from playwright.sync_api import sync_playwright
 from tests.core.test_context import TestContext
 
+QA_USERNAME = "qa_currency_e2e"
+
+
 def run_e2e_human_currency_exchange_test():
     print("\n==================================================================")
     print("  WEALTHFLOW E2E HUMAN QA TEST: CURRENCY EXCHANGE FEATURE         ")
     print("==================================================================")
 
-    user = User.objects.first() or User.objects.create_user(username="test_qa_user", password="password")
-
-    # Fetch initial balances for testing
-    egp_currency = Currency.objects.get(code="EGP")
-    usd_currency = Currency.objects.get(code="USD")
+    guard_script("Currency exchange E2E scenarios")
+    user, _ = User.objects.get_or_create(username=QA_USERNAME)   # a dedicated QA user, never a real account
+    if user.has_usable_password():
+        user.set_unusable_password()
+        user.save(update_fields=["password"])
+    egp_currency, _ = Currency.objects.get_or_create(owner=user, code="EGP", defaults={"name": "Egyptian Pound", "symbol": "EGP"})
+    usd_currency, _ = Currency.objects.get_or_create(owner=user, code="USD", defaults={"name": "US Dollar", "symbol": "$"})
 
     # Create/get distinct source and destination balance entries for deterministic test
     from_balance, _ = BalanceEntry.objects.get_or_create(
+        owner=user,
         title="QA Source EGP Account",
         defaults={
             "amount": Decimal("100000.00"),
@@ -41,6 +51,7 @@ def run_e2e_human_currency_exchange_test():
     from_balance.save()
 
     to_balance, _ = BalanceEntry.objects.get_or_create(
+        owner=user,
         title="QA Destination USD Account",
         defaults={
             "amount": Decimal("1000.00"),
@@ -175,7 +186,7 @@ def run_e2e_human_currency_exchange_test():
     print(" [PASS] UI Playwright Human Experience verified cleanly across AR/EN & Dark/Light modes.")
 
     # Cleanup QA test entries
-    CurrencyExchange.objects.all().delete()
+    CurrencyExchange.objects.filter(from_balance=from_balance, to_balance=to_balance).delete()   # only this script's own rows
     from_balance.delete()
     to_balance.delete()
 

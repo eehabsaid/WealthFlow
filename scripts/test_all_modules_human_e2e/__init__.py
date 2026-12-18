@@ -33,13 +33,9 @@ os.environ['DJANGO_SETTINGS_MODULE'] = 'wealthflow.settings'
 import django
 django.setup()
 
-from django.conf import settings as _settings
+from wealthflow.db_guard import guard_script
 
-if os.path.abspath(str(_settings.DATABASES["default"]["NAME"])) == os.path.join(_REPO_ROOT, "db.sqlite3"):
-    sys.exit(
-        "Refusing to run on db.sqlite3 itself: this QA script writes test rows into the database. Start it with "
-        "`python scripts/test_all_modules_human_e2e/__init__.py` (it prepares a disposable copy by itself)."
-    )
+guard_script("Human E2E modules")   # disposable database only; start it through its launcher or scripts/run_full_e2e.py
 
 from django.contrib.auth.models import User
 from core.models import Currency, ExchangeRate
@@ -58,11 +54,12 @@ def run_all_modules_human_e2e_tests():
     print("==================================================================")
 
     ctx = SimpleNamespace()
-    ctx.user = User.objects.first() or User.objects.create_user(username="qa_human_user", password="password")
+    # The seeded QA account (WF_USERNAME) or a dedicated QA user: never "whoever is first" in the database
+    ctx.user, _ = User.objects.get_or_create(username=os.environ.get("WF_USERNAME") or "qa_human_user")
 
-    # Setup Currencies & Rates
-    ctx.egp = Currency.objects.get(owner=ctx.user, code="EGP")   # currencies are per user (unique per owner + code)
-    ctx.usd = Currency.objects.get(owner=ctx.user, code="USD")
+    # Setup Currencies & Rates (currencies are per user: unique per owner + code)
+    ctx.egp, _ = Currency.objects.get_or_create(owner=ctx.user, code="EGP", defaults={"name": "Egyptian Pound", "symbol": "EGP"})
+    ctx.usd, _ = Currency.objects.get_or_create(owner=ctx.user, code="USD", defaults={"name": "US Dollar", "symbol": "$"})
 
     # Existing USD rates are kept: the QA rate below is the newest row, so it is the one every service reads (latest first)
     ctx.rate_usd = ExchangeRate.objects.create(

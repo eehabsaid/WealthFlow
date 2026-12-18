@@ -1,0 +1,30 @@
+/* Lavender Mist Nightfall theme: export tokens. */
+[data-theme="lavender-mist-nightfall"] {
+  /* Generated files (Word, PDF, Excel): brand colours on a printable white page */
+  --export-brand: #30263d;
+  --export-brand-mid: #3c2f4d;
+  --export-brand-line: #6a5086;
+  --export-on-brand: #fff;
+  --export-accent: #8a67b0;
+  --export-ink: #1f1829;
+  --export-muted: #6b6079;
+  --export-border: #d5c9e2;
+  --export-grid: #e6dfee;
+  --export-zebra: #f7f4fa;
+  --export-total-bg: #ece4f5;
+  --export-card: #f3eff8;
+  --export-positive: #1f8f63;
+  --export-negative: #c9304f;
+  --export-neutral: #6b6079;
+  --export-up: #1fae7a;
+  --export-down: #e0284a;
+  --export-cat-1: #8a67b0;
+  --export-cat-2: #2bb3a3;
+  --export-cat-3: #d9a53a;
+  --export-cat-4: #e0456d;
+  --export-cat-5: #3f7fe0;
+  --export-cat-6: #2fb37c;
+  --export-cat-7: #e0793a;
+  --export-cat-8: #a98acb;
+  --export-cat-other: #a49dad;
+}

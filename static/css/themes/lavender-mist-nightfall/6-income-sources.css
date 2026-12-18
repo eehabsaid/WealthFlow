@@ -1,0 +1,12 @@
+/* Lavender Mist Nightfall theme: income source colours (charts, cards, exports). */
+[data-theme="lavender-mist-nightfall"] {
+  --income-salary: #b99bd8;
+  --income-bonus: #34d399;
+  --income-perdiem: #7fa8ee;
+  --income-cert: #f2c46d;
+  --income-bank: #22d3ee;
+  --income-rent: #ff8fab;
+  --income-manual: #a79fb5;
+  --income-sale: #f97316;
+  --income-expense: #ef4444;
+}

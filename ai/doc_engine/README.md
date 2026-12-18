@@ -29,6 +29,9 @@ The documentation engine shares the WealthFlow root structure and Python environ
 ## Manual Execution
 You can run the engine directly from the WealthFlow root.
 ```bash
+
+> **Themes:** the documentation generator takes its theme list from the theme registry (`static/css/themes/<id>/`). A new theme folder appears in the Settings theme dropdown, in "All Themes" runs and in `--theme` automatically; no list here or in `inventory.json` needs editing. Lavender Mist (`lavender-mist`) and Lavender Mist Nightfall (`lavender-mist-nightfall`) are covered by `core/tests/design_system/test_lavender_themes.py`.
+
 # Default (English, Dark theme, Desktop)
 python scripts/generate_docs.py
 

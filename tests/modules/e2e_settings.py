@@ -14,14 +14,13 @@ import os
 import sqlite3
 from contextlib import contextmanager
 
+from wealthflow.db_guard import disposable_database_path
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
 def _db_path() -> str:
-    name = os.environ.get("WEALTHFLOW_DB_NAME", "")
-    if not name or name == "db.sqlite3":
-        raise RuntimeError("E2E setting pinning refuses to run without a disposable WEALTHFLOW_DB_NAME")
-    return os.path.join(ROOT, name)
+    return disposable_database_path("E2E setting pinning")
 
 
 # What every AI step needs to reach the chat at all (a fresh DB has no provider, so the endpoint answers "AI disabled"

@@ -1,0 +1,71 @@
+/* Lavender Mist theme. A theme is one folder: every token the app uses lives in its files. */
+[data-theme="lavender-mist"] {
+  --theme-mode: light;
+  --theme-icon: "🪻";
+  --theme-order: 4;
+
+  color-scheme: light;
+
+  --bg-primary: #f5f1fa;
+  --bg-secondary: #eae2f5;
+  --bg-tertiary: #e3d9f1;
+  --bg-glass: rgb(245 241 250 / 85%);
+  --bg-card: #fbf9fe;
+  --bg-card-hover: #f1eaf8;
+
+  --border-color: #d8c8ec;
+  --border-strong: #bba3d9;
+  --border-glow: rgb(169 138 203 / 40%);
+
+  --accent-primary: #73558f;
+  --accent-hover: #5f4577;
+  --accent-light: rgb(169 138 203 / 18%);
+  --accent-glow: rgb(169 138 203 / 32%);
+
+  --accent-emerald: #059669;
+  --accent-green: #059669;
+  --accent-emerald-light: rgb(5 150 105 / 8%);
+
+  --accent-amber: #d97706;
+  --accent-yellow: #d97706;
+  --accent-amber-light: rgb(217 119 6 / 8%);
+
+  --accent-rose: #e11d48;
+  --accent-red: #e11d48;
+  --accent-rose-light: rgb(225 29 72 / 8%);
+
+  --accent-cyan: #00b4d8;
+  --accent-purple: #a98acb;
+
+  --text-primary: #352b43;
+  --text-secondary: #5c4f6e;
+  --text-muted: #65597a;
+  --text-inverse: #fff;
+
+  --shadow-sm: 0 1px 3px 0 rgb(115 85 143 / 8%);
+  --shadow-md: 0 4px 14px -2px rgb(115 85 143 / 14%);
+  --shadow-lg: 0 12px 28px -4px rgb(115 85 143 / 20%);
+  --shadow-card: 0 4px 20px -2px rgb(115 85 143 / 10%);
+
+  --info: #5b27a2;
+  --info-soft: rgb(91 39 162 / 8%);
+  --focus-ring-color: #73558f;
+
+  --chart-1: #8a67b0;
+  --chart-2: #059669;
+  --chart-3: #d97706;
+  --chart-4: #e11d48;
+  --chart-5: #a98acb;
+  --chart-6: #0891b2;
+  --chart-7: #ea580c;
+  --chart-8: #65a30d;
+  --chart-grid: rgb(216 200 236 / 70%);
+
+  --bs-primary-rgb: 115, 85, 143;
+  --bs-success-rgb: 5, 150, 105;
+  --bs-danger-rgb: 225, 29, 72;
+  --bs-warning-rgb: 217, 119, 6;
+  --bs-info-rgb: 91, 39, 162;
+
+  --tab-divider-rgb: 115 85 143;
+}

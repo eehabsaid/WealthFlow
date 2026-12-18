@@ -1,0 +1,71 @@
+/* Lavender Mist Nightfall theme. A theme is one folder: every token the app uses lives in its files. */
+[data-theme="lavender-mist-nightfall"] {
+  --theme-mode: dark;
+  --theme-icon: "🔮";
+  --theme-order: 5;
+
+  color-scheme: dark;
+
+  --bg-primary: #171420;
+  --bg-secondary: #211b2b;
+  --bg-tertiary: #2a2236;
+  --bg-glass: rgb(33 27 43 / 85%);
+  --bg-card: #30263d;
+  --bg-card-hover: #49365c;
+
+  --border-color: #49365c;
+  --border-strong: #6a5086;
+  --border-glow: rgb(185 155 216 / 40%);
+
+  --accent-primary: #b99bd8;
+  --accent-hover: #cbb2e6;
+  --accent-light: rgb(185 155 216 / 16%);
+  --accent-glow: rgb(185 155 216 / 30%);
+
+  --accent-emerald: #00d68f;
+  --accent-green: #00d68f;
+  --accent-emerald-light: rgb(0 214 143 / 14%);
+
+  --accent-amber: #ffd166;
+  --accent-yellow: #ffd166;
+  --accent-amber-light: rgb(255 209 102 / 14%);
+
+  --accent-rose: #ff4d6d;
+  --accent-red: #ff4d6d;
+  --accent-rose-light: rgb(255 77 109 / 14%);
+
+  --accent-cyan: #00b4d8;
+  --accent-purple: #a98acb;
+
+  --text-primary: #e8ddf2;
+  --text-secondary: #b8a9c9;
+  --text-muted: #9a8aae;
+  --text-inverse: #1a1324;
+
+  --shadow-sm: 0 2px 4px 0 rgb(0 0 0 / 25%);
+  --shadow-md: 0 4px 14px -2px rgb(0 0 0 / 35%);
+  --shadow-lg: 0 12px 36px -4px rgb(0 0 0 / 45%);
+  --shadow-card: 0 10px 30px -8px rgb(0 0 0 / 40%);
+
+  --info: #38bdf8;
+  --info-soft: rgb(56 189 248 / 14%);
+  --focus-ring-color: #cbb2e6;
+
+  --chart-1: #b99bd8;
+  --chart-2: #10b981;
+  --chart-3: #f59e0b;
+  --chart-4: #f43f5e;
+  --chart-5: #8fb0e8;
+  --chart-6: #22d3ee;
+  --chart-7: #fb923c;
+  --chart-8: #84cc16;
+  --chart-grid: rgb(73 54 92 / 55%);
+
+  --bs-primary-rgb: 185, 155, 216;
+  --bs-success-rgb: 0, 214, 143;
+  --bs-danger-rgb: 255, 77, 109;
+  --bs-warning-rgb: 255, 209, 102;
+  --bs-info-rgb: 56, 189, 248;
+
+  --tab-divider-rgb: 232 221 242;
+}

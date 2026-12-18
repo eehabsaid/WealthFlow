@@ -1,0 +1,30 @@
+/* Lavender Mist theme: export tokens. */
+[data-theme="lavender-mist"] {
+  /* Generated files (Word, PDF, Excel): brand colours on a printable white page */
+  --export-brand: #4a3562;
+  --export-brand-mid: #5b4377;
+  --export-brand-line: #73558f;
+  --export-on-brand: #fff;
+  --export-accent: #73558f;
+  --export-ink: #2a2236;
+  --export-muted: #6b6079;
+  --export-border: #d8c8ec;
+  --export-grid: #eae2f5;
+  --export-zebra: #f8f5fc;
+  --export-total-bg: #eae2f5;
+  --export-card: #f5f1fa;
+  --export-positive: #047857;
+  --export-negative: #be123c;
+  --export-neutral: #6b6079;
+  --export-up: #059669;
+  --export-down: #e11d48;
+  --export-cat-1: #73558f;
+  --export-cat-2: #059669;
+  --export-cat-3: #d97706;
+  --export-cat-4: #e11d48;
+  --export-cat-5: #3b6fc4;
+  --export-cat-6: #0891b2;
+  --export-cat-7: #ea580c;
+  --export-cat-8: #65a30d;
+  --export-cat-other: #9a90a8;
+}

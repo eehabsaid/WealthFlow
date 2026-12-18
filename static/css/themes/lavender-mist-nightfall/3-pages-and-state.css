@@ -1,0 +1,41 @@
+/* Lavender Mist Nightfall theme: pages and state tokens. */
+[data-theme="lavender-mist-nightfall"] {
+  /* Other component tokens */
+  --sp-event-card-active-bg: transparent;
+  --calendar-icon-filter: invert(0.8);
+  --overview-opp-hover-bg: var(--bg-primary);
+  --overview-card-shadow: 0 4px 12px rgb(0 0 0 / 5%);
+  --overview-footer-hover-color: #fff;
+  --carat-ink-mix: 100%;
+
+  /* Login, signup and legal pages */
+  --wf-auth-bg-primary: #130c1a;
+  --wf-auth-bg-secondary: rgb(26 17 35 / 85%);
+  --wf-auth-bg-tertiary: #241830;
+  --wf-auth-border: rgb(61 39 83 / 60%);
+  --wf-auth-border-hover: rgb(134 68 203 / 50%);
+  --wf-auth-accent: #8644cb;
+  --wf-auth-accent-hover: #975ad8;
+  --wf-auth-accent-glow: rgb(134 68 203 / 35%);
+  --wf-auth-text-primary: #ede3f8;
+  --wf-auth-text-secondary: #a38abd;
+  --wf-auth-text-muted: #755d8d;
+  --wf-auth-red: #ff4d6d;
+  --wf-auth-red-bg: rgb(255 77 109 / 12%);
+  --wf-auth-red-border: rgb(255 77 109 / 35%);
+  --wf-auth-green: #00d68f;
+  --wf-auth-green-bg: rgb(0 214 143 / 12%);
+  --wf-auth-green-border: rgb(0 214 143 / 35%);
+  --wf-auth-shadow: 0 20px 60px rgb(0 0 0 / 60%);
+
+  /* State tokens */
+  --t-state-goal-milestone-item-hover-border-color: rgb(170 125 221 / 46%);
+  --t-state-goal-insight-item-hover-background: rgb(41 23 59 / 82%);
+  --t-state-goal-insight-item-hover-border-color: rgb(170 125 221 / 42%);
+  --t-state-wf-dropdown-item-active-hover-background: rgb(134 68 203 / 16%);
+  --t-state-wf-dp-trigger-focus-visible-border-color: #8644cb;
+  --t-state-wf-dp-trigger-focus-visible-background: #1f1429;
+  --t-state-wf-dp-day-selected-wf-dp-day-today-after-background: rgb(255 255 255 / 70%);
+  --t-state-topbar-btn-icon-hover-color: #f3ecfa;
+  --t-state-overview-card-hover-box-shadow: 0px 8px 24px 0px rgb(134 68 203 / 15%);
+}

@@ -28,6 +28,8 @@ if BASE_DIR not in sys.path:
 # running this script directly from the CLI, outside of Django.
 load_dotenv(os.path.join(BASE_DIR, ".env"))
 
+from wealthflow.db_guard import assert_connected_to_disposable  # noqa: E402
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from start_doc_server import start_server
 from stop_doc_server import stop_server
@@ -72,6 +74,8 @@ def mask_identity_on_disposable_db(username):
     import django
 
     django.setup()
+    # Django may have been initialised before the switch above: check the live connection, not the env var.
+    assert_connected_to_disposable("Documentation identity masking", expected=DISPOSABLE_DB, base_dir=BASE_DIR)
     from django.contrib.auth import get_user_model
 
     User = get_user_model()
