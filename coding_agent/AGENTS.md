@@ -27,3 +27,10 @@ These rules are loaded into every conversation of `ai/dev_agent` (see `rules_fil
   4. A real screenshot from `python scripts/generate_docs.py --lang en --theme dark` in `docs/screenshots/` (never a placeholder or the wrong tab).
   5. English `purpose` + `steps` for `route::tab` in `ai/doc_engine/content/page_descriptions.json` (the engine translates to ar/fr/de) and all i18n labels in en/ar/fr/de.
   6. Keep these rules and `.AGENTS.md` consistent with the doc-engine workflow.
+
+## Themes and pages
+- MUST list `static/css/themes/` before any UI work. Themes are added or removed over time; never assume a fixed list.
+- MUST use theme tokens only. No hex, rgb or named colours outside `static/css/themes/`.
+- MUST verify every new or changed page in each theme found there, in the real browser.
+- MUST take generated-file colours from each theme's `5-export.css`, never hardcoded.
+- MUST add tests in `core/tests/design_system/` for theme changes. Theme lists are discovered, never hardcoded.

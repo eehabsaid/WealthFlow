@@ -73,3 +73,9 @@ These rules apply to every session of the Hermes agent in this repo. `coding_age
 - Update `coding_agent/memory/` with new decisions, results and lessons: edit existing entries, never duplicate, keep the same file format.
 - Keep the `YYYY-MM-DD: ` prefix on every new memory line.
 - Do not use Hermes's own memory as the main source; `coding_agent/` is the single source of truth.
+
+## Themes and pages
+- MUST list `static/css/themes/` before any UI work. The themes change over time; never assume a fixed list.
+- MUST use theme tokens only (`var(--bg-card)`, `var(--text-primary)`, `var(--accent-primary)`). No hex, rgb or named colours outside `static/css/themes/`.
+- MUST check every new or changed page in every theme found there.
+- MUST take generated-file colours from each theme's `5-export.css`, never hardcoded.
