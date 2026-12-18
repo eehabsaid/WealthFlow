@@ -1,6 +1,6 @@
-# AGENTS.md — Rules for the Hermes agent (WealthFlow)
+# AGENTS.md — Rules for the agents (WealthFlow)
 
-These rules apply to every session of the Hermes agent in this repo. `coding_agent/` is shared with the other local agent and is the single source of truth for memory and task logs.
+These rules apply to every session of the agents in this repo. `coding_agent/` is shared with the other local agent and is the single source of truth for memory and task logs.
 
 ## Communication
 - Answers short, plain, focused. The user is non-technical: give PowerShell commands only.
