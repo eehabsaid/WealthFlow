@@ -1,0 +1,30 @@
+/* light theme: export tokens. */
+[data-theme="light"] {
+  /* Generated files (Word, PDF, Excel): brand colours on a printable white page */
+  --export-brand: #312e81;
+  --export-brand-mid: #3730a3;
+  --export-brand-line: #4338ca;
+  --export-on-brand: #ffffff;
+  --export-accent: #4f46e5;
+  --export-ink: #0f172a;
+  --export-muted: #64748b;
+  --export-border: #cbd5e1;
+  --export-grid: #e2e8f0;
+  --export-zebra: #f8fafc;
+  --export-total-bg: #e0e7ff;
+  --export-card: #f1f5f9;
+  --export-positive: #047857;
+  --export-negative: #be123c;
+  --export-neutral: #64748b;
+  --export-up: #059669;
+  --export-down: #e11d48;
+  --export-cat-1: #4f46e5;
+  --export-cat-2: #059669;
+  --export-cat-3: #d97706;
+  --export-cat-4: #e11d48;
+  --export-cat-5: #7c3aed;
+  --export-cat-6: #0891b2;
+  --export-cat-7: #ea580c;
+  --export-cat-8: #65a30d;
+  --export-cat-other: #94a3b8;
+}

@@ -1,4 +1,4 @@
-"""The themes the app offers: one CSS file per theme in static/css/themes/."""
+"""The themes the app offers: one folder of CSS files per theme in static/css/themes/."""
 
 import re
 from pathlib import Path
@@ -7,13 +7,13 @@ THEMES_DIR = Path(__file__).resolve().parents[2] / "static" / "css" / "themes"
 
 
 def _meta(theme_id, key):
-    text = (THEMES_DIR / f"{theme_id}.css").read_text(encoding="utf-8")
+    text = "".join(part.read_text(encoding="utf-8") for part in sorted((THEMES_DIR / theme_id).glob("*.css")))
     match = re.search(rf"--theme-{key}:\s*([^;]+);", text)
     return match.group(1).strip().strip("\"'") if match else ""
 
 
 def theme_ids():
-    ids = [path.stem for path in THEMES_DIR.glob("*.css")]
+    ids = [path.name for path in THEMES_DIR.iterdir() if path.is_dir()]
     return sorted(ids, key=lambda theme_id: (int(_meta(theme_id, "order") or 1000), theme_id))
 
 

@@ -24,14 +24,14 @@ def _read(path):
 
 class DesignSystemFilesTests(SimpleTestCase):
     def test_design_files_respect_200_line_rule(self):
-        for css in DESIGN.glob("*.css"):
+        for css in [*DESIGN.glob("*.css"), *(STATIC / "css" / "themes").glob("*/*.css")]:
             self.assertLessEqual(len(_read(css).splitlines()), 200, css.name)
 
     def test_tokens_defined_in_every_theme(self):
-        themes = sorted((STATIC / "css" / "themes").glob("*.css"))
+        themes = sorted(path for path in (STATIC / "css" / "themes").iterdir() if path.is_dir())
         self.assertGreaterEqual(len(themes), 2)
         for theme in themes:
-            text = _read(theme)
+            text = "\n".join(_read(part) for part in sorted(theme.glob("*.css")))
             for token in REQUIRED_TOKENS:
                 self.assertRegex(text, rf"{re.escape(token)}\s*:", f"{theme.name} missing {token}")
 

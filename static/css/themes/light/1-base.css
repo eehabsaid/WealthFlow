@@ -1,0 +1,71 @@
+/* Light theme. A theme is one folder: every token the app uses lives in its files. */
+[data-theme="light"] {
+  --theme-mode: light;
+  --theme-icon: "☀️";
+  --theme-order: 3;
+
+  color-scheme: light;
+
+  --bg-primary: #f8fafc;
+  --bg-secondary: #fff;
+  --bg-tertiary: #f1f5f9;
+  --bg-glass: rgb(255 255 255 / 85%);
+  --bg-card: #fff;
+  --bg-card-hover: #f8fafc;
+
+  --border-color: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --border-glow: rgb(79 70 229 / 30%);
+
+  --accent-primary: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-light: rgb(79 70 229 / 8%);
+  --accent-glow: rgb(79 70 229 / 18%);
+
+  --accent-emerald: #059669;
+  --accent-green: #059669;
+  --accent-emerald-light: rgb(5 150 105 / 8%);
+
+  --accent-amber: #d97706;
+  --accent-yellow: #d97706;
+  --accent-amber-light: rgb(217 119 6 / 8%);
+
+  --accent-rose: #e11d48;
+  --accent-red: #e11d48;
+  --accent-rose-light: rgb(225 29 72 / 8%);
+
+  --accent-cyan: #00b4d8;
+  --accent-purple: #7209b7;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-inverse: #fff;
+
+  --shadow-sm: 0 1px 3px 0 rgb(15 23 42 / 5%);
+  --shadow-md: 0 4px 14px -2px rgb(15 23 42 / 8%);
+  --shadow-lg: 0 12px 28px -4px rgb(15 23 42 / 12%);
+  --shadow-card: 0 4px 20px -2px rgb(15 23 42 / 5%);
+
+  --info: #0284c7;
+  --info-soft: rgb(2 132 199 / 8%);
+  --focus-ring-color: #4f46e5;
+
+  --chart-1: #4f46e5;
+  --chart-2: #059669;
+  --chart-3: #d97706;
+  --chart-4: #e11d48;
+  --chart-5: #7c3aed;
+  --chart-6: #0891b2;
+  --chart-7: #ea580c;
+  --chart-8: #65a30d;
+  --chart-grid: rgb(226 232 240 / 80%);
+
+  --bs-primary-rgb: 79, 70, 229;
+  --bs-success-rgb: 5, 150, 105;
+  --bs-danger-rgb: 225, 29, 72;
+  --bs-warning-rgb: 217, 119, 6;
+  --bs-info-rgb: 2, 132, 199;
+
+  --tab-divider-rgb: 100 116 139;
+}

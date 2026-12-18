@@ -1,0 +1,71 @@
+/* Midnight theme. A theme is one folder: every token the app uses lives in its files. */
+[data-theme="midnight"] {
+  --theme-mode: dark;
+  --theme-icon: "🌌";
+  --theme-order: 2;
+
+  color-scheme: dark;
+
+  --bg-primary: #14151b;
+  --bg-secondary: #1b1c23;
+  --bg-tertiary: #24252e;
+  --bg-glass: rgb(27 28 35 / 88%);
+  --bg-card: rgb(38 40 49 / 84%);
+  --bg-card-hover: #30323d;
+
+  --border-color: #333542;
+  --border-strong: #4b4e60;
+  --border-glow: rgb(232 127 168 / 38%);
+
+  --accent-primary: #e87fa8;
+  --accent-hover: #f39bbb;
+  --accent-light: rgb(232 127 168 / 16%);
+  --accent-glow: rgb(232 127 168 / 30%);
+
+  --accent-emerald: #4bd69a;
+  --accent-green: #4bd69a;
+  --accent-emerald-light: rgb(75 214 154 / 14%);
+
+  --accent-amber: #f0c674;
+  --accent-yellow: #f0c674;
+  --accent-amber-light: rgb(240 198 116 / 14%);
+
+  --accent-rose: #ff6b8e;
+  --accent-red: #ff6b8e;
+  --accent-rose-light: rgb(255 107 142 / 14%);
+
+  --accent-cyan: #4fd6c5;
+  --accent-purple: #b57bf0;
+
+  --text-primary: #eef0f4;
+  --text-secondary: #a4a8b5;
+  --text-muted: #737785;
+  --text-inverse: #15161c;
+
+  --shadow-sm: 0 2px 4px 0 rgb(0 0 0 / 30%);
+  --shadow-md: 0 6px 18px -2px rgb(0 0 0 / 42%);
+  --shadow-lg: 0 16px 40px -6px rgb(0 0 0 / 55%);
+  --shadow-card: 0 12px 32px -10px rgb(0 0 0 / 58%);
+
+  --info: #6ea8ff;
+  --info-soft: rgb(110 168 255 / 14%);
+  --focus-ring-color: #f2a0c0;
+
+  --chart-1: #e87fa8;
+  --chart-2: #4fd6c5;
+  --chart-3: #b57bf0;
+  --chart-4: #6ea8ff;
+  --chart-5: #f0c674;
+  --chart-6: #ff6b8e;
+  --chart-7: #4bd69a;
+  --chart-8: #a78bfa;
+  --chart-grid: rgb(255 255 255 / 8%);
+
+  --bs-primary-rgb: 232, 127, 168;
+  --bs-success-rgb: 75, 214, 154;
+  --bs-danger-rgb: 255, 107, 142;
+  --bs-warning-rgb: 240, 198, 116;
+  --bs-info-rgb: 110, 168, 255;
+
+  --tab-divider-rgb: 255 255 255;
+}

@@ -27,10 +27,10 @@ Tests that guard these rules live in `core/tests/financial_advisor/`.
 
 ## How to add a theme
 
-A theme is one CSS file. Nothing else changes.
+A theme is one folder of CSS files (each under 200 lines). Nothing else changes.
 
-1. Copy `static/css/themes/dark.css` (or `light.css`) to `static/css/themes/<id>.css`. The file name is the theme id (lowercase letters, digits, `-`, `_`).
-2. In the new file change the selector to `[data-theme="<id>"]` and set the values. At the top, set `--theme-mode` (`dark` or `light`, this drives Bootstrap and the browser colour scheme), `--theme-icon` (shown on the theme button) and `--theme-order` (position in the cycle). Every theme must define every token.
+1. Copy the folder `static/css/themes/dark/` (or `light/`) to `static/css/themes/<id>/`. The folder name is the theme id (lowercase letters, digits, `-`, `_`). Files load in name order.
+2. In every new file change the selector to `[data-theme="<id>"]` and set the values. In `1-base.css` set `--theme-mode` (`dark` or `light`, this drives Bootstrap and the browser colour scheme), `--theme-icon` (shown on the theme button) and `--theme-order` (position in the cycle). Every theme must define every token.
 3. Add the display name as `theme_name_<id>` in `static/i18n/en.json`, `ar.json`, `fr.json` and `de.json`.
 
 The theme then appears on the theme button, on the login, signup and legal pages, in Settings > Documentation (theme list and "All Themes") and in the E2E tests, with no edit to any other CSS, JS, HTML or Python file. Colours in code are never written as literals: use a token from the theme files or a palette colour (`rgb(var(--pal-...))`). `core/tests/design_system/test_themes.py` fails on a hardcoded colour, a theme-id selector outside the theme files, a missing token or a missing theme name.

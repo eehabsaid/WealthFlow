@@ -15,10 +15,11 @@ class TabDividerStyleTests(SimpleTestCase):
         self.assertIn("components/tab_divider.css", self._read("main", "index.css"))
 
     def test_every_theme_sets_its_own_divider_colour(self):
-        themes = sorted((Path(settings.BASE_DIR) / "static" / "css" / "themes").glob("*.css"))
+        themes = sorted(path for path in (Path(settings.BASE_DIR) / "static" / "css" / "themes").iterdir() if path.is_dir())
         self.assertGreaterEqual(len(themes), 2)
         for theme in themes:
-            self.assertIn("--tab-divider-rgb:", theme.read_text(encoding="utf-8"), theme.name)
+            text = "".join(part.read_text(encoding="utf-8") for part in theme.glob("*.css"))
+            self.assertIn("--tab-divider-rgb:", text, theme.name)
         self.assertNotIn("data-theme", self._read("components", "tab_divider.css"))
 
     def test_year_row_gets_no_line(self):

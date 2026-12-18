@@ -1,4 +1,4 @@
-"""Themes are discovered from static/css/themes/*.css: one file per theme, nothing else names one."""
+"""Themes are discovered from static/css/themes/<id>/: one folder per theme, nothing else names one."""
 
 import json
 import re
@@ -37,11 +37,15 @@ SCANNED = (
 
 
 def _theme_files():
-    return sorted(THEMES_DIR.glob("*.css"))
+    return sorted(path for path in THEMES_DIR.iterdir() if path.is_dir())
 
 
-def _tokens(path):
-    return set(re.findall(r"^\s*(--[\w-]+)\s*:", path.read_text(encoding="utf-8"), re.M))
+def _text(theme_dir):
+    return "\n".join(part.read_text(encoding="utf-8") for part in sorted(theme_dir.glob("*.css")))
+
+
+def _tokens(theme_dir):
+    return set(re.findall(r"^\s*(--[\w-]+)\s*:", _text(theme_dir), re.M))
 
 
 def _is_neutral(literal):
@@ -64,7 +68,7 @@ def _scanned_files():
 
 class ThemeRegistryTests(SimpleTestCase):
     def test_every_theme_file_is_registered(self):
-        self.assertEqual({t["id"] for t in get_theme_registry()}, {p.stem for p in _theme_files()})
+        self.assertEqual({t["id"] for t in get_theme_registry()}, {p.name for p in _theme_files()})
 
     def test_default_theme_exists(self):
         self.assertIn("dark", {t["id"] for t in get_theme_registry()})
@@ -88,7 +92,7 @@ class ThemeRegistryTests(SimpleTestCase):
 
     def test_theme_selector_is_scoped_to_its_own_id(self):
         for path in _theme_files():
-            self.assertIn(f'[data-theme="{path.stem}"]', path.read_text(encoding="utf-8"), path.name)
+            self.assertIn(f'[data-theme="{path.name}"]', _text(path), path.name)
 
 
 class ThemeCompletenessTests(SimpleTestCase):
@@ -101,12 +105,12 @@ class ThemeCompletenessTests(SimpleTestCase):
         for lang in LANGUAGES:
             names = json.loads((BASE / "static" / "i18n" / f"{lang}.json").read_text(encoding="utf-8"))
             for path in _theme_files():
-                self.assertTrue(names.get(f"theme_name_{path.stem}"), f"{lang}: theme_name_{path.stem}")
+                self.assertTrue(names.get(f"theme_name_{path.name}"), f"{lang}: theme_name_{path.name}")
 
     def test_theme_script_names_no_theme(self):
         script = (BASE / "static" / "js" / "theme" / "theme.js").read_text(encoding="utf-8")
         for path in _theme_files():
-            self.assertNotIn(f'"{path.stem}"', script)
+            self.assertNotIn(f'"{path.name}"', script)
 
     def test_every_full_page_loads_the_shared_theme_head(self):
         for path in (BASE / "templates").rglob("*.html"):
@@ -139,7 +143,7 @@ class NoHardcodedThemeTests(SimpleTestCase):
 
 class NewThemeIsPickedUpTests(TestCase):
     def test_a_new_theme_file_is_discovered_and_applied(self):
-        source = (THEMES_DIR / "dark.css").read_text(encoding="utf-8")
+        source = _text(THEMES_DIR / "dark")
         source = source.replace('[data-theme="dark"]', '[data-theme="zz-test"]')
         source = re.sub(r"--theme-order:\s*\d+", "--theme-order: 99", source)
         with tempfile.TemporaryDirectory() as extra:

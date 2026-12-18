@@ -1,7 +1,8 @@
-"""Theme registry: every file in static/css/themes/ is one theme.
+"""Theme registry: every folder in static/css/themes/ is one theme.
 
-The file name (without .css) is the theme id. Meta values are read from the
-file itself: --theme-mode (dark|light), --theme-icon and --theme-order.
+The folder name is the theme id and its *.css files (loaded in name order) hold
+the tokens. A single <id>.css file also works for a small theme. Meta values are
+read from the files themselves: --theme-mode (dark|light), --theme-icon and --theme-order.
 """
 
 import hashlib
@@ -22,14 +23,25 @@ _cache = {"stamp": None, "themes": []}
 def _theme_files():
     files = {}
     for root in finders.find(THEMES_DIR, all=True) or []:
-        for path in Path(root).glob("*.css"):
-            if _ID_RE.match(path.stem):
-                files.setdefault(path.stem, path)
+        for path in sorted(Path(root).iterdir()):
+            theme_id = path.stem if path.is_file() else path.name
+            parts = sorted(path.glob("*.css")) if path.is_dir() else [path]
+            if _ID_RE.match(theme_id) and parts and parts[0].suffix == ".css":
+                files.setdefault(theme_id, parts)
     return files
 
 
-def _read_theme(theme_id, path):
-    text = path.read_text(encoding="utf-8")
+def _theme_text(parts):
+    return "\n".join(part.read_text(encoding="utf-8") for part in parts)
+
+
+def _static_url(path):
+    folder = "" if path.parent.name == "themes" else f"{path.parent.name}/"
+    return static(f"{THEMES_DIR}/{folder}{path.name}")
+
+
+def _read_theme(theme_id, parts):
+    text = _theme_text(parts)
     meta = {key: value.strip().strip("\"'") for key, value in _META_RE.findall(text)}
     mode = meta.get("theme-mode", "dark")
     order = meta.get("theme-order", "")
@@ -39,16 +51,16 @@ def _read_theme(theme_id, path):
         "icon": meta.get("theme-icon", ""),
         "theme_color": meta.get("bg-primary", ""),
         "order": int(order) if order.isdigit() else 1000,
-        "url": static(f"{THEMES_DIR}/{path.name}"),
+        "urls": [_static_url(part) for part in parts],
         "version": hashlib.sha256(text.encode("utf-8")).hexdigest()[:10],
     }
 
 
 def get_theme_registry():
     files = _theme_files()
-    stamp = tuple(sorted((key, path.stat().st_mtime_ns) for key, path in files.items()))
+    stamp = tuple(sorted((key, part.name, part.stat().st_mtime_ns) for key, parts in files.items() for part in parts))
     if _cache["stamp"] != stamp:
-        themes = [_read_theme(key, path) for key, path in files.items()]
+        themes = [_read_theme(key, parts) for key, parts in files.items()]
         themes.sort(key=lambda item: (item["order"], item["id"]))
         _cache.update(stamp=stamp, themes=themes)
     return _cache["themes"]
@@ -72,8 +84,7 @@ def theme_mode(theme_id):
 def theme_css_text(theme_id):
     """Source text of a theme file, falling back to the default theme for an unknown id."""
     files = _theme_files()
-    path = files.get(theme_id) or files[default_theme()["id"]]
-    return path.read_text(encoding="utf-8")
+    return _theme_text(files.get(theme_id) or files[default_theme()["id"]])
 
 
 def is_known_theme(theme_id):

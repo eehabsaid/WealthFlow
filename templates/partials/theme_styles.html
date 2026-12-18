@@ -1,2 +1,2 @@
-{% for theme in themes %}<link rel="stylesheet" href="{{ theme.url }}?v={{ theme.version }}">
-{% endfor %}
+{% for theme in themes %}{% for url in theme.urls %}<link rel="stylesheet" href="{{ url }}?v={{ theme.version }}">
+{% endfor %}{% endfor %}

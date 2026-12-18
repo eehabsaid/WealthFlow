@@ -61,7 +61,7 @@ def manifest_view(request):
 
 @require_GET
 def service_worker_view(request):
-    precache = [static(p) for p in PWA_PRECACHE_STATIC] + [theme["url"] for theme in theme_context()["themes"]]
+    precache = [static(p) for p in PWA_PRECACHE_STATIC] + [url for theme in theme_context()["themes"] for url in theme["urls"]]
     context = {
         "cache_version": PWA_CACHE_VERSION,
         "precache_json": json.dumps(precache + [OFFLINE_URL]),
