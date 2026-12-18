@@ -28,7 +28,8 @@ _SCREEN_JS = """() => {
     if (shown(b) && !b.innerText.trim() && !b.title && !b.getAttribute('aria-label'))
       out.push(`button without a name: ${(b.getAttribute('onclick') || b.className).slice(0, 60)}`);
   }
-  const rgb = (c) => (c.match(/[\\d.]+/g) || []).map(Number);
+  const rgb = (c) => { const n = (c.match(/[\\d.]+/g) || []).map(Number);
+    return c.startsWith('color(srgb') ? n.map((v, i) => (i < 3 ? v * 255 : v)) : n; };
   const lum = ([r, g, b]) => [r, g, b].map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; })
     .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
   const backdrop = (e) => { for (; e; e = e.parentElement) { const s = getComputedStyle(e); if (s.backgroundImage !== 'none') return null;
