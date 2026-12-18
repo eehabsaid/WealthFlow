@@ -5,9 +5,9 @@ from copy import copy
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
-from .constants import (
-    ACCENT, BORDER, FILL_MAP, FONT, MAX_COL_WIDTH, MIN_COL_WIDTH, NAVY, TOTAL_BG, WHITE,
-)
+from core.reports.theme_palette import argb
+
+from .constants import FONT, MAX_COL_WIDTH, MIN_COL_WIDTH, WHITE, fill_map
 
 
 def fill(rgb):
@@ -16,33 +16,34 @@ def fill(rgb):
 
 def style_header(ws, row, first_col, last_col, size=11):
     """One header style for every table: navy fill, accent underline, white bold Arial."""
-    side = Side(style="medium", color=ACCENT)
+    side = Side(style="medium", color=argb("accent"))
     for c in range(first_col, last_col + 1):
         cell = ws.cell(row=row, column=c)
-        cell.fill = fill(NAVY)
+        cell.fill = fill(argb("brand"))
         cell.font = Font(name=FONT, bold=True, size=size, color=WHITE)
         cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
-        cell.border = Border(bottom=side, left=Side(style="thin", color=BORDER))
+        cell.border = Border(bottom=side, left=Side(style="thin", color=argb("brand-line")))
     ws.row_dimensions[row].height = 24
 
 
 def style_total_row(ws, row, first_col, last_col):
-    top = Side(style="thin", color=ACCENT)
+    top = Side(style="thin", color=argb("accent"))
     for c in range(first_col, last_col + 1):
         cell = ws.cell(row=row, column=c)
-        cell.fill = fill(TOTAL_BG)
-        cell.font = Font(name=FONT, bold=True, size=11, color=NAVY)
+        cell.fill = fill(argb("total-bg"))
+        cell.font = Font(name=FONT, bold=True, size=11, color=argb("ink"))
         cell.border = Border(top=top, bottom=top)
 
 
 def unify_font_and_fills(ws):
     """Replace legacy black / 1F497D / 203864 fills and mixed fonts with the brand set."""
+    legacy = fill_map()
     for row in ws.iter_rows():
         for cell in row:
             fg = cell.fill.fgColor.rgb if cell.fill.fill_type == "solid" else None
             on_dark = False
-            if isinstance(fg, str) and fg in FILL_MAP:
-                cell.fill = fill(FILL_MAP[fg])
+            if isinstance(fg, str) and fg in legacy:
+                cell.fill = fill(legacy[fg])
                 on_dark = True
             f = copy(cell.font)
             color = WHITE if on_dark else (f.color.rgb if f.color and isinstance(f.color.rgb, str) else None)

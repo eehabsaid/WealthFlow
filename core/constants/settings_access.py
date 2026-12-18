@@ -1,7 +1,7 @@
 """Who may read/write which AppSettings key through /api/settings/.
 
 Layers, from most to least open:
-  - USER_SCOPED_SETTING_KEYS (user_scoped_settings.py) + active_language:
+  - USER_SCOPED_SETTING_KEYS (user_scoped_settings.py) + active_language and active_theme:
     every logged-in user, their own value only.
   - MEMBER_READABLE_SETTING_KEYS: platform-global keys any logged-in user may
     read (never write) because the shell UI needs them.

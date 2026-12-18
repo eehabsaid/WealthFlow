@@ -26,7 +26,8 @@ from ai.services.exports.builders.guide_html import is_guide
 
 from docx.shared import RGBColor
 
-_HEADER_SHADE = "0D1530"
+from ai.services.exports.colors import export_color
+
 _TABLE_STYLE = "Table Grid"
 _MAX_HEADING_LEVEL = 4
 
@@ -64,8 +65,8 @@ def _add_table(document, block, rtl: bool) -> None:
     if block.header:
         cells = table.add_row().cells
         for cell, text in zip(cells, block.header):
-            _add_runs(cell.paragraphs[0], text, rtl, force_bold=True, color=RGBColor(0xFF, 0xFF, 0xFF))
-            _shade(cell, _HEADER_SHADE)
+            _add_runs(cell.paragraphs[0], text, rtl, force_bold=True, color=RGBColor.from_string(export_color("on-brand")))
+            _shade(cell, export_color("brand"))
     for row in block.rows:
         bold = any(is_bold_cell(c) for c in row)
         for cell, text in zip(table.add_row().cells, row):

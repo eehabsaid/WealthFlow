@@ -45,6 +45,7 @@ MIDDLEWARE = [
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "axes.middleware.AxesMiddleware",
+    "core.middleware.theme_context.ThemeContextMiddleware",
     "core.middleware.LoginRequiredMiddleware",
     "core.middleware.SubscriptionRequiredMiddleware",
     "core.middleware.JsonBodyErrorMiddleware",
@@ -162,6 +163,7 @@ AI_BASE_CURRENCY = "core.ai_pack.host.base_currency"
 AI_DEFAULT_CURRENCY = "core.ai_pack.host.default_currency"
 AI_EXCHANGE_RATE = "core.ai_pack.host.exchange_rate"
 AI_THEME_MODE = "core.ai_pack.host.theme_mode"
+AI_THEME_VALUES = "core.ai_pack.host.theme_values"
 AI_LEGACY_SETTINGS_MODEL = "core.AppSettings"          # ai_* / speech_* / image_gen_* rows are copied once into AISetting
 AI_EXTRA_CREDENTIAL_MODELS = ["core.AppSettings"]      # also re-keyed by `manage.py rekey_ai_keys` (Paymob secrets)
 AI_LEGACY_APP_LABEL = "core"                           # ContentType rows of the AI models used to live here

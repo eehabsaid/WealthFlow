@@ -12,7 +12,8 @@ from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, Tabl
 from ai.services.exports.arabic_digits import pdf_arabic_digits
 from core.reports.income_export.context import income_export_context, income_filename
 from core.reports.income_export.pdf_result import result_tables
-from core.reports.income_export.pdf_layout import ACCENT, MUTED, NAVY, WIDTH, Layout, txt
+from core.reports.theme_palette import pdf_color
+from core.reports.income_export.pdf_layout import WIDTH, Layout, txt
 from core.reports.pdf_font_utils import get_arabic_pdf_font
 
 MARGIN = 1.6 * cm
@@ -34,8 +35,8 @@ def _header(lay, ctx):
     cell += [Paragraph(txt(m), sub) for m in meta]
     band = Table([[cell]], colWidths=[WIDTH])
     band.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, -1), NAVY),
-        ("LINEBELOW", (0, 0), (-1, -1), 3, ACCENT),
+        ("BACKGROUND", (0, 0), (-1, -1), pdf_color("brand")),
+        ("LINEBELOW", (0, 0), (-1, -1), 3, pdf_color("accent")),
         ("TOPPADDING", (0, 0), (-1, -1), 14), ("BOTTOMPADDING", (0, 0), (-1, -1), 14),
         ("LEFTPADDING", (0, 0), (-1, -1), 16), ("RIGHTPADDING", (0, 0), (-1, -1), 16),
     ]))
@@ -62,7 +63,7 @@ def _footer(lay, ctx):
         canvas.setStrokeColor(colors.HexColor("#d7e0ef"))
         canvas.line(MARGIN, 1.15 * cm, A4[0] - MARGIN, 1.15 * cm)
         canvas.setFont(lay.font, 8)
-        canvas.setFillColor(MUTED)
+        canvas.setFillColor(pdf_color("muted"))
         page = page_label(t, doc.page)
         start, end = (page, brand) if lay.rtl else (brand, page)
         canvas.drawString(MARGIN, 0.75 * cm, start)

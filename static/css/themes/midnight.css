@@ -410,4 +410,32 @@
   --pal-yellow-52: 212, 175, 55;
   --pal-yellow-53: 245, 197, 24;
   --pal-yellow-61: 243, 200, 70;
+
+  /* Generated files (Word, PDF, Excel): brand colours on a printable white page */
+  --export-brand: #1b1c23;
+  --export-brand-mid: #24252e;
+  --export-brand-line: #333542;
+  --export-on-brand: #ffffff;
+  --export-accent: #e87fa8;
+  --export-ink: #14151b;
+  --export-muted: #737785;
+  --export-border: #cfd0da;
+  --export-grid: #e1e1e8;
+  --export-zebra: #f6f6f9;
+  --export-total-bg: #f8e1ec;
+  --export-card: #f2f2f6;
+  --export-positive: #1f8f63;
+  --export-negative: #c9304f;
+  --export-neutral: #737785;
+  --export-up: #1fae7a;
+  --export-down: #e0284a;
+  --export-cat-1: #e87fa8;
+  --export-cat-2: #2bb3a3;
+  --export-cat-3: #8f5bd6;
+  --export-cat-4: #3f7fe0;
+  --export-cat-5: #d9a53a;
+  --export-cat-6: #e0456d;
+  --export-cat-7: #2fb37c;
+  --export-cat-8: #7c66e0;
+  --export-cat-other: #a4a8b5;
 }

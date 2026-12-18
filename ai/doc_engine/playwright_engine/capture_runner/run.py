@@ -97,6 +97,7 @@ class RunMixin:
                     }}
                 }});
                 localStorage.setItem('theme', cfg.theme);
+                sessionStorage.setItem('theme_override', cfg.theme);
                 localStorage.setItem('lang', cfg.language);
             """
             page.add_init_script(script=init_js)

@@ -64,13 +64,44 @@ def default_theme(themes=None):
 
 def theme_mode(theme_id):
     for theme in get_theme_registry():
-        if theme["id"] == theme_id:
+        if theme["id"] == str(theme_id).lower():
             return theme["mode"]
     return default_theme()["mode"]
+
+
+def theme_css_text(theme_id):
+    """Source text of a theme file, falling back to the default theme for an unknown id."""
+    files = _theme_files()
+    path = files.get(theme_id) or files[default_theme()["id"]]
+    return path.read_text(encoding="utf-8")
+
+
+def is_known_theme(theme_id):
+    return any(theme["id"] == theme_id for theme in get_theme_registry())
+
+
+def user_theme(user, themes=None):
+    """The theme a signed-in user chose (their profile), else the default theme.
+
+    Anonymous visitors get None: their pages use the last theme used on this device.
+    """
+    if user is None or not user.is_authenticated:
+        return None
+    from core.models import UserProfile
+
+    chosen = UserProfile.objects.filter(user=user).values_list("preferred_theme", flat=True).first()
+    themes = themes if themes is not None else get_theme_registry()
+    return next((theme for theme in themes if theme["id"] == chosen), default_theme(themes))
 
 
 def theme_context(request=None):
     themes = get_theme_registry()
     default = default_theme(themes)
+    own = user_theme(getattr(request, "user", None), themes)
     items = [{**theme, "default": theme["id"] == default["id"]} for theme in themes]
-    return {"themes": themes, "default_theme": default, "themes_json": {"themes": items}}
+    return {
+        "themes": themes,
+        "default_theme": default,
+        "active_theme": own or default,
+        "themes_json": {"themes": items, "active": own["id"] if own else ""},
+    }

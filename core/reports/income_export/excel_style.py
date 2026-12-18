@@ -4,12 +4,8 @@ import datetime
 from openpyxl.styles import Alignment, Border, Side
 
 from core.reports.excel_formatting_helpers import _f, _fill, fmt_base
+from core.reports.theme_palette import argb as theme_argb
 
-NAVY = "FF0D1530"
-ACCENT = "FF1A6EF5"
-SUB_BG = "FFF3F6FC"
-UP = "FF00A870"
-DOWN = "FFE0284A"
 LINE = Side(style="thin", color="FFD7E0EF")
 
 
@@ -21,7 +17,7 @@ def text_on(hex_color):
     """White text on dark fills, navy text on light fills (e.g. the yellow certificate colour)."""
     c = str(hex_color).lstrip("#")
     r, g, b = (int(c[i:i + 2], 16) for i in (0, 2, 4))
-    return NAVY if (0.299 * r + 0.587 * g + 0.114 * b) > 170 else "FFFFFFFF"
+    return theme_argb("brand") if (0.299 * r + 0.587 * g + 0.114 * b) > 170 else "FFFFFFFF"
 
 
 def tint(hex_color, keep=0.18):
@@ -45,16 +41,16 @@ def title_band(ws, ctx, n_cols):
         c = ws.cell(row=r, column=1, value=text)
         c.font, c.alignment = font, Alignment(horizontal="right" if ctx["rtl"] else "left", vertical="center", indent=1)
         for col in range(1, n_cols + 1):
-            ws.cell(row=r, column=col).fill = _fill(NAVY)
+            ws.cell(row=r, column=col).fill = _fill(theme_argb("brand"))
         ws.row_dimensions[r].height = height
     for col in range(1, n_cols + 1):
-        ws.cell(row=3, column=col).border = Border(bottom=Side(style="thick", color=ACCENT))
+        ws.cell(row=3, column=col).border = Border(bottom=Side(style="thick", color=theme_argb("accent")))
 
 
 def header_row(ws, row, labels):
     for i, text in enumerate(labels, start=1):
         c = ws.cell(row=row, column=i, value=text)
-        c.font, c.fill = _f(bold=True, color="FFFFFFFF", size=10), _fill(NAVY)
+        c.font, c.fill = _f(bold=True, color="FFFFFFFF", size=10), _fill(theme_argb("brand"))
         c.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
     ws.row_dimensions[row].height = 22
 
@@ -76,7 +72,7 @@ def put(ws, row, col, value, kind="text", bold=False, color=None):
 
 
 def delta_color(a, b):
-    return None if a == b else (UP if b > a else DOWN)
+    return None if a == b else (theme_argb("up") if b > a else theme_argb("down"))
 
 
 def style_row(ws, row, n_cols, kind, color=None):
@@ -86,10 +82,10 @@ def style_row(ws, row, n_cols, kind, color=None):
         if kind == "group":
             c.fill, c.font = _fill(tint(color)), _f(bold=True, size=10)
         elif kind == "sub":
-            c.fill = _fill(SUB_BG)
+            c.fill = _fill(theme_argb("card"))
         elif kind == "grand":
-            c.fill, c.font = _fill(NAVY), _f(bold=True, size=11, color="FFFFFFFF")
-            c.border = Border(top=Side(style="medium", color=ACCENT))
+            c.fill, c.font = _fill(theme_argb("brand")), _f(bold=True, size=11, color="FFFFFFFF")
+            c.border = Border(top=Side(style="medium", color=theme_argb("accent")))
     if kind == "group":
         ws.cell(row=row, column=1).border = Border(left=Side(style="thick", color=argb(color)), bottom=LINE)
 

@@ -1,6 +1,7 @@
 """HtmlRenderer: converts the generated markdown into a themed, standalone
 HTML document. See this package's __init__.py for the sibling list."""
 from ai.host import theme_mode
+from ai.services.exports.colors import theme_css_value
 from ai.services.exports.arabic_digits import arabic_html
 
 
@@ -33,6 +34,16 @@ class HtmlRenderer:
             code_bg = "#f4f4f4"
             caption_color = "#666666"
 
+        theme_id = str(context.get("theme", "")).lower() or None
+        bg_color = theme_css_value("bg-primary", bg_color, theme_id)
+        container_bg = theme_css_value("bg-secondary", container_bg, theme_id)
+        text_color = theme_css_value("text-primary", text_color, theme_id)
+        heading_color = theme_css_value("text-primary", heading_color, theme_id)
+        hr_color = theme_css_value("border-color", hr_color, theme_id)
+        code_bg = theme_css_value("bg-tertiary", code_bg, theme_id)
+        caption_color = theme_css_value("text-secondary", caption_color, theme_id)
+        link_color = theme_css_value("accent-primary", "#3498db", theme_id)
+
         final_html = f"""<!DOCTYPE html>
 <html>
 <head>
@@ -49,7 +60,7 @@ code {{ background: {code_bg}; padding: 0.2rem 0.4rem; border-radius: 4px; font-
 table {{ width: 100%; border-collapse: collapse; margin: 1rem 0; }}
 th, td {{ padding: 0.75rem; border: 1px solid {hr_color}; text-align: left; }}
 th {{ background-color: {code_bg}; }}
-a {{ color: #3498db; text-decoration: none; }}
+a {{ color: {link_color}; text-decoration: none; }}
 a:hover {{ text-decoration: underline; }}
 </style>
 </head>

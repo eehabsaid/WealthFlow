@@ -20,9 +20,11 @@ from core.validators.json_body import parse_json_body
 from core.models import AppSettings
 from core.constants.user_scoped_settings import (
     ACTIVE_LANGUAGE_KEY,
+    ACTIVE_THEME_KEY,
     INTEGER_SETTING_RANGES,
     USER_SCOPED_SETTING_KEYS,
 )
+from core.services.themes import is_known_theme, user_theme
 from core.views.settings.settings_access import SettingsAccess
 
 
@@ -41,6 +43,7 @@ def _resolve_for_user(request):
         profile = AuthWorkflowService.get_profile(user)
         if profile.preferred_language:
             resolved[ACTIVE_LANGUAGE_KEY] = profile.preferred_language
+        resolved[ACTIVE_THEME_KEY] = user_theme(user)["id"]
     return resolved
 
 
@@ -102,6 +105,9 @@ class SettingsView(View):
         if invalid_key:
             return JsonResponse({"error": f"invalid value for {invalid_key}"}, status=400)
 
+        if any(key == ACTIVE_THEME_KEY and not is_known_theme(val) for key, val in items):
+            return JsonResponse({"error": f"invalid value for {ACTIVE_THEME_KEY}"}, status=400)
+
         user = request.user
         saved = {}
         with transaction.atomic():
@@ -121,6 +127,14 @@ class SettingsView(View):
                     profile = AuthWorkflowService.get_profile(user)
                     profile.preferred_language = val_str
                     profile.save(update_fields=["preferred_language"])
+                    saved[key] = val_str
+                    continue
+                if key == ACTIVE_THEME_KEY and user is not None:
+                    from core.authentication.services import AuthWorkflowService
+
+                    profile = AuthWorkflowService.get_profile(user)
+                    profile.preferred_theme = val_str
+                    profile.save(update_fields=["preferred_theme"])
                     saved[key] = val_str
                     continue
                 scoped_user = user if (user is not None and key in USER_SCOPED_SETTING_KEYS) else None

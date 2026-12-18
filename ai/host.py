@@ -11,6 +11,8 @@ default that needs nothing from the host. See ai/INSTALL.md.
   AI_DEFAULT_CURRENCY callable() -> str             default: "USD"
   AI_EXCHANGE_RATE    callable(from_code, to_code) -> float|None   default: no conversion
   AI_THEME_MODE       callable(theme_id) -> "dark"|"light"          default: "light" for id "light", else "dark"
+  AI_THEME_VALUES     callable(theme_id|None) -> {token: value}     default: {} (generated files use their built-in colours);
+                      None = the theme of the signed-in user of the current request
 """
 import logging
 from functools import wraps
@@ -86,3 +88,8 @@ def theme_mode(theme_id) -> str:
     if hook:
         return hook(theme_id)
     return "light" if str(theme_id).lower() == "light" else "dark"
+
+
+def theme_values(theme_id=None) -> dict:
+    hook = _hook("AI_THEME_VALUES")
+    return hook(theme_id) if hook else {}

@@ -1,39 +1,31 @@
 """
 styles.py
 =========
-Brand colours (mirror the app's dark-blue tokens) and ParagraphStyles shared by every PDF section.
+Brand colours (taken from the user's theme export tokens) and ParagraphStyles shared by every PDF section.
 """
 
-CATEGORY_PALETTE = [
-    "#1a6ef5", "#00a574", "#e0a100", "#e0314f", "#7a5af8", "#0e9bb5", "#d9622b", "#5b6ee1",
-]
-OTHER_COLOR = "#7b93c9"
-
-
 def build_colors():
+    from core.reports.theme_palette import pdf_color
     from reportlab.lib import colors
 
     return {
-        "navy": colors.HexColor("#0d1530"),
-        "navy_mid": colors.HexColor("#111d3d"),
-        "blue": colors.HexColor("#1a6ef5"),
-        "border": colors.HexColor("#c9d6f0"),
-        "zebra": colors.HexColor("#f3f6fd"),
-        "total_bg": colors.HexColor("#e3ebfb"),
-        # darker than the UI emerald/rose so they stay legible on a light page
-        "green": colors.HexColor("#0a7d55"),
-        "red": colors.HexColor("#c9304f"),
-        "grey": colors.HexColor("#5f74a6"),
+        "navy": pdf_color("brand"),
+        "navy_mid": pdf_color("brand-mid"),
+        "blue": pdf_color("accent"),
+        "border": pdf_color("border"),
+        "zebra": pdf_color("zebra"),
+        "total_bg": pdf_color("total-bg"),
+        "green": pdf_color("positive"),
+        "red": pdf_color("negative"),
+        "grey": pdf_color("neutral"),
         "white": colors.white,
     }
 
 
 def category_color(index, is_other=False):
-    from reportlab.lib import colors
+    from core.reports.theme_palette import pdf_color
 
-    if is_other:
-        return colors.HexColor(OTHER_COLOR)
-    return colors.HexColor(CATEGORY_PALETTE[index % len(CATEGORY_PALETTE)])
+    return pdf_color("cat-other" if is_other else f"cat-{index % 8 + 1}")
 
 
 def build_styles(pdf_font, lang, palette, pdf_font_bold=None):

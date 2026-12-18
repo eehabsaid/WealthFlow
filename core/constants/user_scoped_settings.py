@@ -39,6 +39,9 @@ USER_SCOPED_SETTING_KEYS = frozenset(
 # per-user AppSettings row — see app_settings_views.py.
 ACTIVE_LANGUAGE_KEY = "active_language"
 
+# active_theme is user-scoped the same way, via UserProfile.preferred_theme.
+ACTIVE_THEME_KEY = "active_theme"
+
 # Integer settings validated on save: key -> (min, max), both inclusive.
 INTEGER_SETTING_RANGES = {
     "commitments_concentration_window_days": (1, 90),

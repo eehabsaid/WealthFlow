@@ -14,6 +14,7 @@ class UserProfile(models.Model):
     onboarding_completed = models.BooleanField(default=False)
     status_reason = models.TextField(blank=True, default="")
     preferred_language = models.CharField(max_length=10, blank=True, default="")
+    preferred_theme = models.CharField(max_length=32, blank=True, default="")
     # Default (primary) currency code chosen by the user; blank = platform default.
     preferred_currency = models.CharField(max_length=10, blank=True, default="")
     # Consent given at signup (Privacy Policy + Terms). Blank/NULL for accounts
@@ -68,6 +69,7 @@ class UserProfile(models.Model):
             "account_status": self.account_status,
             "status_reason": self.status_reason,
             "preferred_language": self.preferred_language,
+            "preferred_theme": self.preferred_theme,
             "is_sysadmin": self.is_sysadmin,
         }
 

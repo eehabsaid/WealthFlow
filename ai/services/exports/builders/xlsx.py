@@ -12,10 +12,10 @@ from openpyxl.utils import get_column_letter
 
 from ai.services.exports.arabic_digits import localize_workbook
 from ai.services.exports.cells import typed_table
+from ai.services.exports.colors import export_color
 from ai.services.exports.document import ExportDocument, plain
 from ai.services.exports.registry import ExportFormat, register
 
-_HEADER_FILL = PatternFill("solid", fgColor="0D1530")
 _MAX_SHEET_TITLE = 31       # Excel's own limit
 _BAD_SHEET_CHARS = re.compile(r"[\[\]:*?/\\]")
 _MAX_WIDTH = 60
@@ -33,8 +33,8 @@ def _write_table(ws, start: int, block, widths: dict[int, int]) -> int:
         for c, text in enumerate(table.header, 1):
             cell = ws.cell(row=row, column=c, value=text)
             widths[c] = max(widths.get(c, 0), len(text) + 2)
-            cell.font = Font(bold=True, color="FFFFFF")
-            cell.fill = _HEADER_FILL
+            cell.font = Font(bold=True, color=export_color("on-brand"))
+            cell.fill = PatternFill("solid", fgColor=export_color("brand"))
             cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
         row += 1
     for values, bold in zip(table.rows, table.bold):

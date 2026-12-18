@@ -1,6 +1,6 @@
 """Brand pass: one header style, filters, frozen headers, number formats, tab colours."""
 
-from .constants import FMT_DATE, FMT_NUM, TAB_COLORS, WHITE
+from .constants import FMT_DATE, FMT_NUM, WHITE, tab_colors
 from .styles import fit_columns, style_header, style_total_row, unify_font_and_fills
 
 _REFERENCE = {"Exchange Rates", "Gold Price"}
@@ -43,7 +43,7 @@ def _brand_salary(ws):
             ws.cell(row=last, column=c).font = ws.cell(row=last, column=c).font.copy(color=WHITE)
             ws.cell(row=last, column=c).fill = ws.cell(row=1, column=1).fill.copy()
     ws.freeze_panes = "A4"
-    ws.sheet_properties.tabColor = TAB_COLORS["employer"]
+    ws.sheet_properties.tabColor = tab_colors()["employer"]
     fit_columns(ws, skip_merged_rows=(2, 3))
 
 
@@ -54,7 +54,7 @@ def _brand_simple(ws, ncols=None, filter_last=None, fmt_cols=(), tab="money", fr
     ws.auto_filter.ref = f"A1:{ws.cell(row=1, column=n).column_letter}{max(last, 1)}"
     ws.freeze_panes = freeze
     _numfmt(ws, fmt_cols, 2, last, FMT_NUM)
-    ws.sheet_properties.tabColor = TAB_COLORS[tab]
+    ws.sheet_properties.tabColor = tab_colors()[tab]
 
 
 def apply_brand(wb, employer_names):

@@ -39,3 +39,8 @@ def exchange_rate(from_code, to_code):
 def theme_mode(theme_id):
     from core.services.themes import theme_mode as registry_theme_mode
     return registry_theme_mode(theme_id)
+
+
+def theme_values(theme_id=None):
+    from core.services.themes import theme_values as registry_theme_values
+    return registry_theme_values(theme_id)

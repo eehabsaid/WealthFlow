@@ -38,7 +38,7 @@ def _step(reporter, shots, page, name, ok, detail, tab="check"):
 def _set_theme(page, theme):
     """Use the app's own toggle (the shared set_theme helper only sets data-bs-theme, never data-theme)."""
     page.evaluate(
-        "(th) => { localStorage.setItem('theme', th); WFTheme.applyTheme(th); "
+        "(th) => { localStorage.setItem('theme', th); sessionStorage.setItem('theme_override', th); WFTheme.applyTheme(th); "
         "window.dispatchEvent(new CustomEvent('themeChanged')); }",
         theme,
     )

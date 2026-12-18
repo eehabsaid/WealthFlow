@@ -4,7 +4,9 @@ from datetime import date
 
 from openpyxl.styles import Alignment, Font
 
-from .constants import FMT_NUM, FONT, NAVY, TAB_COLORS, WHITE, ZEBRA
+from core.reports.theme_palette import argb
+
+from .constants import FMT_NUM, FONT, WHITE, tab_colors
 from .styles import fill, style_header, style_total_row, zebra
 
 
@@ -24,7 +26,7 @@ def _title(ws, text, sub):
     c = ws["A1"]
     c.value = text
     c.font = Font(name=FONT, bold=True, size=16, color=WHITE)
-    c.fill = fill(NAVY)
+    c.fill = fill(argb("brand"))
     c.alignment = Alignment(horizontal="left", vertical="center", indent=1)
     ws.row_dimensions[1].height = 32
     ws["A2"] = sub
@@ -33,7 +35,7 @@ def _title(ws, text, sub):
 
 def build_summary_sheet(wb, company_names, base_code):
     ws = wb.create_sheet("Summary")
-    ws.sheet_properties.tabColor = TAB_COLORS["summary"]
+    ws.sheet_properties.tabColor = tab_colors()["summary"]
     _title(ws, "WealthFlow - Financial Summary", f"Generated {date.today():%d-%b-%Y} | base currency {base_code}")
     bal = wb["BALANCE"] if "BALANCE" in wb.sheetnames else None
 
@@ -53,7 +55,7 @@ def build_summary_sheet(wb, company_names, base_code):
         c.number_format = bal.cell(row=src, column=2).number_format if bal else FMT_NUM
         c.font = Font(name=FONT, bold=True, size=11)
         row += 1
-    zebra(ws, 5, row - 1, 1, 2, ZEBRA)
+    zebra(ws, 5, row - 1, 1, 2, argb("zebra"))
 
     row += 1
     hdr = row
@@ -75,7 +77,7 @@ def build_summary_sheet(wb, company_names, base_code):
         for i, col in enumerate("BCDEFG", 2):
             c = ws.cell(row=row, column=i, value=f"=SUM({col}{first}:{col}{row - 1})")
             c.number_format = "0" if col == "B" else ws.cell(row=first, column=i).number_format
-        zebra(ws, first, row - 1, 1, 7, ZEBRA)
+        zebra(ws, first, row - 1, 1, 7, argb("zebra"))
         style_total_row(ws, row, 1, 7)
         ws.auto_filter.ref = f"A{hdr}:G{row - 1}"
     ws.freeze_panes = "A3"

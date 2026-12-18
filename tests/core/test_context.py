@@ -61,6 +61,7 @@ class TestContext:
         self.context.add_init_script(f"""
             try {{
                 localStorage.setItem('theme', '{self.theme}');
+                sessionStorage.setItem('theme_override', '{self.theme}');
             }} catch(e) {{}}
         """)
 
@@ -146,6 +147,7 @@ class TestContext:
         self.page.evaluate("""(th) => {
             try {
                 localStorage.setItem('theme', th);
+                sessionStorage.setItem('theme_override', th);
                 WFTheme.applyTheme(th);
                 window.dispatchEvent(new CustomEvent('themeChanged'));
             } catch(e) {}

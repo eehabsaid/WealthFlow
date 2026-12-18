@@ -5,6 +5,7 @@ import os
 import logging
 
 from ai.host import theme_mode
+from ai.services.exports.colors import theme_hex
 from ai.services.exports.arabic_digits import localize_docx
 from docx import Document
 from docx.shared import Inches, RGBColor
@@ -35,11 +36,12 @@ class DocxRenderer:
 
     def render(self, flat_model, out_path, context):
         doc = Document()
+        theme_id = str(context.get('theme', '')).lower() or None
         is_dark = theme_mode(context.get('theme', '')) == 'dark'
         if is_dark:
             # Set background color
             background = OxmlElement('w:background')
-            background.set(qn('w:color'), '121212')
+            background.set(qn('w:color'), theme_hex('bg-primary', '121212', theme_id))
             doc.element.insert(0, background)
             
             if not doc.settings.element.xpath('./w:displayBackgroundShape'):
@@ -51,18 +53,18 @@ class DocxRenderer:
                 try:
                     style = doc.styles[style_name]
                     if hasattr(style, 'font'):
-                        style.font.color.rgb = RGBColor(0xE0, 0xE0, 0xE0)
+                        style.font.color.rgb = RGBColor.from_string(theme_hex('text-primary', 'E0E0E0', theme_id))
                 except KeyError:
                     pass
             for i in range(1, 4):
                 try:
                     style = doc.styles[f'Heading {i}']
                     if hasattr(style, 'font'):
-                        style.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
+                        style.font.color.rgb = RGBColor.from_string(theme_hex('text-primary', 'FFFFFF', theme_id))
                 except KeyError:
                     pass
             try:
-                doc.styles['Title'].font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
+                doc.styles['Title'].font.color.rgb = RGBColor.from_string(theme_hex('text-primary', 'FFFFFF', theme_id))
             except KeyError:
                 pass
         section = doc.sections[0]

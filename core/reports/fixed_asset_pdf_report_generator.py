@@ -14,6 +14,7 @@ from reportlab.platypus import (
 )
 
 from core.validators import _api_auth_required
+from core.reports.theme_palette import pdf_color
 from core.reports.fixed_asset_report_helpers import (
     fixed_asset_report_context as _fixed_asset_report_context,
     fixed_asset_report_label as _fixed_asset_report_label,
@@ -67,7 +68,7 @@ class FixedAssetPdfReportGenerator(object):
             parent=styles["Heading2"],
             fontName=font_name_bold,
             fontSize=12,
-            textColor=colors.HexColor("#1a6ef5"),
+            textColor=pdf_color("accent"),
             spaceBefore=4,
             spaceAfter=6,
         )

@@ -6,15 +6,8 @@ from reportlab.platypus import Paragraph, Table, TableStyle
 
 from core.reports.income_export.context import SOURCE_COLORS, income_item_label, income_source_label
 from core.reports.pdf_font_utils import process_pdf_text
+from core.reports.theme_palette import pdf_color
 
-NAVY = colors.HexColor("#0d1530")
-ACCENT = colors.HexColor("#1a6ef5")
-MUTED = colors.HexColor("#4a6399")
-CARD = colors.HexColor("#f3f6fc")
-GRID = colors.HexColor("#d7e0ef")
-SUB_BG = colors.HexColor("#f7f9fd")
-UP = colors.HexColor("#00a870")
-DOWN = colors.HexColor("#e0284a")
 WIDTH = 17.8 * cm
 
 
@@ -44,9 +37,9 @@ class Layout:
     def __init__(self, t, font, bold, rtl):
         self.t, self.font, self.bold, self.rtl = t, font, bold, rtl
         side = 2 if rtl else 0
-        self.st_label = ParagraphStyle("l", fontName=font, fontSize=8, leading=10, textColor=MUTED, alignment=side)
-        self.st_value = ParagraphStyle("v", fontName=bold, fontSize=13, leading=16, textColor=NAVY, alignment=side)
-        self.st_h = ParagraphStyle("h", fontName=bold, fontSize=12, leading=15, textColor=NAVY, spaceBefore=12, spaceAfter=6, alignment=side)
+        self.st_label = ParagraphStyle("l", fontName=font, fontSize=8, leading=10, textColor=pdf_color("muted"), alignment=side)
+        self.st_value = ParagraphStyle("v", fontName=bold, fontSize=13, leading=16, textColor=pdf_color("brand"), alignment=side)
+        self.st_h = ParagraphStyle("h", fontName=bold, fontSize=12, leading=15, textColor=pdf_color("brand"), spaceBefore=12, spaceAfter=6, alignment=side)
         self.text_align = "RIGHT" if rtl else "LEFT"
 
     def tr(self, key, default):
@@ -67,11 +60,11 @@ class Layout:
         style = [
             ("FONTNAME", (0, 0), (-1, -1), self.font),
             ("FONTSIZE", (0, 0), (-1, -1), 8.5),
-            ("LINEBELOW", (0, 0), (-1, -1), 0.4, GRID),
+            ("LINEBELOW", (0, 0), (-1, -1), 0.4, pdf_color("grid")),
             ("TOPPADDING", (0, 0), (-1, -1), 4),
             ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
             ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-            ("BACKGROUND", (0, 0), (-1, 0), NAVY),
+            ("BACKGROUND", (0, 0), (-1, 0), pdf_color("brand")),
             ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
             ("FONTNAME", (0, 0), (-1, 0), self.bold),
         ]
@@ -102,17 +95,17 @@ class Layout:
         row = [[Paragraph(txt(lbl), self.st_label), Paragraph(txt(val), self.st_value)] for lbl, val in cells]
         table = Table([self.row(row)], colWidths=[WIDTH / 4] * 4)
         table.setStyle(TableStyle([
-            ("BACKGROUND", (0, 0), (-1, -1), CARD), ("LINEAFTER", (0, 0), (-2, -1), 3, colors.white),
+            ("BACKGROUND", (0, 0), (-1, -1), pdf_color("card")), ("LINEAFTER", (0, 0), (-2, -1), 3, colors.white),
             ("TOPPADDING", (0, 0), (-1, -1), 8), ("BOTTOMPADDING", (0, 0), (-1, -1), 8),
             ("LEFTPADDING", (0, 0), (-1, -1), 9), ("RIGHTPADDING", (0, 0), (-1, -1), 9),
-            ("LINEABOVE", (self.col(0, 4), 0), (self.col(0, 4), 0), 2.5, ACCENT),
+            ("LINEABOVE", (self.col(0, 4), 0), (self.col(0, 4), 0), 2.5, pdf_color("accent")),
         ]))
         return table
 
     def _delta(self, style, r, n, a, b):
         if a != b:
             for c in (4, 5) if n == 6 else (3, 4):
-                style.append(("TEXTCOLOR", (self.col(c, n), r), (self.col(c, n), r), UP if b > a else DOWN))
+                style.append(("TEXTCOLOR", (self.col(c, n), r), (self.col(c, n), r), pdf_color("up") if b > a else pdf_color("down")))
 
     def sources(self, d, labels):
         comparing = d["grand"]["total_b"] is not None
@@ -150,7 +143,7 @@ class Layout:
             rows.append(self.row([txt(label)] + vals(a, b, ca)))
             r = len(rows) - 1
             if kind == "sub":
-                style.extend([("BACKGROUND", (0, r), (-1, r), SUB_BG), ("FONTNAME", (0, r), (-1, r), self.bold), ("TEXTCOLOR", (0, r), (-1, r), MUTED)])
+                style.extend([("BACKGROUND", (0, r), (-1, r), pdf_color("zebra")), ("FONTNAME", (0, r), (-1, r), self.bold), ("TEXTCOLOR", (0, r), (-1, r), pdf_color("muted"))])
             else:
                 pad = "RIGHTPADDING" if self.rtl else "LEFTPADDING"
                 style.append((pad, (self.col(0, n), r), (self.col(0, n), r), 18))
@@ -169,7 +162,7 @@ class Layout:
             add(f"{self.tr('income_subtotal', 'Subtotal')} — {label}", g["amount_a"], g["amount_b"], g["count_a"], "sub")
         ga, gb = d["grand"]["total_a"], d["grand"]["total_b"] or 0
         rows.append(self.row([txt(self.tr("income_grand", "Total income"))] + vals(ga, gb, d["stats_a"]["records"])))
-        style.extend([("BACKGROUND", (0, -1), (-1, -1), NAVY), ("TEXTCOLOR", (0, -1), (-1, -1), colors.white),
+        style.extend([("BACKGROUND", (0, -1), (-1, -1), pdf_color("brand")), ("TEXTCOLOR", (0, -1), (-1, -1), colors.white),
                       ("FONTNAME", (0, -1), (-1, -1), self.bold), ("FONTSIZE", (0, -1), (-1, -1), 10)])
         ws = [6.6 * cm, 3.2 * cm, 3.2 * cm, 2.8 * cm, 2 * cm] if comparing else [8.8 * cm, 2.4 * cm, 4 * cm, 2.6 * cm]
         table = Table(rows, colWidths=self.widths(ws), repeatRows=1)

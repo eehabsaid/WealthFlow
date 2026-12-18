@@ -3,6 +3,8 @@ Logical CSS properties make the same sheet work left-to-right and right-to-left 
 
 from __future__ import annotations
 
+from ai.services.exports.colors import theme_css_value
+
 LABELS = {
     "en": {"contents": "Contents", "skip": "Skip to main content", "toggle": "Toggle table of contents"},
     "ar": {"contents": "المحتويات", "skip": "تخطي إلى المحتوى الرئيسي", "toggle": "إظهار أو إخفاء المحتويات"},
@@ -12,8 +14,7 @@ LABELS = {
 
 CSS = """
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#f8fafc;--card:#fff;--text:#0f172a;--muted:#64748b;--accent:#4f46e5;--accent-light:rgb(79 70 229 / 10%);--border:#e2e8f0;--on-accent:#fff;--side:290px;--r:8px;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#0a0f1e;--card:#0d1530;--text:#e8f0fe;--muted:#7b93c9;--accent:#1a6ef5;--accent-light:rgb(26 110 245 / 16%);--border:#1e3a6e;color-scheme:dark}}
+/*theme*/
 html{scroll-behavior:smooth;scroll-padding-top:1rem}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;font-size:15px}
 .skip-link{position:absolute;top:-100%;inset-inline-start:0;background:var(--accent);color:var(--on-accent);padding:.5rem 1rem;z-index:9999;text-decoration:none;font-weight:600}
@@ -73,3 +74,22 @@ var top=null;vis.forEach(function(s){if(!top||s.getBoundingClientRect().top<top.
 if(top)show(top)},{rootMargin:"0px 0px -60% 0px",threshold:0});
 secs.forEach(function(s){obs.observe(s)});})();
 """
+
+
+_THEME_VARS = (
+    ("bg", "bg-primary", "#f8fafc"),
+    ("card", "bg-secondary", "#fff"),
+    ("text", "text-primary", "#0f172a"),
+    ("muted", "text-secondary", "#64748b"),
+    ("accent", "accent-primary", "#4f46e5"),
+    ("accent-light", "accent-light", "rgb(79 70 229 / 10%)"),
+    ("border", "border-color", "#e2e8f0"),
+    ("on-accent", "text-inverse", "#fff"),
+)
+
+
+def themed_css() -> str:
+    """The page style with the colours of the theme the user is in (light page when the host gives no theme)."""
+    variables = "".join(f"--{name}:{theme_css_value(token, fallback)};" for name, token, fallback in _THEME_VARS)
+    scheme = theme_css_value("theme-mode", "light")
+    return CSS.replace("/*theme*/", f":root{{{variables}--side:290px;--r:8px;color-scheme:{scheme}}}")

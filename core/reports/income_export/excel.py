@@ -6,6 +6,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment
 
 from core.reports.excel_formatting_helpers import _f, _fill
+from core.reports.theme_palette import argb as theme_argb
 from ai.services.exports.arabic_digits import localize_workbook
 from core.reports.income_export.context import (
     SOURCE_COLORS,
@@ -16,7 +17,6 @@ from core.reports.income_export.context import (
 )
 from core.reports.income_export.excel_years import years_sheet
 from core.reports.income_export.excel_style import (
-    SUB_BG,
     argb,
     delta_color,
     finish,
@@ -79,8 +79,8 @@ def _summary(ws, ctx):
     row = 5
     for label, value, kind in kpis:
         c = ws.cell(row=row, column=1, value=label)
-        c.font, c.fill = _f(bold=True, size=10), _fill(SUB_BG)
-        put(ws, row, 2, value, kind, bold=True).fill = _fill(SUB_BG)
+        c.font, c.fill = _f(bold=True, size=10), _fill(theme_argb("card"))
+        put(ws, row, 2, value, kind, bold=True).fill = _fill(theme_argb("card"))
         row += 1
     row += 1
     ws.cell(row=row, column=1, value=t.get("income_sources", "Income sources")).font = _f(bold=True, size=12)

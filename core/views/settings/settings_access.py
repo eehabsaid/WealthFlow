@@ -6,7 +6,7 @@ from core.constants.settings_access import (
     MEMBER_READABLE_SETTING_KEYS,
     SECRET_KEY_MARKERS,
 )
-from core.constants.user_scoped_settings import ACTIVE_LANGUAGE_KEY, USER_SCOPED_SETTING_KEYS
+from core.constants.user_scoped_settings import ACTIVE_LANGUAGE_KEY, ACTIVE_THEME_KEY, USER_SCOPED_SETTING_KEYS
 
 
 def is_secret_key(key):
@@ -22,7 +22,7 @@ def _required_permission(key):
 
 
 def _is_own_key(key):
-    return key == ACTIVE_LANGUAGE_KEY or key in USER_SCOPED_SETTING_KEYS
+    return key in (ACTIVE_LANGUAGE_KEY, ACTIVE_THEME_KEY) or key in USER_SCOPED_SETTING_KEYS
 
 
 class SettingsAccess:

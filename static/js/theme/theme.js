@@ -3,16 +3,31 @@
 // from the server registry (#wf-themes); nothing here names a specific theme.
 (function () {
   const STORAGE_KEY = "theme";
+  const OVERRIDE_KEY = "theme_override";
+  const SETTING_KEY = "active_theme";
   const TOGGLE_SELECTOR = "#themeToggleBtn, #theme-toggle";
-  const themes = readRegistry();
+  const registry = readRegistry();
+  const themes = registry.themes;
   const fallback = themes.find((theme) => theme.default) || themes[0];
+  // Signed in: the server sends the user's own theme (`active`). Signed out: the last
+  // theme used on this device. A browser value never decides for a signed-in user.
+  const signedIn = Boolean(registry.active);
 
   function readRegistry() {
     const node = document.getElementById("wf-themes");
     try {
-      return JSON.parse(node.textContent).themes;
+      const data = JSON.parse(node.textContent);
+      return { themes: data.themes, active: data.active };
     } catch {
-      return [];
+      return { themes: [], active: "" };
+    }
+  }
+
+  function sessionOverride() {
+    try {
+      return sessionStorage.getItem(OVERRIDE_KEY);
+    } catch {
+      return null;
     }
   }
 
@@ -22,6 +37,10 @@
     } catch {
       return null;
     }
+  }
+
+  function initialId() {
+    return signedIn ? sessionOverride() || registry.active : storedId();
   }
 
   function resolve(id) {
@@ -49,8 +68,26 @@
     return theme;
   }
 
+  function remember(id) {
+    try {
+      localStorage.setItem(STORAGE_KEY, id);
+    } catch {
+      // storage unavailable: the choice lasts for this page only
+    }
+  }
+
+  function saveForUser(id) {
+    fetch("/api/settings/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ key: SETTING_KEY, value: id }),
+    }).catch(() => undefined);
+  }
+
   function applyStoredTheme() {
-    return applyTheme(storedId());
+    const theme = applyTheme(chosenId);
+    remember(theme.id);
+    return theme;
   }
 
   function currentTheme() {
@@ -60,17 +97,16 @@
   function toggleTheme() {
     const index = themes.indexOf(currentTheme());
     const next = themes[(index + 1) % themes.length];
+    chosenId = next.id;
     applyTheme(next.id);
-    try {
-      localStorage.setItem(STORAGE_KEY, next.id);
-    } catch {
-      // storage unavailable: the choice lasts for this page only
-    }
+    remember(next.id);
+    if (signedIn) saveForUser(next.id);
     window.dispatchEvent(
       new CustomEvent("themeChanged", { detail: { theme: next.id, mode: next.mode } })
     );
   }
 
+  let chosenId = initialId();
   window.WFTheme = { themes, applyTheme, applyStoredTheme, currentTheme, toggleTheme, syncButtons };
   window.toggleTheme = toggleTheme;
   window.applyStoredTheme = applyStoredTheme;

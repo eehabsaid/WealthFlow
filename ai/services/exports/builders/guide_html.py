@@ -12,7 +12,7 @@ from html import escape
 
 from ai.services.exports.arabic_digits import arabic_html
 from ai.services.exports.document import ExportDocument, runs
-from ai.services.exports.builders.guide_html_assets import CSS, JS, LABELS
+from ai.services.exports.builders.guide_html_assets import JS, LABELS, themed_css
 
 MIN_CHAPTERS = 3
 _NUMBERED = re.compile(r"^(\d+)\.\s+(.*)$")
@@ -120,7 +120,7 @@ def build_guide_html(doc: ExportDocument, lang: str) -> bytes:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(doc.title)}</title>
-<style>{CSS}</style>
+<style>{themed_css()}</style>
 </head>
 <body>
 <a href="#main-content" class="skip-link">{escape(labels['skip'])}</a>

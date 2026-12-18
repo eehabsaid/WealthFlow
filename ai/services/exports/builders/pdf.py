@@ -17,6 +17,7 @@ from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Spacer, 
 from ai.services.exports.arabic_digits import pdf_arabic_digits
 from ai.services.exports.pdf_fonts import get_arabic_pdf_font, process_pdf_text
 
+from ai.services.exports.colors import export_color
 from ai.services.exports.document import ExportDocument, is_bold_cell, plain, runs
 from ai.services.exports.registry import ExportFormat, register
 from ai.services.exports.builders.common import intro_lines, is_wide, numbered_guide_blocks
@@ -25,11 +26,13 @@ from ai.services.exports.builders.pdf_flow import HeadingLtr, HeadingRtl, RtlPar
 from ai.services.exports.builders.pdf_guide import build_guide
 
 _MARGIN = 15 * mm
-_HEADER_BG = colors.HexColor("#0D1530")
-_GRID = colors.HexColor("#C9D6F0")
 _MIN_COL_CHARS = 6
 _MAX_COL_CHARS = 40
 _SIZES = {"title": 18, "question": 11, "meta": 9, "heading": 13, "body": 10, "cell": 9}
+
+
+def _hex(name: str):
+    return colors.HexColor("#" + export_color(name))
 
 
 def _styles(rtl: bool):
@@ -41,10 +44,10 @@ def _styles(rtl: bool):
 
     return {
         "title": style("t", _SIZES["title"], bold, spaceAfter=4), "question": style("q", _SIZES["question"], bold, spaceAfter=2),
-        "meta": style("m", _SIZES["meta"], textColor=colors.grey, spaceAfter=8),
+        "meta": style("m", _SIZES["meta"], textColor=_hex("muted"), spaceAfter=8),
         "heading": style("h", _SIZES["heading"], bold, spaceBefore=8, spaceAfter=4, keepWithNext=1),
         "body": style("b", _SIZES["body"], spaceAfter=3), "cell": style("c", _SIZES["cell"]),
-        "cell_bold": style("cb", _SIZES["cell"], bold), "head_cell": style("hc", _SIZES["cell"], bold, textColor=colors.white),
+        "cell_bold": style("cb", _SIZES["cell"], bold), "head_cell": style("hc", _SIZES["cell"], bold, textColor=_hex("on-brand")),
     }
 
 
@@ -95,10 +98,10 @@ def _table(block, styles, rtl: bool, total: float) -> Table:
     if rtl:
         rows, widths = [list(reversed(r)) for r in rows], list(reversed(widths))
     table = Table(rows, colWidths=widths, repeatRows=1 if block.header else 0)
-    commands = [("GRID", (0, 0), (-1, -1), 0.4, _GRID), ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                ("ROWBACKGROUNDS", (0, 1 if block.header else 0), (-1, -1), [colors.white, colors.HexColor("#F3F6FD")])]
+    commands = [("GRID", (0, 0), (-1, -1), 0.4, _hex("border")), ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                ("ROWBACKGROUNDS", (0, 1 if block.header else 0), (-1, -1), [colors.white, _hex("zebra")])]
     if block.header:
-        commands.append(("BACKGROUND", (0, 0), (-1, 0), _HEADER_BG))
+        commands.append(("BACKGROUND", (0, 0), (-1, 0), _hex("brand")))
     table.setStyle(TableStyle(commands))
     return table
 
