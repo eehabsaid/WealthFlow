@@ -21,15 +21,8 @@ from core.services.shared.base_currency import get_user_base_code
 from core.services.shared.currency_conversion_service import CurrencyConversionService
 
 SOURCES = [
-    {"id": "salary", "color": "#1a6ef5"},
-    {"id": "bonus", "color": "#00d68f"},
-    {"id": "perdiem", "color": "#a78bfa"},
-    {"id": "cert", "color": "#ffd166"},
-    {"id": "bank", "color": "#00b4d8"},
-    {"id": "rent", "color": "#ff8fab"},
-    {"id": "manual", "color": "#94a3b8"},
-    {"id": "sale", "color": "#f97316"},
-    {"id": "expense", "color": "#ef4444"},
+    {"id": source_id, "color": f"var(--income-{source_id})"}
+    for source_id in ("salary", "bonus", "perdiem", "cert", "bank", "rent", "manual", "sale", "expense")
 ]
 SOURCE_IDS = [s["id"] for s in SOURCES]
 

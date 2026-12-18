@@ -1,0 +1,12 @@
+/* light theme: income source colours (charts, cards, exports). */
+[data-theme="light"] {
+  --income-salary: #4f46e5;
+  --income-bonus: #059669;
+  --income-perdiem: #7c3aed;
+  --income-cert: #d97706;
+  --income-bank: #0891b2;
+  --income-rent: #db2777;
+  --income-manual: #64748b;
+  --income-sale: #ea580c;
+  --income-expense: #dc2626;
+}

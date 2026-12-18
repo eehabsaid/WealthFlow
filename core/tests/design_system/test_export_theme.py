@@ -22,3 +22,15 @@ class ExportPaletteTests(SimpleTestCase):
 
         self.assertEqual(export_palette("light")["export-brand"], theme_values("light")["export-brand"].lstrip("#").upper())
         self.assertTrue(build_colors() and category_color(9))
+
+
+class IncomeSourceColorTests(SimpleTestCase):
+    def test_income_source_colors_come_from_the_theme(self):
+        from core.reports.income_export.context import SOURCE_COLORS
+        from core.services.reports.income_analytics.sources import SOURCES
+
+        for source in SOURCES:
+            self.assertEqual(source["color"], f"var(--income-{source['id']})")
+            for theme_id in THEME_IDS:
+                self.assertTrue(theme_values(theme_id)[f"income-{source['id']}"].startswith("#"))
+        self.assertTrue(SOURCE_COLORS["salary"].startswith("#"))

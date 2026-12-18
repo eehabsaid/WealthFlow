@@ -3,12 +3,21 @@ from core.reports.report_context import set_report_base_code
 from core.reports.report_utils import get_translations
 from core.services.reports.income_analytics import build_income_analytics
 from core.services.reports.income_analytics.periods import parse_months
-from core.services.reports.income_analytics.sources import SOURCES
+from core.services.themes import theme_values
 from core.services.reports.income_summary_service import MONTH_NAMES
 from core.services.shared.base_currency import get_user_base_code
 
 LANGS = ("en", "ar", "fr", "de")
-SOURCE_COLORS = {s["id"]: s["color"] for s in SOURCES}
+
+
+class _SourceColors:
+    """`#rrggbb` of an income source in the signed-in user's theme."""
+
+    def __getitem__(self, source_id):
+        return theme_values()[f"income-{source_id}"]
+
+
+SOURCE_COLORS = _SourceColors()
 
 
 def income_export_context(user, query):

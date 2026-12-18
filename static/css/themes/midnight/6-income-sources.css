@@ -1,0 +1,12 @@
+/* midnight theme: income source colours (charts, cards, exports). */
+[data-theme="midnight"] {
+  --income-salary: #e87fa8;
+  --income-bonus: #5fd4a0;
+  --income-perdiem: #a78bfa;
+  --income-cert: #f0c674;
+  --income-bank: #6cc3e0;
+  --income-rent: #ff9ec4;
+  --income-manual: #9a9cab;
+  --income-sale: #f59e5b;
+  --income-expense: #ef5b5b;
+}
