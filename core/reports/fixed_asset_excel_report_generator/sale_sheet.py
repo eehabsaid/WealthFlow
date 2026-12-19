@@ -2,7 +2,7 @@
 from core.reports.fixed_asset_report_helpers import fixed_asset_report_label as _fixed_asset_report_label
 
 
-def build_sale_sheet(wb, lang, t, assets, header_font):
+def build_sale_sheet(wb, lang, t, assets):
     sale_ws = wb.create_sheet(title="Sale")
     sale_headers = [
         _fixed_asset_report_label(t, lang, "asset_name", "Asset Name"),
@@ -14,8 +14,6 @@ def build_sale_sheet(wb, lang, t, assets, header_font):
         _fixed_asset_report_label(t, lang, "notes", "Notes"),
     ]
     sale_ws.append(sale_headers)
-    for cell in sale_ws[1]:
-        cell.font = header_font
 
     for asset in assets:
         asset_data = asset.to_dict()

@@ -15,6 +15,8 @@ Sibling files:
                         Valuations, Photos).
 - formatting.py          autofit_columns() + build_xlsx_response() — shared
                         post-processing and the final HttpResponse.
+- styling.py             apply_fixed_asset_styling() — theme colours, headers,
+                        zebra rows, totals, formats, filters, freeze panes, RTL.
 - generator.py           FixedAssetExcelReportGenerator — orchestrates the
                         phases above.
 

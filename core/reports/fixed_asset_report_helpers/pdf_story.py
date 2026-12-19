@@ -1,139 +1,167 @@
 # pyright: reportMissingTypeStubs=false, reportPrivateUsage=false, reportUnknownParameterType=false, reportUnknownArgumentType=false, reportUnknownLambdaType=false, reportUnknownVariableType=false, reportUnknownMemberType=false, reportMissingParameterType=false, reportIncompatibleMethodOverride=false, reportOptionalMemberAccess=false, reportRedeclaration=false, reportAssignmentType=false
-"""
-Fixed-asset PDF table/story building.
+"""Fixed-assets PDF story building with wrapped cells and theme-token tables."""
 
-Split out of the former monolithic fixed_asset_report_helpers.py
-(200-line rule).
-"""
-
-from reportlab.lib import colors
 from reportlab.lib.units import cm
-from reportlab.platypus import Paragraph, Spacer, Table, TableStyle
-from core.reports.pdf_font_utils import process_pdf_text
+from reportlab.platypus import CondPageBreak, KeepTogether, Spacer
+
 from core.reports.fixed_asset_report_helpers.context import (
     fixed_asset_display_value,
     fixed_asset_report_label,
-    fixed_asset_user_text,
+)
+from core.reports.fixed_asset_report_helpers.pdf_table import fixed_asset_pdf_table
+from core.reports.fixed_asset_report_helpers.pdf_theme import (
+    CONTENT_WIDTH,
+    DETAIL_WIDTHS,
+    FURNITURE_WIDTHS,
+    LEDGER_WIDTHS,
+    VALUATION_WIDTHS,
+    fixed_asset_pdf_paragraph,
 )
 
 
-def fixed_asset_pdf_table(rows, col_widths, font_name):
-    style = TableStyle(
-        [
-            ("FONTNAME", (0, 0), (-1, -1), font_name),
-            ("FONTSIZE", (0, 0), (-1, -1), 8),
-            ("TEXTCOLOR", (0, 0), (-1, -1), colors.HexColor("#1f2937")),
-            ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#f9fafb")),
-            ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#e5e7eb")),
-            ("PADDING", (0, 0), (-1, -1), 5),
-            ("VALIGN", (0, 0), (-1, -1), "TOP"),
-        ]
-    )
-    formatted_rows = []
-    for row in rows:
-        formatted_row = []
-        for item in row:
-            if isinstance(item, Paragraph):
-                formatted_row.append(item)
-            else:
-                formatted_row.append(process_pdf_text(str(item) if item is not None else ""))
-        formatted_rows.append(formatted_row)
-    return Table(formatted_rows, colWidths=col_widths, style=style)
-
-
-def build_fixed_asset_pdf_story(asset, lang, t, styles, title_style, heading_style, body_style, font_name):
+def build_fixed_asset_pdf_story(asset, lang, t, styles):
+    rtl = styles["rtl"]
     data = asset.to_dict()
+
+    def label(key, default):
+        return fixed_asset_report_label(t, lang, key, default)
+
+    def user(value):
+        if value is None or str(value).strip() in ("", "None"):
+            return "-"
+        return value
+
+    def display(value):
+        return fixed_asset_display_value(value, lang)
+
+    def money(value):
+        return f"{float(value or 0):,.2f}"
+
     story = []
-
-    story.append(Paragraph(process_pdf_text(f"{fixed_asset_report_label(t, lang, 'asset_details', 'Asset Details')}: {asset.name}"), heading_style))
-
+    gain = float(data.get("gain_loss") or 0)
+    gain_style = styles["cell_pos"] if gain > 0 else styles["cell_neg"] if gain < 0 else styles["cell_end"]
     basic_rows = [
-        [fixed_asset_report_label(t, lang, "asset_name", "Asset Name"), fixed_asset_user_text(data.get("name"), lang)],
-        [fixed_asset_report_label(t, lang, "asset_type", "Asset Type"), fixed_asset_report_label(t, lang, data.get("asset_type"), data.get("asset_type"))],
-        [fixed_asset_report_label(t, lang, "status", "Status"), fixed_asset_report_label(t, lang, data.get("status"), data.get("status"))],
-        [fixed_asset_report_label(t, lang, "purchase_date", "Purchase Date"), fixed_asset_display_value(data.get("purchase_date"), lang)],
-        [fixed_asset_report_label(t, lang, "purchase_price_base", "Purchase Price ({base})"), f"{float(data.get('purchase_price') or 0):,.2f}"],
-        [fixed_asset_report_label(t, lang, "total_investment_base", "Total Investment ({base})"), f"{float(data.get('total_investment') or data.get('purchase_price') or 0):,.2f}"],
-        [fixed_asset_report_label(t, lang, "current_market_value", "Current Market Value"), f"{float(data.get('current_market_value') or 0):,.2f}"],
-        [fixed_asset_report_label(t, lang, "gain_loss", "Gain / Loss"), f"{float(data.get('gain_loss') or 0):,.2f}"],
-        [fixed_asset_report_label(t, lang, "notes", "Notes"), fixed_asset_user_text(data.get("notes"), lang)],
+        [label("asset_name", "Asset Name"), user(data.get("name"))],
+        [label("asset_type", "Asset Type"), label(data.get("asset_type"), data.get("asset_type"))],
+        [label("status", "Status"), label(data.get("status"), data.get("status"))],
+        [label("purchase_date", "Purchase Date"), display(data.get("purchase_date"))],
+        [label("purchase_price_base", "Purchase Price ({base})"), money(data.get("purchase_price"))],
+        [label("total_investment_base", "Total Investment ({base})"), money(data.get("total_investment") or data.get("purchase_price"))],
+        [label("current_market_value", "Current Market Value"), money(data.get("current_market_value"))],
+        [label("gain_loss", "Gain / Loss"), fixed_asset_pdf_paragraph(money(data.get("gain_loss")), gain_style)],
+        [label("notes", "Notes"), user(data.get("notes"))],
     ]
-    story.append(fixed_asset_pdf_table(basic_rows, [5 * cm, 10.5 * cm], font_name))
-    story.append(Spacer(1, 0.3 * cm))
+    heading = fixed_asset_pdf_paragraph(
+        f"{label('asset_details', 'Asset Details')}: {user(asset.name)}",
+        styles["section"],
+    )
+    details_table = fixed_asset_pdf_table(basic_rows, DETAIL_WIDTHS, styles=styles, rtl=rtl, label_col=0)
+    story.append(KeepTogether([heading, details_table]))
+    story.append(Spacer(1, 0.25 * cm))
 
-    def append_collection(section_label, collection_data, headers_and_keys, item_row_builder):
-        if not collection_data:
+    def append_table_section(title, table):
+        heading = fixed_asset_pdf_paragraph(title, styles["subsection"])
+        table.wrap(CONTENT_WIDTH, 10000)
+        row_heights = getattr(table, "_rowHeights", None) or []
+        keep_rows = 1 + int(getattr(table, "_repeatRows", 0) or 0)
+        needed = heading.wrap(CONTENT_WIDTH, 10000)[1] + sum(row_heights[:keep_rows]) + 20
+        story.append(CondPageBreak(needed))
+        story.append(heading)
+        story.append(table)
+        story.append(Spacer(1, 0.25 * cm))
+
+    def append_collection(title, rows, widths, numeric_cols=()):
+        if not rows:
             return
-        story.append(Paragraph(process_pdf_text(section_label), heading_style))
-        header_row = [title for _, title in headers_and_keys]
-        rows = [header_row]
-        for item in collection_data:
-            rows.append(item_row_builder(item))
-        widths = [15.5 * cm / len(headers_and_keys)] * len(headers_and_keys)
-        story.append(fixed_asset_pdf_table(rows, widths, font_name))
-        story.append(Spacer(1, 0.3 * cm))
+        table = fixed_asset_pdf_table(
+            rows,
+            widths,
+            header=True,
+            styles=styles,
+            rtl=rtl,
+            numeric_cols=numeric_cols,
+        )
+        append_table_section(title, table)
 
-    append_collection(
-        fixed_asset_report_label(t, lang, "acquisition_costs", "Acquisition Costs"),
-        data.get("acquisition_costs") or [],
-        [("date", fixed_asset_report_label(t, lang, "date", "Date")), ("category", fixed_asset_report_label(t, lang, "category", "Category")), ("amount_base", fixed_asset_report_label(t, lang, "amount_base", "Amount ({base})")), ("notes", fixed_asset_report_label(t, lang, "notes", "Notes"))],
-        lambda item: [
-            fixed_asset_display_value(item.get("date")),
-            fixed_asset_user_text(item.get("category"), lang),
-            f"{float(item.get('amount_base') or 0):,.2f}",
-            fixed_asset_user_text(item.get("notes"), lang),
-        ],
-    )
+    for key, default in (("acquisition_costs", "Acquisition Costs"), ("renovations", "Renovations")):
+        items = data.get(key) or []
+        if not items:
+            continue
+        rows = [
+            [
+                label("date", "Date"),
+                label("category", "Category"),
+                label("amount_base", "Amount ({base})"),
+                label("notes", "Notes"),
+            ]
+        ]
+        rows.extend(
+            [
+                display(item.get("date")),
+                user(item.get("category")),
+                money(item.get("amount_base")),
+                user(item.get("notes")),
+            ]
+            for item in items
+        )
+        append_collection(label(key, default), rows, LEDGER_WIDTHS, (2,))
 
-    append_collection(
-        fixed_asset_report_label(t, lang, "renovations", "Renovations"),
-        data.get("renovations") or [],
-        [("date", fixed_asset_report_label(t, lang, "date", "Date")), ("category", fixed_asset_report_label(t, lang, "category", "Category")), ("amount_base", fixed_asset_report_label(t, lang, "amount_base", "Amount ({base})")), ("notes", fixed_asset_report_label(t, lang, "notes", "Notes"))],
-        lambda item: [
-            fixed_asset_display_value(item.get("date")),
-            fixed_asset_user_text(item.get("category"), lang),
-            f"{float(item.get('amount_base') or 0):,.2f}",
-            fixed_asset_user_text(item.get("notes"), lang),
-        ],
-    )
+    furniture = data.get("furniture") or []
+    if furniture:
+        rows = [
+            [
+                label("asset_name", "Item"),
+                label("category", "Category"),
+                label("purchase_date", "Purchase Date"),
+                label("amount_base", "Amount ({base})"),
+                label("notes", "Notes"),
+            ]
+        ]
+        rows.extend(
+            [
+                user(item.get("name")),
+                user(item.get("category")),
+                display(item.get("purchase_date")),
+                money(item.get("amount_base")),
+                user(item.get("notes")),
+            ]
+            for item in furniture
+        )
+        append_collection(label("furniture", "Furniture"), rows, FURNITURE_WIDTHS, (3,))
 
-    append_collection(
-        fixed_asset_report_label(t, lang, "furniture", "Furniture"),
-        data.get("furniture") or [],
-        [("name", fixed_asset_report_label(t, lang, "asset_name", "Item")), ("category", fixed_asset_report_label(t, lang, "category", "Category")), ("purchase_date", fixed_asset_report_label(t, lang, "purchase_date", "Purchase Date")), ("amount_base", fixed_asset_report_label(t, lang, "amount_base", "Amount ({base})")), ("notes", fixed_asset_report_label(t, lang, "notes", "Notes"))],
-        lambda item: [
-            fixed_asset_user_text(item.get("name"), lang),
-            fixed_asset_user_text(item.get("category"), lang),
-            fixed_asset_display_value(item.get("purchase_date")),
-            f"{float(item.get('amount_base') or 0):,.2f}",
-            fixed_asset_user_text(item.get("notes"), lang),
-        ],
-    )
-
-    append_collection(
-        fixed_asset_report_label(t, lang, "valuation_history", "Valuation History"),
-        data.get("valuation_history") or [],
-        [("date", fixed_asset_report_label(t, lang, "date", "Date")), ("current_market_value", fixed_asset_report_label(t, lang, "current_market_value", "Market Value")), ("valuation_source", fixed_asset_report_label(t, lang, "valuation_source", "Source")), ("notes", fixed_asset_report_label(t, lang, "notes", "Notes"))],
-        lambda item: [
-            fixed_asset_display_value(item.get("valuation_date")),
-            f"{float(item.get('market_value') or 0):,.2f}",
-            fixed_asset_user_text(item.get("valuation_source"), lang),
-            fixed_asset_user_text(item.get("notes"), lang),
-        ],
-    )
+    valuations = data.get("valuation_history") or []
+    if valuations:
+        rows = [
+            [
+                label("date", "Date"),
+                label("current_market_value", "Current Market Value"),
+                label("valuation_source", "Valuation Source"),
+                label("notes", "Notes"),
+            ]
+        ]
+        rows.extend(
+            [
+                display(item.get("valuation_date")),
+                money(item.get("market_value")),
+                user(item.get("valuation_source")),
+                user(item.get("notes")),
+            ]
+            for item in valuations
+        )
+        append_collection(label("valuation_history", "Valuation History"), rows, VALUATION_WIDTHS, (1,))
 
     sale = data.get("sale") or None
     if sale:
         sale_rows = [
-            [fixed_asset_report_label(t, lang, "sale_date", "Sale Date"), fixed_asset_display_value(sale.get("sale_date"))],
-            [fixed_asset_report_label(t, lang, "sale_price_base", "Sale Price ({base})"), f"{float(sale.get('sale_price') or 0):,.2f}"],
-            [fixed_asset_report_label(t, lang, "selling_expenses_base", "Selling Expenses ({base})"), f"{float(sale.get('selling_expenses') or 0):,.2f}"],
-            [fixed_asset_report_label(t, lang, "net_sale_amount", "Net Sale Amount"), f"{float(sale.get('net_sale_amount') or 0):,.2f}"],
-            [fixed_asset_report_label(t, lang, "deposit_balance", "Deposit Balance"), fixed_asset_display_value(sale.get("deposit_balance_id"))],
-            [fixed_asset_report_label(t, lang, "notes", "Notes"), fixed_asset_user_text(sale.get("notes"), lang)],
+            [label("sale_date", "Sale Date"), display(sale.get("sale_date"))],
+            [label("sale_price_base", "Sale Price ({base})"), money(sale.get("sale_price"))],
+            [label("selling_expenses_base", "Selling Expenses ({base})"), money(sale.get("selling_expenses"))],
+            [label("net_sale_amount", "Net Sale Amount"), money(sale.get("net_sale_amount"))],
+            [label("deposit_balance", "Deposit Balance"), display(sale.get("deposit_balance_id"))],
+            [label("notes", "Notes"), user(sale.get("notes"))],
         ]
-        story.append(Paragraph(fixed_asset_report_label(t, lang, "sale_information", "Sale Information"), heading_style))
-        story.append(fixed_asset_pdf_table(sale_rows, [5 * cm, 10.5 * cm], font_name))
-        story.append(Spacer(1, 0.3 * cm))
-
+        append_table_section(
+            label("sale_information", "Sale Information"),
+            fixed_asset_pdf_table(sale_rows, DETAIL_WIDTHS, styles=styles, rtl=rtl, label_col=0),
+        )
     return story

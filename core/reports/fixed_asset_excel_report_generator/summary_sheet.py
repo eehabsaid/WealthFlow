@@ -2,18 +2,12 @@
 from core.reports.fixed_asset_report_helpers import fixed_asset_report_label as _fixed_asset_report_label
 
 
-def build_summary_sheet(wb, lang, t, assets, scope, portfolio_snapshot, header_font):
+def build_summary_sheet(wb, lang, t, assets, scope, portfolio_snapshot):
     summary_ws = wb.active
     if summary_ws is None:
         summary_ws = wb.create_sheet(title="Summary")
     else:
         summary_ws.title = "Summary"
-
-    if lang == "ar":
-        try:
-            summary_ws.sheet_view.rightToLeft = True
-        except Exception:
-            pass
 
     summary_headers = [
         _fixed_asset_report_label(t, lang, "asset_name", "Asset Name"),
@@ -32,8 +26,6 @@ def build_summary_sheet(wb, lang, t, assets, scope, portfolio_snapshot, header_f
         _fixed_asset_report_label(t, lang, "notes", "Notes"),
     ]
     summary_ws.append(summary_headers)
-    for cell in summary_ws[1]:
-        cell.font = header_font
 
     for asset in assets:
         data = asset.to_dict()

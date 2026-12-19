@@ -809,11 +809,11 @@
     ]
   },
   "fixed-assets::reports": {
-    "purpose": "Generate comprehensive PDF or Excel reports detailing your fixed asset portfolio.",
+    "purpose": "Generate comprehensive PDF or Excel reports detailing your fixed asset portfolio; the files use the colours of your current app theme. The PDF has a branded header, summary cards for the portfolio, clean tables with wrapped notes, repeated table headings and numbered page footers, and follows right-to-left layout in Arabic.",
     "steps": [
       "Navigate to the Reports tab.",
       "Select the desired reporting period and asset classes.",
-      "Click Generate to download the report."
+      "Click Generate to download the report; its colours follow your current theme and long notes stay inside their table cells."
     ]
   },
   "exchange-rates": {

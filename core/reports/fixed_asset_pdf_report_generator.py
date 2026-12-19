@@ -1,27 +1,27 @@
+import datetime
 import io
-from django.http import HttpResponse, JsonResponse
-from core.models import FixedAsset
-from ai.services.exports.arabic_digits import pdf_arabic_digits
-from reportlab.lib.pagesizes import A4
-from reportlab.lib import colors
-from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
-from reportlab.lib.units import cm
-from reportlab.platypus import (
-    SimpleDocTemplate,
-    Paragraph,
-    Spacer,
-    PageBreak,
-)
 
-from core.validators import _api_auth_required
-from core.reports.theme_palette import pdf_color
+from django.http import HttpResponse, JsonResponse
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.units import cm
+from reportlab.platypus import SimpleDocTemplate, Spacer
+
+from ai.services.exports.arabic_digits import pdf_arabic_digits
+from core.models import FixedAsset
 from core.reports.fixed_asset_report_helpers import (
+    PAGE_MARGIN,
+    build_fixed_asset_pdf_story as _build_fixed_asset_pdf_story,
+    fixed_asset_pdf_canvas_class as _fixed_asset_pdf_canvas_class,
+    fixed_asset_pdf_header as _fixed_asset_pdf_header,
+    fixed_asset_pdf_kpi_cards as _fixed_asset_pdf_kpi_cards,
+    fixed_asset_pdf_paragraph as _fixed_asset_pdf_paragraph,
+    fixed_asset_pdf_styles as _fixed_asset_pdf_styles,
     fixed_asset_report_context as _fixed_asset_report_context,
     fixed_asset_report_label as _fixed_asset_report_label,
-    fixed_asset_user_text as _fixed_asset_user_text,
-    fixed_asset_pdf_table as _fixed_asset_pdf_table,
-    build_fixed_asset_pdf_story as _build_fixed_asset_pdf_story,
 )
+from core.utils.date_formatter import format_date
+from core.validators import _api_auth_required
+
 
 class FixedAssetPdfReportGenerator(object):
 
@@ -43,94 +43,68 @@ class FixedAssetPdfReportGenerator(object):
         portfolio_snapshot = context.get("portfolio_snapshot") or {}
 
         from core.reports.pdf_font_utils import get_arabic_pdf_font
+
         font_name, font_name_bold = get_arabic_pdf_font()
+        styles = _fixed_asset_pdf_styles(lang, font_name, font_name_bold)
+        rtl = styles["rtl"]
+
+        def label(key, default):
+            return _fixed_asset_report_label(t, lang, key, default)
+
+        base_title = label("fixed_assets_report_title", "Fixed Assets Report")
+        asset_name = str(assets[0].name or "").strip()
+        report_title = f"{base_title} - {asset_name}" if scope == "single" and asset_name else base_title
+        generated_label = label("income_generated", "Generated")
+        generated_date = format_date(datetime.date.today(), lang)
+        meta_lines = []
+        if scope == "portfolio":
+            meta_lines.append(label("entire_portfolio", "Entire Portfolio"))
+        meta_lines.append(f"{generated_label}: {generated_date}")
+
+        hero_title = report_title if scope == "single" else base_title
+        story = [
+            _fixed_asset_pdf_header(hero_title, meta_lines, styles),
+            Spacer(1, 0.4 * cm),
+        ]
+
+        if scope == "portfolio":
+            summary_items = [
+                (
+                    label("total_fixed_assets_value", "Total Fixed Assets"),
+                    f"{float(portfolio_snapshot.get('total_fixed_assets_value') or 0):,.2f}",
+                ),
+                (
+                    label("net_worth", "Net Worth"),
+                    f"{float(portfolio_snapshot.get('total_net_worth') or 0):,.2f}",
+                ),
+                (
+                    label("net_worth_contribution", "Net Worth Contribution"),
+                    f"{float(portfolio_snapshot.get('net_worth_contribution') or 0):,.2f}%",
+                ),
+            ]
+            story.append(_fixed_asset_pdf_paragraph(label("portfolio_distribution", "Portfolio Distribution"), styles["section"]))
+            story.append(_fixed_asset_pdf_kpi_cards(summary_items, styles, rtl))
+            story.append(Spacer(1, 0.2 * cm))
+
+        for index, asset in enumerate(assets):
+            if index:
+                story.append(Spacer(1, 0.35 * cm))
+            story.extend(_build_fixed_asset_pdf_story(asset, lang, t, styles))
 
         buffer = io.BytesIO()
         doc = SimpleDocTemplate(
             buffer,
             pagesize=A4,
-            rightMargin=1.5 * cm,
-            leftMargin=1.5 * cm,
-            topMargin=1.5 * cm,
-            bottomMargin=1.5 * cm,
+            rightMargin=PAGE_MARGIN,
+            leftMargin=PAGE_MARGIN,
+            topMargin=PAGE_MARGIN,
+            bottomMargin=PAGE_MARGIN,
+            title=report_title,
+            author="WealthFlow",
         )
-        styles = getSampleStyleSheet()
-        title_style = ParagraphStyle(
-            "FixedAssetTitle",
-            parent=styles["Heading1"],
-            fontName=font_name_bold,
-            fontSize=16,
-            textColor=colors.HexColor("#1f2937"),
-            spaceAfter=8,
-        )
-        heading_style = ParagraphStyle(
-            "FixedAssetHeading",
-            parent=styles["Heading2"],
-            fontName=font_name_bold,
-            fontSize=12,
-            textColor=pdf_color("accent"),
-            spaceBefore=4,
-            spaceAfter=6,
-        )
-        body_style = ParagraphStyle(
-            "FixedAssetBody",
-            parent=styles["BodyText"],
-            fontName=font_name,
-            fontSize=9,
-            textColor=colors.HexColor("#1f2937"),
-            leading=11,
-        )
-
-        report_title = _fixed_asset_report_label(
-            t,
-            lang,
-            "fixed_assets_report_title",
-            "Fixed Assets Report",
-        )
-        if scope == "single":
-            report_title = f"{report_title} - {_fixed_asset_user_text(assets[0].name, lang)}"
-
-        from core.reports.pdf_font_utils import process_pdf_text
-
-        story = [Paragraph(process_pdf_text(report_title), title_style), Spacer(1, 0.35 * cm)]
-
-        if scope == "portfolio":
-            summary_rows = [
-                [
-                    _fixed_asset_report_label(t, lang, "total_fixed_assets_value", "Total Fixed Assets"),
-                    f"{float(portfolio_snapshot.get('total_fixed_assets_value') or 0):,.2f}",
-                ],
-                [
-                    _fixed_asset_report_label(t, lang, "net_worth", "Net Worth"),
-                    f"{float(portfolio_snapshot.get('total_net_worth') or 0):,.2f}",
-                ],
-                [
-                    _fixed_asset_report_label(t, lang, "net_worth_contribution", "Net Worth Contribution"),
-                    f"{float(portfolio_snapshot.get('net_worth_contribution') or 0):,.2f}%",
-                ],
-            ]
-            story.append(Paragraph(process_pdf_text(_fixed_asset_report_label(t, lang, "portfolio_distribution", "Portfolio Distribution")), heading_style))
-            story.append(_fixed_asset_pdf_table(summary_rows, [7 * cm, 8.5 * cm], font_name))
-            story.append(Spacer(1, 0.35 * cm))
-
-        for index, asset in enumerate(assets):
-            story.extend(
-                _build_fixed_asset_pdf_story(
-                    asset,
-                    lang,
-                    t,
-                    styles,
-                    title_style,
-                    heading_style,
-                    body_style,
-                    font_name,
-                )
-            )
-            if index < len(assets) - 1:
-                story.append(PageBreak())
-
+        canvasmaker = _fixed_asset_pdf_canvas_class(lang, font_name, font_name_bold, base_title, t)
         with pdf_arabic_digits(lang):
-            doc.build(story)
+            doc.build(story, canvasmaker=canvasmaker)
         pdf_bytes = buffer.getvalue()
         buffer.close()
 

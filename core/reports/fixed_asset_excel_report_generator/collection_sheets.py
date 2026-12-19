@@ -105,12 +105,10 @@ def get_collection_definitions(t, lang):
     ]
 
 
-def build_collection_sheets(wb, assets, collections, header_font):
+def build_collection_sheets(wb, assets, collections):
     for sheet_name, _title, headers, row_builder, collection_getter in collections:
         ws = wb.create_sheet(title=sheet_name)
         ws.append(headers)
-        for cell in ws[1]:
-            cell.font = header_font
         for asset in assets:
             asset_data = asset.to_dict()
             for item in collection_getter(asset_data):
